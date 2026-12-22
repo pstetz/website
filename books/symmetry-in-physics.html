@@ -84,13 +84,12 @@ button, select, input[type="number"] { font-family: var(--sans); font-size: 0.85
 #content { margin-left: var(--side); padding: 2.5rem 2rem 6rem; }
 #content > * { max-width: 46rem; margin-left: auto; margin-right: auto; }
 #content > .wide { max-width: 60rem; }
-/* Single-file edition (npm run single): each page is a section.page inside #content. book.js adds
-   .paged and shows one page at a time; without JavaScript the pages simply follow one another. */
+/* Single-file edition (npm run single): each page is a section.page inside #content, and all
+   pages render at once, continuously, in document order. */
 #content > .page { max-width: none; }
 #content > .page > * { max-width: 46rem; margin-left: auto; margin-right: auto; }
 #content > .page > .wide { max-width: 60rem; }
-#content.paged > .page:not(.shown) { display: none; }
-#content:not(.paged) > .page + .page { margin-top: 5rem; }
+#content > .page + .page { margin-top: 5rem; }
 h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.25; font-weight: 600; }
 h1 { font-size: 2.3rem; margin: 0.2rem 0 0.6rem; }
 h2 { font-size: 1.55rem; margin: 3rem 0 0.8rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
@@ -236,7 +235,7 @@ table.cayley th.hl, table.cayley td.hl { outline: 2px solid var(--accent); }
   #sidebar, #menu-btn, .pager, .tool { display: none; }
   #content { margin: 0; padding: 0; }
   details > .inner { display: block; }
-  #content:not(.paged) > .page + .page { break-before: page; margin-top: 0; }
+  #content > .page + .page { break-before: page; margin-top: 0; }
 }
 
 dl.glossary { margin: 1rem 0; }
@@ -17516,12 +17515,11 @@ void main() {
   "use strict";
   const content = document.getElementById("content");
   // Single-file edition (npm run single): every page is a <section class="page" data-page="unit-NN.html">
-  // inside #content, links between pages are in-document anchors (#unit-NN), and one page is shown at a
-  // time; its math and tools are set up the first time it is shown.
+  // inside #content, links between pages are in-document anchors (#unit-NN), and all pages render at
+  // once in document order (continuous scroll) so the file works standalone, offline, with no routing.
   const single = !!content && "single" in content.dataset;
   const pageEls = single ? [...content.querySelectorAll(":scope > .page")] : content ? [content] : [];
   let page = single ? pageEls[0].dataset.page : location.pathname.split("/").pop() || "index.html";
-  let shown = single ? null : content; // the page on screen
   const pageOf = (el) => (single ? el.closest(".page").dataset.page : page);
   const pageEl = (href) => pageEls.find((p) => (single ? p.dataset.page : page) === href);
   const url = (href) => (single ? "#" + href.replace(/\.html$/, "") : href);
@@ -17674,7 +17672,10 @@ void main() {
   function scrollSpy() {
     const links = new Map([...document.querySelectorAll("#sidebar .sections a")].map((a) => [a.getAttribute("href").slice(1), a]));
     const update = () => {
-      const heads = shown ? shown.querySelectorAll("h2[id]") : [];
+      let curPage = pageEls[0];
+      for (const p of pageEls) if (p.getBoundingClientRect().top < 140) curPage = p;
+      if (single && curPage) setCurrent(pageOf(curPage));
+      const heads = curPage ? curPage.querySelectorAll("h2[id]") : [];
       if (!heads.length) return;
       let cur = heads[0];
       for (const h of heads) if (h.getBoundingClientRect().top < 140) cur = h;
@@ -17764,58 +17765,14 @@ void main() {
     if (t) { const d = t.closest("details"); if (d) d.open = true; t.scrollIntoView(); }
   }
 
-  // ---------- single-file pages ----------
-  function showPage(el) {
-    if (el === shown) return;
-    if (shown) shown.classList.remove("shown");
-    el.classList.add("shown");
-    shown = el;
-    page = el.dataset.page;
-    if (el.dataset.title) document.title = el.dataset.title;
-    setCurrent(page);
-    if (!el.dataset.built) {
-      el.dataset.built = "";
-      window.renderMath(el);
-      tools(el);
-    } else {
-      window.dispatchEvent(new Event("resize")); // let tools re-measure after being hidden
-    }
-  }
-  // Show the page holding the hash target. Back/forward restore the scroll position saved in history.state.
-  function route() {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const t = id ? document.getElementById(id) : null;
-    const el = (t && t.closest("#content > .page")) || (id ? shown : null) || pageEls[0];
-    showPage(el);
-    const y = history.state && history.state.y;
-    if (y != null) window.scrollTo(0, y);
-    else if (t && t !== el && el.contains(t)) { const d = t.closest("details"); if (d) d.open = true; t.scrollIntoView(); }
-    else window.scrollTo(0, 0);
-    spy();
-  }
-  let spy = () => {};
-  function paginate() {
-    history.scrollRestoration = "manual";
-    content.classList.add("paged");
-    let timer;
-    const save = () => { clearTimeout(timer); history.replaceState({ y: window.scrollY }, ""); };
-    window.addEventListener("scroll", () => { clearTimeout(timer); timer = setTimeout(save, 250); }, { passive: true });
-    document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href^="#"]')) save(); }, true);
-    window.addEventListener("hashchange", route);
-    route();
-  }
-
   buildSidebar();
   exercises();
   quizzes();
-  if (single) {
-    paginate();
-  } else {
-    window.renderMath(content);
-    tools(content || document);
-  }
-  spy = scrollSpy();
-  if (!single) showTarget();
+  window.renderMath(content);
+  tools(content || document);
+  scrollSpy();
+  window.addEventListener("hashchange", showTarget);
+  showTarget();
 })();
 
 </script>
