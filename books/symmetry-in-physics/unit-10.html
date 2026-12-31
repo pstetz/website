@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 10 · Colour SU(3) · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 10 · Part III · Internal symmetries</p>
+<h1>Colour SU(3)</h1>
+<p class="lede">A second SU(3), exact and hidden. It rescues the Pauli principle in the baryons, explains why quarks come only in threes and in quark–antiquark pairs, can be counted in the laboratory, needs eight gluons, decides which combinations of quarks attract, and makes the strong force weak at short distances.</p>
+
+<details class="notation" id="notation-10">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(\mathrm r, \mathrm g, \mathrm b\)</td><td>the three colours; \(\bar{\mathrm r}, \bar{\mathrm g}, \bar{\mathrm b}\) the anticolours</td></tr>
+<tr><td>\(q^i,\ \bar q_i\)</td><td>a quark of colour \(i\) (upper index, the \(\mathbf 3\)) and an antiquark of anticolour \(i\) (lower index, the \(\bar{\mathbf 3}\))</td></tr>
+<tr><td>\(N_c\)</td><td>the number of colours (3)</td></tr>
+<tr><td>\(\SU(3)_c\)</td><td>colour SU(3), acting on the colour index; flavour SU(3) of Unit 9 acts on a different index</td></tr>
+<tr><td>\(\varepsilon_{ijk}\)</td><td>the totally antisymmetric symbol, \(\varepsilon_{123} = 1\)</td></tr>
+<tr><td>\(Z(G)\), \(\omega\)</td><td>the centre of a group; \(\omega = e^{2\pi i/3}\), so \(Z(\SU(3)) = \{\id, \omega\id, \omega^2\id\}\cong\Z_3\)</td></tr>
+<tr><td>\(R\)</td><td>the ratio \(\sigma(e^+e^-\to\text{hadrons})/\sigma(e^+e^-\to\mu^+\mu^-)\) (also used for an irrep; context decides)</td></tr>
+<tr><td>\(\sqrt s\), \(\sigma\)</td><td>total collision energy in the centre-of-mass frame; cross-section</td></tr>
+<tr><td>\(Q_q\)</td><td>electric charge of quark flavour \(q\) in units of \(e\)</td></tr>
+<tr><td>\(f_\pi\)</td><td>the pion decay constant, \(f_\pi\approx 92\) MeV</td></tr>
+<tr><td>\(A_\mu = A_\mu^aT_a\)</td><td>the gluon field, a traceless Hermitian \(3\times3\) matrix for each \(\mu\); \(a = 1,\dots,8\)</td></tr>
+<tr><td>\(D_\mu\), \(G^a_{\mu\nu}\)</td><td>covariant derivative and gluon field strength</td></tr>
+<tr><td>\(g_s\), \(\alpha_s = g_s^2/4\pi\)</td><td>strong coupling constant (with \(\hbar = c = 1\)); \(\alpha\) is the fine-structure constant</td></tr>
+<tr><td>\(\vec T_1\cdot\vec T_2\)</td><td>\(\sum_a T_a^{(1)}T_a^{(2)}\), the colour-factor operator for particles 1 and 2</td></tr>
+<tr><td>\(C_F,\ C_A\)</td><td>\(C_2(\mathbf 3) = \tfrac43\) and \(C_2(\mathbf 8) = 3\): Casimirs of the fundamental and adjoint irreps</td></tr>
+<tr><td>\(T(R)\), \(T_F\)</td><td>Dynkin index, \(\Tr_R(T_aT_b) = T(R)\,\delta_{ab}\); \(T_F = T(\mathbf 3) = \tfrac12\)</td></tr>
+<tr><td>\(\mu\)</td><td>the energy scale at which a coupling is measured</td></tr>
+<tr><td>\(n_f\)</td><td>the number of quark flavours lighter than \(\mu\)</td></tr>
+<tr><td>\(\beta_0,\ \beta_1\)</td><td>one- and two-loop coefficients of the β function, (10.13)</td></tr>
+<tr><td>\(\Lambda\)</td><td>the QCD scale, where the one-loop coupling diverges</td></tr>
+<tr><td>\(\kappa\)</td><td>string tension of the confining potential</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s10-1" data-short="10.1 A rule-breaking baryon">10.1 A baryon that breaks the rules</h2>
+
+<p>The \(\Delta^{++}\), at 1232 MeV, is three up quarks with total spin \(\tfrac32\). In its \(m = +\tfrac32\) state every quark has spin up. As the lightest baryon with these quantum numbers it should have no orbital excitation: \(\ell = 0\) between every pair, a nodeless spatial wave function. Look at the wave function piece by piece:</p>
+<ul>
+<li>flavour, \(uuu\): symmetric under swapping any two quarks;</li>
+<li>spin, \(\uparrow\uparrow\uparrow\): symmetric;</li>
+<li>space, all \(\ell = 0\): symmetric.</li>
+</ul>
+<p>The product is symmetric. Quarks have spin ½, so they are fermions, and the Pauli principle demands a wave function that is <em>antisymmetric</em> under the exchange of any two (<a href="unit-06.html#s6-4">§6.4</a>). The \(\Omega^-\) (\(sss\), spin \(\tfrac32\)) has the same problem, and so does the whole decuplet: Unit 9's success in placing it in the totally symmetric \(\mathbf{10}\) of \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\) (<a href="unit-09.html#s9-4">§9.4</a>) is exactly what makes it a contradiction. Making the space part antisymmetric instead does not help. It needs orbital excitation, which costs energy and changes the parity; and the nucleon magnetic moments of <a href="unit-09.html#s9-6">§9.6</a>, which came out right, were computed with a symmetric spin–flavour wave function and a symmetric spatial one.</p>
+
+<p>In 1964 Greenberg proposed that quarks obey an unusual "parastatistics". In 1965 Han and Nambu, and independently Bogoliubov, Struminsky and Tavkhelidze, gave each quark a further three-valued label acted on by an SU(3). The modern form, with fractionally charged quarks and the new SU(3) as a gauge symmetry, was set out by Fritzsch, Gell-Mann and Leutwyler in 1973. The label is called colour.</p>
+
+<div class="box definition" id="def-colour">
+<p class="box-title">Definition 10.1 <span class="tag">colour</span></p>
+<p>Every quark carries a <dfn>colour</dfn> index \(i\in\{\mathrm r,\mathrm g,\mathrm b\}\) in addition to flavour and spin. The group <dfn>colour SU(3)</dfn>, \(\SU(3)_c\), acts on that index: a quark transforms as the \(\mathbf 3\) and an antiquark as the \(\bar{\mathbf 3}\),
+\[ q^i\ \mapsto\ U^i{}_j\,q^j,\qquad \bar q_i\ \mapsto\ \bar q_j\,(U^\dagger)^j{}_i,\qquad U\in\SU(3)_c . \tag{10.1}\]
+Colour SU(3) commutes with flavour, spin and space: it acts on a different index.</p>
+</div>
+
+<p>Colour gives the baryon a fourth factor in its wave function, and that factor can be antisymmetric. With three colours there is exactly one totally antisymmetric combination of three quarks,
+\[ \ket{\text{baryon}}_c = \frac1{\sqrt6}\,\varepsilon_{ijk}\,\ket{q^i\,q^j\,q^k}, \tag{10.2}\]
+and for a meson the natural colourless combination is
+\[ \ket{\text{meson}}_c = \frac1{\sqrt3}\sum_i\ket{q^i\,\bar q_i} = \frac1{\sqrt3}\big(\ket{\mathrm r\bar{\mathrm r}} + \ket{\mathrm g\bar{\mathrm g}} + \ket{\mathrm b\bar{\mathrm b}}\big). \tag{10.3}\]
+Antisymmetric colour times symmetric everything else is antisymmetric overall, and Fermi statistics is restored. What makes these two states special is that colour rotations do nothing to them.</p>
+
+<div class="box theorem" id="thm-colour-singlets">
+<p class="box-title">Theorem 10.1 <span class="tag">the meson and baryon singlets</span></p>
+<p>The meson state (10.3) and the baryon state (10.2) are invariant under every \(U\in\SU(3)_c\). Up to a factor, they are the only invariant states in \(\mathbf 3\otimes\bar{\mathbf 3}\) and \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\) respectively, and (10.2) is totally antisymmetric in the three quarks.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>Meson.</b> By (10.1), \(\sum_i \ket{q^i\bar q_i}\mapsto \sum_{i,l,m}U^l{}_i\,(U^\dagger)^i{}_m\ket{q^l\bar q_m} = \sum_{l,m}(UU^\dagger)^l{}_m\ket{q^l\bar q_m} = \sum_l\ket{q^l\bar q_l}\), because \(UU^\dagger = \id\).</p>
+<p><b>Baryon.</b> Each \(\ket{q^i}\) becomes \(\sum_l U^l{}_i\ket{q^l}\), so \(\varepsilon_{ijk}\ket{q^iq^jq^k}\mapsto \varepsilon_{ijk}U^l{}_iU^m{}_jU^n{}_k\ket{q^lq^mq^n}\). The coefficient is a determinant written with indices:
+\[ \varepsilon_{ijk}\,U^l{}_i\,U^m{}_j\,U^n{}_k = (\det U)\,\varepsilon_{lmn}. \tag{10.4}\]
+(It is antisymmetric in \(l,m,n\), so it is a multiple of \(\varepsilon_{lmn}\); setting \(lmn = 123\) gives the Leibniz formula for \(\det U\).) With \(\det U = 1\) the state is unchanged. Swapping two quarks and relabelling dummy indices turns \(\varepsilon_{ijk}\) into \(\varepsilon_{jik} = -\varepsilon_{ijk}\), so it is antisymmetric.</p>
+<p><b>Uniqueness.</b> <a href="unit-08.html#s8-6">§8.6</a> found \(\mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1\) and \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3 = \mathbf{10}\oplus\mathbf 8\oplus\mathbf 8\oplus\mathbf 1\). Each contains the trivial irrep once, so each has a one-dimensional space of invariant states.</p></div>
+
+<p>The determinant in (10.4) is where the S in SU(3) matters. Under the extra phases \(U = e^{i\theta}\id\) of \(\U(3)\) the baryon state picks up \(e^{3i\theta}\). The meson is invariant under all of \(\U(3)\), the baryon only under \(\SU(3)\).</p>
+
+<div class="exercise" id="ex-10-1">
+<p class="box-title">Exercise 10.1 <span class="tag">the Ω⁻ needs colour too</span></p>
+<p>Write the flavour, spin and space parts of the \(\Omega^-\) in its \(m = +\tfrac32\) state and show that, without colour, its wave function would be symmetric. Then show directly from (10.2) that the colour singlet changes sign when quarks 1 and 2 are swapped.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Flavour \(sss\): symmetric. Spin \(\uparrow\uparrow\uparrow\): symmetric. Space, the \(\ell = 0\) ground state: symmetric. The product is symmetric, forbidden for fermions. In colour, swapping quarks 1 and 2 turns \(\varepsilon_{ijk}\ket{q^iq^jq^k}\) into \(\varepsilon_{ijk}\ket{q^jq^iq^k}\). Renaming the dummy indices \(i\leftrightarrow j\) gives \(\varepsilon_{jik}\ket{q^iq^jq^k} = -\varepsilon_{ijk}\ket{q^iq^jq^k}\). The colour factor is antisymmetric, so the whole is antisymmetric. The \(\Omega^-\) (1672 MeV) was found at Brookhaven in 1964, where the quark model predicted it, and lives \(8\times10^{-11}\) s because it can only decay weakly.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-2">
+<p class="box-title">Exercise 10.2 <span class="tag">normalisation and the determinant</span></p>
+<p>(a) How many non-zero terms does \(\varepsilon_{ijk}\ket{q^iq^jq^k}\) have? Check that \(\tfrac1{\sqrt6}\) normalises it. (b) Prove (10.4) for \(2\times2\) matrices with \(\varepsilon_{ij}\) (\(\varepsilon_{12} = 1\)) by writing out \(\varepsilon_{ij}U^l{}_iU^m{}_j\) for \(l,m = 1,2\). What colourless two-quark state would a two-colour world have?</p>
+<details class="hint"><summary>Hint</summary><p>For (b), the only non-zero terms of \(\varepsilon_{ij}\) are \(\varepsilon_{12} = 1\) and \(\varepsilon_{21} = -1\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Six: one per permutation of \(\mathrm{rgb}\), with sign \(+1\) for \(\mathrm{rgb},\mathrm{gbr},\mathrm{brg}\) and \(-1\) for the others. They are orthonormal, so the squared norm is 6 and \(\tfrac1{\sqrt6}\) normalises.</p>
+<p>(b) \(\varepsilon_{ij}U^l{}_iU^m{}_j = U^l{}_1U^m{}_2 - U^l{}_2U^m{}_1\). For \(l = m\) this vanishes; for \(lm = 12\) it is \(U^1{}_1U^2{}_2 - U^1{}_2U^2{}_1 = \det U\); for \(lm = 21\) it is \(-\det U\). So it equals \((\det U)\varepsilon_{lm}\). In an \(\SU(2)\) colour world, \(\tfrac1{\sqrt2}(\ket{q^1q^2} - \ket{q^2q^1})\) would be invariant: baryons would be made of <em>two</em> quarks, and would be bosons.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-3">
+<p class="box-title">Exercise 10.3 <span class="tag">three quarks because three colours</span></p>
+<p>With \(N_c\) colours, the antisymmetric invariant is \(\varepsilon_{i_1\dots i_{N_c}}q^{i_1}\cdots q^{i_{N_c}}\). Explain why no totally antisymmetric colour state of \(n\) quarks exists for \(n &gt; N_c\), and why for \(n\lt N_c\) the totally antisymmetric states are not invariant. Conclude that baryons contain \(N_c\) quarks.</p>
+<details class="solution"><summary>Solution</summary>
+<p>A totally antisymmetric state of \(n\) quarks needs \(n\) different colour labels in each term, which is impossible if \(n &gt; N_c\). For \(n\le N_c\), the antisymmetric states span the \(\binom{N_c}{n}\)-dimensional space \(\Lambda^n\) of the colour space. \(\SU(N_c)\) maps this space to itself, and the only invariant line, \(n = N_c\), is the determinant line (10.4). For \(n\lt N_c\) the space is an irrep of dimension \(\binom{N_c}{n} &gt; 1\) (for \(N_c = 3\), \(n = 2\): the \(\bar{\mathbf 3}\)), so it contains no invariant vector. The smallest colourless, antisymmetric combination of quarks alone therefore has \(N_c\) of them. That baryons are made of three quarks is a measurement of \(N_c\), the first of several in §10.3.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10-2" data-short="10.2 Only singlets">10.2 Only singlets are seen</h2>
+
+<p>Colour differs from flavour in two ways. It is <em>exact</em>: no known effect distinguishes one colour from another, so there is no mass splitting within a colour multiplet, nothing like the 2.5 MeV between \(u\) and \(d\) or the 90 MeV between \(d\) and \(s\). And no particle ever observed carries colour. Searches for fractionally charged particles, in accelerators, cosmic rays and bulk matter, have found none.</p>
+
+<div class="box definition" id="def-colour-singlet">
+<p class="box-title">Definition 10.2 <span class="tag">colour singlet</span></p>
+<p>A state is a <dfn>colour singlet</dfn> if every \(U\in\SU(3)_c\) leaves it unchanged; equivalently, every total colour generator annihilates it, \(T_a\ket\psi = 0\) for \(a = 1,\dots,8\), where \(T_a = \sum_{\text{particles}}T_a^{(n)}\). It spans a copy of the trivial irrep \(\mathbf 1\).</p>
+</div>
+
+<div class="box definition" id="def-confinement">
+<p class="box-title">Definition 10.3 <span class="tag">confinement hypothesis</span></p>
+<p><dfn>Confinement</dfn> is the statement that every isolated physical state is a colour singlet.</p>
+</div>
+
+<p>Confinement has not been proved from QCD; even the closely related statement that pure Yang–Mills theory has a mass gap is one of the Clay Millennium Prize problems. It is supported by every experiment and by numerical calculations of QCD on a space-time lattice, which find the energy of a separated quark and antiquark rising linearly with distance (§10.5). Accept it, and group theory tells us which particles can exist. The key is the centre of the group.</p>
+
+<div class="box definition" id="def-centre">
+<p class="box-title">Definition 10.4 <span class="tag">centre</span></p>
+<p>The <dfn>centre</dfn> \(Z(G)\) of a group is the set of elements that commute with every element of \(G\). For \(\SU(3)\), \(Z = \{\id,\ \omega\id,\ \omega^2\id\}\cong\Z_3\), with \(\omega = e^{2\pi i/3}\).</p>
+</div>
+
+<p>Why only those three: a central \(z\) commutes with every matrix of the irreducible \(\mathbf 3\), so by Schur's lemma (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>) \(z = \lambda\id\), and \(\det z = \lambda^3 = 1\). On a quark, \(\omega\id\) acts as \(\omega\); on an antiquark, through \(U^\dagger\), as \(\omega^{-1} = \omega^2\).</p>
+
+<div class="box theorem" id="thm-triality-rule">
+<p class="box-title">Theorem 10.2 <span class="tag">triality selection rule</span></p>
+<p>The colour space of \(n\) quarks and \(m\) antiquarks contains a singlet if and only if \(n - m\) is a multiple of 3.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>Only if.</b> The central element \(\omega\id\in\SU(3)_c\) acts on any state of \(n\) quarks and \(m\) antiquarks as the number \(\omega^n\omega^{-m} = \omega^{n-m}\). A singlet is unchanged by it, so \(\omega^{n-m} = 1\).</p>
+<p><b>If.</b> Suppose \(n\ge m\) and \(n - m = 3k\). Pair \(m\) quarks with the \(m\) antiquarks into factors (10.3) and group the remaining \(3k\) quarks into \(k\) factors (10.2). The product of invariant factors is invariant. If \(m &gt; n\), use antiquark triplets \(\varepsilon^{ijk}\bar q_i\bar q_j\bar q_k\) instead.</p></div>
+
+<p>The number \(n - m \bmod 3\) is the <em>triality</em> of <a href="unit-08.html#s8-6">§8.6</a>: an irrep \((p,q)\), built from tensors with \(p\) quark and \(q\) antiquark indices, has centre eigenvalue \(\omega^{p-q}\). Triality is the character of the centre. The allowed hadrons are:</p>
+<ul>
+<li>\(q\bar q\) (mesons), \(qqq\) (baryons) and \(\bar q\bar q\bar q\) (antibaryons);</li>
+<li>larger combinations such as \(qq\bar q\bar q\), \(qqqq\bar q\) and \(qqqqqq\).</li>
+</ul>
+<p>One quark, two quarks, or a quark and two antiquarks have no singlet, and none has been seen. The rule that Unit 9 simply assumed, mesons \(q\bar q\) and baryons \(qqq\), is a consequence of group theory once confinement is granted. Because \(u\) and \(d\) charges differ by an integer and \(Q_d = -\tfrac13\), the rule also forbids fractional charges (<a href="#ex-10-5">Exercise 10.5</a>).</p>
+
+<p>A singlet has zero colour weight: \(T_3\) and \(T_8\) annihilate it. Figure 10.2 shows the weights. In this unit we plot colour weights in the \((T_3, T_8)\) plane, as Unit 8 did; Units 9 and 10 plot <em>hadrons</em> in the flavour \((I_3, Y)\) plane. The three quark colours sum to zero, as do a colour and its anticolour. Zero weight is necessary but not sufficient, as <a href="#ex-10-6">Exercise 10.6</a> shows.</p>
+
+<figure class="fig" id="fig-10-2">
+<svg viewBox="0 0 640 250" width="640" role="img" aria-label="Colour weight diagrams of the quark triplet, the antiquark triplet and the gluon octet">
+  <defs><marker id="u10-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" style="fill: var(--ink-2)"></path></marker></defs>
+  <path d="M20 128H204M112 214V42M228 128H412M320 214V42M436 128H620M528 214V42" style="stroke: var(--rule)" stroke-width="1"></path>
+  <g font-size="11" style="fill: var(--ink-3)"><text x="204" y="142" text-anchor="end">T₃</text><text x="117" y="50">T₈</text><text x="412" y="142" text-anchor="end">T₃</text><text x="325" y="50">T₈</text><text x="620" y="158" text-anchor="end">T₃</text><text x="533" y="50">T₈</text></g>
+  <g font-size="13" text-anchor="middle" style="fill: var(--ink)"><text x="112" y="20"><tspan font-weight="bold">3</tspan> · quarks</text><text x="320" y="20"><tspan font-weight="bold" style="text-decoration: overline">3</tspan> · antiquarks</text><text x="528" y="20"><tspan font-weight="bold">8</tspan> · gluons</text></g>
+  <path d="M150 106.1L74 106.1L112 171.9z" fill="none" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></path>
+  <g style="stroke: var(--ink-2)" stroke-width="1.2"><line x1="112" y1="128" x2="143.1" y2="110.1" marker-end="url(#u10-arr)"></line><line x1="112" y1="128" x2="80.9" y2="110.1" marker-end="url(#u10-arr)"></line><line x1="112" y1="128" x2="112" y2="163.9" marker-end="url(#u10-arr)"></line></g>
+  <circle cx="150" cy="106.1" r="6.5" style="fill: var(--c1)"></circle><circle cx="74" cy="106.1" r="6.5" style="fill: var(--c4)"></circle><circle cx="112" cy="171.9" r="6.5" style="fill: var(--c2)"></circle>
+  <g font-size="14" text-anchor="middle" class="serif" style="fill: var(--ink)"><text x="165.6" y="102.1">r</text><text x="58.4" y="102.1">g</text><text x="112" y="194.9">b</text></g>
+  <path d="M282 149.9L358 149.9L320 84.1z" fill="none" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></path>
+  <g style="stroke: var(--ink-2)" stroke-width="1.2"><line x1="320" y1="128" x2="288.9" y2="145.9" marker-end="url(#u10-arr)"></line><line x1="320" y1="128" x2="351.1" y2="145.9" marker-end="url(#u10-arr)"></line><line x1="320" y1="128" x2="320" y2="92.1" marker-end="url(#u10-arr)"></line></g>
+  <circle cx="282" cy="149.9" r="5.5" style="fill: var(--paper); stroke: var(--c1)" stroke-width="3"></circle><circle cx="358" cy="149.9" r="5.5" style="fill: var(--paper); stroke: var(--c4)" stroke-width="3"></circle><circle cx="320" cy="84.1" r="5.5" style="fill: var(--paper); stroke: var(--c2)" stroke-width="3"></circle>
+  <g font-size="14" text-anchor="middle" class="serif" style="fill: var(--ink)"><text x="266.4" y="163.9"><tspan style="text-decoration: overline">r</tspan></text><text x="373.6" y="163.9"><tspan style="text-decoration: overline">g</tspan></text><text x="320" y="71.1"><tspan style="text-decoration: overline">b</tspan></text></g>
+  <g font-size="12" text-anchor="middle" style="fill: var(--ink-2)"><text x="112" y="238">r + g + b = 0</text><text x="320" y="238"><tspan style="text-decoration: overline">r</tspan> + <tspan style="text-decoration: overline">g</tspan> + <tspan style="text-decoration: overline">b</tspan> = 0</text><text x="528" y="238">colour − anticolour</text></g>
+  <path d="M490 193.8L566 193.8L604 128L566 62.2L490 62.2L452 128z" fill="none" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></path>
+  <circle cx="604" cy="128" r="8.5" style="fill: var(--paper); stroke: var(--c4)" stroke-width="3"></circle><circle cx="604" cy="128" r="4.5" style="fill: var(--c1)"></circle><circle cx="566" cy="62.2" r="8.5" style="fill: var(--paper); stroke: var(--c2)" stroke-width="3"></circle><circle cx="566" cy="62.2" r="4.5" style="fill: var(--c1)"></circle><circle cx="490" cy="62.2" r="8.5" style="fill: var(--paper); stroke: var(--c2)" stroke-width="3"></circle><circle cx="490" cy="62.2" r="4.5" style="fill: var(--c4)"></circle><circle cx="452" cy="128" r="8.5" style="fill: var(--paper); stroke: var(--c1)" stroke-width="3"></circle><circle cx="452" cy="128" r="4.5" style="fill: var(--c4)"></circle><circle cx="490" cy="193.8" r="8.5" style="fill: var(--paper); stroke: var(--c1)" stroke-width="3"></circle><circle cx="490" cy="193.8" r="4.5" style="fill: var(--c2)"></circle><circle cx="566" cy="193.8" r="8.5" style="fill: var(--paper); stroke: var(--c4)" stroke-width="3"></circle><circle cx="566" cy="193.8" r="4.5" style="fill: var(--c2)"></circle>
+  <circle cx="528" cy="128" r="10" fill="none" style="stroke: var(--ink-2)" stroke-width="1.5"></circle><circle cx="528" cy="128" r="4.5" style="fill: var(--ink-2)"></circle>
+  <g font-size="14" text-anchor="middle" class="serif" style="fill: var(--ink)"><text x="626" y="133">r<tspan style="text-decoration: overline">g</tspan></text><text x="577" y="48.1">r<tspan style="text-decoration: overline">b</tspan></text><text x="479" y="48.1">g<tspan style="text-decoration: overline">b</tspan></text><text x="430" y="133">g<tspan style="text-decoration: overline">r</tspan></text><text x="479" y="217.9">b<tspan style="text-decoration: overline">r</tspan></text><text x="577" y="217.9">b<tspan style="text-decoration: overline">g</tspan></text></g>
+  <text x="540" y="152" font-size="11" style="fill: var(--ink-2)">two states</text>
+</svg>
+<figcaption><b>Figure 10.2</b> Colour weights \((T_3, T_8)\). Quarks (filled) sit at \(\mathrm r = (\tfrac12, \tfrac1{2\sqrt3})\), \(\mathrm g = (-\tfrac12, \tfrac1{2\sqrt3})\), \(\mathrm b = (0, -\tfrac1{\sqrt3})\); antiquarks (rings) at the negatives. Each gluon (§10.4) is a colour minus an anticolour: the six outer states, inner dot coloured by the colour and ring by the anticolour, form the root hexagon of <a href="unit-08.html#s8-3">§8.3</a>, and two states sit at the centre. Weights of a product add, so \(\mathrm{rgb}\) and \(\mathrm r\bar{\mathrm r}\) have weight zero, as a singlet must.</figcaption>
+</figure>
+
+<div class="exercise" id="ex-10-4">
+<p class="box-title">Exercise 10.4 <span class="tag">the singlet, infinitesimally</span></p>
+<p>On an antiquark the generators are \(\bar T_a = -T_a^{*}\) (the \(\bar{\mathbf 3}\), <a href="unit-08.html#s8-7">§8.7</a>). Show that the meson state (10.3) is annihilated by \(T_a^{(1)} + \bar T_a^{(2)}\) for every \(a\). Why does this imply invariance under every \(U\)?</p>
+<details class="hint"><summary>Hint</summary><p>Write the state as \(\sum_{ij}M_{ij}\ket{q^i\bar q_j}\) with \(M = \id/\sqrt3\). Show that the generator sends \(M\) to \(T_aM - MT_a\), using that \(T_a\) is Hermitian.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(T_a^{(1)}\) sends \(\ket{q^i}\) to \(\sum_k (T_a)_{ki}\ket{q^k}\), so it maps \(M\mapsto T_aM\). \(\bar T_a^{(2)}\) sends \(\ket{\bar q_j}\) to \(\sum_l(-T_a^*)_{lj}\ket{\bar q_l}\), mapping \(M\mapsto -M(T_a^*)^T = -MT_a^\dagger = -MT_a\). Total: \(M\mapsto [T_a, M] = 0\) for \(M\propto\id\). Every \(U\in\SU(3)\) is an exponential \(e^{-i\theta_aT_a}\) of generators (<a href="unit-03.html#s3-2">§3.2</a>), and the exponential of an operator that annihilates a vector leaves that vector unchanged.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-5">
+<p class="box-title">Exercise 10.5 <span class="tag">centre, triality and charge</span></p>
+<p>(a) Check that \(\omega\id\) has determinant 1 and commutes with every \(3\times3\) matrix. (b) Show that a state of \(n\) quarks and \(m\) antiquarks of flavours \(u,d,s,c,b\) has electric charge \(Q\equiv -\tfrac{n-m}3 \pmod 1\). Conclude that confinement plus Theorem 10.2 forbids fractionally charged hadrons.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\det(\omega\id) = \omega^3 = e^{2\pi i} = 1\), and a multiple of \(\id\) commutes with everything. (b) Every quark charge is \(-\tfrac13\) modulo an integer: \(\tfrac23 = -\tfrac13 + 1\). So \(n\) quarks contribute \(-\tfrac n3\) and \(m\) antiquarks \(+\tfrac m3\), mod 1. The charge is an integer exactly when \(n - m\equiv0\pmod 3\), which is the condition for a colour singlet. Integer charge and zero triality are the same condition; the observed integer charges of all hadrons are one more check of colour.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-6">
+<p class="box-title">Exercise 10.6 <span class="tag">zero weight is not enough</span></p>
+<p>(a) The state \(\ket{\mathrm r\bar{\mathrm r}}\) has zero colour weight. What is the probability that it is a colour singlet? (b) Show that no state of two quarks has zero weight. (c) Find the probability that a \(\mathrm{rgb}\) state, in that order, is the singlet.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(|\braket{\text{meson}|\mathrm r\bar{\mathrm r}}|^2 = (\tfrac1{\sqrt3})^2 = \tfrac13\); the remaining \(\tfrac23\) is octet. (b) The quark weights \(w_\mathrm r, w_\mathrm g, w_\mathrm b\) are non-zero and sum to zero, so \(w_i + w_j = -w_k\ne0\) for \(i\ne j\), and \(2w_i\ne0\). No zero weight, no singlet, in agreement with triality 2. (c) In (10.2), \(\ket{\mathrm{rgb}}\) has coefficient \(\tfrac1{\sqrt6}\), so the probability is \(\tfrac16\). Only the antisymmetric sum of all six orderings is colourless.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-7">
+<p class="box-title">Exercise 10.7 <span class="tag">tetraquarks and pentaquarks</span></p>
+<p>(a) In \(q_1q_2\bar q_3\bar q_4\) there are two obvious singlets: \(\ket A\), quark 1 paired with antiquark 3 and 2 with 4 by (10.3), and \(\ket B\), 1 with 4 and 2 with 3. Compute \(\braket{A|B}\). How many independent singlets are there? (b) Using \(\mathbf 3\otimes\mathbf 3 = \bar{\mathbf 3}\oplus\mathbf 6\), find an orthogonal basis of "diquark–antidiquark" singlets and express it through \(\ket A\), \(\ket B\). (c) Count the singlets in \(qqqq\bar q\).</p>
+<details class="hint"><summary>Hint</summary><p>For (c): the singlets in \(R\otimes\bar{\mathbf 3}\) are counted by the copies of \(\mathbf 3\) in \(R\). Use \(\mathbf{10}\otimes\mathbf 3 = \mathbf{15}'\oplus\mathbf{15}\) and \(\mathbf 8\otimes\mathbf 3 = \mathbf{15}\oplus\bar{\mathbf 6}\oplus\mathbf 3\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\ket A = \tfrac13\sum_{ij}\ket{ij\,\bar\imath\,\bar\jmath}\) and \(\ket B = \tfrac13\sum_{ij}\ket{ij\,\bar\jmath\,\bar\imath}\). Terms coincide only when \(i = j\): three terms, so \(\braket{A|B} = 3\times\tfrac19 = \tfrac13\). They are independent but not orthogonal. \(\mathbf 3\otimes\mathbf 3\otimes\bar{\mathbf 3}\otimes\bar{\mathbf 3} = (\bar{\mathbf 3}\oplus\mathbf 6)\otimes(\mathbf 3\oplus\bar{\mathbf 6})\) contains \(\mathbf 1\) once in \(\bar{\mathbf 3}\otimes\mathbf 3\) and once in \(\mathbf 6\otimes\bar{\mathbf 6}\): two singlets in all.</p>
+<p>(b) The antisymmetric diquark \(\varepsilon_{ijm}q^iq^j\) is the \(\bar{\mathbf 3}\); contracting with the antidiquark gives \(\varepsilon_{ijm}\varepsilon^{klm} = \delta_i^k\delta_j^l - \delta_i^l\delta_j^k\), so \(\ket{\bar{\mathbf 3}\mathbf 3}\propto\ket A - \ket B\). The symmetric one gives \(\ket{\mathbf 6\bar{\mathbf 6}}\propto\ket A + \ket B\). They are orthogonal: \(\|A\|^2 - \|B\|^2 = 0\). Normalised, \(\ket{\bar{\mathbf 3}\mathbf 3} = \sqrt{\tfrac34}(\ket A - \ket B)\) and \(\ket{\mathbf 6\bar{\mathbf 6}} = \sqrt{\tfrac38}(\ket A + \ket B)\), and \(|\braket{A|\bar{\mathbf 3}\mathbf 3}|^2 = \tfrac13\).</p>
+<p>(c) \(\mathbf 3^{\otimes4} = (\mathbf{10}\oplus\mathbf 8\oplus\mathbf 8\oplus\mathbf 1)\otimes\mathbf 3\) contains \(\mathbf 3\) once from each \(\mathbf 8\) and once from \(\mathbf 1\): three times. So \(qqqq\bar q\) has three colour singlets.</p>
+</details>
+</div>
+
+<div class="box physics" id="u10-phys-exotics">
+<p class="box-title">Physics · Exotic hadrons are singlets too</p>
+<p>For forty years every hadron fitted \(q\bar q\) or \(qqq\). Since 2003, experiments have found states that cannot. The \(Z_c(3900)^\pm\) (BESIII and Belle, 2013) decays to \(J/\psi\,\pi^\pm\): it contains \(c\bar c\) and is charged, so it has at least four quarks, \(c\bar c u\bar d\). LHCb found pentaquarks \(P_c(4312)^+\), \(P_c(4440)^+\) and \(P_c(4457)^+\) decaying to \(J/\psi\,p\) (2015, refined in 2019), \(uudc\bar c\), and in 2021 the doubly charmed \(T_{cc}^+ = cc\bar u\bar d\). Whether these are compact objects (diquark plus antidiquark) or loosely bound "molecules" of two ordinary hadrons is debated. Group theory cannot decide, because, as Exercise 10.7 shows, the two pictures are different bases of the same two-dimensional space of singlets. What it does say is that every one of them has triality zero.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10-3" data-short="10.3 Counting colours">10.3 Counting the colours</h2>
+
+<p>The number of colours can be measured. In electron–positron annihilation the pair becomes a virtual photon, and the photon becomes any charged particle–antiparticle pair the energy allows. For a muon pair, well above threshold, QED gives
+\[ \sigma(e^+e^-\to\mu^+\mu^-) = \frac{4\pi\alpha^2}{3s} = \frac{86.85\ \text{nb}}{s/\text{GeV}^2}. \tag{10.5}\]
+The photon couples to charge and is colour-blind, so for a quark pair of flavour \(q\) the same formula holds with \(\alpha^2\to Q_q^2\alpha^2\), once for each colour: the final states \(q^{\mathrm r}\bar q_{\mathrm r}\), \(q^{\mathrm g}\bar q_{\mathrm g}\), \(q^{\mathrm b}\bar q_{\mathrm b}\) are distinguishable, so their rates add. Since the quarks then turn into hadrons with probability one,
+\[ R = \frac{\sigma(e^+e^-\to\text{hadrons})}{\sigma(e^+e^-\to\mu^+\mu^-)} = N_c\sum_q Q_q^2, \tag{10.6}\]
+summed over the quark flavours light enough to be produced. Below the charm threshold that means \(u, d, s\): \(\sum Q^2 = \tfrac49 + \tfrac19 + \tfrac19 = \tfrac23\), so \(R = 2\) with three colours and \(\tfrac23\) with one.</p>
+
+<figure class="fig wide" id="fig-10-1">
+<svg viewBox="0 0 640 330" width="640" role="img" aria-label="R ratio against collision energy, with the predictions for one and three colours">
+  <path d="M52 230.4H622M52 176.8H622M52 123.2H622M52 69.6H622M52 16H622" style="stroke: var(--rule)" stroke-width="1"></path>
+  <path d="M52 16V284H622M80.5 284v5M137.5 284v3M194.5 284v5M251.5 284v3M308.5 284v5M365.5 284v3M422.5 284v5M479.5 284v3M536.5 284v5M593.5 284v3M47 284h5M47 230.4h5M47 176.8h5M47 123.2h5M47 69.6h5M47 16h5" fill="none" style="stroke: var(--ink-2)" stroke-width="1.2"></path>
+  <g font-size="12" text-anchor="middle" style="fill: var(--ink-2)">
+    <text x="80.5" y="302">2</text>
+    <text x="194.5" y="302">4</text>
+    <text x="308.5" y="302">6</text>
+    <text x="422.5" y="302">8</text>
+    <text x="536.5" y="302">10</text>
+    <text x="337" y="320">collision energy √s (GeV)</text>
+  </g>
+  <g font-size="12" text-anchor="end" style="fill: var(--ink-2)">
+    <text x="44" y="288">0</text>
+    <text x="44" y="234.4">1</text>
+    <text x="44" y="180.8">2</text>
+    <text x="44" y="127.2">3</text>
+    <text x="44" y="73.6">4</text>
+    <text x="44" y="20">5</text>
+  </g>
+  <text x="14" y="150" font-size="13" text-anchor="middle" transform="rotate(-90 14 150)" class="serif" style="fill: var(--ink)">R</text>
+  <path d="M179.1 16V284M568.3 16V284" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></path>
+  <g font-size="11" style="fill: var(--ink-3)">
+    <text x="183.1" y="28">open charm, 2m(D)</text>
+    <text x="564.3" y="28" text-anchor="end">open bottom, 2m(B)</text>
+  </g>
+  <path d="M52 176.8 H179.1 V105.3 H568.3 V87.5 H622" fill="none" style="stroke: var(--accent)" stroke-width="2.2"></path>
+  <path d="M52 248.3 H179.1 V224.4 H568.3 V218.5 H622" fill="none" style="stroke: var(--c2)" stroke-width="2.2"></path>
+  <path d="M52 163.1L56.7 163.5L61.4 163.9L66.1 164.2L70.8 164.6L75.5 164.8L80.2 165.1L84.9 165.3L89.7 165.6L94.4 165.8L99.1 165.9L103.8 166.1L108.5 166.3L113.2 166.4L117.9 166.6L122.6 166.7L127.3 166.9L132 167L136.7 167.1L141.4 167.2L146.1 167.3L150.8 167.4L155.6 167.5L160.3 167.6L165 167.7L169.7 167.8L174.4 167.8L179.1 167.9M179.1 90.6L183.8 90.8L188.6 90.9L193.3 91L198.1 91.1L202.8 91.2L207.6 91.3L212.3 91.4L217.1 91.5L221.8 91.5L226.6 91.6L231.3 91.7L236.1 91.8L240.8 91.9L245.5 91.9L250.3 92L255 92.1L259.8 92.1L264.5 92.2L269.3 92.3L274 92.3L278.8 92.4L283.5 92.4L288.3 92.5L293 92.5L297.8 92.6L302.5 92.7L307.3 92.7L312 92.8L316.8 92.8L321.5 92.9L326.2 92.9L331 93L335.7 93L340.5 93L345.2 93.1L350 93.1L354.7 93.2L359.5 93.2L364.2 93.3L369 93.3L373.7 93.3L378.5 93.4L383.2 93.4L388 93.4L392.7 93.5L397.5 93.5L402.2 93.5L406.9 93.6L411.7 93.6L416.4 93.6L421.2 93.7L425.9 93.7L430.7 93.7L435.4 93.8L440.2 93.8L444.9 93.8L449.7 93.9L454.4 93.9L459.2 93.9L463.9 94L468.7 94L473.4 94L478.1 94L482.9 94.1L487.6 94.1L492.4 94.1L497.1 94.1L501.9 94.2L506.6 94.2L511.4 94.2L516.1 94.2L520.9 94.3L525.6 94.3L530.4 94.3L535.1 94.3L539.9 94.4L544.6 94.4L549.4 94.4L554.1 94.4L558.8 94.4L563.6 94.5L568.3 94.5M568.3 75.6L573.2 75.6L578.1 75.7L583 75.7L587.9 75.7L592.7 75.7L597.6 75.7L602.5 75.8L607.4 75.8L612.2 75.8L617.1 75.8L622 75.9" fill="none" style="stroke: var(--accent)" stroke-width="1.4" stroke-dasharray="5 4"></path>
+  <path d="M71.4 157.2V172.1M76.9 164.9V173.6M80.5 156.8V177.6M82.6 160.4V167.7M88.2 158.2V165.9M91.9 146.6V166.2M94.1 162V169.4M99.9 163V169.8M103.3 148V164.8M105.8 163.8V171M109 146.8V165M111.4 161.1V168.7M114.7 147.8V165.1M117.3 161.3V168.7M120.4 152.8V168.7M122.9 158.9V165.9M126.1 159.5V175.9M128.9 161.4V168.3M131.8 157V173M134.6 160.8V167.7M137.5 159V172M140.2 157.9V165.9M141.9 163.7V169.7M144.3 162V166.5M150.2 164.2V168.5M155.4 163.2V166.9M161.3 165.2V168.6M166 161.9V167.7M167.2 163.3V168.7M172.7 163.1V167.2M177.4 158.4V170.5M178.5 162.5V166.7M179.1 162.8V180.1M180.3 143.5V159.7M180.8 126.4V144.7M181 86.4V128.9M181.3 58.1V102.5M181.4 81V106.4M181.5 98.9V134.6M181.7 92V126.5M182 99V117.3M182.5 135.6V151.5M183.7 148.1V164.8M186 142.4V160.8M188.2 132.5V152.5M190.5 101.8V125.3M191.1 114V138.8M191.7 113.4V136.2M192.2 123.3V145.6M192.8 97.7V117.6M193.4 104.9V127.6M193.9 107.4V132.6M194.5 103.7V125.6M195.1 81V108.6M195.6 32.5V60.6M196 23.7V53.4M196.2 22.2V54.8M196.4 37.5V67.4M196.8 34.5V61.8M197.4 42.4V72.2M197.9 20.3V49.2M198.5 47.3V76.9M199.1 42V71.5M199.6 53.2V79.6M200.2 58.4V84.1M200.8 60.6V87.1M201.3 45.9V81.5M201.9 57.9V82.4M202.5 66.2V91.3M203.1 44.3V72.4M203.6 51.4V75M204.2 50.2V76.1M204.8 46.7V73.2M205.3 58.4V79.7M205.9 64.5V88.6M206.5 100V125M207 76.6V103.3M207.6 101.3V122.6M208.2 100.1V120.6M208.5 115.3V134.3M208.8 129.3V148.2M209 120V139.2M209.3 115.3V134.3M209.6 110.8V131.3M209.9 98.6V120M210.5 108.6V129.2M211.6 108.2V126.4M212.7 115.5V135.2M213.9 96.2V121.3M214.5 86.3V107.5M215 86.1V109.9M216.2 84.2V108.6M216.7 85.3V109.6M217.3 61V87.8M217.9 67.4V94.3M218.4 75V98.5M219 54.8V82.3M219.6 64.8V90.5M220.2 70.9V95.1M220.7 75.3V100.4M221.9 81V107.5M223 85.9V107.9M224.1 99.2V120.4M225.3 98.6V123.1M226.4 78.9V101M228.7 96.2V116.9M240.1 75.2V100.5M251.5 87.5V113.9M262.9 87V112.2M265.8 81V104.3M280 89.8V112.6M294.3 88.3V110.9M308.5 86.8V112.4M308.5 84.5V108.3M322.8 95.8V117.4M337 92.4V114.3M337 75.1V104.8M351.3 89.5V111.8M365.5 93.5V115.4M365.5 70.5V99.7M379.8 80.5V104.8M382.6 80.7V104.6M388.3 64.7V89.5M388.3 91.3V117.6M394 62.9V88.1M399.7 80.3V105M405.4 59.9V85.7M411.1 79V104.1M416.8 75.1V100.6M422.5 74.4V100.2M428.2 72.6V95.5M433.9 77.5V100.3M439.6 90.6V113M445.3 77.9V101M451 82.7V105.8M456.7 76V99.7M462.4 91.4V107.9M468.1 86.4V103.2M473.8 76.4V93.9M479.5 77.7V96.8M485.2 79.9V99M490.9 83.2V102.1M496.6 81.5V100.6M502.3 93V109.4M508 80.8V98.1M513.7 84.9V102.5M519.4 86.5V104.1M525.1 83.2V101M530.8 88.1V105.7M536.5 76.5V97M542.2 83V103.3M547.9 86.8V107.1M553.3 82.8V112.2" style="stroke: var(--ink-3)" stroke-width="1"></path>
+  <path d="M69.4 164.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M74.9 169.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M78.5 167.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M80.6 164a2 2 0 1 0 4 0a2 2 0 1 0-4 0M86.2 162.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M89.9 156.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M92.1 165.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M97.9 166.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M101.3 156.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M103.8 167.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M107 155.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M109.4 164.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M112.7 156.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M115.3 165a2 2 0 1 0 4 0a2 2 0 1 0-4 0M118.4 160.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M120.9 162.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M124.1 167.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M126.9 164.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M129.8 165a2 2 0 1 0 4 0a2 2 0 1 0-4 0M132.6 164.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M135.5 165.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M138.2 161.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M139.9 166.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M142.3 164.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M148.2 166.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M153.4 165.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M159.3 166.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M164 164.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M165.2 166a2 2 0 1 0 4 0a2 2 0 1 0-4 0M170.7 165.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M175.4 164.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M176.5 164.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M177.1 171.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M178.3 151.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M178.8 135.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M179 107.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M179.3 80.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M179.4 93.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M179.5 116.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M179.7 109.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M180 108.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M180.5 143.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M181.7 156.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M184 151.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M186.2 142.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M188.5 113.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M189.1 126.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M189.7 124.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M190.2 134.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M190.8 107.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M191.4 116.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M191.9 120a2 2 0 1 0 4 0a2 2 0 1 0-4 0M192.5 114.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M193.1 94.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M193.6 46.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M194 38.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M194.2 38.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M194.4 52.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M194.8 48.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M195.4 57.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M195.9 34.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M196.5 62.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M197.1 56.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M197.6 66.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M198.2 71.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M198.8 73.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M199.3 63.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M199.9 70.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M200.5 78.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M201.1 58.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M201.6 63.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M202.2 63.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M202.8 60a2 2 0 1 0 4 0a2 2 0 1 0-4 0M203.3 69.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M203.9 76.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M204.5 112.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M205 90a2 2 0 1 0 4 0a2 2 0 1 0-4 0M205.6 111.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M206.2 110.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M206.5 124.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M206.8 138.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M207 129.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M207.3 124.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M207.6 121.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M207.9 109.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M208.5 118.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M209.6 117.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M210.7 125.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M211.9 108.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M212.5 96.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M213 98a2 2 0 1 0 4 0a2 2 0 1 0-4 0M214.2 96.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M214.7 97.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M215.3 74.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M215.9 80.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M216.4 86.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M217 68.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M217.6 77.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M218.2 83a2 2 0 1 0 4 0a2 2 0 1 0-4 0M218.7 87.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M219.9 94.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M221 96.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M222.1 109.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M223.3 110.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M224.4 90a2 2 0 1 0 4 0a2 2 0 1 0-4 0M226.7 106.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M238.1 87.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M249.5 100.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M260.9 99.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M263.8 92.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M278 101.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M292.3 99.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M306.5 99.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M306.5 96.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M320.8 106.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M335 103.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M335 90a2 2 0 1 0 4 0a2 2 0 1 0-4 0M349.3 100.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M363.5 104.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M363.5 85.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M377.8 92.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M380.6 92.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M386.3 77.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M386.3 104.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M392 75.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0M397.7 92.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M403.4 72.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M409.1 91.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M414.8 87.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M420.5 87.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M426.2 84.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M431.9 88.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M437.6 101.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M443.3 89.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M449 94.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M454.7 87.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M460.4 99.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M466.1 94.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M471.8 85.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M477.5 87.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M483.2 89.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M488.9 92.6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M494.6 91a2 2 0 1 0 4 0a2 2 0 1 0-4 0M500.3 101.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M506 89.4a2 2 0 1 0 4 0a2 2 0 1 0-4 0M511.7 93.7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M517.4 95.3a2 2 0 1 0 4 0a2 2 0 1 0-4 0M523.1 92.1a2 2 0 1 0 4 0a2 2 0 1 0-4 0M528.8 96.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M534.5 86.8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M540.2 93.2a2 2 0 1 0 4 0a2 2 0 1 0-4 0M545.9 96.9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M551.3 97.5a2 2 0 1 0 4 0a2 2 0 1 0-4 0" style="fill: var(--ink-2)"></path>
+  <line x1="566.1" y1="90.1" x2="566.1" y2="96.3" style="stroke: var(--ink)" stroke-width="1.6"></line>
+  <rect x="562.1" y="89.2" width="8" height="8" transform="rotate(45 566.1 93.2)" style="fill: var(--paper); stroke: var(--ink)" stroke-width="1.6"></rect>
+  <text x="574.3" y="113.2" font-size="11" style="fill: var(--ink)">CLEO</text>
+  <g font-size="12" style="fill: var(--accent)">
+    <text x="319.9" y="135.3">N<tspan baseline-shift="sub" font-size="9">c</tspan> = 3, quarks only</text>
+    <text x="319.9" y="58.9">with QCD correction</text>
+  </g>
+  <text x="319.9" y="217.4" font-size="12" style="fill: var(--c2)">N<tspan baseline-shift="sub" font-size="9">c</tspan> = 1</text>
+  <g font-size="11" text-anchor="end" style="fill: var(--ink-3)">
+    <text x="175.1" y="190.8">2</text>
+    <text x="175.1" y="243.3">2/3</text>
+    <text x="564.3" y="119.3">10/3</text>
+    <text x="564.3" y="219.4">10/9</text>
+  </g>
+</svg>
+<figcaption><b>Figure 10.1</b> \(R\) counts colours. Solid lines: (10.6) with \(N_c = 3\) and with \(N_c = 1\), stepping up where open charm (\(D\bar D\) at 3.73 GeV) and open bottom (\(B\bar B\) at 10.56 GeV) become possible; each step is \(N_cQ_q^2\). Dashed: three colours with the QCD correction \(1 + \alpha_s/\pi + (1.99 - 0.115\,n_f)(\alpha_s/\pi)^2\), using the running \(\alpha_s\) of §10.6. Points: measurements from the PDG compilation (KEDR, BES, Crystal Ball, MD-1; the diamond is CLEO at 10.52 GeV), with statistical and systematic errors combined. The narrow \(J/\psi\), \(\psi(2S)\) and \(\Upsilon\) resonances are omitted; the bumps just above 3.73 GeV are broad charmonium states.</figcaption>
+</figure>
+
+<p>The data sit 5–10% above the three-colour line, by the amount that gluon radiation, the factor \(1 + \alpha_s/\pi + \dots\), predicts. They are nowhere near the one-colour line. Between 2 and 3.7 GeV the measured \(R\approx2.2\); at 10.52 GeV CLEO measured \(R = 3.56\) with about 2% uncertainty, against 3.54 from \(\tfrac{10}3\) with the QCD correction and \(\tfrac{10}9\approx1.1\) without colour.</p>
+
+<div class="box physics" id="phys-pi0">
+<p class="box-title">Physics · The neutral pion decays through colour</p>
+<p>The \(\pi^0\) decays to two photons through a quark loop: the pion turns into a quark–antiquark pair, which annihilates into two photons. Every colour runs around the loop, so the amplitude is proportional to \(N_c\). The rate follows from the axial anomaly (Adler, Bell and Jackiw, 1969) with no adjustable parameter:
+\[ \Gamma(\pi^0\to\gamma\gamma) = \frac{\alpha^2m_\pi^3}{64\pi^3f_\pi^2}\Big[N_c\big(Q_u^2 - Q_d^2\big)\Big]^2. \tag{10.7}\]
+With \(N_c = 3\) the bracket is \(3(\tfrac49 - \tfrac19) = 1\). Using \(m_\pi = 134.98\) MeV and \(f_\pi = 92.1\) MeV gives 7.78 eV, a lifetime of \(8.5\times10^{-17}\) s. The PrimEx-II experiment at Jefferson Lab (2020) measured \(7.80\pm0.12\) eV. Corrections to (10.7) from quark masses and from mixing with the \(\eta\) are a few per cent.</p>
+</div>
+
+<div class="exercise" id="ex-10-8">
+<p class="box-title">Exercise 10.8 <span class="tag">the steps in R</span></p>
+<p>Compute \(R\) with three colours above the charm threshold and above the bottom threshold. What would the next step be, and why has it never been seen at an \(e^+e^-\) collider?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Adding \(c\) (\(Q = \tfrac23\)): \(\sum Q^2 = \tfrac23 + \tfrac49 = \tfrac{10}9\), \(R = \tfrac{10}3\approx3.33\). Adding \(b\) (\(Q = -\tfrac13\)): \(\tfrac{11}9\), \(R = \tfrac{11}3\approx3.67\). The top quark would add \(3\times\tfrac49 = \tfrac43\), giving \(R = 5\). With \(m_t\approx173\) GeV, a \(t\bar t\) pair needs about 346 GeV, beyond any electron–positron collider built so far (LEP reached 209 GeV).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-9">
+<p class="box-title">Exercise 10.9 <span class="tag">how big is the signal</span></p>
+<p>CLEO ran at \(\sqrt s = 10.52\) GeV, just below the \(\Upsilon(4S)\). Compute \(\sigma(e^+e^-\to\mu^+\mu^-)\) there, the hadronic cross-section implied by \(R = 3.56\), and what it would have been with one colour.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(s = 110.7\ \text{GeV}^2\), so \(\sigma_{\mu\mu} = 86.85/110.7 = 0.785\) nb. Hadrons: \(3.56\times0.785 = 2.79\) nb. One colour (\(R\approx\tfrac{10}9\times1.06\)): about 0.92 nb. A factor of three in a counting rate is impossible to miss.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-10">
+<p class="box-title">Exercise 10.10 <span class="tag">π⁰ → γγ without colour</span></p>
+<p>If the amplitude is proportional to \(N_c\) and the three-colour prediction is 7.78 eV, what width would one colour give? Given the measured \(7.80\pm0.12\) eV, how many standard deviations away is that?</p>
+<details class="solution"><summary>Solution</summary>
+<p>The width is the squared amplitude, so it scales as \(N_c^2\): \(7.78/9 = 0.86\) eV. That is \((7.80 - 0.86)/0.12\approx58\) standard deviations from the measurement; the three-colour value is within one.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-11">
+<p class="box-title">Exercise 10.11 <span class="tag">counting colours in τ and W decays</span></p>
+<p>(a) The \(\tau^-\) decays through a virtual \(W^-\) into \(e^-\bar\nu_e\), \(\mu^-\bar\nu_\mu\) or \(d\bar u\), plus a \(\nu_\tau\) (Cabibbo mixing shares the \(d\bar u\) rate with \(s\bar u\) without changing the total). Treating every final pair as massless and equally coupled, predict \(B(\tau^-\to e^-\bar\nu_e\nu_\tau)\) for general \(N_c\). (b) The \(W^+\) decays to \(e^+\nu, \mu^+\nu, \tau^+\nu\), \(u\bar d\) and \(c\bar s\). Predict \(B(W\to\text{hadrons})\). (c) Compare with the measured 17.8% and 67.4%, allowing a QCD factor \(1 + \alpha_s/\pi\) for quarks.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Two lepton channels and \(N_c\) quark channels: \(B_e = 1/(2 + N_c)\), so 20% for \(N_c = 3\) and 33% for \(N_c = 1\). (b) Three lepton channels and \(2N_c\) quark channels: \(B_{\text{had}} = 2N_c/(3 + 2N_c) = \tfrac69 = 66.7\%\) (or 40% for one colour). (c) At \(M_W\), \(\alpha_s\approx0.12\) raises each quark channel by 3.8%, giving 67.5%, against 67.4% measured. At \(m_\tau\) the coupling is about 0.3 and the full QCD correction to the hadronic width is about 20%, so \(B_e\approx1/(2 + 3\times1.2) = 17.9\%\), against 17.8%. One colour fails both by a mile.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-12">
+<p class="box-title">Exercise 10.12 <span class="tag">what does π⁰ → γγ really count?</span></p>
+<p>In the Standard Model, cancelling gauge anomalies ties quark charges to \(N_c\). With \(N_c\) colours and the electron's charge fixed at \(-1\), the cancellation conditions give \(Q_u = \tfrac12(1 + \tfrac1{N_c})\) and \(Q_d = \tfrac12(-1 + \tfrac1{N_c})\). Compute \(N_c(Q_u^2 - Q_d^2)\) and the \(u,d\) contribution to \(R\), \(N_c(Q_u^2 + Q_d^2)\), as functions of \(N_c\). Which measurement counts colours if charges are allowed to depend on \(N_c\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(Q_u^2 - Q_d^2 = (Q_u - Q_d)(Q_u + Q_d) = 1\times\tfrac1{N_c}\), so \(N_c(Q_u^2 - Q_d^2) = 1\) for every \(N_c\): with these charges the \(\pi^0\) width does not depend on \(N_c\) at all. But \(N_c(Q_u^2 + Q_d^2) = \tfrac{N_c}2\big(1 + \tfrac1{N_c^2}\big) = \tfrac12\big(N_c + \tfrac1{N_c}\big)\), which grows with \(N_c\): \(1\) for one colour, \(\tfrac53\) for three. (This was pointed out by Bär and Wiese in 2001.) So the \(\pi^0\) width tests the charges given \(N_c = 3\); \(R\), and the \(\tau\) and \(W\) branching ratios, count colours more robustly.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10-4" data-short="10.4 Eight gluons">10.4 Why eight gluons</h2>
+
+<p>In quantum chromodynamics (QCD) colour is a <em>gauge</em> symmetry: the theory is unchanged by an independent \(\SU(3)\) rotation \(U(x)\) at every point of space-time. A global symmetry would leave a quark in Paris and one in Tokyo with the same colour axes; a gauge symmetry says only colour relative to nearby colour has meaning. The price is a new field to compare colours at neighbouring points.</p>
+
+<div class="box definition" id="def-gauge-field">
+<p class="box-title">Definition 10.5 <span class="tag">gluon field</span></p>
+<p>The <dfn>gluon field</dfn> \(A_\mu(x) = A_\mu^a(x)\,T_a\) is a traceless Hermitian \(3\times3\) matrix at each point for each \(\mu\). It enters through the <dfn>covariant derivative</dfn> and transforms under a local colour rotation as
+\[ D_\mu = \partial_\mu - ig_sA_\mu,\qquad A_\mu\ \mapsto\ UA_\mu U^\dagger - \frac i{g_s}(\partial_\mu U)\,U^\dagger, \tag{10.8}\]
+which makes \(D_\mu q\mapsto U\,D_\mu q\), so that \(\bar q\,\gamma^\mu D_\mu q\) is invariant.</p>
+</div>
+
+<p>Counting is now immediate: one real field per generator. Traceless Hermitian \(3\times3\) matrices form an 8-dimensional real space (<a href="unit-08.html#s8-1">§8.1</a>), so there are <b>eight gluons</b>. Under constant \(U\), (10.8) is \(A_\mu\mapsto UA_\mu U^\dagger\): the eight components mix by the adjoint representation \(\mathbf 8\).</p>
+
+<p>The colour content of a gluon can be pictured as a colour and an anticolour, \(\mathbf 3\otimes\bar{\mathbf 3}\): a state \(\sum_{ij}M_{ij}\ket{q^i\bar q_j}\) transforms as \(M\mapsto UMU^\dagger\), exactly like \(A_\mu\). But \(\mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1\), and the singlet, \(M\propto\id\), is not a gluon. The split is a matrix identity.</p>
+
+<div class="box theorem" id="thm-completeness">
+<p class="box-title">Theorem 10.3 <span class="tag">completeness relation</span></p>
+<p>For the generators \(T_a = \lambda_a/2\) of the \(\mathbf 3\),
+\[ \sum_{a=1}^8 (T_a)_{ij}(T_a)_{kl} = \frac12\Big(\delta_{il}\delta_{jk} - \frac13\,\delta_{ij}\delta_{kl}\Big). \tag{10.9}\]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>With the inner product \(\inner{X}{Y} = \Tr(X^\dagger Y)\), the nine matrices \(\id/\sqrt3\) and \(\sqrt2\,T_a\) are orthonormal, because \(\Tr T_a = 0\) and \(\Tr(T_aT_b) = \tfrac12\delta_{ab}\). They span all \(3\times3\) complex matrices, so every \(M\) expands as \(M = \tfrac13\Tr(M)\,\id + 2\sum_a\Tr(T_aM)\,T_a\). Take \(M\) to be the matrix unit with a single 1 in position \((l,k)\): then \(M_{ij} = \delta_{il}\delta_{jk}\), \(\Tr M = \delta_{kl}\) and \(\Tr(T_aM) = (T_a)_{kl}\). The expansion reads \(\delta_{il}\delta_{jk} = \tfrac13\delta_{kl}\delta_{ij} + 2\sum_a(T_a)_{kl}(T_a)_{ij}\), which is (10.9).</p></div>
+
+<p>The first term of (10.9) alone would describe nine gluons, the \(\U(3)\) case; the \(-\tfrac13\) removes the singlet. A ninth, colourless gluon would not be confined. Massless and coupled equally to every quark, it would give a long-range force between hadrons proportional to their baryon numbers, with a strength comparable to the strong force. Equivalence-principle experiments rule out any such force down to far below gravitational strength. The group is \(\SU(3)\), not \(\U(3)\).</p>
+
+<p>Gluons carry colour, so, unlike photons, they act on each other. The field strength
+\[ G_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu - ig_s[A_\mu, A_\nu],\qquad G^a_{\mu\nu} = \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g_s f_{abc}A^b_\mu A^c_\nu, \tag{10.10}\]
+contains the commutator that a \(\U(1)\) theory lacks. The Lagrangian \(-\tfrac14G^a_{\mu\nu}G^{a\,\mu\nu}\) then contains three- and four-gluon vertices proportional to \(g_sf_{abc}\) and \(g_s^2f_{abe}f_{cde}\). Their strength is set by the adjoint Casimir
+\[ \sum_{c,d}f_{acd}f_{bcd} = C_A\,\delta_{ab},\qquad C_A = C_2(\mathbf 8) = 3, \]
+which, with \(C_F = C_2(\mathbf 3) = \tfrac43\), governs everything that follows. Gluon self-interaction is directly visible: in 1979 the PETRA experiments at DESY saw three-jet events in \(e^+e^-\) annihilation, a quark, an antiquark and a radiated gluon, and the LEP experiments later measured \(C_A/C_F\) from the angular patterns of four-jet events, finding it close to the \(\SU(3)\) value \(3/\tfrac43 = 2.25\): a direct test of the colour group.</p>
+
+<div class="exercise" id="ex-10-13">
+<p class="box-title">Exercise 10.13 <span class="tag">gluon colour states</span></p>
+<p>Identify a matrix \(M\) with the state \(\sum_{ij}M_{ij}\ket{i\bar j}\) (so the inner product of states is \(\Tr(M^\dagger N)\)). Write the colour states of \(\sqrt2\,T_1\), \(\sqrt2\,T_3\) and \(\sqrt2\,T_8\), and the excluded ninth state \(\id/\sqrt3\). Which of the eight sit at the centre of the hexagon in Figure 10.2, and why?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\sqrt2\,T_1\) has entries \(\tfrac1{\sqrt2}\) at \((1,2)\) and \((2,1)\): \(\tfrac1{\sqrt2}(\ket{\mathrm r\bar{\mathrm g}} + \ket{\mathrm g\bar{\mathrm r}})\). \(\sqrt2\,T_3 = \diag(1,-1,0)/\sqrt2\): \(\tfrac1{\sqrt2}(\ket{\mathrm r\bar{\mathrm r}} - \ket{\mathrm g\bar{\mathrm g}})\). \(\sqrt2\,T_8 = \diag(1,1,-2)/\sqrt6\): \(\tfrac1{\sqrt6}(\ket{\mathrm r\bar{\mathrm r}} + \ket{\mathrm g\bar{\mathrm g}} - 2\ket{\mathrm b\bar{\mathrm b}})\). The ninth is (10.3). The weight of \(\ket{i\bar j}\) is \(w_i - w_j\), zero exactly for \(i = j\). The diagonal combinations orthogonal to (10.3), those of \(T_3\) and \(T_8\), are the two central states; the six off-diagonal \(\ket{i\bar j}\) form the hexagon of roots.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-14">
+<p class="box-title">Exercise 10.14 <span class="tag">the gauge field stays traceless</span></p>
+<p>(a) Show that the right-hand side of (10.8) is Hermitian and traceless when \(A_\mu\) is and \(U(x)\in\SU(3)\). (b) What changes if \(U(x)\) may be any element of \(\U(3)\)?</p>
+<details class="hint"><summary>Hint</summary><p>Differentiate \(UU^\dagger = \id\). For the trace, use \(\Tr(U^{-1}\partial_\mu U) = \partial_\mu\ln\det U\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(UAU^\dagger\) is Hermitian with trace \(\Tr A = 0\). From \(\partial(UU^\dagger) = 0\), \(U\partial U^\dagger = -(\partial U)U^\dagger\), so \(\big[-i(\partial U)U^\dagger\big]^\dagger = iU\partial U^\dagger = -i(\partial U)U^\dagger\): Hermitian. Its trace is \(-i\Tr(U^{-1}\partial U) = -i\,\partial\ln\det U = 0\) since \(\det U = 1\). (b) For \(U = e^{i\theta(x)}V\) with \(V\in\SU(3)\), the extra term is \(\tfrac1{g_s}(\partial_\mu\theta)\id\). The trace part of \(A_\mu\) is then needed and shifts like a photon field under a \(\U(1)\) gauge transformation: it is the ninth, colourless gluon.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-15">
+<p class="box-title">Exercise 10.15 <span class="tag">the adjoint Casimir from f</span></p>
+<p>Using the non-zero structure constants \(f_{123} = 1\), \(f_{147} = f_{165} = f_{246} = f_{257} = f_{345} = f_{376} = \tfrac12\), \(f_{458} = f_{678} = \tfrac{\sqrt3}2\) (and their antisymmetric permutations), compute \(\sum_{c,d}f_{1cd}^2\) and \(\sum_{c,d}f_{8cd}^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>For \(a = 1\): the triples containing 1 are \(\{1,2,3\}\), \(\{1,4,7\}\) and \(\{1,6,5\}\). Each contributes twice (\(cd\) and \(dc\)): \(2(1 + \tfrac14 + \tfrac14) = 3\). For \(a = 8\): \(\{4,5,8\}\) and \(\{6,7,8\}\): \(2(\tfrac34 + \tfrac34) = 3\). Both equal \(C_A = 3\), the octet Casimir \(C_2(1,1)\) of <a href="unit-08.html#s8-7">§8.7</a>, because \((T^{\text{adj}}_a)_{bc} = -if_{abc}\) are the generators of the \(\mathbf 8\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10-5" data-short="10.5 Colour factors">10.5 Which combinations attract</h2>
+
+<p>At short distances the force between two coloured particles comes from exchanging one gluon. It is Coulomb's law with the product of charges replaced by a product of colour generators, summed over the eight gluons. For two particles with charges \(e_1, e_2\) (in units of \(e\)) QED gives \(V = e_1e_2\,\alpha/r\); QCD gives
+\[ V(r) = \big(\vec T_1\cdot\vec T_2\big)\,\frac{\alpha_s}{r},\qquad \vec T_1\cdot\vec T_2 = \sum_{a=1}^8 T_a^{(1)}T_a^{(2)} , \tag{10.11}\]
+where \(T_a^{(n)}\) are the generators of particle \(n\)'s irrep (\(T_a\) for a quark, \(-T_a^*\) for an antiquark). The operator \(\vec T_1\cdot\vec T_2\) commutes with every total colour rotation, so it is a number on each irrep in the product.</p>
+
+<div class="box definition" id="def-colour-factor">
+<p class="box-title">Definition 10.6 <span class="tag">colour factor</span></p>
+<p>The <dfn>colour factor</dfn> of two particles in irreps \(R_1, R_2\) combined into the irrep \(R\subset R_1\otimes R_2\) is the eigenvalue of \(\vec T_1\cdot\vec T_2\) on \(R\). Negative means attraction.</p>
+</div>
+
+<div class="box theorem" id="thm-colour-factor">
+<p class="box-title">Theorem 10.4 <span class="tag">colour factors from Casimirs</span></p>
+<p>On every copy of \(R\) in \(R_1\otimes R_2\),
+\[ \vec T_1\cdot\vec T_2 = \tfrac12\big[C_2(R) - C_2(R_1) - C_2(R_2)\big]. \tag{10.12}\]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The total generators are \(T_a = T_a^{(1)} + T_a^{(2)}\), and \(T_a^{(1)}\) commutes with \(T_b^{(2)}\) because they act on different factors. So \(\sum_aT_a^2 = \sum_a(T_a^{(1)})^2 + \sum_a(T_a^{(2)})^2 + 2\,\vec T_1\cdot\vec T_2\). The Casimir \(\sum_aT_a^2\) commutes with all generators, so by Schur's lemma it is the number \(C_2(R)\) on any irrep \(R\) (<a href="unit-08.html#s8-7">§8.7</a>); likewise the other two are \(C_2(R_1)\) and \(C_2(R_2)\). Solve for \(\vec T_1\cdot\vec T_2\).</p></div>
+
+<p>This is the colour version of \(\vec S_1\cdot\vec S_2 = \tfrac12[S(S+1) - s_1(s_1+1) - s_2(s_2+1)]\), used for the hyperfine splitting in <a href="unit-06.html#s6-5">§6.5</a>. With \(C_2(p,q) = \tfrac13(p^2 + q^2 + pq) + p + q\): \(C_2(\mathbf 1) = 0\), \(C_2(\mathbf 3) = C_2(\bar{\mathbf 3}) = \tfrac43\), \(C_2(\mathbf 6) = \tfrac{10}3\), \(C_2(\mathbf 8) = 3\).</p>
+
+<table class="center">
+<tbody><tr><th>pair</th><th>channel</th><th>colour factor</th><th></th></tr>
+<tr><td>\(q\bar q\)</td><td>\(\mathbf 1\)</td><td>\(-\tfrac43\)</td><td>strongly attractive</td></tr>
+<tr><td>\(q\bar q\)</td><td>\(\mathbf 8\)</td><td>\(+\tfrac16\)</td><td>weakly repulsive</td></tr>
+<tr><td>\(qq\)</td><td>\(\bar{\mathbf 3}\) (antisymmetric)</td><td>\(-\tfrac23\)</td><td>attractive</td></tr>
+<tr><td>\(qq\)</td><td>\(\mathbf 6\) (symmetric)</td><td>\(+\tfrac13\)</td><td>repulsive</td></tr>
+</tbody></table>
+
+<p>The singlet is the most attractive channel there is: \(C_2(R)\ge0\) with equality only for \(\mathbf 1\). Two quarks attract only in the antisymmetric \(\bar{\mathbf 3}\). That pair, a <dfn>diquark</dfn>, behaves in colour like an antiquark, and is attracted by a third quark into a singlet. The Casimir arithmetic gives a qualitative reason why mesons and baryons are the states that bind, and the factors average to zero.</p>
+
+<div class="box theorem" id="thm-sum-rule">
+<p class="box-title">Theorem 10.5 <span class="tag">colour-factor sum rule</span></p>
+<p>\(\sum_R n_R\,(\dim R)\,\tfrac12\big[C_2(R) - C_2(R_1) - C_2(R_2)\big] = 0\), where \(R_1\otimes R_2 = \bigoplus_R n_R\,R\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The left side is the trace of \(\vec T_1\cdot\vec T_2\) over \(R_1\otimes R_2\). The trace of a tensor product is the product of traces, so it equals \(\sum_a\Tr T_a^{(1)}\,\Tr T_a^{(2)} = 0\): every generator of \(\SU(3)\) is traceless.</p></div>
+
+<div class="tool" id="tool-10-1">
+<div class="tool-head"><span>Tool 10.1 · Colour factors</span><span class="hint-text">pick two particles; tap a channel</span></div>
+<div class="tool-body" data-tool="u10-colour-factors"></div>
+</div>
+
+<div class="box note" id="try-colour-factors">
+<p class="box-title">Try this with Tool 10.1</p>
+<p>The tool decomposes the product by peeling off highest weights, as in <a href="unit-08.html#s8-6">§8.6</a>, and shows each channel's colour factor (10.12) and weight diagram. The last line checks Theorem 10.5.</p>
+<ul>
+<li>Start with \(\mathbf 3\otimes\bar{\mathbf 3}\) and \(\mathbf 3\otimes\mathbf 3\) and check the table above.</li>
+<li>Choose \(\mathbf 8\otimes\mathbf 8\), two gluons: the singlet factor is \(-3\), which is \(\tfrac94\) times the \(q\bar q\) value, and the \(\mathbf{27}\) is repulsive.</li>
+<li>Try \(\mathbf 3\otimes\mathbf 8\), a quark and a gluon. The most attractive channel is the \(\mathbf 3\), the representation with the smallest Casimir. That pattern holds for every pair: lower Casimir, more attraction.</li>
+</ul>
+</div>
+
+<div class="exercise" id="ex-10-16">
+<p class="box-title">Exercise 10.16 <span class="tag">the table and the sum rule</span></p>
+<p>Verify the four entries of the table from (10.12). Check the sum rule for \(q\bar q\) and for \(qq\), and compare with the spin analogue for two spin-½ particles.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(q\bar q\): singlet \(\tfrac12(0 - \tfrac83) = -\tfrac43\); octet \(\tfrac12(3 - \tfrac83) = \tfrac16\). \(qq\): \(\bar{\mathbf 3}\): \(\tfrac12(\tfrac43 - \tfrac83) = -\tfrac23\); \(\mathbf 6\): \(\tfrac12(\tfrac{10}3 - \tfrac83) = \tfrac13\). Sums: \(1(-\tfrac43) + 8(\tfrac16) = 0\) and \(3(-\tfrac23) + 6(\tfrac13) = 0\). For spins, \(\vec S_1\cdot\vec S_2 = \tfrac14\) on the triplet and \(-\tfrac34\) on the singlet, and \(3(\tfrac14) + 1(-\tfrac34) = 0\), because \(\Tr\sigma_a = 0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-17">
+<p class="box-title">Exercise 10.17 <span class="tag">the same numbers from the completeness relation</span></p>
+<p>(a) Set \(j = k\) in (10.9) and sum to find \(\sum_aT_a^2 = C_F\,\id\) with \(C_F = \tfrac43\). (b) Use (10.9) to compute \(\vec T_1\cdot\vec T_2\) on the meson singlet directly, without Casimirs.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\sum_a(T_a^2)_{il} = \sum_{a,j}(T_a)_{ij}(T_a)_{jl} = \tfrac12\sum_j(\delta_{il}\delta_{jj} - \tfrac13\delta_{ij}\delta_{jl}) = \tfrac12(3 - \tfrac13)\delta_{il} = \tfrac43\delta_{il}\).</p>
+<p>(b) On \(M\) (Exercise 10.4), \(\vec T_1\cdot\vec T_2\) acts as \(M\mapsto -\sum_aT_aMT_a\). For \(M = \id\): \(-\sum_aT_a^2 = -\tfrac43\id\). So the singlet has factor \(-\tfrac43\). For a traceless \(M\), (10.9) gives \(\sum_a(T_aMT_a)_{il} = \tfrac12(\Tr M\,\delta_{il} - \tfrac13M_{il}) = -\tfrac16M_{il}\), so the octet factor is \(+\tfrac16\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-18">
+<p class="box-title">Exercise 10.18 <span class="tag">the pairs inside a baryon</span></p>
+<p>In the baryon singlet (10.2), find \(\sum_{i\lt j}\vec T_i\cdot\vec T_j\) from the Casimirs of the three quarks and of the total. Using symmetry, deduce the colour factor of each pair, and check it against the table. How does the attraction per pair compare with a meson's?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((\vec T_1 + \vec T_2 + \vec T_3)^2 = \sum_i C_F + 2\sum_{i\lt j}\vec T_i\cdot\vec T_j\), and the left side is \(C_2(\mathbf 1) = 0\). So \(\sum_{i\lt j}\vec T_i\cdot\vec T_j = -\tfrac32C_F = -2\). Swapping two quarks only changes the sign of the singlet, so the three pairs have equal expectation values, each \(-\tfrac23\). In fact (10.2) is antisymmetric in every pair, so every pair is in the \(\bar{\mathbf 3}\) and \(-\tfrac23\) is an exact eigenvalue, the table's entry. The attraction per pair is half the meson's \(-\tfrac43\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-19">
+<p class="box-title">Exercise 10.19 <span class="tag">two gluons and Casimir scaling</span></p>
+<p>\(\mathbf 8\otimes\mathbf 8 = \mathbf 1\oplus\mathbf 8\oplus\mathbf 8\oplus\mathbf{10}\oplus\overline{\mathbf{10}}\oplus\mathbf{27}\). Using \(C_2(\mathbf{10}) = 6\) and \(C_2(\mathbf{27}) = 8\), find each colour factor and check the sum rule. What is the ratio of the singlet factor to the \(q\bar q\) singlet factor?</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(2C_2(\mathbf 8) = 6\): \(\mathbf 1\): \(\tfrac12(0 - 6) = -3\); \(\mathbf 8\) (each copy): \(\tfrac12(3 - 6) = -\tfrac32\); \(\mathbf{10},\overline{\mathbf{10}}\): 0; \(\mathbf{27}\): \(+1\). Sum: \(-3 - 8\cdot\tfrac32\cdot2 + 0 + 27 = -3 - 24 + 27 = 0\). In any singlet of a particle and its antiparticle the factor is \(-C_2(R)\), so the ratio is \(C_A/C_F = 3/\tfrac43 = \tfrac94\). Lattice simulations find the same ratio, "Casimir scaling", in the string tensions between static sources in the \(\mathbf 8\) and the \(\mathbf 3\) at intermediate distances. A two-gluon singlet is the simplest <em>glueball</em>.</p>
+</details>
+</div>
+
+<div class="box physics" id="phys-quarkonium">
+<p class="box-title">Physics · Charmonium and the Cornell potential</p>
+<p>Heavy quark–antiquark pairs, \(c\bar c\) (charmonium) and \(b\bar b\) (bottomonium), move slowly enough for a potential to describe them. The model that fits their spectra, introduced at Cornell in the 1970s, is
+\[ V(r) = -\frac43\,\frac{\alpha_s\hbar c}{r} + \kappa\,r,\qquad \kappa\approx0.18\ \text{GeV}^2\approx0.9\ \text{GeV/fm}. \]
+The first term is (10.11) with the singlet factor \(-\tfrac43\). The second is the confining "string": lattice QCD finds that the colour field between a quark and an antiquark collapses into a tube whose energy grows linearly with length. Pulling harder does not free the quark. Once \(\kappa r\) exceeds the cost of a light quark–antiquark pair, around 1 fm, the string breaks into two mesons. The measured spacings are almost equal, \(\psi(2S) - J/\psi = 589\) MeV and \(\Upsilon(2S) - \Upsilon(1S) = 563\) MeV, although \(m_b\approx3m_c\): a pure Coulomb potential would give spacings proportional to the mass (<a href="#ex-10-20">Exercise 10.20</a>).</p>
+</div>
+
+<div class="exercise" id="ex-10-20">
+<p class="box-title">Exercise 10.20 <span class="tag">quarkonium as hydrogen</span></p>
+<p>Treat \(c\bar c\) as hydrogen with \(\alpha\to\tfrac43\alpha_s\) and reduced mass \(m_c/2\), with \(m_c = 1.5\) GeV and \(\alpha_s = 0.35\). Find the Bohr radius and the \(2S - 1S\) spacing. Compare with the measured 589 MeV and comment.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(k = \tfrac43\times0.35 = 0.467\), \(\mu = 0.75\) GeV. Bohr radius \(a = \hbar c/(\mu c^2k) = 0.1973/(0.75\times0.467) = 0.56\) fm. Levels \(E_n = -\mu k^2/2n^2\): \(E_1 = -82\) MeV, and \(E_2 - E_1 = \tfrac34\times82 = 61\) MeV, ten times smaller than measured. The bound state is about 0.5 fm across, where the linear term, \(\kappa r\approx0.45\) GeV, dominates. The Coulomb term matters for the tightly bound \(\Upsilon(1S)\) but cannot explain the spectrum on its own.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10-6" data-short="10.6 Asymptotic freedom">10.6 Running coupling and asymptotic freedom</h2>
+
+<p>In quantum field theory the strength of a force depends on the distance, or energy scale \(\mu\), at which it is probed, because the vacuum is full of virtual pairs that respond to a charge. In QED the virtual \(e^+e^-\) pairs screen a charge, as a dielectric does, so the effective charge grows at short distances: \(1/\alpha\) falls from 137.04 at low energy to about 128 at \(M_Z\).</p>
+
+<div class="box definition" id="def-running">
+<p class="box-title">Definition 10.7 <span class="tag">running coupling</span></p>
+<p>The <dfn>running coupling</dfn> \(\alpha_s(\mu)\) is the strong coupling measured at energy scale \(\mu\). Its dependence on \(\mu\) is the <dfn>β function</dfn>,
+\[ \mu^2\frac{\dd\alpha_s}{\dd\mu^2} = \beta(\alpha_s) = -\frac{\beta_0}{4\pi}\,\alpha_s^2 - \frac{\beta_1}{(4\pi)^2}\,\alpha_s^3 - \cdots \tag{10.13}\]</p>
+</div>
+
+<div class="box theorem" id="thm-beta0">
+<p class="box-title">Theorem 10.6 <span class="tag">one-loop β function of QCD (stated)</span></p>
+<p>For gauge group \(\SU(3)\) with \(n_f\) quark flavours in the \(\mathbf 3\),
+\[ \beta_0 = \frac{11}3\,C_A - \frac43\,T_F\,n_f = 11 - \frac23\,n_f,\qquad \beta_1 = \frac{34}3C_A^2 - \frac{20}3C_AT_Fn_f - 4C_FT_Fn_f = 102 - \frac{38}3\,n_f . \tag{10.14}\]</p>
+</div>
+
+<p>We state this rather than derive it; the calculation is in Peskin and Schroeder, <em>An Introduction to Quantum Field Theory</em>, chapter 16. Where the numbers come from: \(\beta_0\) is the coefficient of the vacuum-polarisation loops in the gluon propagator. A quark loop is the same diagram as the electron loop of QED, with the charge factor \(Q^2\) replaced by \(\Tr(T_aT_b) = T_F\delta_{ab}\). It screens, and contributes \(-\tfrac43T_F\) per flavour. Gluon loops, possible only because of the \(f_{abc}\) vertices of (10.10), contribute \(+\tfrac{11}3C_A\) with the opposite sign: they <em>antiscreen</em>. Group theory supplies exactly the two numbers \(C_A = 3\) and \(T_F = \tfrac12\); the rest is a calculation common to every gauge group. For QED, \(C_A = 0\) and each fermion of charge \(Q\) contributes \(-\tfrac43Q^2\).</p>
+
+<p>For \(n_f\le16\), \(\beta_0 &gt; 0\), and the coupling decreases as \(\mu\) increases. Keeping only \(\beta_0\), (10.13) integrates to
+\[ \frac1{\alpha_s(\mu)} = \frac1{\alpha_s(\mu_0)} + \frac{\beta_0}{2\pi}\ln\frac\mu{\mu_0},\qquad\text{or}\qquad \alpha_s(\mu) = \frac{4\pi}{\beta_0\ln(\mu^2/\Lambda^2)}. \tag{10.15}\]
+This is <dfn>asymptotic freedom</dfn>: at high energy quarks and gluons interact weakly, and at \(\mu\to\Lambda\) the one-loop coupling blows up. Perturbation theory fails at a few hundred MeV, the scale of hadron masses.</p>
+
+<div class="tool" id="tool-10-2">
+<div class="tool-head"><span>Tool 10.2 · The running of α<sub>s</sub></span><span class="hint-text">drag on the plot to read off values</span></div>
+<div class="tool-body" data-tool="u10-running"></div>
+</div>
+
+<div class="box note" id="try-running">
+<p class="box-title">Try this with Tool 10.2</p>
+<ul>
+<li>Switch to \(1/\alpha_s\) with one loop and a fixed \(n_f = 5\): a straight line in \(\ln\mu\), rising by \(\beta_0\ln10/2\pi = 2.8\) per factor of ten in energy. With real thresholds the slope changes at each quark mass.</li>
+<li>Move the slider over the measured range \(\alpha_s(M_Z) = 0.1180\pm0.0009\). A small uncertainty at \(M_Z\) becomes a large one near 1 GeV: running amplifies differences going down.</li>
+<li>Choose a fixed \(n_f = 17\): \(\beta_0\lt0\), and the coupling now grows with energy, as in QED. At \(n_f = 16\), \(\beta_0 = \tfrac13\) and the coupling hardly runs at all; \(\Lambda\) drops to an absurdly small scale.</li>
+<li>Choose a fixed \(n_f = 0\), one loop, and push \(\alpha_s(M_Z)\) to the top of the slider: the curve hits its Landau pole above 1 GeV. Pure-glue QCD runs fastest.</li>
+</ul>
+</div>
+
+<div class="box physics" id="phys-asymptotic-freedom">
+<p class="box-title">Physics · Asymptotic freedom</p>
+<p>Gross and Wilczek, and independently Politzer, found the sign of \(\beta_0\) in 1973 (Phys. Rev. Lett. 30, 1343 and 1346), and shared the 2004 Nobel Prize for it. It explained a puzzle from SLAC: in deep inelastic electron–proton scattering, from 1968, the proton behaved as if made of nearly free point-like constituents, "Bjorken scaling", while those constituents were bound too strongly to be knocked out. Both are true at once, because the coupling is small at the high momentum transfer of the collision and large at the proton's size. It made QCD the theory of the strong force. Today \(\alpha_s\) is measured from \(\tau\) decays near 1.8 GeV, where it is about 0.3, to jets at the LHC above 1 TeV, where it is about 0.09, all consistent with (10.13) and with the world average \(\alpha_s(M_Z) = 0.1180\pm0.0009\). And \(\Lambda\) is the deep reason for the proton's mass. A theory of massless gluons and nearly massless quarks, with a dimensionless coupling, acquires a mass scale where its coupling becomes strong: "dimensional transmutation". All but a few per cent of the mass of ordinary matter comes from that scale, not from the Higgs field.</p>
+</div>
+
+<div class="exercise" id="ex-10-21">
+<p class="box-title">Exercise 10.21 <span class="tag">how many flavours?</span></p>
+<p>Compute \(\beta_0\) for 3, 5 and 6 flavours. How many flavours would it take to destroy asymptotic freedom? What is the analogous coefficient for QED with only the electron, and what does its sign mean?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\beta_0 = 11 - \tfrac23n_f\): 9 for three flavours, \(\tfrac{23}3\approx7.67\) for five, 7 for six. It reaches zero at \(n_f = 16.5\), so 17 flavours would be needed. In QED there is no self-interaction, so the \(\tfrac{11}3C_A\) term is absent and only the matter term remains: \(\beta_0 = -\tfrac43\). Negative, so by (10.13) \(\alpha\) grows with energy. Leptons alone take \(1/\alpha\) from 137.04 to about 132 at \(M_Z\); quarks bring it to about 128. The whole difference in sign comes from the non-zero \(f_{abc}\) of \(\SU(3)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-22">
+<p class="box-title">Exercise 10.22 <span class="tag">solving the RGE and finding Λ</span></p>
+<p>(a) Derive (10.15) from (10.13) at one loop, and show that \(\Lambda = \mu_0\,e^{-2\pi/(\beta_0\alpha_s(\mu_0))}\). (b) With \(\alpha_s(M_Z) = 0.118\), \(M_Z = 91.19\) GeV and \(n_f = 5\), find \(\Lambda\), \(\alpha_s(10\ \text{GeV})\) and \(\alpha_s(1\ \text{TeV})\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) With \(t = \ln\mu^2\), \(\dd\alpha_s/\dd t = -\tfrac{\beta_0}{4\pi}\alpha_s^2\) is \(\dd(1/\alpha_s)/\dd t = \tfrac{\beta_0}{4\pi}\). Integrate: \(1/\alpha_s(\mu) = 1/\alpha_s(\mu_0) + \tfrac{\beta_0}{4\pi}\ln\tfrac{\mu^2}{\mu_0^2}\), which is (10.15). Defining \(\Lambda\) by \(1/\alpha_s(\Lambda) = 0\): \(\tfrac{\beta_0}{2\pi}\ln\tfrac{\mu_0}\Lambda = \tfrac1{\alpha_s(\mu_0)}\), and solving gives the result.</p>
+<p>(b) \(\beta_0 = \tfrac{23}3\), \(2\pi/(\beta_0\times0.118) = 6.94\), so \(\Lambda = 91.19\,e^{-6.94} = 0.088\) GeV. (Defined with higher-order terms, \(\Lambda\) comes out about 0.2 GeV; it depends on conventions, and \(\alpha_s(M_Z)\) is the number that is quoted.) \(1/\alpha_s(10) = 8.47 - 1.22\times2.21 = 5.78\), so \(\alpha_s = 0.173\). \(1/\alpha_s(1000) = 8.47 + 1.22\times2.39 = 11.40\), so \(\alpha_s = 0.088\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-23">
+<p class="box-title">Exercise 10.23 <span class="tag">the Dynkin index</span></p>
+<p>Define \(T(R)\) by \(\Tr_R(T_aT_b) = T(R)\,\delta_{ab}\). (a) By taking the trace of \(\sum_aT_a^2 = C_2(R)\id\), show that \(8\,T(R) = C_2(R)\dim R\). Find \(T(\mathbf 3)\), \(T(\mathbf 8)\) and \(T(\mathbf 6)\). (b) A quark in irrep \(R\) contributes \(-\tfrac43T(R)\) to \(\beta_0\). If quarks were colour sextets, how many flavours would asymptotic freedom allow?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\Tr_R\sum_aT_a^2 = C_2(R)\dim R\), and also \(\sum_aT(R)\delta_{aa} = 8\,T(R)\). So \(T(\mathbf 3) = \tfrac43\cdot3/8 = \tfrac12 = T_F\), \(T(\mathbf 8) = 3\cdot8/8 = 3 = C_A\), \(T(\mathbf 6) = \tfrac{10}3\cdot6/8 = \tfrac52\). (b) \(\beta_0 = 11 - \tfrac43\cdot\tfrac52\,n_f = 11 - \tfrac{10}3n_f\), positive only for \(n_f\le3\). Larger representations screen more strongly.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-24">
+<p class="box-title">Exercise 10.24 <span class="tag">antiscreening as paramagnetism</span></p>
+<p>Nielsen and Hughes (1980–81) gave a heuristic for \(\beta_0\). In a background colour-magnetic field, each massless helicity state \(h\) of a field in irrep \(R\) changes the vacuum energy in proportion to \((-1)^{2s}\big[(2h)^2 - \tfrac13\big]T(R)\), with a factor ½ for a real field. The \((2h)^2\) term is spin paramagnetism and the \(-\tfrac13\) is orbital (Landau) diamagnetism; \((-1)^{2s}\) is the sign of a fermion loop. Show that summing these reproduces \(\beta_0 = 11 - \tfrac23n_f\), taking the gluon as a real field with \(h = \pm1\) in the \(\mathbf 8\), and each quark flavour as two Weyl fermions with \(|h| = \tfrac12\) in the \(\mathbf 3\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Gluon: two helicities, each \((+1)\big[4 - \tfrac13\big]\cdot3 = 11\), times ½ for a real field: total \(11\). Quark flavour: two Weyl fermions, each with one helicity state, \((-1)\big[1 - \tfrac13\big]\cdot\tfrac12 = -\tfrac13\): total \(-\tfrac23\) per flavour. So \(\beta_0 = 11 - \tfrac23n_f\). Gluons win because their spin-1 paramagnetism (\(4\)) beats the diamagnetism (\(\tfrac13\)). A paramagnetic vacuum (\(\mu &gt; 1\)) is, because a relativistic vacuum has \(\varepsilon\mu = 1\), anti-dielectric (\(\varepsilon\lt1\)): it antiscreens colour charge. N. K. Nielsen, Am. J. Phys. 49, 1171 (1981).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s10-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>The \(\Delta^{++}\) and \(\Omega^-\) have symmetric flavour, spin and space wave functions. A new three-valued label, <b>colour</b>, acted on by an exact \(\SU(3)_c\), restores Fermi statistics through the antisymmetric singlet \(\tfrac1{\sqrt6}\varepsilon_{ijk}q^iq^jq^k\), invariant because \(\det U = 1\).</li>
+<li><b>Confinement</b>: only colour singlets are seen. The centre \(\Z_3\) of \(\SU(3)\) acts on \(q^n\bar q^m\) as \(\omega^{n-m}\), so a singlet needs \(n - m\equiv0\pmod3\): mesons, baryons, and exotic tetraquarks and pentaquarks, all with integer charge.</li>
+<li>Three independent counts give \(N_c = 3\): \(R = N_c\sum Q_q^2\) (2, \(\tfrac{10}3\), \(\tfrac{11}3\)), the \(\pi^0\to\gamma\gamma\) width 7.8 eV, and the \(\tau\) and \(W\) branching ratios.</li>
+<li>A gauge field needs one component per generator: <b>eight gluons</b> in the adjoint. The colour singlet of \(\mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1\) is excluded because the group is \(\SU(3)\). Gluons carry colour and interact through \(f_{abc}\), with strength \(C_A = 3\).</li>
+<li>One-gluon exchange has <b>colour factor</b> \(\tfrac12[C_2(R) - C_2(R_1) - C_2(R_2)]\): \(-\tfrac43\) for the \(q\bar q\) singlet, \(-\tfrac23\) for the \(qq\) antitriplet, repulsive in the \(\mathbf 8\) and \(\mathbf 6\). Dimension-weighted, the factors sum to zero.</li>
+<li><b>Asymptotic freedom</b>: \(\beta_0 = \tfrac{11}3C_A - \tfrac43T_Fn_f = 11 - \tfrac23n_f &gt; 0\), so \(\alpha_s\) falls from about 0.3 at 2 GeV to 0.118 at \(M_Z\). Gluon self-interaction antiscreens; 17 flavours would undo it.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s10-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1">
+<p>1. What problem did colour originally solve?</p>
+<ol class="opts"><li>Why quarks have fractional charges</li><li>The \(\Delta^{++}\) and \(\Omega^-\) seemed to have symmetric wave functions, forbidden for fermions</li><li>Why there are three generations of quarks</li><li>Why the proton is stable</li></ol>
+<p class="why">\(uuu\) with spins aligned and \(\ell = 0\) is symmetric in flavour, spin and space. An antisymmetric colour factor \(\varepsilon_{ijk}\) makes the whole antisymmetric. Fractional charges were part of the quark proposal itself.</p>
+</div>
+<div class="q" data-answer="2">
+<p>2. Which of these combinations can form a colour singlet?</p>
+<ol class="opts"><li>\(qq\)</li><li>\(qq\bar q\)</li><li>\(qq\bar q\bar q\)</li><li>\(qqqq\)</li></ol>
+<p class="why">A singlet needs (number of quarks − number of antiquarks) divisible by 3, because the centre element \(\omega\id\) acts as \(\omega^{n-m}\). For \(qq\bar q\bar q\) it is 0; for the others 2, 1 and 4. \(qq\bar q\bar q\) in fact has two independent singlets.</p>
+</div>
+<div class="q" data-answer="2">
+<p>3. Below the charm threshold, what is \(R = \sigma(e^+e^-\to\text{hadrons})/\sigma(e^+e^-\to\mu^+\mu^-)\) with three colours, before QCD corrections?</p>
+<ol class="opts"><li>\(\tfrac23\)</li><li>1</li><li>2</li><li>\(\tfrac{10}3\)</li></ol>
+<p class="why">\(R = N_c\sum Q^2 = 3(\tfrac49 + \tfrac19 + \tfrac19) = 2\). \(\tfrac23\) is the one-colour answer and \(\tfrac{10}3\) the value above charm. Measurements give about 2.2, the excess being the QCD correction.</p>
+</div>
+<div class="q" data-answer="0">
+<p>4. In a colour-singlet baryon, each pair of quarks is in which colour state, and with what one-gluon-exchange colour factor?</p>
+<ol class="opts"><li>The antisymmetric \(\bar{\mathbf 3}\), factor \(-\tfrac23\): attractive</li><li>The symmetric \(\mathbf 6\), factor \(+\tfrac13\): repulsive</li><li>The singlet, factor \(-\tfrac43\)</li><li>The octet, factor \(+\tfrac16\)</li></ol>
+<p class="why">\(\varepsilon_{ijk}\) is antisymmetric in every pair, so each pair is in the \(\bar{\mathbf 3}\) of \(\mathbf 3\otimes\mathbf 3\), with factor \(\tfrac12(\tfrac43 - \tfrac43 - \tfrac43) = -\tfrac23\). Two quarks cannot form a singlet or an octet.</p>
+</div>
+<div class="q" data-answer="3">
+<p>5. Why does the strong coupling decrease at high energies while the electromagnetic one increases?</p>
+<ol class="opts"><li>Because there are eight gluons and only one photon</li><li>Because quarks are heavier than electrons</li><li>Because colour is confined</li><li>Because gluons carry colour and interact with each other through \(f_{abc}\); their loops antiscreen, giving \(+\tfrac{11}3C_A\) in \(\beta_0\), which outweighs the quark loops' \(-\tfrac43T_Fn_f\)</li></ol>
+<p class="why">Fermion loops screen in both theories. Only the non-abelian gluon self-interaction, absent for the photon, antiscreens. The number of gluons enters only through \(C_A\), and confinement is a consequence of the strong coupling at low energy, not its cause.</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

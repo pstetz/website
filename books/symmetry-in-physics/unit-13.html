@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 13 · Classification and the exceptional groups · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 13 · Part IV · The wider map</p>
+<h1>Classification and the exceptional groups</h1>
+<p class="lede">Every continuous symmetry in this book (rotations, isospin, flavour, colour, the electroweak group) came from a small set of Lie algebras. This unit finds all of them. The answer, found by Killing and Cartan around 1890, is a short list: four infinite families and five exceptions. The largest exception, \(E_8\), has dimension 248. It lives on the most symmetric lattice in eight dimensions, and it turns up in string theory and in a real magnet.</p>
+
+<details class="notation" id="notation-13">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(\mathfrak g,\ \mathfrak{su}(n),\ \mathfrak{so}(n),\ \mathfrak{sp}(n)\)</td><td>a Lie algebra; the Lie algebras of \(\SU(n)\), \(\SO(n)\), \(\Sp(n)\)</td></tr>
+<tr><td>\(\operatorname{ad}X\)</td><td>the adjoint action \(Y\mapsto[X,Y]\)</td></tr>
+<tr><td>\(K(X,Y),\ K_{ab}\)</td><td>the Killing form \(\Tr(\operatorname{ad}X\,\operatorname{ad}Y)\); in components \(f_{acd}f_{bcd}\)</td></tr>
+<tr><td>\(\mathfrak h,\ H_i,\ r\)</td><td>a Cartan subalgebra, its orthonormal basis \(H_1,\dots,H_r\), and the rank \(r\)</td></tr>
+<tr><td>\(\alpha,\ \beta,\ E_\alpha\)</td><td>roots (vectors in \(\R^r\)) and the root generator with \([H_i,E_\alpha]=\alpha_iE_\alpha\)</td></tr>
+<tr><td>\((\alpha,\beta)\)</td><td>the Euclidean inner product of two roots or weights</td></tr>
+<tr><td>\(\Phi,\ \Phi^+\)</td><td>the set of roots; the positive roots</td></tr>
+<tr><td>\(\alpha_1,\dots,\alpha_r\)</td><td>simple roots, numbered as in Figure 13.2 (Bourbaki's numbering)</td></tr>
+<tr><td>\(A_{ij}\)</td><td>the Cartan matrix \(2(\alpha_i,\alpha_j)/(\alpha_j,\alpha_j)\)</td></tr>
+<tr><td>\(A_n,B_n,C_n,D_n,E_{6,7,8},F_4,G_2\)</td><td>the types of compact simple Lie algebras; the subscript is the rank</td></tr>
+<tr><td>\(s_\alpha,\ W\)</td><td>the Weyl reflection in the hyperplane orthogonal to \(\alpha\); the Weyl group</td></tr>
+<tr><td>\(\omega_i,\ \lambda_i,\ \rho\)</td><td>fundamental weights, Dynkin labels of a weight \(\lambda\), and \(\rho=\sum_i\omega_i\)</td></tr>
+<tr><td>\(Q,\ P\)</td><td>the root lattice and the weight lattice</td></tr>
+<tr><td>\(c,\ h,\ m_i\)</td><td>a Coxeter element \(s_1s_2\cdots s_r\), its order (the Coxeter number) and the exponents</td></tr>
+<tr><td>\(\Gamma_8\)</td><td>the \(E_8\) lattice in \(\R^8\); \(e_i\) is the standard basis of \(\R^n\)</td></tr>
+<tr><td>\(\mathbb O\)</td><td>the octonions</td></tr>
+<tr><td>\(\varphi\)</td><td>the golden ratio \((1+\sqrt5)/2\)</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s13-1" data-short="13.1 Why classify">13.1 Simple Lie algebras and why classify</h2>
+
+<p>A Yang–Mills gauge theory has one gauge field \(A^a_\mu\) for each generator \(T_a\) of its symmetry algebra. Its energy density is \(\tfrac12\sum_a(\vec E^a\cdot\vec E^a+\vec B^a\cdot\vec B^a)\). That sum over \(a\) quietly uses an inner product on the Lie algebra. For the energy to be positive the inner product must be positive-definite, and for it to be gauge invariant it must be unchanged when the generators are rotated into each other by the group. Algebras with such an inner product are exactly the Lie algebras of <em>compact</em> groups. So "which gauge theories are possible?" becomes "which compact Lie algebras exist?". The surprise is that the answer fits on one page.</p>
+
+<p>We use the conventions of <a href="unit-03.html#s3-5">§3.5</a>: Hermitian generators with \([T_a,T_b]=if_{abc}T_c\), real \(f_{abc}\), and group elements \(e^{-i\theta^aT_a}\).</p>
+
+<div class="box definition" id="def-simple">
+<p class="box-title">Definition 13.1 <span class="tag">ideal, simple, semisimple</span></p>
+<p>An <dfn>ideal</dfn> of a Lie algebra \(\mathfrak g\) is a subspace \(\mathfrak a\) with \([X,A]\in\mathfrak a\) for all \(X\in\mathfrak g\) and \(A\in\mathfrak a\). The algebra is <dfn>simple</dfn> if it is not abelian and its only ideals are \(0\) and \(\mathfrak g\). It is <dfn>semisimple</dfn> if it is a direct sum of simple ideals.</p>
+</div>
+
+<p>\(\mathfrak{su}(2)\) is simple: an ideal containing any non-zero \(X\) also contains \([J_a,X]\), and these span everything. \(\mathfrak u(2)=\mathfrak{su}(2)\oplus\mathfrak u(1)\) is not semisimple, because the multiples of \(\id\) form an abelian ideal. \(\mathfrak{so}(4)\cong\mathfrak{su}(2)\oplus\mathfrak{su}(2)\) is semisimple but not simple (Exercise 13.3); it is the hidden symmetry of hydrogen (<a href="unit-11.html#s11-2">§11.2</a>).</p>
+
+<div class="box definition" id="def-killing">
+<p class="box-title">Definition 13.2 <span class="tag">Killing form</span></p>
+<p>The <dfn>Killing form</dfn> is \(K(X,Y)=\Tr(\operatorname{ad}X\,\operatorname{ad}Y)\), where \(\operatorname{ad}X\) is the linear map \(Y\mapsto[X,Y]\). In the adjoint representation \((T^{\text{adj}}_a)_{bc}=-if_{abc}\), so</p>
+\[ K_{ab}=\Tr\big(T^{\text{adj}}_aT^{\text{adj}}_b\big)=f_{acd}f_{bcd}. \tag{13.1}\]
+</div>
+
+<p>Each diagonal entry \(K_{aa}=\sum_{c,d}f_{acd}^2\) is non-negative. É. Cartan proved that \(\mathfrak g\) is semisimple exactly when \(K\) is non-degenerate. In our convention a semisimple algebra is compact exactly when \(K\) is positive-definite. (Mathematicians drop the \(i\) and use anti-Hermitian generators, so for them a compact algebra has a <em>negative</em>-definite Killing form.)</p>
+
+<div class="box theorem" id="thm-compact-split">
+<p class="box-title">Theorem 13.1 <span class="tag">structure of compact Lie algebras</span></p>
+<p>Let \(\mathfrak g\) be the Lie algebra of a compact group \(G\).</p>
+<p>(a) \(\mathfrak g\) has a positive-definite inner product with \(\langle[Z,X],Y\rangle+\langle X,[Z,Y]\rangle=0\). In an orthonormal basis, \(f_{abc}\) is totally antisymmetric.</p>
+<p>(b) \(\mathfrak g=\mathfrak u(1)\oplus\cdots\oplus\mathfrak u(1)\oplus\mathfrak g_1\oplus\cdots\oplus\mathfrak g_k\), where the \(\mathfrak g_i\) are simple ideals that commute with each other.</p>
+<p>(c) On each simple \(\mathfrak g_i\), every invariant inner product is a positive multiple of \(K\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(a) Take any inner product \((X,Y)_0\) and average it over the group with the Haar measure: \(\langle X,Y\rangle=\int_G(gXg^{-1},gYg^{-1})_0\,\dd g\). This is the same trick as Weyl's (<a href="unit-02.html#thm-2-1">Theorem 2.1</a>, <a href="unit-03.html#s3-7">§3.7</a>). The result is invariant under conjugation. Putting \(g=e^{-i\epsilon Z}\), first order in \(\epsilon\) gives the stated identity. With \(X=T_a\), \(Y=T_c\), \(Z=T_b\) it reads \(f_{bac}+f_{bca}=0\). So \(f\) is antisymmetric in its last two indices as well as its first two.</p>
+<p>(b) If \(\mathfrak a\) is an ideal, so is its orthogonal complement. For \(Y\perp\mathfrak a\) and \(A\in\mathfrak a\), we have \(\langle A,[Z,Y]\rangle=-\langle[Z,A],Y\rangle=0\), because \([Z,A]\in\mathfrak a\). This is Maschke's argument (<a href="unit-02.html#thm-2-2">Theorem 2.2</a>) applied to the adjoint representation. So \(\mathfrak g=\mathfrak a\oplus\mathfrak a^\perp\), and \([\mathfrak a,\mathfrak a^\perp]\subset\mathfrak a\cap\mathfrak a^\perp=0\). Keep splitting until no piece has a smaller ideal. Since the pieces commute, an ideal of a piece is an ideal of \(\mathfrak g\). So each piece is either simple or abelian, and an abelian piece with no smaller ideal is one-dimensional.</p>
+<p>(c) Write a second invariant inner product as \(\langle X,MY\rangle\), with \(M\) symmetric and positive. Invariance of both forms makes \(M\) commute with every \(\operatorname{ad}Z\). Each eigenspace of \(M\) is then an ideal, so on a simple algebra there is only one eigenspace and \(M=c\,\id\). This is Schur's lemma (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>). \(K\) is itself invariant, so every invariant inner product is a multiple of it. \(\square\)</p>
+</div>
+
+<div class="box physics" id="box-couplings">
+<p class="box-title">Physics · one coupling per simple factor</p>
+<p>The Yang–Mills Lagrangian is \(-\frac14\sum_a F^a_{\mu\nu}F^{a\mu\nu}\) once the generators are orthonormal in the invariant inner product. By Theorem 13.1(c) that inner product is fixed on each simple factor up to one number, and that number is \(1/g^2\), the coupling. Each \(\mathfrak u(1)\) brings a coupling of its own. The Standard Model's \(\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)\) therefore has three independent couplings \(g_s, g, g'\). A <em>simple</em> gauge group would have only one. That is the economy that grand unification seeks (§13.7).</p>
+</div>
+
+<div class="box note" id="box-real-forms">
+<p class="box-title">Note · complex algebras and real forms</p>
+<p>The classification is easiest over \(\C\). Allowing complex coefficients turns \(\mathfrak g\) into its complexification \(\mathfrak g_\C\), and the root generators below, like \(J_\pm=J_x\pm iJ_y\), live there. Different real algebras can share a complexification. \(\mathfrak{so}(3)\) and \(\mathfrak{sl}(2,\R)\) both give \(\mathfrak{sl}(2,\C)\). The phase-space algebra \(\mathfrak{sp}(2n,\R)\) of <a href="unit-12.html#s12-4">§12.4</a> and the compact \(\mathfrak{sp}(n)\) of <a href="unit-12.html#s12-7">§12.7</a> are both the type \(C_n\) of §13.4. Cartan and Weyl proved that every complex semisimple algebra has exactly one compact real form. So a list of complex simple algebras is also a list of compact ones.</p>
+</div>
+
+<div class="exercise" id="ex-13-1">
+<p class="box-title">Exercise 13.1 <span class="tag">two Killing forms</span></p>
+<p>(a) For \(\mathfrak{su}(2)\), with \(f_{abc}=\varepsilon_{abc}\), show that \(K_{ab}=2\delta_{ab}\). (b) For \(\mathfrak u(2)\), add the generator \(T_0=\tfrac12\id\). Show that \(K\) is degenerate, and say which ideal is responsible.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(K_{ab}=\varepsilon_{acd}\varepsilon_{bcd}\). The identity \(\varepsilon_{acd}\varepsilon_{bce}=\delta_{ab}\delta_{de}-\delta_{ae}\delta_{bd}\), with \(e=d\) summed, gives \(3\delta_{ab}-\delta_{ab}=2\delta_{ab}\). For example \(K_{33}=\varepsilon_{312}^2+\varepsilon_{321}^2=2\).</p>
+<p>(b) \(T_0\) commutes with everything, so \(f_{0bc}=0\) and \(\operatorname{ad}T_0=0\). Hence \(K_{0b}=0\) for every \(b\): the row and column of \(T_0\) vanish, and \(\det K=0\). The culprit is the abelian ideal \(\mathfrak u(1)=\R\,T_0\). It is exactly what Theorem 13.1(b) splits off.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-2">
+<p class="box-title">Exercise 13.2 <span class="tag">the Killing form of \(\mathfrak{su}(3)\)</span></p>
+<p>The non-zero structure constants of \(\mathfrak{su}(3)\) with \(T_a=\lambda_a/2\) are \(f_{123}=1\), \(f_{147}=f_{246}=f_{257}=f_{345}=\tfrac12\), \(f_{156}=f_{367}=-\tfrac12\), \(f_{458}=f_{678}=\tfrac{\sqrt3}{2}\), and their antisymmetric permutations. Compute \(K_{33}\) and \(K_{88}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(K_{aa}=\sum_{c,d}f_{acd}^2\), and each unordered pair \(\{c,d\}\) appears twice. For \(a=3\) the constants containing the index 3 are \(f_{123},f_{345},f_{367}\), so \(K_{33}=2\big(1+\tfrac14+\tfrac14\big)=3\). For \(a=8\) they are \(f_{458},f_{678}\), so \(K_{88}=2\big(\tfrac34+\tfrac34\big)=3\). In fact \(K_{ab}=3\delta_{ab}\). This is the adjoint Casimir \(C_2(\mathbf 8)=3\), and the same as \(N\) for \(\mathfrak{su}(N)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-3">
+<p class="box-title">Exercise 13.3 <span class="tag">\(\mathfrak{so}(4)\) is not simple</span></p>
+<p>Rotations of \(\R^4\) have generators \(J_i\) (rotations of \(x_1,x_2,x_3\) among themselves) and \(K_i\) (rotations of \(x_i\) into \(x_4\)). They obey \([J_i,J_j]=i\varepsilon_{ijk}J_k\), \([J_i,K_j]=i\varepsilon_{ijk}K_k\) and \([K_i,K_j]=i\varepsilon_{ijk}J_k\). Show that \(A_i=\tfrac12(J_i+K_i)\) and \(B_i=\tfrac12(J_i-K_i)\) give two commuting copies of \(\mathfrak{su}(2)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\([A_i,A_j]=\tfrac14\big([J_i,J_j]+[J_i,K_j]+[K_i,J_j]+[K_i,K_j]\big)=\tfrac14 i\varepsilon_{ijk}(J_k+K_k+K_k+J_k)=i\varepsilon_{ijk}A_k\). The term \([K_i,J_j]=-[J_j,K_i]=-i\varepsilon_{jik}K_k=i\varepsilon_{ijk}K_k\). In the same way \([B_i,B_j]=\tfrac14i\varepsilon_{ijk}(J_k-K_k-K_k+J_k)=i\varepsilon_{ijk}B_k\). Finally \([A_i,B_j]=\tfrac14 i\varepsilon_{ijk}(J_k-K_k+K_k-J_k)=0\). Each set of \(A\)s, and each set of \(B\)s, is an ideal, so \(\mathfrak{so}(4)\cong\mathfrak{su}(2)\oplus\mathfrak{su}(2)\). In §13.4 this is the coincidence \(D_2=A_1\times A_1\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s13-2" data-short="13.2 Roots">13.2 Roots in general</h2>
+
+<p>For \(\SU(2)\) we diagonalised \(J_3\) and found the ladders \(J_\pm\). For \(\SU(3)\) we diagonalised \(T_3\) and \(T_8\) together and found six ladders \(I_\pm,U_\pm,V_\pm\), whose "charges" form a hexagon (<a href="unit-08.html#s8-2">§8.2</a>, <a href="unit-08.html#s8-3">§8.3</a>). The same construction works for every compact algebra.</p>
+
+<div class="box definition" id="def-roots">
+<p class="box-title">Definition 13.3 <span class="tag">Cartan subalgebra, rank, roots</span></p>
+<p>A <dfn>Cartan subalgebra</dfn> \(\mathfrak h\subset\mathfrak g\) is a maximal set of mutually commuting generators. We take a basis \(H_1,\dots,H_r\), orthonormal for the inner product of Theorem 13.1. The number \(r\) is the <dfn>rank</dfn>. In the adjoint representation the \(H_i\) are commuting Hermitian matrices, so we can diagonalise them together on \(\mathfrak g_\C\). The common eigenvectors with all eigenvalues zero are the \(H_i\) themselves. The others are <dfn>root generators</dfn> \(E_\alpha\):</p>
+\[ [H_i,E_\alpha]=\alpha_i\,E_\alpha,\qquad i=1,\dots,r. \tag{13.2}\]
+<p>The vector \(\alpha=(\alpha_1,\dots,\alpha_r)\in\R^r\) is a <dfn>root</dfn>, and \(\Phi\) is the set of all roots. Hence \(\dim\mathfrak g=r+|\Phi|\).</p>
+</div>
+
+<p>All Cartan subalgebras are related by group elements, so the rank is well defined. We extend \(\langle\cdot,\cdot\rangle\) to complex combinations bilinearly and write \((\alpha,\beta)=\sum_i\alpha_i\beta_i\).</p>
+
+<div class="box theorem" id="thm-root-props">
+<p class="box-title">Theorem 13.2 <span class="tag">roots come with copies of \(\mathfrak{su}(2)\)</span></p>
+<p>(a) If \(\alpha\) is a root, so is \(-\alpha\), and \(E_{-\alpha}=E_\alpha^\dagger\).</p>
+<p>(b) \([E_\alpha,E_\beta]\) is a multiple of \(E_{\alpha+\beta}\) if \(\alpha+\beta\) is a root. It lies in \(\mathfrak h\) if \(\beta=-\alpha\), and it is zero otherwise.</p>
+<p>(c) With the normalisation \(\langle E_\alpha,E_{-\alpha}\rangle=1\),</p>
+\[ [E_\alpha,E_{-\alpha}]=\alpha\cdot H\equiv\textstyle\sum_i\alpha_iH_i. \tag{13.3}\]
+<p>(d) The operators</p>
+\[ J_3=\frac{\alpha\cdot H}{(\alpha,\alpha)},\qquad J_\pm=\frac{\sqrt2\,E_{\pm\alpha}}{|\alpha|} \tag{13.4}\]
+<p>obey \([J_3,J_\pm]=\pm J_\pm\) and \([J_+,J_-]=2J_3\). They span a subalgebra \(\mathfrak{su}(2)_\alpha\).</p>
+<p>(e) Each root occurs once (its eigenspace is one-dimensional), and the only multiples of \(\alpha\) that are roots are \(\pm\alpha\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(a) Take the Hermitian conjugate of (13.2): \([H_i,E_\alpha^\dagger]=-\alpha_iE_\alpha^\dagger\). (b) By the Jacobi identity, \([H_i,[E_\alpha,E_\beta]]=(\alpha_i+\beta_i)[E_\alpha,E_\beta]\), so \([E_\alpha,E_\beta]\) has "charge" \(\alpha+\beta\). (c) By (b), \([E_\alpha,E_{-\alpha}]\in\mathfrak h\), so it equals \(\sum_ic_iH_i\). Invariance, in the form \(\langle X,[Y,Z]\rangle=\langle[X,Y],Z\rangle\), gives \(c_i=\langle H_i,[E_\alpha,E_{-\alpha}]\rangle=\langle[H_i,E_\alpha],E_{-\alpha}\rangle=\alpha_i\). (d) \([J_+,J_-]=\frac{2}{(\alpha,\alpha)}[E_\alpha,E_{-\alpha}]=2J_3\) by (13.3), and \([J_3,J_+]=\frac{\sqrt2}{|\alpha|^3}(\alpha,\alpha)E_\alpha=J_+\). (e) This follows from a similar \(\mathfrak{su}(2)\) argument, which we omit. \(\square\)</p>
+</div>
+
+<p>Now the whole of angular momentum theory applies to each \(\mathfrak{su}(2)_\alpha\). Its \(J_3\) eigenvalues are integers or half-integers (<a href="unit-05.html#s5-2">§5.2</a>). That one fact fixes the geometry of the roots.</p>
+
+<div class="box theorem" id="thm-angles">
+<p class="box-title">Theorem 13.3 <span class="tag">integrality and the four angles</span></p>
+<p>(a) In any finite-dimensional representation, every weight \(\mu\) (a list of simultaneous eigenvalues of the \(H_i\)) satisfies</p>
+\[ \frac{2(\alpha,\mu)}{(\alpha,\alpha)}\in\Z\quad\text{for every root }\alpha. \tag{13.5}\]
+<p>(b) For roots \(\beta\neq\pm\alpha\), the roots of the form \(\beta+k\alpha\) form an unbroken <dfn>string</dfn> \(\beta-p\alpha,\dots,\beta+q\alpha\), with</p>
+\[ p-q=\frac{2(\beta,\alpha)}{(\alpha,\alpha)}. \tag{13.6}\]
+<p>(c) The angle \(\theta\) between two roots satisfies</p>
+\[ 4\cos^2\theta=\frac{2(\alpha,\beta)}{(\alpha,\alpha)}\cdot\frac{2(\alpha,\beta)}{(\beta,\beta)}\in\{0,1,2,3\}, \tag{13.7}\]
+<p>so \(\theta\in\{90^\circ;\ 60^\circ,120^\circ;\ 45^\circ,135^\circ;\ 30^\circ,150^\circ\}\). When \((\alpha,\beta)\neq0\), the ratio of squared lengths is 1, 2 or 3 respectively, and a string has at most four roots.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(a) On a weight vector, \(J_3\) of \(\mathfrak{su}(2)_\alpha\) has eigenvalue \((\alpha,\mu)/(\alpha,\alpha)\), which must be in \(\tfrac12\Z\). (b) The generators \(E_{\beta+k\alpha}\) span a representation of \(\mathfrak{su}(2)_\alpha\), with \(J_3=(\beta,\alpha)/(\alpha,\alpha)+k\). Each \(J_3\) value occurs at most once, by Theorem 13.2(e). Every irrep contains \(J_3=0\) or \(J_3=\tfrac12\), and all these values differ by integers, so the string is a single irrep, with no gaps. Its \(J_3\) values run symmetrically from \(-j\) to \(j\): \(\frac{(\beta,\alpha)}{(\alpha,\alpha)}-p=-\big(\frac{(\beta,\alpha)}{(\alpha,\alpha)}+q\big)\), which is (13.6). (c) Both factors \(m=2(\alpha,\beta)/(\alpha,\alpha)\) and \(n=2(\alpha,\beta)/(\beta,\beta)\) are integers by (13.5), and \(mn=4\cos^2\theta\le4\). Equality means \(\beta=\pm\alpha\), which is excluded. The length ratio is \((\beta,\beta)/(\alpha,\alpha)=m/n\). If \(\beta\) is at the bottom of its string (\(p=0\)), then \(q=-m\le3\). \(\square\)</p>
+</div>
+
+<div class="exercise" id="ex-13-4">
+<p class="box-title">Exercise 13.4 <span class="tag">\(\mathfrak{su}(2)\) recovered</span></p>
+<p>Use \(\langle X,Y\rangle=\tfrac12K(X,Y)\), so that \(J_x,J_y,J_z\) are orthonormal (Exercise 13.1). Take \(H_1=J_3\). Find the roots and the normalised \(E_{\pm\alpha}\), and check that (13.4) gives back \(J_3\) and \(J_\pm=J_x\pm iJ_y\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\([J_3,J_\pm]=\pm J_\pm\), so the roots are \(\alpha=\pm1\). Bilinearly, \(\langle J_+,J_-\rangle=\langle J_x,J_x\rangle+\langle J_y,J_y\rangle=2\), so \(E_{\pm\alpha}=J_\pm/\sqrt2\). Then (13.4) gives \(J_3=1\cdot H_1/1=J_3\) and \(\sqrt2E_{\pm\alpha}/1=J_\pm\), and (13.3) reads \([J_+,J_-]/2=J_3\), as it should. The general \(\mathfrak{su}(2)_\alpha\) is literally a copy of this.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-5">
+<p class="box-title">Exercise 13.5 <span class="tag">the roots of \(\mathfrak{su}(3)\) from the quarks</span></p>
+<p>In the \((T_3,T_8)\) plane the quark weights are \(u=(\tfrac12,\tfrac1{2\sqrt3})\), \(d=(-\tfrac12,\tfrac1{2\sqrt3})\) and \(s=(0,-\tfrac1{\sqrt3})\). (a) A ladder that turns \(d\) into \(u\) has root \(u-d\). List all six roots, and show that they have length 1 and are \(60^\circ\) apart. (b) Check (13.5) for \(\mu=u\). (c) Find the \(\alpha=(1,0)\) string through \(\beta=(\tfrac12,\tfrac{\sqrt3}2)\), and check (13.6).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\pm(u-d)=\pm(1,0)\), \(\pm(u-s)=\pm(\tfrac12,\tfrac{\sqrt3}2)\) and \(\pm(d-s)=\pm(-\tfrac12,\tfrac{\sqrt3}2)\): the \(I_\pm,V_\pm,U_\pm\) ladders. Each has length 1, and they point at angles \(0^\circ,60^\circ,\dots,300^\circ\): a regular hexagon. (b) \(2(\alpha,u)/(\alpha,\alpha)=2(\alpha,u)\) is \(1\) for \(\alpha=u-d\), \(2(\tfrac14+\tfrac14)=1\) for \(u-s\), and \(2(-\tfrac14+\tfrac14)=0\) for \(d-s\). All are integers, and the negatives of the roots give the negatives. (c) \(\beta-\alpha=(-\tfrac12,\tfrac{\sqrt3}2)\) is a root, while \(\beta-2\alpha\) and \(\beta+\alpha=(\tfrac32,\tfrac{\sqrt3}2)\) are not. So \(p=1\), \(q=0\), and \(p-q=1=2(\beta,\alpha)/(\alpha,\alpha)=2\cdot\tfrac12\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-6">
+<p class="box-title">Exercise 13.6 <span class="tag">which angles</span></p>
+<p>(a) Two roots meet at \(135^\circ\). Find the integers \(m,n\) of the proof of Theorem 13.3, and the ratio of the roots' lengths. (b) Why can two roots never meet at \(72^\circ\)? What does this say about fivefold symmetry in a root system?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(4\cos^2135^\circ=2\), and both \(m\) and \(n\) have the sign of \(\cos\theta\lt0\). So \(\{m,n\}=\{-1,-2\}\), and \((\beta,\beta)/(\alpha,\alpha)=m/n\) is \(2\) or \(\tfrac12\): one root is \(\sqrt2\) times longer than the other. (b) \(4\cos^272^\circ=(3-\sqrt5)/2\approx0.382\), which is not an integer. A regular pentagon of roots would need exactly that angle. So no root system has a fivefold rotation symmetry, just as no crystal lattice does. (The golden ratio still appears in §13.6 and §13.7, through projections.)</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s13-3" data-short="13.3 Simple roots and Dynkin diagrams">13.3 Simple roots, Cartan matrices and Dynkin diagrams</h2>
+
+<p>A rank-8 algebra has 240 roots. We need a small set that determines the rest. The idea is the one behind highest weights: pick a direction and call roots "positive" if they point along it.</p>
+
+<div class="box definition" id="def-simple-roots">
+<p class="box-title">Definition 13.4 <span class="tag">positive and simple roots</span></p>
+<p>Choose \(t\in\R^r\) with \((t,\alpha)\neq0\) for every root. A root is <dfn>positive</dfn> if \((t,\alpha)\gt0\). A positive root is <dfn>simple</dfn> if it is not the sum of two positive roots.</p>
+</div>
+
+<p>For \(\mathfrak{su}(3)\), take \(t=(1,2)\). The positive roots are \((1,0)\), \((\tfrac12,\tfrac{\sqrt3}2)\) and \((-\tfrac12,\tfrac{\sqrt3}2)\). The middle one is the sum of the other two, so the simple roots are \(\alpha_1=(1,0)\) (\(I_+\)) and \(\alpha_2=(-\tfrac12,\tfrac{\sqrt3}2)\) (\(U_+\)), at \(120^\circ\).</p>
+
+<div class="box theorem" id="thm-simple-roots">
+<p class="box-title">Theorem 13.4 <span class="tag">simple roots</span></p>
+<p>(a) If \(\alpha,\beta\) are different simple roots, then \(\alpha-\beta\) is not a root. (b) Hence \((\alpha,\beta)\le0\): simple roots meet at \(90^\circ,120^\circ,135^\circ\) or \(150^\circ\). (c) The simple roots are linearly independent. (d) Every positive root is \(\sum_ik_i\alpha_i\) with non-negative integers \(k_i\). (e) There are exactly \(r\) simple roots.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(a) If \(\alpha-\beta\) were a root, then either it or \(\beta-\alpha\) would be positive, and \(\alpha=(\alpha-\beta)+\beta\) or \(\beta=(\beta-\alpha)+\alpha\) would not be simple. (b) By (a), the \(\alpha\)-string through \(\beta\) starts at \(\beta\), so \(p=0\) and (13.6) gives \(2(\beta,\alpha)/(\alpha,\alpha)=-q\le0\). (c) Suppose \(\sum_ic_i\alpha_i=0\). Move the negative coefficients to the right: \(v=\sum_{c_i\gt0}c_i\alpha_i=\sum_{c_j\lt0}|c_j|\alpha_j\). Then \((v,v)=\sum c_i|c_j|(\alpha_i,\alpha_j)\le0\) by (b), so \(v=0\). But \((t,v)=\sum_{c_i\gt0}c_i(t,\alpha_i)\gt0\) unless no \(c_i\) is positive. The same holds for the negative ones, so all \(c_i=0\). (d) Use induction on \((t,\beta)\). A positive root that is not simple is a sum of two positive roots, each with smaller \((t,\cdot)\). (e) By (d) the simple roots span all the roots. The roots span \(\R^r\): if some \(x\) were orthogonal to every root, \(x\cdot H\) would commute with the whole algebra and span an abelian ideal. With (c), there are \(r\) of them. \(\square\)</p>
+</div>
+
+<div class="box definition" id="def-cartan-matrix">
+<p class="box-title">Definition 13.5 <span class="tag">Cartan matrix, Dynkin diagram</span></p>
+<p>The <dfn>Cartan matrix</dfn> of the simple roots \(\alpha_1,\dots,\alpha_r\) is</p>
+\[ A_{ij}=\frac{2(\alpha_i,\alpha_j)}{(\alpha_j,\alpha_j)}. \tag{13.8}\]
+<p>Its diagonal entries are \(2\). Off the diagonal the entries are \(0,-1,-2\) or \(-3\), with \(A_{ij}A_{ji}=4\cos^2\theta_{ij}\) and \(A_{ij}/A_{ji}=(\alpha_i,\alpha_i)/(\alpha_j,\alpha_j)\). The <dfn>Dynkin diagram</dfn> has one node per simple root. Nodes \(i\) and \(j\) are joined by \(A_{ij}A_{ji}\) lines, and a multiple bond carries an arrow pointing to the shorter root.</p>
+</div>
+
+<p>Some books use the transpose of (13.8), so check the convention before you compare tables. By Theorem 13.4(b), a rank-2 algebra has only four possibilities: the angle between \(\alpha_1\) and \(\alpha_2\) is \(90^\circ\), \(120^\circ\), \(135^\circ\) or \(150^\circ\). Each gives exactly one root system, shown in Figure 13.1:</p>
+\[ A_1\times A_1:\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix},\quad A_2:\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix},\quad B_2:\begin{pmatrix}2&amp;-2\\-1&amp;2\end{pmatrix},\quad G_2:\begin{pmatrix}2&amp;-1\\-3&amp;2\end{pmatrix}. \]
+<p>These have 4, 6, 8 and 12 roots, so dimensions 6, 8, 10 and 14. They are \(\mathfrak{so}(4)\), \(\mathfrak{su}(3)\), \(\mathfrak{so}(5)\) and the exceptional \(\mathfrak g_2\). In \(B_2\), \(\alpha_1\) is the long root. In \(G_2\), \(\alpha_1\) is the short one.</p>
+
+<figure class="fig wide" id="fig-13-1">
+<!--SVG:fig-13-1-->
+<svg viewBox="0 0 760 282" width="760" height="282" role="img" aria-label="The four rank-2 root systems with their Dynkin diagrams">
+<g transform="translate(95,124)">
+<polygon points="0,0 88,0 87.73,-6.9 86.92,-13.77 85.57,-20.54 83.69,-27.19 81.3,-33.68 78.41,-39.95 75.03,-45.98 71.19,-51.73 66.92,-57.15 62.23,-62.23 57.15,-66.92 51.73,-71.19 45.98,-75.03 39.95,-78.41 33.68,-81.3 27.19,-83.69 20.54,-85.57 13.77,-86.92 6.9,-87.73 0,-88" style="fill:var(--accent-soft)"></polygon>
+<line x1="0" y1="-90" x2="0" y2="90" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-90" y1="0" x2="90" y2="0" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<path d="M20,0 A20,20 0 0 0 0,-20" style="fill:none;stroke:var(--ink-2);stroke-width:1"></path>
+<g><line x1="0" y1="0" x2="65.52" y2="0" style="stroke:var(--c2);stroke-width:2.6" stroke-linecap="round"></line><polygon points="74,0 63.4,6.2 63.4,-6.2" style="fill:var(--c2)"></polygon></g>
+<text x="81" y="17" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">α<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g><line x1="0" y1="0" x2="0" y2="-65.52" style="stroke:var(--c2);stroke-width:2.6" stroke-linecap="round"></line><polygon points="0,-74 6.2,-63.4 -6.2,-63.4" style="fill:var(--c2)"></polygon></g>
+<text x="-13" y="-77" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">α<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g opacity="0.45"><line x1="0" y1="0" x2="-66.48" y2="0" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-74,0 -64.6,-5 -64.6,5" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="0" y2="66.48" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="0,74 -5,64.6 5,64.6" style="fill:var(--c2)"></polygon></g>
+</g>
+<text x="95" y="18" font-size="14" text-anchor="middle" class="svg-ink" font-weight="600">A<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan>×A<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<circle cx="77" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="77" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="113" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="113" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="95" y="274" font-size="11.5" text-anchor="middle" class="svg-ink2">90°</text>
+<g transform="translate(285,124)">
+<polygon points="0,0 76.21,-44 73.8,-47.93 71.19,-51.73 68.39,-55.38 65.4,-58.88 62.23,-62.23 58.88,-65.4 55.38,-68.39 51.73,-71.19 47.93,-73.8 44,-76.21 39.95,-78.41 35.79,-80.39 31.54,-82.16 27.19,-83.69 22.78,-85 18.3,-86.08 13.77,-86.92 9.2,-87.52 4.61,-87.88 0,-88" style="fill:var(--accent-soft)"></polygon>
+<line x1="0" y1="-90" x2="0" y2="90" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-77.94" y1="45" x2="77.94" y2="-45" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-77.94" y1="-45" x2="77.94" y2="45" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<path d="M20,0 A20,20 0 0 0 -10,-17.32" style="fill:none;stroke:var(--ink-2);stroke-width:1"></path>
+<g><line x1="0" y1="0" x2="65.52" y2="0" style="stroke:var(--c2);stroke-width:2.6" stroke-linecap="round"></line><polygon points="74,0 63.4,6.2 63.4,-6.2" style="fill:var(--c2)"></polygon></g>
+<text x="81" y="17" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">α<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g><line x1="0" y1="0" x2="-32.76" y2="-56.74" style="stroke:var(--c2);stroke-width:2.6" stroke-linecap="round"></line><polygon points="-37,-64.09 -26.33,-58.01 -37.07,-51.81" style="fill:var(--c2)"></polygon></g>
+<text x="-51.76" y="-59.65" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">α<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g opacity="0.45"><line x1="0" y1="0" x2="-66.48" y2="0" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-74,0 -64.6,-5 -64.6,5" style="fill:var(--c2)"></polygon></g>
+<g><line x1="0" y1="0" x2="33.24" y2="-57.57" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="37,-64.09 36.63,-53.45 27.97,-58.45" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="33.24" y2="57.57" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="37,64.09 27.97,58.45 36.63,53.45" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="-33.24" y2="57.57" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-37,64.09 -36.63,53.45 -27.97,58.45" style="fill:var(--c2)"></polygon></g>
+</g>
+<text x="285" y="18" font-size="14" text-anchor="middle" class="svg-ink" font-weight="600">A<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="267" y1="234" x2="303" y2="234" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="267" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="267" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="303" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="303" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="285" y="274" font-size="11.5" text-anchor="middle" class="svg-ink2">120°, equal lengths</text>
+<g transform="translate(475,124)">
+<polygon points="0,0 62.23,-62.23 59.73,-64.62 57.15,-66.92 54.48,-69.11 51.73,-71.19 48.89,-73.17 45.98,-75.03 43,-76.78 39.95,-78.41 36.84,-79.92 33.68,-81.3 30.46,-82.56 27.19,-83.69 23.89,-84.7 20.54,-85.57 17.17,-86.31 13.77,-86.92 10.34,-87.39 6.9,-87.73 3.45,-87.93 0,-88" style="fill:var(--accent-soft)"></polygon>
+<line x1="0" y1="-90" x2="0" y2="90" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-63.64" y1="63.64" x2="63.64" y2="-63.64" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-90" y1="0" x2="90" y2="0" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-63.64" y1="-63.64" x2="63.64" y2="63.64" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<path d="M20,0 A20,20 0 0 0 -14.14,-14.14" style="fill:none;stroke:var(--ink-2);stroke-width:1"></path>
+<g><line x1="0" y1="0" x2="65.52" y2="0" style="stroke:var(--c2);stroke-width:2.6" stroke-linecap="round"></line><polygon points="74,0 63.4,6.2 63.4,-6.2" style="fill:var(--c2)"></polygon></g>
+<text x="81" y="17" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">α<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g><line x1="0" y1="0" x2="-31" y2="-31" style="stroke:var(--c1);stroke-width:2.6" stroke-linecap="round"></line><polygon points="-37,-37 -25.12,-33.89 -33.89,-25.12" style="fill:var(--c1)"></polygon></g>
+<text x="-51.14" y="-28.76" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c1)">α<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g opacity="0.45"><line x1="0" y1="0" x2="-66.48" y2="0" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-74,0 -64.6,-5 -64.6,5" style="fill:var(--c2)"></polygon></g>
+<g><line x1="0" y1="0" x2="0" y2="-66.48" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="0,-74 5,-64.6 -5,-64.6" style="fill:var(--c2)"></polygon></g>
+<g><line x1="0" y1="0" x2="31.68" y2="-31.68" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="37,-37 33.89,-26.82 26.82,-33.89" style="fill:var(--c1)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="31.68" y2="31.68" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="37,37 26.82,33.89 33.89,26.82" style="fill:var(--c1)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="0" y2="66.48" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="0,74 -5,64.6 5,64.6" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="-31.68" y2="31.68" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-37,37 -33.89,26.82 -26.82,33.89" style="fill:var(--c1)"></polygon></g>
+</g>
+<text x="475" y="18" font-size="14" text-anchor="middle" class="svg-ink" font-weight="600">B<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan> = C<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="457" y1="231.7" x2="493" y2="231.7" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="457" y1="236.3" x2="493" y2="236.3" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<path d="M470,241 L480,234 L470,227" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round"></path>
+<circle cx="457" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="457" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="493" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="493" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="475" y="274" font-size="11.5" text-anchor="middle" class="svg-ink2">135°, ratio √2</text>
+<g transform="translate(665,124)">
+<polygon points="0,0 44,-76.21 41.99,-77.34 39.95,-78.41 37.88,-79.43 35.79,-80.39 33.68,-81.3 31.54,-82.16 29.38,-82.95 27.19,-83.69 24.99,-84.38 22.78,-85 20.54,-85.57 18.3,-86.08 16.04,-86.53 13.77,-86.92 11.49,-87.25 9.2,-87.52 6.9,-87.73 4.61,-87.88 2.3,-87.97 0,-88" style="fill:var(--accent-soft)"></polygon>
+<line x1="0" y1="-90" x2="0" y2="90" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-45" y1="77.94" x2="45" y2="-77.94" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-77.94" y1="45" x2="77.94" y2="-45" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-45" y1="-77.94" x2="45" y2="77.94" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-77.94" y1="-45" x2="77.94" y2="45" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<line x1="-90" y1="0" x2="90" y2="0" style="stroke:var(--ink-3);stroke-width:0.7" stroke-dasharray="2.5 3"></line>
+<path d="M20,0 A20,20 0 0 0 -17.32,-10" style="fill:none;stroke:var(--ink-2);stroke-width:1"></path>
+<g><line x1="0" y1="0" x2="34.24" y2="0" style="stroke:var(--c1);stroke-width:2.6" stroke-linecap="round"></line><polygon points="42.72,0 32.12,6.2 32.12,-6.2" style="fill:var(--c1)"></polygon></g>
+<text x="49.72" y="17" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c1)">α<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g><line x1="0" y1="0" x2="-56.74" y2="-32.76" style="stroke:var(--c2);stroke-width:2.6" stroke-linecap="round"></line><polygon points="-64.09,-37 -51.81,-37.07 -58.01,-26.33" style="fill:var(--c2)"></polygon></g>
+<text x="-76.65" y="-25.24" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">α<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<g opacity="0.45"><line x1="0" y1="0" x2="-35.2" y2="0" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-42.72,0 -33.32,-5 -33.32,5" style="fill:var(--c1)"></polygon></g>
+<g><line x1="0" y1="0" x2="-17.6" y2="-30.49" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-21.36,-37 -12.33,-31.36 -20.99,-26.36" style="fill:var(--c1)"></polygon></g>
+<g><line x1="0" y1="0" x2="57.57" y2="-33.24" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="64.09,-37 58.45,-27.97 53.45,-36.63" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="57.57" y2="33.24" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="64.09,37 53.45,36.63 58.45,27.97" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="17.6" y2="30.49" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="21.36,37 12.33,31.36 20.99,26.36" style="fill:var(--c1)"></polygon></g>
+<g><line x1="0" y1="0" x2="17.6" y2="-30.49" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="21.36,-37 20.99,-26.36 12.33,-31.36" style="fill:var(--c1)"></polygon></g>
+<g><line x1="0" y1="0" x2="0" y2="-66.48" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="0,-74 5,-64.6 -5,-64.6" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="-57.57" y2="33.24" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-64.09,37 -58.45,27.97 -53.45,36.63" style="fill:var(--c2)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="-17.6" y2="30.49" style="stroke:var(--c1);stroke-width:1.4" stroke-linecap="round"></line><polygon points="-21.36,37 -20.99,26.36 -12.33,31.36" style="fill:var(--c1)"></polygon></g>
+<g opacity="0.45"><line x1="0" y1="0" x2="0" y2="66.48" style="stroke:var(--c2);stroke-width:1.4" stroke-linecap="round"></line><polygon points="0,74 -5,64.6 5,64.6" style="fill:var(--c2)"></polygon></g>
+</g>
+<text x="665" y="18" font-size="14" text-anchor="middle" class="svg-ink" font-weight="600">G<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="647" y1="230.6" x2="683" y2="230.6" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="647" y1="234" x2="683" y2="234" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="647" y1="237.4" x2="683" y2="237.4" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<path d="M670,241 L660,234 L670,227" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round"></path>
+<circle cx="647" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="647" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="683" cy="234" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="683" y="252" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="665" y="274" font-size="11.5" text-anchor="middle" class="svg-ink2">150°, ratio √3</text>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 13.1</b> The four rank-2 root systems, computed by reflecting the two simple roots (thick arrows) until no new roots appear. Long roots are blue and short roots red. Faded arrows are the negative roots for \(t\) along the bisector of the shaded chamber. Dashed lines are the mirrors of §13.5. Below each system are its Dynkin diagram, the angle between the simple roots, and the ratio of their lengths. In \(G_2\) the six long roots form an \(A_2\) hexagon. In \(B_2\) the long roots alone form \(A_1\times A_1\), tilted by \(45^\circ\).</figcaption>
+</figure>
+
+<div class="box theorem" id="thm-serre">
+<p class="box-title">Theorem 13.5 <span class="tag">Serre: the Cartan matrix is the algebra</span></p>
+<p>Let \(E_{\pm i}=E_{\pm\alpha_i}\). The algebra is generated by the \(H_i\) and the \(E_{\pm i}\). All of its brackets follow from \([H,E_{\pm i}]=\pm\alpha_iE_{\pm i}\), \([E_i,E_{-j}]=\delta_{ij}\,\alpha_i\cdot H\), and \((\operatorname{ad}E_{\pm i})^{1-A_{ji}}E_{\pm j}=0\) for \(i\neq j\). Two compact simple algebras are isomorphic if and only if their Cartan matrices agree after renumbering the nodes.</p>
+</div>
+
+<p>The last relation is (13.6): the \(\alpha_i\)-string through \(\alpha_j\) has \(p=0\), so it stops after \(q=-A_{ji}\) steps. Theorem 13.3(b) also turns the Cartan matrix into a procedure that generates every positive root. Suppose we know all positive roots up to height \(\sum_ik_i\), and \(\beta=\sum_ik_i\alpha_i\) is one of them. Let \(p\) be the number of times \(\alpha_j\) can be subtracted from \(\beta\) while staying a root. Then by (13.6),</p>
+\[ \beta+\alpha_j\ \text{is a root}\iff q=p-\sum_ik_iA_{ij}\gt0. \tag{13.9}\]
+<p>Take \(B_2\). From \(\beta=\alpha_1\) and \(j=2\): \(p=0\) and \(A_{12}=-2\), so \(\alpha_1+\alpha_2\) is a root. From \(\beta=\alpha_1+\alpha_2\) and \(j=2\): \(p=1\) and \(A_{12}+A_{22}=0\), so \(\alpha_1+2\alpha_2\) is a root. With \(j=1\): \(p=1\) and \(A_{11}+A_{21}=1\), so \(2\alpha_1+\alpha_2\) is not. From \(\alpha_1+2\alpha_2\) both tests fail. So \(\Phi^+=\{\alpha_1,\alpha_2,\alpha_1+\alpha_2,\alpha_1+2\alpha_2\}\), and there are 8 roots.</p>
+
+<div class="tool" id="tool-13-1">
+<div class="tool-head"><span>Tool 13.1 · Rank-2 root systems and Weyl reflections</span><span class="hint-text">drag \(t\) (diamond) or \(\lambda\) (dot); click a root to reflect \(\lambda\)</span></div>
+<div class="tool-body" data-tool="u13-roots"></div>
+</div>
+
+<p>Drag \(t\) across a mirror: the set of positive roots changes, and so do the simple roots, but the Cartan matrix stays the same. The violet weight \(\lambda\) and its images under reflections preview §13.5. The gold polygon is its Weyl orbit, with 4, 6, 8 or 12 points.</p>
+
+<div class="exercise" id="ex-13-7">
+<p class="box-title">Exercise 13.7 <span class="tag">\(B_2=C_2\)</span></p>
+<p>The roots of \(\mathfrak{so}(5)\) are \(\pm e_1\pm e_2\), \(\pm e_1\) and \(\pm e_2\). Those of \(\mathfrak{sp}(2)\) are \(\pm e_1\pm e_2\), \(\pm2e_1\) and \(\pm2e_2\). For each, take the simple roots \(e_1-e_2\) together with \(e_2\) or \(2e_2\), and compute the Cartan matrix. Conclude that \(\mathfrak{so}(5)\cong\mathfrak{sp}(2)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\mathfrak{so}(5)\): \(\alpha_1=e_1-e_2\) (squared length 2), \(\alpha_2=e_2\) (squared length 1), \((\alpha_1,\alpha_2)=-1\). So \(A_{12}=2(-1)/1=-2\) and \(A_{21}=2(-1)/2=-1\), which is \(B_2\). \(\mathfrak{sp}(2)\): \(\alpha_1=e_1-e_2\) (squared length 2), \(\alpha_2=2e_2\) (squared length 4), \((\alpha_1,\alpha_2)=-2\). So \(A_{12}=-1\) and \(A_{21}=-2\). This is the same matrix with the two nodes swapped: the long root is now \(\alpha_2\). By Theorem 13.5 the algebras are isomorphic. Geometrically, the \(C_2\) roots are the \(B_2\) roots turned by \(45^\circ\) and scaled by \(\sqrt2\). In general \(C_n\) is the type with the arrow reversed, and only for \(n=2\) is that just a relabelling.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-8">
+<p class="box-title">Exercise 13.8 <span class="tag">all the roots of \(G_2\)</span></p>
+<p>Run the procedure (13.9) for \(G_2\), with \(A_{12}=-1\) and \(A_{21}=-3\). Find all positive roots, the highest root and \(\dim\mathfrak g_2\).</p>
+<details class="hint"><summary>Hint</summary><p>For \(\beta=k_1\alpha_1+k_2\alpha_2\), the sums are \(\sum_ik_iA_{i1}=2k_1-3k_2\) and \(\sum_ik_iA_{i2}=-k_1+2k_2\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Height 1: from \(\alpha_1\) with \(j=2\), \(q=0-(-1)=1\). From \(\alpha_2\) with \(j=1\), \(q=0-(-3)=3\). So \(\alpha_1+\alpha_2\) is a root. Height 2, \(\beta=\alpha_1+\alpha_2\): for \(j=1\), \(p=1\) and \(q=1-(2-3)=2\), so \(2\alpha_1+\alpha_2\) is a root. For \(j=2\), \(q=1-(-1+2)=0\). Height 3, \(\beta=2\alpha_1+\alpha_2\): for \(j=1\), \(p=2\) and \(q=2-(4-3)=1\), so \(3\alpha_1+\alpha_2\) is a root. For \(j=2\), \(p=0\) and \(q=0-0=0\). Height 4, \(\beta=3\alpha_1+\alpha_2\): for \(j=1\), \(q=3-3=0\). For \(j=2\), \(p=0\) and \(q=0-(-3+2)=1\), so \(3\alpha_1+2\alpha_2\) is a root. Height 5: for \(j=1\), \(p=0\) and \(q=0-(6-6)=0\). For \(j=2\), \(p=1\) and \(q=1-(-3+4)=0\). The process stops. \(\Phi^+=\{\alpha_1,\alpha_2,\alpha_1+\alpha_2,2\alpha_1+\alpha_2,3\alpha_1+\alpha_2,3\alpha_1+2\alpha_2\}\), the highest root is \(3\alpha_1+2\alpha_2\), and \(\dim\mathfrak g_2=2+12=14\). The \(\alpha_1\)-string through \(\alpha_2\) has four roots, the longest a string can be.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s13-4" data-short="13.4 The classification">13.4 The classification</h2>
+
+<p>By Theorem 13.5, classifying compact simple Lie algebras means classifying connected Dynkin diagrams. A disconnected diagram means the algebra splits into commuting ideals. By Theorem 13.4, the possible diagrams are severely limited.</p>
+
+<div class="box theorem" id="u13-thm-classification">
+<p class="box-title">Theorem 13.6 <span class="tag">Killing–Cartan classification</span></p>
+<p>The connected Dynkin diagrams are exactly those of Figure 13.2: \(A_n\) \((n\ge1)\), \(B_n\) \((n\ge2)\), \(C_n\) \((n\ge3)\), \(D_n\) \((n\ge4)\), and the five exceptional diagrams \(E_6,E_7,E_8,F_4,G_2\). Each is the diagram of exactly one compact simple Lie algebra.</p>
+</div>
+
+<figure class="fig wide" id="fig-13-2">
+<!--SVG:fig-13-2-->
+<svg viewBox="0 0 760 352" width="760" height="352" role="img" aria-label="Dynkin diagrams of all compact simple Lie algebras">
+<text x="14" y="41" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">A<tspan dy="0.3em" font-size="75%">n</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="290" y="33" font-size="12" text-anchor="start" class="svg-ink2">SU(n+1)</text>
+<text x="290" y="49" font-size="11" text-anchor="start" class="svg-ink3">n ≥ 1</text>
+<line x1="116" y1="36" x2="131.2" y2="36" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="176.8" y1="36" x2="192" y2="36" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="146.4" cy="36" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="154" cy="36" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="161.6" cy="36" r="1.4" style="fill:var(--ink-2)"></circle>
+<line x1="78" y1="36" x2="116" y2="36" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="36" x2="230" y2="36" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="78" cy="36" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="78" y="53" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="116" cy="36" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="116" y="53" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<circle cx="192" cy="36" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="192" y="53" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n−1</text>
+<circle cx="230" cy="36" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="230" y="53" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n</text>
+<text x="14" y="109" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">B<tspan dy="0.3em" font-size="75%">n</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="290" y="101" font-size="12" text-anchor="start" class="svg-ink2">SO(2n+1)</text>
+<text x="290" y="117" font-size="11" text-anchor="start" class="svg-ink3">n ≥ 2</text>
+<line x1="116" y1="104" x2="131.2" y2="104" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="176.8" y1="104" x2="192" y2="104" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="146.4" cy="104" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="154" cy="104" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="161.6" cy="104" r="1.4" style="fill:var(--ink-2)"></circle>
+<line x1="78" y1="104" x2="116" y2="104" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="101.7" x2="230" y2="101.7" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="106.3" x2="230" y2="106.3" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<path d="M206,111 L216,104 L206,97" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round"></path>
+<circle cx="78" cy="104" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="78" y="121" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="116" cy="104" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="116" y="121" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<circle cx="192" cy="104" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="192" y="121" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n−1</text>
+<circle cx="230" cy="104" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="230" y="121" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n</text>
+<text x="14" y="177" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">C<tspan dy="0.3em" font-size="75%">n</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="290" y="169" font-size="12" text-anchor="start" class="svg-ink2">Sp(n)</text>
+<text x="290" y="185" font-size="11" text-anchor="start" class="svg-ink3">n ≥ 3</text>
+<line x1="116" y1="172" x2="131.2" y2="172" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="176.8" y1="172" x2="192" y2="172" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="146.4" cy="172" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="154" cy="172" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="161.6" cy="172" r="1.4" style="fill:var(--ink-2)"></circle>
+<line x1="78" y1="172" x2="116" y2="172" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="169.7" x2="230" y2="169.7" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="174.3" x2="230" y2="174.3" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<path d="M216,179 L206,172 L216,165" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round"></path>
+<circle cx="78" cy="172" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="78" y="189" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="116" cy="172" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="116" y="189" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<circle cx="192" cy="172" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="192" y="189" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n−1</text>
+<circle cx="230" cy="172" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="230" y="189" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n</text>
+<text x="14" y="257" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">D<tspan dy="0.3em" font-size="75%">n</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="290" y="249" font-size="12" text-anchor="start" class="svg-ink2">SO(2n)</text>
+<text x="290" y="265" font-size="11" text-anchor="start" class="svg-ink3">n ≥ 4</text>
+<line x1="116" y1="252" x2="131.2" y2="252" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="176.8" y1="252" x2="192" y2="252" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="146.4" cy="252" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="154" cy="252" r="1.4" style="fill:var(--ink-2)"></circle>
+<circle cx="161.6" cy="252" r="1.4" style="fill:var(--ink-2)"></circle>
+<line x1="78" y1="252" x2="116" y2="252" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="252" x2="222.4" y2="231" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="192" y1="252" x2="222.4" y2="273" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="78" cy="252" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="78" y="269" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="116" cy="252" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="116" y="269" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<circle cx="192" cy="252" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="188" y="269" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n−2</text>
+<circle cx="222.4" cy="231" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="244.4" y="235" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n−1</text>
+<circle cx="222.4" cy="273" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="237.4" y="277" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">n</text>
+<text x="14" y="330" font-size="11" text-anchor="start" class="svg-ink3">Arrows point to the shorter root.</text>
+<text x="402" y="35" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">6</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="448" y1="30" x2="482" y2="30" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="482" y1="30" x2="516" y2="30" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="516" y1="30" x2="550" y2="30" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="550" y1="30" x2="584" y2="30" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="516" y1="56" x2="516" y2="30" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="448" cy="30" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="448" y="19" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="482" cy="30" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="482" y="19" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">3</text>
+<circle cx="516" cy="30" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="516" y="19" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">4</text>
+<circle cx="550" cy="30" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="550" y="19" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">5</text>
+<circle cx="584" cy="30" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="584" y="19" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">6</text>
+<circle cx="516" cy="56" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="531" y="60" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="686" y="35" font-size="12" text-anchor="start" class="svg-ink2">dim 78</text>
+<text x="402" y="111" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">7</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="448" y1="106" x2="482" y2="106" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="482" y1="106" x2="516" y2="106" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="516" y1="106" x2="550" y2="106" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="550" y1="106" x2="584" y2="106" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="584" y1="106" x2="618" y2="106" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="516" y1="132" x2="516" y2="106" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="448" cy="106" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="448" y="95" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="482" cy="106" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="482" y="95" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">3</text>
+<circle cx="516" cy="106" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="516" y="95" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">4</text>
+<circle cx="550" cy="106" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="550" y="95" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">5</text>
+<circle cx="584" cy="106" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="584" y="95" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">6</text>
+<circle cx="618" cy="106" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="618" y="95" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">7</text>
+<circle cx="516" cy="132" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="531" y="136" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="686" y="111" font-size="12" text-anchor="start" class="svg-ink2">dim 133</text>
+<text x="402" y="187" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">8</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="448" y1="182" x2="482" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="482" y1="182" x2="516" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="516" y1="182" x2="550" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="550" y1="182" x2="584" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="584" y1="182" x2="618" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="618" y1="182" x2="652" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="516" y1="208" x2="516" y2="182" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="448" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="448" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="482" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="482" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">3</text>
+<circle cx="516" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="516" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">4</text>
+<circle cx="550" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="550" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">5</text>
+<circle cx="584" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="584" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">6</text>
+<circle cx="618" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="618" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">7</text>
+<circle cx="652" cy="182" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="652" y="171" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">8</text>
+<circle cx="516" cy="208" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="531" y="212" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="686" y="187" font-size="12" text-anchor="start" class="svg-ink2">dim 248</text>
+<text x="402" y="273" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">F<tspan dy="0.3em" font-size="75%">4</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="448" y1="268" x2="482" y2="268" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="482" y1="265.7" x2="516" y2="265.7" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="482" y1="270.3" x2="516" y2="270.3" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<path d="M494,275 L504,268 L494,261" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round"></path>
+<line x1="516" y1="268" x2="550" y2="268" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="448" cy="268" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="448" y="285" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="482" cy="268" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="482" y="285" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<circle cx="516" cy="268" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="516" y="285" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">3</text>
+<circle cx="550" cy="268" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="550" y="285" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">4</text>
+<text x="686" y="273" font-size="12" text-anchor="start" class="svg-ink2">dim 52</text>
+<text x="402" y="327" font-size="15" text-anchor="start" class="svg-ink" font-weight="600">G<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="448" y1="318.6" x2="482" y2="318.6" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="448" y1="322" x2="482" y2="322" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="448" y1="325.4" x2="482" y2="325.4" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<path d="M470,329 L460,322 L470,315" style="fill:none;stroke:var(--ink-2);stroke-width:1.5;stroke-linejoin:round"></path>
+<circle cx="448" cy="322" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="448" y="339" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">1</text>
+<circle cx="482" cy="322" r="6.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="482" y="339" font-size="10" text-anchor="middle" class="svg-ink3" font-style="italic">2</text>
+<text x="686" y="327" font-size="12" text-anchor="start" class="svg-ink2">dim 14</text>
+<line x1="400" y1="10" x2="400" y2="340" style="stroke:var(--rule);stroke-width:1"></line>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 13.2</b> The Dynkin diagrams of all compact simple Lie algebras, with Bourbaki's numbering of the nodes. Left: the four classical families and their groups. Right: the five exceptional algebras and their dimensions. In the \(E\) series, node 2 hangs below node 4.</figcaption>
+</figure>
+
+<div class="proof"><p class="box-title">Sketch of proof</p>
+<p>Replace each simple root by the unit vector \(u_i=\alpha_i/|\alpha_i|\). Then \(4(u_i,u_j)^2\) is the number of lines between nodes \(i\) and \(j\), and \((u_i,u_j)\le0\). Call any set of independent unit vectors with these properties <em>admissible</em>. Every subset of an admissible set is admissible.</p>
+<p><b>1. Fewer than \(n\) joined pairs, so the diagram is a tree.</b> \(0\lt|\sum_iu_i|^2=n+2\sum_{i\lt j}(u_i,u_j)\), and each joined pair contributes \(2(u_i,u_j)\le-1\). A cycle of \(k\) nodes would contain \(k\) joined pairs.</p>
+<p><b>2. At most three lines at a node.</b> Let \(u\) have neighbours \(v_1,\dots,v_k\). In a tree these are orthonormal, and \(u\) is not in their span, so \(\sum_a(u,v_a)^2\lt1\). That is, \(\sum_a4(u,v_a)^2\lt4\). The only connected diagram with a triple bond is therefore \(G_2\).</p>
+<p><b>3. A chain of single bonds can be shrunk to one node.</b> If \(v_1,\dots,v_k\) is such a chain, \(v=\sum v_a\) has \(|v|^2=k-(k-1)=1\), and replacing the chain by \(v\) gives an admissible set. So a diagram has at most one double bond or branch point, never both: shrinking the chain between two of them would leave a node with four lines.</p>
+<p><b>4. One double bond.</b> Let the chains on either side have \(p\) and \(q\) nodes. Then \(x=\sum_aa\,v_a\) and \(y=\sum_bb\,w_b\) satisfy \(|x|^2=\tfrac{p(p+1)}2\), \(|y|^2=\tfrac{q(q+1)}2\) and \((x,y)^2=\tfrac{p^2q^2}2\). Cauchy–Schwarz (strict, by independence) gives \((p-1)(q-1)\lt2\). So either \(p=1\) or \(q=1\), which gives \(B_n\) and \(C_n\), or \(p=q=2\), which gives \(F_4\).</p>
+<p><b>5. One branch point</b>, with three arms of \(p,q,r\) nodes, each counting the centre. A similar computation gives \(\frac1p+\frac1q+\frac1r\gt1\). With \(p\le q\le r\), the solutions are \((2,2,r)\), which is \(D_{r+2}\), and \((2,3,3),(2,3,4),(2,3,5)\), which are \(E_6,E_7,E_8\). (The same inequality lists the finite rotation groups of the Platonic solids. That is no accident: it is the McKay correspondence.)</p>
+<p><b>6. Existence.</b> The classical algebras are matrix algebras (below). The exceptional ones can be built explicitly; we build \(E_8\) in §13.6. Uniqueness is Theorem 13.5. \(\square\)</p>
+</div>
+
+<p>For the four classical families the roots are easy to write down, using the standard basis \(e_i\):</p>
+<table class="center">
+<tbody><tr><th>type</th><th>roots</th><th>simple roots</th><th>number of roots</th></tr>
+<tr><td>\(A_n\)</td><td>\(e_i-e_j\) in \(\R^{n+1}\)</td><td>\(e_i-e_{i+1}\)</td><td>\(n(n+1)\)</td></tr>
+<tr><td>\(B_n\)</td><td>\(\pm e_i\pm e_j,\ \pm e_i\)</td><td>\(e_i-e_{i+1},\ e_n\)</td><td>\(2n^2\)</td></tr>
+<tr><td>\(C_n\)</td><td>\(\pm e_i\pm e_j,\ \pm2e_i\)</td><td>\(e_i-e_{i+1},\ 2e_n\)</td><td>\(2n^2\)</td></tr>
+<tr><td>\(D_n\)</td><td>\(\pm e_i\pm e_j\)</td><td>\(e_i-e_{i+1},\ e_{n-1}+e_n\)</td><td>\(2n(n-1)\)</td></tr>
+</tbody></table>
+
+<p>Here is the whole list, with the defining representation of each classical group, the smallest irrep of each exceptional one, and the Coxeter number \(h=|\Phi|/r\) of §13.5:</p>
+<table class="center" id="tab-13-1">
+<tbody><tr><th>type</th><th>compact group</th><th>rank</th><th>dimension</th><th>roots</th><th>basic irrep</th><th>\(h\)</th></tr>
+<tr><td>\(A_n\)</td><td>\(\SU(n+1)\)</td><td>\(n\)</td><td>\(n(n+2)\)</td><td>\(n(n+1)\)</td><td>\(n+1\)</td><td>\(n+1\)</td></tr>
+<tr><td>\(B_n\)</td><td>\(\SO(2n+1)\)</td><td>\(n\)</td><td>\(n(2n+1)\)</td><td>\(2n^2\)</td><td>\(2n+1\)</td><td>\(2n\)</td></tr>
+<tr><td>\(C_n\)</td><td>\(\Sp(n)\)</td><td>\(n\)</td><td>\(n(2n+1)\)</td><td>\(2n^2\)</td><td>\(2n\)</td><td>\(2n\)</td></tr>
+<tr><td>\(D_n\)</td><td>\(\SO(2n)\)</td><td>\(n\)</td><td>\(n(2n-1)\)</td><td>\(2n(n-1)\)</td><td>\(2n\)</td><td>\(2n-2\)</td></tr>
+<tr><td>\(G_2\)</td><td>\(G_2\)</td><td>2</td><td>14</td><td>12</td><td>7</td><td>6</td></tr>
+<tr><td>\(F_4\)</td><td>\(F_4\)</td><td>4</td><td>52</td><td>48</td><td>26</td><td>12</td></tr>
+<tr><td>\(E_6\)</td><td>\(E_6\)</td><td>6</td><td>78</td><td>72</td><td>27</td><td>12</td></tr>
+<tr><td>\(E_7\)</td><td>\(E_7\)</td><td>7</td><td>133</td><td>126</td><td>56</td><td>18</td></tr>
+<tr><td>\(E_8\)</td><td>\(E_8\)</td><td>8</td><td>248</td><td>240</td><td>248</td><td>30</td></tr>
+</tbody></table>
+
+<p>Each node \(i\) also labels a <em>fundamental representation</em>, the irrep with highest weight \(\omega_i\) (§13.5). For \(A_n\) these are the antisymmetric powers \(\wedge^k\) of the defining representation, of dimension \(\binom{n+1}{k}\). For \(B_n\) and \(D_n\) they are \(\wedge^k\) of the vector, plus one or two spinors of dimension \(2^n\) (for \(B_n\)) or \(2^{n-1}\) (for \(D_n\)). The exceptional ones, in node order and computed with Theorem 13.8, are:</p>
+<table class="center">
+<tbody><tr><th>type</th><th>dimensions of the fundamental representations \(\omega_1,\omega_2,\dots\)</th></tr>
+<tr><td>\(G_2\)</td><td>7, 14</td></tr>
+<tr><td>\(F_4\)</td><td>52, 1274, 273, 26</td></tr>
+<tr><td>\(E_6\)</td><td>27, 78, 351, 2925, 351, 27</td></tr>
+<tr><td>\(E_7\)</td><td>133, 912, 8645, 365750, 27664, 1539, 56</td></tr>
+<tr><td>\(E_8\)</td><td>3875, 147250, 6696000, 6899079264, 146325270, 2450240, 30380, 248</td></tr>
+</tbody></table>
+
+<p>The low-rank cases explain the lower limits on \(n\). Each of these coincidences is an isomorphism of Lie algebras:</p>
+<ul>
+<li>\(A_1=B_1=C_1\): \(\mathfrak{su}(2)\cong\mathfrak{so}(3)\cong\mathfrak{sp}(1)\). This is spin and rotations (<a href="unit-04.html#s4-3">§4.3</a>), and the unit quaternions.</li>
+<li>\(B_2=C_2\): \(\mathfrak{so}(5)\cong\mathfrak{sp}(2)\) (Exercise 13.7).</li>
+<li>\(D_2=A_1\times A_1\): \(\mathfrak{so}(4)\cong\mathfrak{su}(2)\oplus\mathfrak{su}(2)\) (Exercise 13.3).</li>
+<li>\(D_3=A_3\): \(\mathfrak{so}(6)\cong\mathfrak{su}(4)\) (Exercise 13.10).</li>
+</ul>
+<p>Symmetries of a diagram give outer automorphisms of its algebra. Flipping \(A_n\) end to end swaps a representation with its conjugate, such as \(\mathbf 3\leftrightarrow\bar{\mathbf 3}\). Flipping \(E_6\) swaps \(\mathbf{27}\leftrightarrow\overline{\mathbf{27}}\). \(D_4\) is special: its three outer nodes can be permuted in any way. This <dfn>triality</dfn> of \(\mathfrak{so}(8)\) permutes the vector \(\mathbf 8_v\) and the two spinors \(\mathbf 8_s,\mathbf 8_c\), which all have dimension 8.</p>
+
+<div class="tool" id="tool-13-2">
+<div class="tool-head"><span>Tool 13.2 · Dynkin diagrams and Cartan matrices</span><span class="hint-text">pick a type and rank; click a node</span></div>
+<div class="tool-body" data-tool="u13-dynkin"></div>
+</div>
+
+<div class="exercise" id="ex-13-9">
+<p class="box-title">Exercise 13.9 <span class="tag">the classical root systems</span></p>
+<p>(a) Count the roots in the table above, and check that rank plus roots gives \(\dim\SO(2n+1)=n(2n+1)\), \(\dim\Sp(n)=n(2n+1)\) and \(\dim\SO(2n)=n(2n-1)\). (b) Compute the Cartan matrix of \(B_3\) from the simple roots \(e_1-e_2,\ e_2-e_3,\ e_3\), and draw its diagram.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\pm e_i\pm e_j\) with \(i\lt j\): \(4\binom n2=2n(n-1)\). \(B_n\) adds \(2n\) roots \(\pm e_i\), giving \(2n^2\), and \(n+2n^2=n(2n+1)=\tfrac12(2n+1)(2n)\). \(C_n\) adds \(\pm2e_i\), again \(2n^2\). \(D_n\) has \(2n(n-1)\) roots, and \(n+2n(n-1)=n(2n-1)=\tfrac12(2n)(2n-1)\). (b) The squared lengths are \(2,2,1\), and \((\alpha_1,\alpha_2)=(\alpha_2,\alpha_3)=-1\). So \(A_{12}=A_{21}=-1\), \(A_{23}=2(-1)/1=-2\) and \(A_{32}=2(-1)/2=-1\):</p>
+\[ A=\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-2\\0&amp;-1&amp;2\end{pmatrix}. \]
+<p>The diagram is 1 — 2 ⇒ 3: a double bond between nodes 2 and 3, with the arrow pointing at the short root \(e_3\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-10">
+<p class="box-title">Exercise 13.10 <span class="tag">\(\mathfrak{so}(6)\cong\mathfrak{su}(4)\)</span></p>
+<p>(a) Show that the \(D_3\) simple roots \(e_1-e_2,\ e_2-e_3,\ e_2+e_3\) have the Dynkin diagram of \(A_3\). (b) Check that the dimensions agree, and that \(\wedge^2\) of the \(\mathbf 4\) of \(\SU(4)\) has the dimension of the vector of \(\SO(6)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \((e_1-e_2,e_2-e_3)=-1\), \((e_1-e_2,e_2+e_3)=-1\) and \((e_2-e_3,e_2+e_3)=0\). All three roots have squared length 2. So node 1 is joined to both others, which are not joined to each other: a chain of three nodes, \(A_3\), with node 1 in the middle. (b) \(\dim\SO(6)=15=\dim\SU(4)\), and \(\binom42=6\). The \(\mathbf 4\) and \(\bar{\mathbf 4}\) of \(\SU(4)\) are the two spinors of \(\SO(6)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-11">
+<p class="box-title">Exercise 13.11 <span class="tag">why the \(E\) series stops at 8</span></p>
+<p>Add a ninth node to \(E_8\), attached to node 8, so that the arms become \((2,3,6)\). Put the coefficients \(c=(2,3,4,6,5,4,3,2)\) on nodes \(1,\dots,8\) and \(c_9=1\) on the new node. Show that \(v=\sum_ic_iu_i\) has \(|v|^2=0\) when all bonds are single and all \(u_i\) are unit vectors at \(120^\circ\) or \(90^\circ\). Conclude that this diagram is not admissible.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(|v|^2=\sum_ic_i^2-\sum_{\text{bonds}}c_ic_j=\tfrac12\sum_ic_i\big(2c_i-\sum_{j\sim i}c_j\big)\). Each node satisfies \(2c_i=\sum_{j\sim i}c_j\). Node 1: \(4=c_3\). Node 3: \(8=2+6\). Node 4: \(12=4+5+3\). Node 5: \(10=6+4\). Node 6: \(8=5+3\). Node 7: \(6=4+2\). Node 8: \(4=3+1\). Node 9: \(2=c_8\). Node 2: \(6=c_4\). So \(|v|^2=0\) with \(v\) a non-trivial combination, and the \(u_i\) cannot be independent. Notice that \((2,3,4,6,5,4,3,2)\) is the highest root of \(E_8\). The nine-node diagram is the "affine" \(E_8\), whose Cartan matrix has determinant 0 (Exercise 13.15).</p>
+</details>
+</div>
+<!-- ============================================================ -->
+<h2 id="s13-5" data-short="13.5 Weyl group, lattices">13.5 The Weyl group and root lattices</h2>
+
+<p>The weights of a spin-\(j\) multiplet are symmetric under \(m\to-m\). That symmetry is a rotation by \(\pi\) about the \(y\)-axis, which turns \(J_3\) into \(-J_3\). Every \(\mathfrak{su}(2)_\alpha\) inside \(\mathfrak g\) has such a rotation, \(e^{-i\pi J_y^{(\alpha)}}\). It reverses the component of \(H\) along \(\alpha\) and leaves the perpendicular components alone. So it acts on weights as a reflection.</p>
+
+<div class="box definition" id="def-weyl">
+<p class="box-title">Definition 13.6 <span class="tag">Weyl group</span></p>
+<p>The <dfn>Weyl reflection</dfn> in the root \(\alpha\) is</p>
+\[ s_\alpha(v)=v-\frac{2(v,\alpha)}{(\alpha,\alpha)}\,\alpha, \tag{13.10}\]
+<p>the reflection of \(\R^r\) in the hyperplane orthogonal to \(\alpha\). The <dfn>Weyl group</dfn> \(W\) is the group generated by all the \(s_\alpha\). We write \(s_i=s_{\alpha_i}\) for the simple reflections.</p>
+</div>
+
+<p>By (13.5) and (13.6), \(s_\alpha\) maps roots to roots and weights to weights, keeping multiplicities. (The \(\alpha\)-string through \(\beta\) is reversed.) Since \(W\) permutes the finite set \(\Phi\), and the roots span \(\R^r\), \(W\) is a finite group. It is the finite remnant of the continuous group that acts on the Cartan subalgebra. For \(\SU(n)\), \(W\) permutes the diagonal entries of a diagonal matrix, so \(W(A_{n-1})=S_n\).</p>
+
+<p>The mirrors cut \(\R^r\) into <dfn>Weyl chambers</dfn>. Moving \(t\) of Definition 13.4 inside a chamber does not change the positive roots. Moving it across a mirror swaps one positive root for its negative. You can see this in Tool 13.1.</p>
+
+<div class="box theorem" id="thm-weyl-group">
+<p class="box-title">Theorem 13.7 <span class="tag">structure of the Weyl group</span></p>
+<p>(a) \(W\) is generated by the simple reflections \(s_1,\dots,s_r\). It acts simply transitively on the Weyl chambers, so \(|W|\) is the number of chambers. Every root is \(w(\alpha_i)\) for some \(w\in W\) and some \(i\).</p>
+<p>(b) The relations \(s_i^2=1\) and \((s_is_j)^{m_{ij}}=1\) define \(W\) completely, with \(m_{ij}=2,3,4,6\) when nodes \(i,j\) are joined by \(0,1,2,3\) lines.</p>
+<p>(c) A <dfn>Coxeter element</dfn> \(c=s_1s_2\cdots s_r\) has order \(h\), the <dfn>Coxeter number</dfn>. Its eigenvalues are \(e^{2\pi im_k/h}\), where the integers \(1=m_1\le\dots\le m_r=h-1\) are the <dfn>exponents</dfn>. Moreover</p>
+\[ |\Phi|=rh,\qquad |W|=\prod_{k=1}^r(m_k+1). \tag{13.11}\]
+</div>
+
+<p>We omit the proof. Part (a) is the statement that a reflection group is generated by the reflections in the walls of one chamber. Part (b) holds because \(s_is_j\) is a rotation of the plane of \(\alpha_i,\alpha_j\) (Exercise 13.12). The numbers \(d_k=m_k+1\) are the degrees of the independent Casimir invariants: \(2,3,\dots,n+1\) for \(\SU(n+1)\), and \(2,8,12,14,18,20,24,30\) for \(E_8\). The exponents can also be read off from the roots. The number of positive roots of height \(k\) never increases with \(k\), and the exponents are the dual partition. For \(G_2\) the heights are \(1,1,2,3,4,5\): two roots of height 1 and one each of heights 2 to 5, so the exponents are \(1,5\) and \(|W|=2\cdot6=12\).</p>
+
+<table class="center">
+<tbody><tr><th>type</th><th>\(W\)</th><th>\(\abs{W}\)</th><th>exponents</th></tr>
+<tr><td>\(A_n\)</td><td>\(S_{n+1}\)</td><td>\((n+1)!\)</td><td>\(1,2,\dots,n\)</td></tr>
+<tr><td>\(B_n,\ C_n\)</td><td>signed permutations of \(e_i\)</td><td>\(2^nn!\)</td><td>\(1,3,\dots,2n-1\)</td></tr>
+<tr><td>\(D_n\)</td><td>with an even number of sign changes</td><td>\(2^{n-1}n!\)</td><td>\(1,3,\dots,2n-3;\ n-1\)</td></tr>
+<tr><td>\(G_2\)</td><td>dihedral, order 12</td><td>\(12\)</td><td>\(1,5\)</td></tr>
+<tr><td>\(F_4\)</td><td></td><td>\(1152\)</td><td>\(1,5,7,11\)</td></tr>
+<tr><td>\(E_6\)</td><td></td><td>\(51\,840\)</td><td>\(1,4,5,7,8,11\)</td></tr>
+<tr><td>\(E_7\)</td><td></td><td>\(2\,903\,040\)</td><td>\(1,5,7,9,11,13,17\)</td></tr>
+<tr><td>\(E_8\)</td><td></td><td>\(696\,729\,600\)</td><td>\(1,7,11,13,17,19,23,29\)</td></tr>
+</tbody></table>
+
+<p>Now the weights. By (13.5), a weight is fixed by the integers \(2(\lambda,\alpha_i)/(\alpha_i,\alpha_i)\), so we use a basis dual to the simple roots.</p>
+
+<div class="box definition" id="def-lattices">
+<p class="box-title">Definition 13.7 <span class="tag">fundamental weights, root and weight lattices</span></p>
+<p>The <dfn>fundamental weights</dfn> \(\omega_1,\dots,\omega_r\) are defined by \(2(\omega_i,\alpha_j)/(\alpha_j,\alpha_j)=\delta_{ij}\). A weight \(\lambda=\sum_i\lambda_i\omega_i\) has <dfn>Dynkin labels</dfn> \(\lambda_i=2(\lambda,\alpha_i)/(\alpha_i,\alpha_i)\in\Z\). It is <dfn>dominant</dfn> if every \(\lambda_i\ge0\). The <dfn>root lattice</dfn> \(Q\) is the set of integer combinations of the \(\alpha_i\), and the <dfn>weight lattice</dfn> \(P\) is the set of integer combinations of the \(\omega_i\).</p>
+</div>
+
+<p>Since \(\alpha_j=\sum_iA_{ji}\,\omega_i\), the rows of the Cartan matrix are the Dynkin labels of the simple roots. So \(Q\subseteq P\), and the index \(|P/Q|=\det A\). The quotient \(P/Q\) is the centre of the simply connected group, which is why \(\SU(n)\) has centre \(\Z_n\) and \(\det A_{n-1}=n\). For \(E_8\), \(\det A=1\): the root lattice is the whole weight lattice. That fact drives §13.6.</p>
+
+<div class="box theorem" id="thm-weyl-dim">
+<p class="box-title">Theorem 13.8 <span class="tag">highest weights; Weyl's dimension formula</span></p>
+<p>(a) Every irrep has a unique highest weight \(\lambda\): the one annihilated by all \(E_\alpha\) with \(\alpha\in\Phi^+\). It is dominant. Each dominant weight is the highest weight of exactly one irrep, \(V_\lambda\).</p>
+<p>(b) With \(\rho=\sum_i\omega_i\), half the sum of the positive roots,</p>
+\[ \dim V_\lambda=\prod_{\alpha\in\Phi^+}\frac{(\lambda+\rho,\alpha)}{(\rho,\alpha)}. \tag{13.12}\]
+</div>
+
+<p>For \(\SU(3)\) with \(\lambda=(p,q)\), the positive roots \(\alpha_1,\alpha_2,\alpha_1+\alpha_2\) all have the same length. The three factors are \(p+1\), \(q+1\) and \(\tfrac12(p+q+2)\), so</p>
+\[ \dim V_{(p,q)}=\tfrac12(p+1)(q+1)(p+q+2), \]
+<p>which gives \(3,8,10,27\) for \((1,0),(1,1),(3,0),(2,2)\). This is the formula of <a href="unit-08.html#s8-4">§8.4</a>. The fundamental dimensions in the tables of §13.4 all come from (13.12). Tool 13.2 evaluates it for every node.</p>
+
+<div class="exercise" id="ex-13-12">
+<p class="box-title">Exercise 13.12 <span class="tag">where \(m_{ij}=2,3,4,6\) comes from</span></p>
+<p>(a) Show that the product of two reflections, in lines meeting at angle \(\phi\), is a rotation by \(2\phi\). (b) Simple roots at \(90^\circ,120^\circ,135^\circ,150^\circ\) have mirrors meeting at \(90^\circ,60^\circ,45^\circ,30^\circ\). Find the order \(m_{ij}\) of \(s_is_j\). (c) Hence find \(|W|\) for the four rank-2 systems, and check it against (13.11).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) A reflection in the line at angle \(\theta_1\) sends the polar angle \(\psi\mapsto2\theta_1-\psi\). Composing it with the reflection at \(\theta_2\) gives \(\psi\mapsto2\theta_2-(2\theta_1-\psi)=\psi+2(\theta_2-\theta_1)\): a rotation by \(2\phi\). (b) The rotations are \(180^\circ,120^\circ,90^\circ,60^\circ\), of orders \(m=2,3,4,6\). (c) A rank-2 Weyl group is the dihedral group generated by \(s_1,s_2\), of order \(2m\): \(4,6,8,12\) for \(A_1\times A_1,A_2,B_2,G_2\). From (13.11): exponents \((1,1),(1,2),(1,3),(1,5)\) give \(2\cdot2,\ 2\cdot3,\ 2\cdot4,\ 2\cdot6\). ✓ The number of roots, \(rh=4,6,8,12\), equals \(|W|\) here only because \(r=2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-13">
+<p class="box-title">Exercise 13.13 <span class="tag">the Weyl group of \(\SU(3)\)</span></p>
+<p>(a) Show that \(s_{\alpha_1}\), with \(\alpha_1=u-d\), swaps the quark weights \(u\) and \(d\) of Exercise 13.5 and fixes \(s\). Conclude that \(W(A_2)\cong S_3\). (b) What are the sizes of the Weyl orbits of the weights with Dynkin labels \((1,0)\), \((1,1)\) and \((2,1)\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(s_{\alpha_1}(u)=u-2(u,\alpha_1)\alpha_1=u-(u-d)=d\), and so \(s_{\alpha_1}(d)=u\). Also \((s,\alpha_1)=0\), so \(s\) is fixed. In the same way \(s_{u-s}\) swaps \(u,s\) and \(s_{d-s}\) swaps \(d,s\). The three weights span the plane, so \(W\) acts faithfully as the permutations of \(\{u,d,s\}\), all \(3!=6\) of them. (b) \((1,0)\) lies on the mirror of \(\alpha_2\), so its stabiliser has order 2 and its orbit has \(6/2=3\) points: the triangle \(u,d,s\). \((1,1)=\rho\) and \((2,1)\) lie inside a chamber, so their orbits have 6 points. For \((1,1)=\alpha_1+\alpha_2\), these are the six roots.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-14">
+<p class="box-title">Exercise 13.14 <span class="tag">the 7 and the 14 of \(G_2\)</span></p>
+<p>Write \(d_i=(\alpha_i,\alpha_i)/2\), and take \(d=(1,3)\) for \(G_2\) (\(\alpha_1\) short). (a) Show that for \(\alpha=\sum_ik_i\alpha_i\), \((\lambda+\rho,\alpha)=\sum_ik_i(\lambda_i+1)d_i\). (b) Use the positive roots of Exercise 13.8 and (13.12) to show that \(\dim V_{\omega_1}=7\) and \(\dim V_{\omega_2}=14\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \((\omega_j,\alpha_i)=\delta_{ij}d_i\) by Definition 13.7, and \(\lambda+\rho=\sum_j(\lambda_j+1)\omega_j\). (b) The positive roots have \((k_1,k_2)=(1,0),(0,1),(1,1),(2,1),(3,1),(3,2)\). With \(\lambda=0\), the values \(k_1+3k_2\) are \(1,3,4,5,6,9\), with product \(3240\). For \(\omega_1\), \(\lambda+\rho=(2,1)\), so \(2k_1+3k_2\) gives \(2,3,5,7,9,12\), with product \(22680\), and \(22680/3240=7\). For \(\omega_2\), \(\lambda+\rho=(1,2)\), so \(k_1+6k_2\) gives \(1,6,7,8,9,15\), with product \(45360=14\times3240\). The 14 is the adjoint, whose highest weight is the highest root \(3\alpha_1+2\alpha_2\). The 7 is the action of \(G_2\) on the imaginary octonions (§13.7).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-15">
+<p class="box-title">Exercise 13.15 <span class="tag">the \(E\) series and its determinants</span></p>
+<p>Let \(E_n\) be the diagram of Figure 13.3: a chain \(1-3-4-\cdots-n\), with node 2 attached to node 4. (a) Show that \(E_3=A_2\times A_1\), \(E_4=A_4\) and \(E_5=D_5\). (b) Expanding along node \(n\), show that \(\det E_n=2\det E_{n-1}-\det E_{n-2}\). Deduce that \(\det E_n=9-n\). (c) What happens at \(n=9\)? Which centres does this predict for \(E_6,E_7,E_8\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) For \(n=3\), node 4 is missing, so node 2 is isolated and \(1-3\) is \(A_2\). For \(n=4\), \(1-3-4-2\) is a chain of four nodes. For \(n=5\), node 4 has three neighbours, 3, 2 and 5. The arms leaving it are \(\{3,1\}\), \(\{2\}\) and \(\{5\}\), of lengths 2, 1 and 1. That is \(D_5\). (b) Node \(n\) is joined only to node \(n-1\). Expanding, \(\det E_n=2\det E_{n-1}-(-1)(-1)\det E_{n-2}\). Then \(\det E_3=3\cdot2=6\) and \(\det E_4=5\), and the recurrence makes the sequence linear: \(\det E_n=9-n\). Check: \(\det D_5=4\). (c) \(\det E_9=0\), the affine diagram of Exercise 13.11. Since \(|P/Q|=\det A\), the simply connected groups \(E_6,E_7,E_8\) have centres \(\Z_3\), \(\Z_2\) and \(1\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s13-6" data-short="13.6 E8">13.6 \(E_8\)</h2>
+
+<p>The largest exceptional algebra has rank 8, 240 roots and dimension 248. We build it from a lattice.</p>
+
+<div class="box definition" id="def-unimodular">
+<p class="box-title">Definition 13.8 <span class="tag">even unimodular lattice; \(\Gamma_8\)</span></p>
+<p>A lattice \(\Lambda\subset\R^n\) is <dfn>even</dfn> if \((x,x)\in2\Z\) for all \(x\in\Lambda\). Even lattices are automatically integral, since \(2(x,y)=(x+y,x+y)-(x,x)-(y,y)\). It is <dfn>unimodular</dfn> if its Gram matrix (the inner products of a basis) has determinant 1: one lattice point per unit volume. The <dfn>\(E_8\) lattice</dfn> is</p>
+\[ \Gamma_8=\Big\{x\in\Z^8\cup\big(\Z+\tfrac12\big)^8\ :\ \textstyle\sum_ix_i\in2\Z\Big\}. \tag{13.13}\]
+</div>
+
+<p>The vectors of squared length 2 in \(\Gamma_8\) are of two kinds:</p>
+<ul>
+<li>\(\pm e_i\pm e_j\) with \(i\lt j\): \(4\binom82=112\) of them;</li>
+<li>\(\tfrac12(\pm1,\pm1,\dots,\pm1)\) with an even number of minus signs: \(2^8/2=128\) of them.</li>
+</ul>
+<p>Together that is 240. Take the simple roots (Bourbaki's choice)</p>
+\[ \alpha_1=\tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad \alpha_2=e_1+e_2,\quad \alpha_k=e_{k-1}-e_{k-2}\ (k=3,\dots,8). \]
+<p>Their inner products give exactly the \(E_8\) Cartan matrix of Figure 13.2. For example \((\alpha_1,\alpha_3)=\tfrac12(-1-1)=-1\), \((\alpha_2,\alpha_4)=(e_1+e_2,e_3-e_2)=-1\) and \((\alpha_1,\alpha_2)=0\). The 240 vectors are the \(E_8\) root system, and \(\det A=1\) says that the root lattice is \(\Gamma_8\) itself. This also explains the sum \(248=120+128\). The 112 integer roots, with the 8 Cartan generators, form \(\mathfrak{so}(16)\) (\(D_8\) has \(2\cdot8\cdot7=112\) roots). The 128 half-integer roots are the weights of a chiral spinor of \(\mathfrak{so}(16)\). So \(\mathfrak e_8=\mathfrak{so}(16)\oplus\mathbf{128}\).</p>
+
+<div class="box theorem" id="thm-e8-lattice">
+<p class="box-title">Theorem 13.9 <span class="tag">even unimodular lattices</span></p>
+<p>(a) \(\Gamma_8\) is even and unimodular. (b) Positive-definite even unimodular lattices exist only in dimensions \(n\equiv0\pmod 8\). (c) In dimension 8, \(\Gamma_8\) is the only one, up to rotation. In dimension 16 there are exactly two, \(\Gamma_8\oplus\Gamma_8\) and \(D_{16}^+\). In dimension 24 there are 24 (Niemeier), one of them the Leech lattice.</p>
+</div>
+
+<p>We prove (a) in Exercise 13.16. Parts (b) and (c) need modular forms. The generating function \(\theta(q)=\sum_{x\in\Lambda}q^{(x,x)/2}\) of an even unimodular lattice in dimension 8 must be the Eisenstein series</p>
+\[ \theta_{\Gamma_8}(q)=1+240q+2160q^2+6720q^3+\cdots=1+240\textstyle\sum_{n\ge1}\sigma_3(n)q^n, \tag{13.14}\]
+<p>where \(\sigma_3(n)\) is the sum of the cubes of the divisors of \(n\). Each sphere in the \(\Gamma_8\) packing touches 240 others. In 2016 Viazovska proved that this is the densest way to pack spheres in eight dimensions.</p>
+
+<p><b>The Coxeter plane.</b> How can we draw 240 vectors in \(\R^8\)? The Coxeter element \(c\) of Theorem 13.7 has order \(h=30\), and its eigenvalue \(e^{2\pi i/30}\) picks out a real plane on which \(c\) acts as a rotation by \(12^\circ\). Project every root onto that plane. The orbits of \(c\) on \(\Phi\) all have 30 elements, so they project to regular 30-gons. There are \(240/30=8\) of them. The ratios of their radii are</p>
+\[ 1\ :\ 1.618\ :\ 1.989\ :\ 2.405\ :\ 2.956\ :\ 3.218\ :\ 3.891\ :\ 4.783. \]
+<p>These are the components of the Perron–Frobenius eigenvector of the \(E_8\) diagram, the positive vector \(v\) with \(\sum_{j\sim i}v_j=2\cos(\pi/30)\,v_i\). The second number is the golden ratio \(\varphi\). Projecting onto the planes of the other exponents (\(m=7,11,13\)) gives the same eight radii, shared out differently among the eight orbits. On those planes \(c\) steps round each ring by \(84^\circ\), \(132^\circ\) or \(156^\circ\), so a \(c\)-orbit traces a star polygon. The same construction works for every algebra. \(E_7\) gives 7 rings of 18, and \(G_2\) gives the two hexagons of Figure 13.1.</p>
+
+<div class="tool" id="tool-13-3">
+<div class="tool-head"><span>Tool 13.3 · The 240 roots of \(E_8\) in the Coxeter plane</span><span class="hint-text">hover for a root; click to follow its \(c\)-orbit</span></div>
+<div class="tool-body" data-tool="u13-e8"></div>
+</div>
+
+<p>The tool builds \(\Gamma_8\) from (13.13), finds its 240 roots, forms \(c\) from the simple roots above, and projects. Nothing is hard-coded except the definition of the lattice. Press "apply \(c\)": the picture turns by \(12^\circ\) and lands on itself, which is exactly the statement that \(c\) maps roots to roots.</p>
+
+<div class="exercise" id="ex-13-16">
+<p class="box-title">Exercise 13.16 <span class="tag">\(\Gamma_8\) is even and unimodular</span></p>
+<p>(a) Show that every \(x\in\Gamma_8\) has \((x,x)\) even. (b) Show that \(\Gamma_8\) contains the lattice \(D_8=\{x\in\Z^8:\sum x_i\ \text{even}\}\) with index 2. Given that \(D_8\) has determinant 4, deduce that \(\Gamma_8\) is unimodular. (c) Why is \(\Gamma_8\) closed under addition?</p>
+<details class="hint"><summary>Hint</summary><p>A sublattice of index \(k\) has \(k^2\) times the determinant. For (a), write a half-integer entry as \(y+\tfrac12\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) For \(x\in\Z^8\), \(x_i^2\equiv x_i\pmod 2\), so \((x,x)\equiv\sum x_i\equiv0\). For half-integer \(x\), put \(x_i=y_i+\tfrac12\): \(x_i^2=y_i(y_i+1)+\tfrac14\), and \(y(y+1)\) is even. So \((x,x)=\text{even}+8\cdot\tfrac14=\text{even}+2\). (b) The integer vectors of \(\Gamma_8\) are exactly \(D_8\). The half-integer ones form the single coset \(D_8+h\), with \(h=\tfrac12(1,\dots,1)\): the difference of two of them is an integer vector with even sum. So the index is 2, and \(\det\Gamma_8=4/2^2=1\). (c) The sum of two half-integer vectors is an integer vector; the sum of an integer vector and a half-integer vector is half-integer; and the condition \(\sum x_i\in2\Z\) is additive.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-17">
+<p class="box-title">Exercise 13.17 <span class="tag">the second shell</span></p>
+<p>Count the vectors of \(\Gamma_8\) with \((x,x)=4\), and compare with (13.14).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Integer vectors with \(\sum x_i^2=4\): either \(\pm2e_i\) (16 of them), or four entries \(\pm1\), giving \(\binom84\cdot2^4=1120\). Both have even sum. Half-integer vectors: \(\tfrac94+7\cdot\tfrac14=4\), so one entry is \(\pm\tfrac32\) and seven are \(\pm\tfrac12\). There are 8 positions for the \(\tfrac32\) and \(2^8\) sign choices. Flipping one sign changes \(\sum x_i\) by an odd integer, so exactly half the choices have even sum: \(8\cdot128=1024\). Total \(16+1120+1024=2160=240\,\sigma_3(2)=240\cdot9\). ✓</p>
+</details>
+</div>
+<!-- ============================================================ -->
+<h2 id="s13-7" data-short="13.7 Exceptional groups in physics">13.7 Exceptional groups in physics</h2>
+
+<p>Killing found the five exceptional algebras around 1888–90, almost as by-products of his classification, and for decades they looked like curiosities. They keep turning up in physics. This section is a tour. Each stop uses the tools of this unit: roots, weights, lattices and dimension counts.</p>
+
+<h3 id="s13-7-g2">\(G_2\) and the octonions</h3>
+
+<p>There are exactly four normed division algebras: \(\R\), \(\C\), the quaternions \(\mathbb H\), and the 8-dimensional <dfn>octonions</dfn> \(\mathbb O\) (Hurwitz). The octonions have a real unit 1 and seven imaginary units \(e_1,\dots,e_7\) with \(e_i^2=-1\). For each of the seven triples</p>
+\[ (1,2,4),\ (2,3,5),\ (3,4,6),\ (4,5,7),\ (5,6,1),\ (6,7,2),\ (7,1,3) \]
+<p>we have \(e_ie_j=e_k\), \(e_je_k=e_i\), \(e_ke_i=e_j\), and reversing the order flips the sign. These are the lines of the Fano plane. The product is not associative, but it still has \(|xy|=|x||y|\).</p>
+
+<p>\(G_2\) is the group of automorphisms of \(\mathbb O\), the rotations of the seven imaginary units that preserve the product. Its dimension can be counted directly. An automorphism is fixed by where it sends \(e_1,e_2,e_3\), because these generate the rest. \(e_1\) can go to any unit imaginary octonion, a 6-sphere. \(e_2\) can go to any unit imaginary orthogonal to the image of \(e_1\), a 5-sphere. \(e_3\) must be orthogonal to the images of \(e_1\), \(e_2\) and \(e_1e_2\), a 3-sphere. So \(\dim G_2=6+5+3=14\), as the roots said. Its 7-dimensional irrep (Exercise 13.14) is the action on \(\operatorname{Im}\mathbb O\). The other exceptional groups are built from octonions too. \(F_4\) is the automorphism group of the 27-dimensional algebra of \(3\times3\) Hermitian octonionic matrices, and \(E_6\) acts on that same \(\mathbf{27}\). In physics, seven-dimensional spaces with \(G_2\) symmetry are where M-theory is compactified to give four-dimensional theories with one supersymmetry. And since \(G_2\) has trivial centre (\(\det A=1\)), lattice gauge theorists use it to test which features of quark confinement depend on the centre of the gauge group.</p>
+
+<div class="exercise" id="ex-13-18">
+<p class="box-title">Exercise 13.18 <span class="tag">octonions and \(G_2\supset\SU(3)\)</span></p>
+<p>(a) Compute \((e_1e_2)e_3\) and \(e_1(e_2e_3)\). (b) The automorphisms that fix \(e_7\) form \(\SU(3)\). In Figure 13.1, the six long roots of \(G_2\) form the hexagon of \(A_2\). Use this to show that the 14 of \(G_2\) decomposes as \(\mathbf 8\oplus\mathbf 3\oplus\bar{\mathbf 3}\) under \(\SU(3)\). (c) The weights of the 7 are the six short roots and zero. How does it decompose?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(e_1e_2=e_4\), and from \((3,4,6)\), \(e_4e_3=-e_6\). So \((e_1e_2)e_3=-e_6\). Next, \(e_2e_3=e_5\), and from \((5,6,1)\), \(e_1e_5=e_6\). So \(e_1(e_2e_3)=+e_6\): the octonions are not associative. (b) The two Cartan generators of \(G_2\) and its six long roots make up the 8 of \(\SU(3)\), whose roots are the \(A_2\) hexagon. The six short roots are the remaining weights. They split into two triangles, the weights of \(\mathbf 3\) and \(\bar{\mathbf 3}\) (Exercise 13.5). So \(\mathbf{14}=\mathbf 8\oplus\mathbf 3\oplus\bar{\mathbf 3}\), and \(14=8+3+3\). (c) \(\mathbf 7=\mathbf 3\oplus\bar{\mathbf 3}\oplus\mathbf 1\). The singlet is \(e_7\) itself, and the six directions orthogonal to it become \(\C^3\), with multiplication by \(e_7\) playing the role of \(i\).</p>
+</details>
+</div>
+
+<h3 id="s13-7-gut">Grand unification</h3>
+
+<p>One family of Standard Model fermions is 15 left-handed Weyl fields. With \(Q=T_3+Y/2\) as in <a href="unit-11.html#s11-3">§11.3</a>, they are</p>
+\[ Q:(\mathbf 3,\mathbf 2)_{1/3},\quad u^c:(\bar{\mathbf 3},\mathbf 1)_{-4/3},\quad d^c:(\bar{\mathbf 3},\mathbf 1)_{2/3},\quad L:(\mathbf 1,\mathbf 2)_{-1},\quad e^c:(\mathbf 1,\mathbf 1)_{2}, \]
+<p>labelled by \(\SU(3)\) and \(\SU(2)\) irreps and the hypercharge \(Y\). The gauge algebra \(\mathfrak{su}(3)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)\) has rank 4. Georgi and Glashow (1974) noticed that the smallest simple algebra containing it is \(\mathfrak{su}(5)=A_4\). Let \(\SU(3)\) act on the first three components of \(\C^5\) and \(\SU(2)\) on the last two, with \(Y/2=\diag(-\tfrac13,-\tfrac13,-\tfrac13,\tfrac12,\tfrac12)\), which is traceless. Then</p>
+\[ \mathbf 5=(\mathbf 3,\mathbf 1)_{-2/3}\oplus(\mathbf 1,\mathbf 2)_{1},\qquad \bar{\mathbf 5}=d^c\oplus L,\qquad \mathbf{10}=\wedge^2\mathbf 5=u^c\oplus Q\oplus e^c. \tag{13.15}\]
+<p>The fifteen fields fit exactly (Exercise 13.19). The 24 gauge bosons are the 12 of the Standard Model plus 12 new ones, \((\mathbf 3,\mathbf 2)_{-5/3}\oplus(\bar{\mathbf 3},\mathbf 2)_{5/3}\), which carry both colour and weak charge. They turn quarks into leptons, so the proton can decay. A single simple group also makes three predictions:</p>
+<ul>
+<li><b>Charge quantisation.</b> \(Q\) is a generator of \(\SU(5)\), so it is traceless on the \(\bar{\mathbf 5}\): \(3Q_{d^c}+Q_\nu+Q_e=0\). The down quark carries exactly one third of the electron's charge, and hydrogen is exactly neutral.</li>
+<li><b>One coupling.</b> At the unification scale \(\sin^2\theta_W=3/8\) (Exercise 13.20). Running down to \(M_Z\) brings this close to the measured \(0.231\). In the minimal Standard Model the three couplings come close to meeting but miss a common point. With supersymmetric partners they meet near \(2\times10^{16}\) GeV.</li>
+<li><b>Proton decay</b>, at a rate set by the mass of the new bosons (Exercise 13.21). It has not been seen, and that rules out minimal \(\SU(5)\).</li>
+</ul>
+
+<p>The next step up the \(E\) series is \(\SO(10)=D_5=E_5\). Its 16-dimensional spinor is \(\bar{\mathbf 5}\oplus\mathbf{10}\oplus\mathbf 1\) (Exercise 13.22): one complete family plus a right-handed neutrino. The vector and adjoint decompose as \(\mathbf{10}=\mathbf 5\oplus\bar{\mathbf 5}\) and \(\mathbf{45}=\mathbf{24}\oplus\mathbf 1\oplus\mathbf{10}\oplus\overline{\mathbf{10}}\). One more step gives \(E_6\), with \(\mathbf{27}=\mathbf{16}\oplus\mathbf{10}\oplus\mathbf 1\) and \(\mathbf{78}=\mathbf{45}\oplus\mathbf{16}\oplus\overline{\mathbf{16}}\oplus\mathbf 1\). Read backwards, the chain \(E_8\supset E_7\supset E_6\supset\SO(10)\supset\SU(5)\supset\SU(3)\times\SU(2)\) is Figure 13.3. Each step deletes one node. Deleting a node keeps the rank: the lost simple root's direction survives as a \(\mathfrak u(1)\). From \(\SU(5)\) to \(\SU(3)\times\SU(2)\), that \(\mathfrak u(1)\) is hypercharge.</p>
+
+<figure class="fig" id="fig-13-3">
+<!--SVG:fig-13-3-->
+<svg viewBox="0 0 640 386" width="640" height="386" role="img" aria-label="The E series obtained by deleting nodes of E8">
+<text x="16" y="31" font-size="14" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">8</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="150" y1="22" x2="180" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="180" y1="22" x2="210" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="210" y1="22" x2="240" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="240" y1="22" x2="270" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="270" y1="22" x2="300" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="300" y1="22" x2="330" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="210" y1="46" x2="210" y2="22" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="150" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="180" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="240" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="270" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="300" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="330" cy="22" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="46" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="364" y="26" font-size="12.5" text-anchor="start" class="svg-ink">dim 248</text>
+<text x="364" y="43" font-size="11.5" text-anchor="start" class="svg-ink3">heterotic string, §13.7</text>
+<line x1="10" y1="66" x2="630" y2="66" style="stroke:var(--rule);stroke-width:0.8"></line>
+<text x="16" y="93" font-size="14" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">7</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="150" y1="84" x2="180" y2="84" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="180" y1="84" x2="210" y2="84" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="210" y1="84" x2="240" y2="84" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="240" y1="84" x2="270" y2="84" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="270" y1="84" x2="300" y2="84" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="300" y1="84" x2="330" y2="84" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="210" y1="108" x2="210" y2="84" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="150" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="180" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="240" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="270" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="300" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="330" cy="84" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="210" cy="108" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="364" y="88" font-size="12.5" text-anchor="start" class="svg-ink">dim 133</text>
+<line x1="10" y1="128" x2="630" y2="128" style="stroke:var(--rule);stroke-width:0.8"></line>
+<text x="16" y="155" font-size="14" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">6</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="150" y1="146" x2="180" y2="146" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="180" y1="146" x2="210" y2="146" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="210" y1="146" x2="240" y2="146" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="240" y1="146" x2="270" y2="146" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="270" y1="146" x2="300" y2="146" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="300" y1="146" x2="330" y2="146" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="210" y1="170" x2="210" y2="146" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="150" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="180" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="240" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="270" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="300" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="330" cy="146" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="210" cy="170" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="364" y="150" font-size="12.5" text-anchor="start" class="svg-ink">dim 78</text>
+<text x="364" y="167" font-size="11.5" text-anchor="start" class="svg-ink3">the 27 of E₆ unification</text>
+<line x1="10" y1="190" x2="630" y2="190" style="stroke:var(--rule);stroke-width:0.8"></line>
+<text x="16" y="217" font-size="14" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">5</tspan><tspan dy="-0.3em" font-size="75%">​</tspan> = D<tspan dy="0.3em" font-size="75%">5</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="150" y1="208" x2="180" y2="208" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="180" y1="208" x2="210" y2="208" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="210" y1="208" x2="240" y2="208" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="240" y1="208" x2="270" y2="208" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="270" y1="208" x2="300" y2="208" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="300" y1="208" x2="330" y2="208" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="210" y1="232" x2="210" y2="208" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="150" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="180" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="240" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="270" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="300" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="330" cy="208" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="210" cy="232" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="364" y="212" font-size="12.5" text-anchor="start" class="svg-ink">dim 45</text>
+<text x="364" y="229" font-size="11.5" text-anchor="start" class="svg-ink3">SO(10) unification: one 16 per family</text>
+<line x1="10" y1="252" x2="630" y2="252" style="stroke:var(--rule);stroke-width:0.8"></line>
+<text x="16" y="279" font-size="14" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">4</tspan><tspan dy="-0.3em" font-size="75%">​</tspan> = A<tspan dy="0.3em" font-size="75%">4</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="150" y1="270" x2="180" y2="270" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="180" y1="270" x2="210" y2="270" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="210" y1="270" x2="240" y2="270" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="240" y1="270" x2="270" y2="270" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="270" y1="270" x2="300" y2="270" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="300" y1="270" x2="330" y2="270" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="210" y1="294" x2="210" y2="270" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<circle cx="150" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="180" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="240" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="270" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="300" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="330" cy="270" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="210" cy="294" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="364" y="274" font-size="12.5" text-anchor="start" class="svg-ink">dim 24</text>
+<text x="364" y="291" font-size="11.5" text-anchor="start" class="svg-ink3">SU(5): <tspan style="text-decoration:overline">5</tspan> ⊕ 10 per family</text>
+<line x1="10" y1="314" x2="630" y2="314" style="stroke:var(--rule);stroke-width:0.8"></line>
+<text x="16" y="341" font-size="14" text-anchor="start" class="svg-ink" font-weight="600">E<tspan dy="0.3em" font-size="75%">3</tspan><tspan dy="-0.3em" font-size="75%">​</tspan> = A<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan>×A<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="150" y1="332" x2="180" y2="332" style="stroke:var(--ink-2);stroke-width:1.3"></line>
+<line x1="180" y1="332" x2="210" y2="332" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="210" y1="332" x2="240" y2="332" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="240" y1="332" x2="270" y2="332" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="270" y1="332" x2="300" y2="332" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="300" y1="332" x2="330" y2="332" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<line x1="210" y1="356" x2="210" y2="332" style="stroke:var(--ink-3);stroke-width:1.3" stroke-dasharray="3 3"></line>
+<circle cx="150" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="180" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<circle cx="210" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="240" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="270" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="300" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="330" cy="332" r="5.5" style="fill:var(--paper);stroke:var(--ink-3);stroke-width:1.1" stroke-dasharray="2 2"></circle>
+<circle cx="210" cy="356" r="5.5" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.5"></circle>
+<text x="364" y="336" font-size="12.5" text-anchor="start" class="svg-ink">dim 8 + 3</text>
+<text x="364" y="353" font-size="11.5" text-anchor="start" class="svg-ink3">SU(3) × SU(2) of the Standard Model</text>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 13.3</b> The \(E\) series. Deleting nodes 8, 7, 6, … of the \(E_8\) diagram (ghosted) leaves \(E_7\), \(E_6\), then \(E_5=D_5\), \(E_4=A_4\) and \(E_3=A_2\times A_1\). These are the Lie algebras of \(\SO(10)\), \(\SU(5)\) and \(\SU(3)\times\SU(2)\) respectively, so the grand unified theories all sit on one ladder that ends at the Standard Model.</figcaption>
+</figure>
+
+<div class="exercise" id="ex-13-19">
+<p class="box-title">Exercise 13.19 <span class="tag">one family in \(\bar{\mathbf 5}\oplus\mathbf{10}\)</span></p>
+<p>(a) Starting from the \(\mathbf 5\) in (13.15), find the \(\SU(3)\times\SU(2)\) content and hypercharges of \(\bar{\mathbf 5}\) and \(\wedge^2\mathbf 5\), and match them to the fifteen fields. (b) Find the electric charges in the \(\bar{\mathbf 5}\) and check that they add to zero.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Conjugating flips every label: \(\bar{\mathbf 5}=(\bar{\mathbf 3},\mathbf 1)_{2/3}\oplus(\mathbf 1,\mathbf 2)_{-1}=d^c\oplus L\). (\(\bar{\mathbf 2}\cong\mathbf 2\) for \(\SU(2)\).) For \(\wedge^2\) of a sum, \(\wedge^2(A\oplus B)=\wedge^2A\oplus(A\otimes B)\oplus\wedge^2B\), and hypercharges add. \(\wedge^2\mathbf 3=\bar{\mathbf 3}\), with \(Y=-\tfrac43\): \(u^c\). \(\mathbf 3\otimes\mathbf 2\), with \(Y=-\tfrac23+1=\tfrac13\): \(Q\). \(\wedge^2\mathbf 2=\mathbf 1\), with \(Y=2\): \(e^c\). That is \(3+6+1=10\) states, and with the \(\bar{\mathbf 5}\) all fifteen. (b) \(d^c\) has \(Q=0+\tfrac13\), three times. \(L\) has \(\pm\tfrac12-\tfrac12=0,-1\): the neutrino and the electron. The sum is \(3\cdot\tfrac13+0-1=0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-20">
+<p class="box-title">Exercise 13.20 <span class="tag">\(\sin^2\theta_W=3/8\)</span></p>
+<p>In \(\SU(5)\) all generators are normalised alike: \(\Tr(T_aT_b)=\tfrac12\delta_{ab}\) on the \(\mathbf 5\). (a) Compute \(\Tr T_3^2\) and \(\Tr(Y/2)^2\) on the \(\mathbf 5\). Show that the properly normalised hypercharge generator is \(T_Y=\sqrt{3/5}\,(Y/2)\). (b) The hypercharge coupling \(g'\) is defined by \(g'(Y/2)=g_5T_Y\), and \(g=g_5\). Show that \(\sin^2\theta_W=g'^2/(g^2+g'^2)=3/8\). (c) Repeat (a) using a whole family, \(\bar{\mathbf 5}\oplus\mathbf{10}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) On the \(\mathbf 5\): \(\Tr T_3^2=2\cdot\tfrac14=\tfrac12\), and \(\Tr(Y/2)^2=3\cdot\tfrac19+2\cdot\tfrac14=\tfrac56\). We need \(c^2\cdot\tfrac56=\tfrac12\), so \(c^2=\tfrac35\). (b) \(g'=g_5\sqrt{3/5}\), so \(g'^2/g^2=\tfrac35\), and \(\sin^2\theta_W=\tfrac{3/5}{1+3/5}=\tfrac38\). (c) \(\Tr T_3^2\): the doublets are \(Q\) (6 states) and \(L\) (2 states), giving \(8\cdot\tfrac14=2\). \(\Tr(Y/2)^2=6\cdot\tfrac1{36}+3\cdot\tfrac49+3\cdot\tfrac19+2\cdot\tfrac14+1=\tfrac16+\tfrac43+\tfrac13+\tfrac12+1=\tfrac{10}3\). The ratio is again \(\tfrac35\), as it must be: a complete \(\SU(5)\) multiplet treats all generators alike.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-21">
+<p class="box-title">Exercise 13.21 <span class="tag">how long does a proton live?</span></p>
+<p>Proton decay \(p\to e^+\pi^0\) goes through exchange of an \(X\) boson of mass \(M_X\). Like the Fermi theory of muon decay, the rate is roughly \(\Gamma\sim\alpha_G^2m_p^5/M_X^4\), with \(\alpha_G=g_5^2/4\pi\). (a) Estimate the lifetime for \(M_X=10^{15}\) GeV and \(\alpha_G=1/40\). Use \(m_p=0.938\) GeV and \(\hbar=6.58\times10^{-25}\) GeV s. (b) Super-Kamiokande finds \(\tau(p\to e^+\pi^0)\gt2.4\times10^{34}\) years. What lower bound does this put on \(M_X\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\tau=\hbar M_X^4/(\alpha_G^2m_p^5)=6.58\times10^{-25}\,\text{s}\times10^{60}\times1600/0.727\approx1.45\times10^{39}\) s. With \(3.16\times10^7\) s per year this is \(\approx4.6\times10^{31}\) years, more than \(10^{21}\) times the age of the universe. Yet the 50 000 tonnes of water in Super-Kamiokande contain about \(1.7\times10^{34}\) protons, so a few hundred would decay every year. (b) \(\tau\propto M_X^4\), so \(M_X\gtrsim10^{15}\times(2.4\times10^{34}/4.6\times10^{31})^{1/4}\approx4.8\times10^{15}\) GeV. Minimal \(\SU(5)\) predicts \(M_X\) between about \(10^{14}\) and \(10^{15}\) GeV, so it is ruled out. Supersymmetric and \(\SO(10)\) models push \(M_X\) higher.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-13-22">
+<p class="box-title">Exercise 13.22 <span class="tag">a family is a spinor</span></p>
+<p>The weights of one chiral spinor of \(\mathfrak{so}(10)\) are \(\tfrac12(\pm1,\pm1,\pm1,\pm1,\pm1)\) with an odd number of minus signs. The subalgebra \(\mathfrak{su}(5)\) sees only the component of a weight orthogonal to \((1,1,1,1,1)\). (a) Count the weights by the number of minus signs. (b) The weights of the \(\mathbf 5\) of \(\SU(5)\) are \(e_i-\tfrac15(1,1,1,1,1)\). Show that the weights with one minus sign form a \(\bar{\mathbf 5}\), and that those with three form a \(\mathbf{10}\). (c) Check that \(\wedge^2(\mathbf 5\oplus\bar{\mathbf 5})\) has dimension 45.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) One, three or five minus signs: \(\binom51+\binom53+\binom55=5+10+1=16\). (b) With minus signs in the set \(S\), the weight is \(\tfrac12(1,\dots,1)-\sum_{i\in S}e_i\). Its component orthogonal to \((1,\dots,1)\) is \(-\sum_{i\in S}e_i+\tfrac{|S|}5(1,\dots,1)\). For \(|S|=1\) this is \(-\big(e_i-\tfrac15(1,\dots,1)\big)\), minus a weight of the \(\mathbf 5\): a \(\bar{\mathbf 5}\). For \(|S|=3\) it is minus a sum of three distinct weights of the \(\mathbf 5\). These are the weights of \(\wedge^3\bar{\mathbf 5}\cong\wedge^2\mathbf 5=\mathbf{10}\). For \(|S|=5\) it is zero: the singlet, \(\nu^c\). (c) \(\wedge^2\mathbf 5\oplus(\mathbf 5\otimes\bar{\mathbf 5})\oplus\wedge^2\bar{\mathbf 5}=\mathbf{10}\oplus(\mathbf{24}\oplus\mathbf 1)\oplus\overline{\mathbf{10}}\), and \(10+25+10=45=\dim\SO(10)\).</p>
+</details>
+</div>
+
+<h3 id="s13-7-string">The \(E_8\times E_8\) heterotic string</h3>
+
+<p>A chiral gauge theory in ten dimensions coupled to gravity generally has anomalies: quantum effects that break gauge invariance and make it inconsistent. In 1984 Green and Schwarz found that the anomalies of ten-dimensional supergravity with a gauge group \(G\) can cancel. That needs \(\dim G=496\), plus a condition on traces that, among semisimple groups, only \(\SO(32)\) and \(E_8\times E_8\) meet. A year later, Gross, Harvey, Martinec and Rohm built the <dfn>heterotic string</dfn>. Its left-moving modes live in 26 dimensions and its right-moving modes in 10. The 16 extra left-moving dimensions must be curled up on a torus \(\R^{16}/\Lambda\), and consistency (modular invariance) demands that \(\Lambda\) be even and unimodular. By Theorem 13.9 there are just two choices, \(\Gamma_8\oplus\Gamma_8\) and \(D_{16}^+\). The norm-2 lattice vectors become gauge bosons, so the gauge group is \(E_8\times E_8\) or \(\mathrm{Spin}(32)/\Z_2\): exactly the two that cancel anomalies.</p>
+
+<p>The lattice that makes the string consistent is the same lattice that defines \(E_8\). Candelas, Horowitz, Strominger and Witten (1985) then curled six of the ten dimensions on a Calabi–Yau space. This breaks one \(E_8\) to \(E_6\). Under \(E_8\supset E_6\times\SU(3)\),</p>
+\[ \mathbf{248}=(\mathbf{78},\mathbf 1)\oplus(\mathbf 1,\mathbf 8)\oplus(\mathbf{27},\mathbf 3)\oplus(\overline{\mathbf{27}},\bar{\mathbf 3}), \]
+<p>and the fermion families arrive in the \(\mathbf{27}\) of \(E_6\), the top of the unification ladder of Figure 13.3. The number of families is a topological number of the six-dimensional space.</p>
+
+<div class="exercise" id="ex-13-23">
+<p class="box-title">Exercise 13.23 <span class="tag">two ways to make 496</span></p>
+<p>(a) Check that \(\dim\SO(32)=\dim(E_8\times E_8)=496\), and that the decomposition of the 248 under \(E_6\times\SU(3)\) adds up. (b) \(D_n^+\) is \(D_n\) together with the coset \(D_n+\tfrac12(1,\dots,1)\). Show that it is even only if \(n\) is a multiple of 8, and that \(D_8^+=\Gamma_8\). (c) Count the norm-2 vectors of \(D_{16}^+\) and of \(\Gamma_8\oplus\Gamma_8\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(32\cdot31/2=496=2\cdot248\), and \(78+8+27\cdot3+27\cdot3=86+162=248\). (b) \(\big|\tfrac12(1,\dots,1)\big|^2=n/4\), which is even only if \(8\mid n\). For \(n=8\), \(D_8\) plus that coset is exactly (13.13). (c) \(D_{16}^+\): the integer vectors \(\pm e_i\pm e_j\) number \(4\binom{16}2=480\). The half-integer vectors have norm at least \(16/4=4\), so they add none. \(\Gamma_8\oplus\Gamma_8\): \(240+240=480\). Both give \(16+480=496\) generators. The same dimension and the same number of roots, but different root systems: \(D_{16}\) is connected and \(E_8\times E_8\) is not.</p>
+</details>
+</div>
+
+<h3 id="s13-7-ising">\(E_8\) in a magnet</h3>
+
+<div class="box physics" id="box-ising-e8">
+<p class="box-title">Physics · the golden ratio in cobalt niobate</p>
+<p>Take a chain of spins with the Ising Hamiltonian \(H=-J\sum_i\sigma^z_i\sigma^z_{i+1}-h_x\sum_i\sigma^x_i-h_z\sum_i\sigma^z_i\). At \(h_z=0\) and \(h_x=J\) the chain is at a quantum critical point: a scale-invariant theory with no energy gap. Now switch on a small longitudinal field \(h_z\). In 1989 Zamolodchikov showed that the resulting field theory is integrable. It has exactly eight stable particles, with masses</p>
+\[ m_2=2\cos\tfrac{\pi}{5}\,m_1=\varphi\,m_1,\qquad m_3=2\cos\tfrac{\pi}{30}\,m_1,\qquad m_4=2\cos\tfrac{7\pi}{30}\,m_2,\ \dots \tag{13.16}\]
+<p>The eight masses are proportional to the Perron–Frobenius vector of the \(E_8\) diagram, which is the list of ring radii of Tool 13.3. The theory hides an \(E_8\) symmetry, broken in a very particular way.</p>
+<p>In 2010 Coldea and colleagues tested this with neutron scattering on \(\mathrm{CoNb_2O_6}\), a crystal of nearly independent ferromagnetic Ising chains. Near the critical transverse field of about 5.5 T, the weak coupling between chains acts as the small \(h_z\). They saw two sharp modes, and the ratio of their energies approached \(1.618\). Only \(m_1\), \(m_2\) and \(m_3\) lie below the threshold \(2m_1\), where a particle can decay into two lightest ones. In a real crystal, the heavier ones dissolve into the continuum (Figure 13.4).</p>
+</div>
+
+<figure class="fig" id="fig-13-4">
+<!--SVG:fig-13-4-->
+<svg viewBox="0 0 640 210" width="640" height="210" role="img" aria-label="The eight masses of the E8 Ising field theory">
+<rect x="254" y="24" width="358.4" height="136" style="fill:var(--shade)"></rect>
+<line x1="254" y1="52" x2="254" y2="160" style="stroke:var(--ink-3);stroke-width:1" stroke-dasharray="4 3"></line>
+<text x="604.4" y="40" font-size="11.5" text-anchor="end" class="svg-ink3">two-particle continuum above 2m₁</text>
+<line x1="30" y1="160" x2="612.4" y2="160" style="stroke:var(--ink-2);stroke-width:1.2"></line>
+<line x1="30" y1="160" x2="30" y2="165" style="stroke:var(--ink-2);stroke-width:1"></line>
+<text x="30" y="198" font-size="10.5" text-anchor="middle" class="svg-ink3">0</text>
+<line x1="142" y1="160" x2="142" y2="165" style="stroke:var(--ink-2);stroke-width:1"></line>
+<text x="142" y="198" font-size="10.5" text-anchor="middle" class="svg-ink3">1</text>
+<line x1="254" y1="160" x2="254" y2="165" style="stroke:var(--ink-2);stroke-width:1"></line>
+<text x="254" y="198" font-size="10.5" text-anchor="middle" class="svg-ink3">2</text>
+<line x1="366" y1="160" x2="366" y2="165" style="stroke:var(--ink-2);stroke-width:1"></line>
+<text x="366" y="198" font-size="10.5" text-anchor="middle" class="svg-ink3">3</text>
+<line x1="478" y1="160" x2="478" y2="165" style="stroke:var(--ink-2);stroke-width:1"></line>
+<text x="478" y="198" font-size="10.5" text-anchor="middle" class="svg-ink3">4</text>
+<line x1="590" y1="160" x2="590" y2="165" style="stroke:var(--ink-2);stroke-width:1"></line>
+<text x="590" y="198" font-size="10.5" text-anchor="middle" class="svg-ink3">5</text>
+<text x="612.4" y="154" font-size="11.5" text-anchor="end" class="svg-ink3" font-style="italic">m / m₁</text>
+<line x1="142" y1="160" x2="142" y2="48" style="stroke:var(--c2);stroke-width:3"></line>
+<text x="142" y="42" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">m<tspan dy="0.3em" font-size="75%">1</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<line x1="211.22" y1="160" x2="211.22" y2="48" style="stroke:var(--c2);stroke-width:3"></line>
+<text x="211.22" y="42" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">m<tspan dy="0.3em" font-size="75%">2</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="211.22" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">1.618</text>
+<line x1="252.77" y1="160" x2="252.77" y2="48" style="stroke:var(--c2);stroke-width:3"></line>
+<text x="252.77" y="42" font-size="13" text-anchor="middle" class="serif" style="fill:var(--c2)">m<tspan dy="0.3em" font-size="75%">3</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="252.77" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">1.989</text>
+<line x1="299.35" y1="160" x2="299.35" y2="76" style="stroke:var(--ink-3);stroke-width:2"></line>
+<text x="299.35" y="70" font-size="13" text-anchor="middle" class="serif" style="fill:var(--ink-3)">m<tspan dy="0.3em" font-size="75%">4</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="299.35" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">2.405</text>
+<line x1="361.11" y1="160" x2="361.11" y2="76" style="stroke:var(--ink-3);stroke-width:2"></line>
+<text x="361.11" y="70" font-size="13" text-anchor="middle" class="serif" style="fill:var(--ink-3)">m<tspan dy="0.3em" font-size="75%">5</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="355.11" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">2.956</text>
+<line x1="390.45" y1="160" x2="390.45" y2="76" style="stroke:var(--ink-3);stroke-width:2"></line>
+<text x="390.45" y="70" font-size="13" text-anchor="middle" class="serif" style="fill:var(--ink-3)">m<tspan dy="0.3em" font-size="75%">6</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="396.45" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">3.218</text>
+<line x1="465.81" y1="160" x2="465.81" y2="76" style="stroke:var(--ink-3);stroke-width:2"></line>
+<text x="465.81" y="70" font-size="13" text-anchor="middle" class="serif" style="fill:var(--ink-3)">m<tspan dy="0.3em" font-size="75%">7</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="465.81" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">3.891</text>
+<line x1="565.74" y1="160" x2="565.74" y2="76" style="stroke:var(--ink-3);stroke-width:2"></line>
+<text x="565.74" y="70" font-size="13" text-anchor="middle" class="serif" style="fill:var(--ink-3)">m<tspan dy="0.3em" font-size="75%">8</tspan><tspan dy="-0.3em" font-size="75%">​</tspan></text>
+<text x="565.74" y="180" font-size="10.5" text-anchor="middle" class="svg-ink2">4.783</text>
+<path d="M142,66 V60 H211.22 V66" style="fill:none;stroke:var(--ink-2);stroke-width:1"></path>
+<text x="176.61" y="55" font-size="11.5" text-anchor="middle" class="svg-ink2">m₂/m₁ = φ</text>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 13.4</b> Zamolodchikov's eight masses, in units of \(m_1\), computed from (13.16). They are the ring radii of the \(E_8\) Coxeter projection in Tool 13.3. Above \(2m_1\) (shaded) a particle could decay into two of the lightest. Integrability forbids this in the ideal field theory, but in a real magnet only \(m_1,m_2,m_3\) are sharp. The first two, in the ratio \(\varphi\), were seen in \(\mathrm{CoNb_2O_6}\).</figcaption>
+</figure>
+
+<div class="exercise" id="ex-13-24">
+<p class="box-title">Exercise 13.24 <span class="tag">the golden ratio from \(E_8\)</span></p>
+<p>(a) Using \(\cos2\theta=-\cos3\theta\) for \(\theta=36^\circ\), show that \(2\cos(\pi/5)=\varphi\). (b) Compute \(m_3/m_1\) and \(m_4/m_1\) from (13.16). Which is below \(2m_1\)? (c) The radii of Tool 13.3 sit on the end of the long arm of \(E_8\) as \(v_8=1\), \(v_7=1.989\) and \(v_6=2.956\). Check the eigenvector equation \(\sum_{j\sim i}v_j=2\cos(\pi/30)\,v_i\) at nodes 8 and 7.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) With \(c=\cos36^\circ\): \(2c^2-1=-(4c^3-3c)\), so \(4c^3+2c^2-3c-1=(c+1)(4c^2-2c-1)=0\). The positive root is \(c=(1+\sqrt5)/4\), so \(2c=(1+\sqrt5)/2=\varphi\approx1.618\). (b) \(m_3/m_1=2\cos6^\circ\approx1.989\), just below 2. \(m_4/m_1=2\varphi\cos42^\circ\approx3.236\times0.743\approx2.405\), above 2. (c) \(2\cos(\pi/30)=2\cos6^\circ\approx1.989\). Node 8 has one neighbour, so \(v_7=1.989\times v_8\). ✓ Node 7: \(v_6+v_8=3.956\) and \(1.989\times1.989=3.956\). ✓ So \(m_3/m_1\) is literally \(v_7/v_8\).</p>
+</details>
+</div>
+
+<h3 id="s13-7-beyond">Beyond: sporadic groups and moonshine</h3>
+
+<p>Finite groups have a classification too, finished around 2004 after tens of thousands of journal pages. Every finite simple group is cyclic of prime order, alternating, "of Lie type" (essentially the groups of this unit, including \(E_8\), rebuilt over finite fields), or one of 26 <dfn>sporadic</dfn> groups. The largest sporadic group, the Monster, has about \(8.08\times10^{53}\) elements. Its smallest non-trivial irrep has dimension 196883.</p>
+<p>In 1978 McKay noticed that the modular function \(j=\theta_{\Gamma_8}^3/\Delta=q^{-1}+744+196884\,q+\cdots\) contains \(196884=196883+1\). The higher coefficients are also sums of Monster dimensions. Borcherds proved this "monstrous moonshine" in 1992. He used a vertex algebra that Frenkel, Lepowsky and Meurman had built from the Leech lattice, together with the no-ghost theorem of string theory. \(E_8\) has its own small version: \(\theta_{\Gamma_8}/\eta^8=q^{-1/3}(1+248q+4124q^2+\cdots)\), where \(248=\dim\mathfrak e_8\) and \(4124=3875+248+1\) is a sum of \(E_8\) irreps. This is the same structure that builds the heterotic string's gauge bosons. Lattices, Lie algebras, modular forms and strings turn out to be one subject.</p>
+
+<!-- ============================================================ -->
+<h2 id="s13-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>A compact Lie algebra is a sum of \(\mathfrak u(1)\)s and <b>simple</b> ideals (Theorem 13.1). On each simple ideal the invariant inner product is unique up to scale, so each simple factor of a gauge group has one coupling. The <b>Killing form</b> is \(K_{ab}=f_{acd}f_{bcd}\).</li>
+<li>Diagonalising a <b>Cartan subalgebra</b> gives the <b>roots</b>. Each root carries a copy of \(\mathfrak{su}(2)\), and the integrality of its \(J_3\) forces \(4\cos^2\theta\in\{0,1,2,3\}\): roots meet at multiples of \(30^\circ\) or \(45^\circ\), with length ratios \(1,\sqrt2,\sqrt3\).</li>
+<li>There are \(r\) <b>simple roots</b>, at obtuse angles. The <b>Cartan matrix</b> \(A_{ij}=2(\alpha_i,\alpha_j)/(\alpha_j,\alpha_j)\), drawn as a <b>Dynkin diagram</b>, determines the whole algebra. The string rule (13.9) generates every root.</li>
+<li><b>Classification:</b> \(A_n,B_n,C_n,D_n\) (\(\SU,\SO,\Sp,\SO\)) and the five exceptional algebras \(G_2,F_4,E_6,E_7,E_8\), of dimensions 14, 52, 78, 133, 248. Low-rank coincidences include \(\mathfrak{so}(4)=\mathfrak{su}(2)^2\), \(\mathfrak{so}(5)=\mathfrak{sp}(2)\) and \(\mathfrak{so}(6)=\mathfrak{su}(4)\), and \(D_4\) has triality.</li>
+<li>The <b>Weyl group</b> is generated by root reflections. It has \(|W|=\prod(m_k+1)\), the Coxeter number satisfies \(|\Phi|=rh\), and \(|P/Q|=\det A\) is the centre. Irreps are labelled by dominant weights, and their dimensions follow from Weyl's formula (13.12).</li>
+<li>The 240 roots of <b>\(E_8\)</b> are the norm-2 vectors of \(\Gamma_8\), the only even unimodular lattice in eight dimensions, and \(248=120+128\). Projected onto the Coxeter plane they form 8 rings of 30, with radii in the ratios of the \(E_8\) Perron–Frobenius vector \(1:\varphi:\cdots\).</li>
+<li>In physics: \(G_2=\Aut(\mathbb O)\). A family is \(\bar{\mathbf 5}\oplus\mathbf{10}\) of \(\SU(5)\) and a \(\mathbf{16}\) of \(\SO(10)\), giving \(\sin^2\theta_W=3/8\) and proton decay. Anomaly cancellation and the lattices \(\Gamma_8\oplus\Gamma_8\), \(D_{16}^+\) give the \(E_8\times E_8\) and \(\SO(32)\) heterotic strings. The golden ratio of \(E_8\) has been measured in \(\mathrm{CoNb_2O_6}\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s13-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1">
+<p>1. Why can no root system contain two roots at an angle of \(72^\circ\)?</p>
+<ol class="opts"><li>Roots must be orthogonal or parallel.</li><li>Integrality of each \(\mathfrak{su}(2)_\alpha\) forces \(4\cos^2\theta\) to be an integer, and \(4\cos^272^\circ\approx0.38\).</li><li>Because regular pentagons cannot tile the plane.</li><li>It can: the short roots of \(G_2\) meet at \(72^\circ\).</li></ol>
+<p class="why">Theorem 13.3: \(4\cos^2\theta\) is a product of two integers, so it lies in \(\{0,1,2,3\}\). The tiling argument is the crystallographic analogue, not the reason. The roots of \(G_2\) meet at multiples of \(30^\circ\).</p>
+</div>
+<div class="q" data-answer="2">
+<p>2. \(E_8\) has 240 roots. What is the dimension of \(\mathfrak e_8\)?</p>
+<ol class="opts"><li>240</li><li>256</li><li>248</li><li>496</li></ol>
+<p class="why">\(\dim\mathfrak g=r+|\Phi|=8+240\). 496 is \(\dim(E_8\times E_8)\), and 256 is the number of sign patterns of a half-integer vector, before the even-sum condition.</p>
+</div>
+<div class="q" data-answer="0">
+<p>3. Which pair of Lie algebras is isomorphic?</p>
+<ol class="opts"><li>\(\mathfrak{so}(5)\) and \(\mathfrak{sp}(2)\)</li><li>\(\mathfrak{so}(7)\) and \(\mathfrak{sp}(3)\)</li><li>\(\mathfrak{so}(5)\) and \(\mathfrak{su}(3)\)</li><li>\(\mathfrak g_2\) and \(\mathfrak{so}(7)\)</li></ol>
+<p class="why">\(B_2\) and \(C_2\) have the same diagram (Exercise 13.7). \(B_3\) and \(C_3\) have the same dimension, 21, and the same number of roots, but their arrows point opposite ways, so they differ. \(\mathfrak{su}(3)\) has dimension 8, not 10, and \(\mathfrak g_2\subset\mathfrak{so}(7)\) is a proper subalgebra (14 against 21).</p>
+</div>
+<div class="q" data-answer="3">
+<p>4. In the classification, why can no node of a Dynkin diagram have four lines?</p>
+<ol class="opts"><li>The Cartan matrix would not be symmetric.</li><li>The Weyl group would then have infinite order.</li><li>Four lines would need a root of length \(2\).</li><li>The unit vectors of its neighbours are orthonormal, so \(\sum_a4(u,v_a)^2\lt4\): the node's vector cannot lie in their span.</li></ol>
+<p class="why">That is step 2 of the proof sketch. With exactly four lines, \(u\) would lie in the span of its neighbours and the simple roots would be dependent. Four single lines at one node give the affine diagram of \(D_4\), which has determinant 0.</p>
+</div>
+<div class="q" data-answer="1">
+<p>5. How does one Standard Model family fit into \(\SO(10)\)?</p>
+<ol class="opts"><li>As the adjoint \(\mathbf{45}\).</li><li>As the spinor \(\mathbf{16}=\bar{\mathbf 5}\oplus\mathbf{10}\oplus\mathbf 1\), the singlet being a right-handed neutrino.</li><li>As the vector \(\mathbf{10}\).</li><li>It does not fit: the fifteen fields need \(E_6\).</li></ol>
+<p class="why">Exercise 13.22: the 16 weights of a chiral spinor split as \(5+10+1\) under \(\SU(5)\). The vector \(\mathbf{10}=\mathbf 5\oplus\bar{\mathbf 5}\) is not a family, and \(E_6\) is needed only to go one step further, to the \(\mathbf{27}\).</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 · Representations and characters · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 2 · Part I · Finite groups</p>
+<h1>Representations and characters</h1>
+<p class="lede">A quantum system does not see an abstract group; it sees matrices. This unit finds every way a group can act by matrices, proves why that forces energy levels to be degenerate, and turns the whole subject into arithmetic with a small table of numbers.</p>
+
+<details class="notation" id="notation-2">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(V\)</td><td>a complex vector space of finite dimension \(\dim V\)</td></tr>
+<tr><td>\(D(g)\)</td><td>the matrix (or linear operator) representing \(g\); \(D:G\to\GL(V)\)</td></tr>
+<tr><td>\(\ket{\psi},\ \bra{\phi},\ \braket{\phi|\psi}\)</td><td>Dirac notation: a column vector, the conjugate-transposed row vector, and their inner product</td></tr>
+<tr><td>\(A^\dagger\)</td><td>the conjugate transpose (adjoint) of a matrix; \(A\) is <dfn>unitary</dfn> if \(A^\dagger A=\id\) and <dfn>Hermitian</dfn> if \(A^\dagger = A\)</td></tr>
+<tr><td>\(\id\)</td><td>the identity matrix or operator</td></tr>
+<tr><td>\([A,B]\)</td><td>the commutator \(AB-BA\)</td></tr>
+<tr><td>\(D^{(\mu)},\ d_\mu\)</td><td>the irreducible representation labelled \(\mu\), and its dimension</td></tr>
+<tr><td>\(D_1\oplus D_2\)</td><td>direct sum: block-diagonal combination of two representations</td></tr>
+<tr><td>\(D_1\otimes D_2\)</td><td>tensor (Kronecker) product of two representations</td></tr>
+<tr><td>\(\chi(g)\)</td><td>the character \(\Tr D(g)\); \(\chi^{(\mu)}\) is the character of irrep \(\mu\)</td></tr>
+<tr><td>\(\inner{\chi}{\psi}\)</td><td>inner product of class functions, \(\frac1{|G|}\sum_g \chi(g)^*\psi(g)\)</td></tr>
+<tr><td>\(n_c\)</td><td>the number of elements in conjugacy class \(c\)</td></tr>
+<tr><td>\(n_\mu\)</td><td>multiplicity: how many times irrep \(\mu\) occurs in a representation</td></tr>
+<tr><td>\(\delta_{ij}\)</td><td>Kronecker delta: \(1\) if \(i=j\), else \(0\)</td></tr>
+<tr><td>\(A_1, A_2, E, T, \dots\)</td><td>Mulliken symbols for irreps (§2.8)</td></tr>
+<tr><td>\(\Gamma\)</td><td>a representation used as a label, as in \(\Gamma_{\text{vib}} = 2A_1\oplus 2E\)</td></tr>
+<tr><td>\(P^{(\mu)}\)</td><td>the projection operator onto the part of a representation that transforms as \(\mu\)</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s2-1" data-short="2.1 Representations">2.1 The group written as matrices</h2>
+
+<p>In quantum mechanics the state of a system is a vector, and anything that can be done to the system is a linear operator on those vectors. If the system has a symmetry group \(G\), each element \(g\) must therefore act by some operator \(D(g)\), and doing \(h\) and then \(g\) must act like doing \(gh\). That requirement is the whole definition.</p>
+
+<div class="box definition" id="def-rep">
+<p class="box-title">Definition 2.1 <span class="tag">representation</span></p>
+<p>A <dfn>representation</dfn> of a group \(G\) on a vector space \(V\) is a map assigning to each \(g\in G\) an invertible linear operator \(D(g)\) on \(V\), such that
+\[ D(g)\,D(h) = D(gh)\qquad\text{for all } g,h\in G. \tag{2.1}\]
+In the language of Unit 1, it is a homomorphism \(D: G\to\GL(V)\). The <dfn>dimension</dfn> of the representation is \(\dim V\). Choosing a basis turns each \(D(g)\) into a \(\dim V\times\dim V\) matrix. The representation is <dfn>faithful</dfn> if different elements get different matrices (its kernel is \(\{e\}\)).</p>
+</div>
+
+<div class="box note" id="box-dirac">
+<p class="box-title">Notation · Dirac's bras and kets</p>
+<p>Vectors in a state space are written as <dfn>kets</dfn> \(\ket{\psi}\); think of a column vector. The matching <dfn>bra</dfn> \(\bra{\psi}\) is its conjugate transpose, a row vector. Their product \(\braket{\phi|\psi}=\sum_i \phi_i^*\psi_i\) is the inner product, and \(\braket{\psi|\psi}\) is the squared length. For a matrix \(A\), \(\bra\phi A\ket\psi\) is the number \(\phi^\dagger A\psi\). The adjoint \(A^\dagger\) is defined by \(\braket{\phi|A\psi} = \braket{A^\dagger\phi|\psi}\); in a basis, it is the conjugate transpose. Labels inside a ket are just names: \(\ket{A}\) is "the state localised at position \(A\)".</p>
+</div>
+
+<p>\(S_3\) has several representations that we can write down at once. Keep the conventions of Unit 1: positions \(A,B,C\) at angles \(90^\circ, 210^\circ, 330^\circ\), and \(gh\) means "\(h\) first".</p>
+<ol>
+<li>The <dfn>trivial representation</dfn>: \(D(g) = 1\) (a \(1\times1\) matrix) for every \(g\). It is the representation carried by anything the group leaves completely alone, such as the total energy.</li>
+<li>The <dfn>sign representation</dfn>: \(D(g)=\sgn g\), so \(+1\) for \(e,r,r^2\) and \(-1\) for the three reflections. It is one-dimensional and is the homomorphism of Unit 1, §1.6.</li>
+<li>The <dfn>defining representation</dfn>: the \(2\times2\) real matrices that move the plane of the triangle. A rotation by angle \(\theta\) is \(R(\theta)\), and the reflection in the line through the origin at angle \(\varphi\) to the \(x\) axis is
+\[ R(\theta)=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\cos\theta\end{pmatrix},\qquad
+\Sigma(\varphi) = R(\varphi)\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}R(-\varphi) = \begin{pmatrix}\cos2\varphi&amp;\sin2\varphi\\ \sin2\varphi&amp;-\cos2\varphi\end{pmatrix}. \tag{2.2}\]
+(To reflect in a tilted line, rotate the line onto the \(x\) axis, reflect in the \(x\) axis, and rotate back.) The mirror lines of \(s_A,s_B,s_C\) are at \(\varphi = 90^\circ, 30^\circ, 150^\circ\), so
+\[ D(r)=\begin{pmatrix}-\tfrac12&amp;-\tfrac{\sqrt3}2\\ \tfrac{\sqrt3}2&amp;-\tfrac12\end{pmatrix},\quad
+D(s_A)=\begin{pmatrix}-1&amp;0\\0&amp;1\end{pmatrix},\quad
+D(s_B)=\begin{pmatrix}\tfrac12&amp;\tfrac{\sqrt3}2\\ \tfrac{\sqrt3}2&amp;-\tfrac12\end{pmatrix},\quad
+D(s_C)=\begin{pmatrix}\tfrac12&amp;-\tfrac{\sqrt3}2\\ -\tfrac{\sqrt3}2&amp;-\tfrac12\end{pmatrix}, \]
+and \(D(r^2) = R(240^\circ)\). These are the matrices displayed by Tool 1.1.</li>
+<li>The <dfn>permutation representation</dfn>: a three-dimensional space with one basis vector per position, \(\ket A,\ket B,\ket C\), and \(D(g)\ket X = \ket{g(X)}\). For example
+\[ D(r) = \begin{pmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix},\qquad D(s_A) = \begin{pmatrix}1&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix}, \]
+where column \(X\) is the image of \(\ket X\). Physically, \(\ket X\) could be an atomic orbital centred on the atom at \(X\).</li>
+<li>The <dfn>regular representation</dfn>: one basis vector \(\ket h\) per group element and \(D(g)\ket h = \ket{gh}\). It is six-dimensional for \(S_3\) and is the matrix form of Cayley's theorem (Theorem 1.9).</li>
+</ol>
+
+<p>Representations also act on <em>functions</em>, which is how they act on wavefunctions. If \(g\) moves points of space by \(\vec x\mapsto g\vec x\), the moved function is
+\[ \big(D(g)f\big)(\vec x) = f(g^{-1}\vec x). \]
+The inverse looks odd but is forced: the new function must take, at the new point \(g\vec x\), the value the old one had at \(\vec x\). Exercise 2.3 shows that without the inverse, (2.1) would fail.</p>
+
+<div class="exercise" id="ex-2-1">
+<p class="box-title">Exercise 2.1 <span class="tag">the defining representation is a representation</span></p>
+<p>Multiply the matrices above to check \(D(s_A)D(r) = D(s_B)\) and \(D(r)D(s_A) = D(s_C)\), matching \(s_Ar = s_B\) and \(rs_A = s_C\) from Unit 1. Then check \(D(s_A)D(r)D(s_A) = D(r)^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(D(s_A)D(r)\): multiplying by \(\diag(-1,1)\) on the left flips the sign of the first row of \(D(r)\), giving \(\begin{pmatrix}\frac12&amp;\frac{\sqrt3}2\\ \frac{\sqrt3}2&amp;-\frac12\end{pmatrix} = D(s_B)\). \(D(r)D(s_A)\): multiplying on the right flips the first column, giving \(\begin{pmatrix}\frac12&amp;-\frac{\sqrt3}2\\ -\frac{\sqrt3}2&amp;-\frac12\end{pmatrix}=D(s_C)\). Flipping both the first row and the first column of \(D(r)\) flips the off-diagonal sines and leaves the cosines alone, giving \(R(-120^\circ)=R(240^\circ)=D(r)^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-2">
+<p class="box-title">Exercise 2.2 <span class="tag">permutation matrices</span></p>
+<p>Write \(D(s_B)\) in the permutation representation, and check \(D(s_A)D(r) = D(s_B)\) there as well.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(s_B\) swaps \(A\) and \(C\) and fixes \(B\): \(D(s_B)=\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}\). The product \(D(s_A)D(r)\) applies \(D(r)\) first: \(\ket A\to\ket B\to\ket C\), \(\ket B\to\ket C\to\ket B\), \(\ket C\to\ket A\to\ket A\). That is \(\ket A\leftrightarrow\ket C\) with \(\ket B\) fixed, which is \(D(s_B)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-3">
+<p class="box-title">Exercise 2.3 <span class="tag">why the inverse</span></p>
+<p>Show that \((D(g)f)(\vec x) = f(g^{-1}\vec x)\) satisfies \(D(g)D(h) = D(gh)\), but that the rule \((D'(g)f)(\vec x)=f(g\vec x)\) gives \(D'(g)D'(h) = D'(hg)\) instead.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((D(g)D(h)f)(\vec x) = (D(h)f)(g^{-1}\vec x) = f(h^{-1}g^{-1}\vec x) = f((gh)^{-1}\vec x) = (D(gh)f)(\vec x)\), using \((gh)^{-1} = h^{-1}g^{-1}\). With the other rule, \((D'(g)D'(h)f)(\vec x) = (D'(h)f)(g\vec x) = f(hg\vec x) = (D'(hg)f)(\vec x)\): the order is reversed, so \(D'\) is not a representation of a non-abelian group.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-4">
+<p class="box-title">Exercise 2.4 <span class="tag">all one-dimensional representations of \(S_3\)</span></p>
+<p>Show that \(S_3\) has exactly two one-dimensional representations, the trivial and the sign representation.</p>
+<details class="hint"><summary>Hint</summary><p>A \(1\times1\) matrix is a number, and numbers commute. Use \(s^2=e\), the fact that the reflections are conjugate, and \(r = s_As_B\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Let \(D\) be one-dimensional. From \(s_A^2 = e\), \(D(s_A)^2=1\), so \(D(s_A)=\pm1\). Numbers commute, so \(D(gs_Ag^{-1}) = D(g)D(s_A)D(g)^{-1} = D(s_A)\): all three reflections get the same number \(\epsilon=\pm1\). Then \(D(r) = D(s_A)D(s_B) = \epsilon^2 = 1\), and \(D(r^2)=1\). So \(\epsilon=+1\) gives the trivial representation and \(\epsilon=-1\) the sign.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-2" data-short="2.2 Unitarity">2.2 Unitary representations</h2>
+
+<p>Symmetry operations in quantum mechanics preserve probabilities, so they preserve inner products: \(\braket{D(g)\phi|D(g)\psi} = \braket{\phi|\psi}\). (Wigner proved in 1931 that every symmetry acts in this way, up to an antiunitary exception used for time reversal.) A representation with this property is <dfn>unitary</dfn>: \(D(g)^\dagger D(g) = \id\), so \(D(g)^{-1} = D(g)^\dagger\). For finite groups this costs nothing, because every representation is equivalent to a unitary one. The proof introduces the single most useful trick in the subject: <em>average over the group</em>.</p>
+
+<div class="box theorem" id="thm-2-1">
+<p class="box-title">Theorem 2.1 <span class="tag">Weyl's unitary trick</span></p>
+<p>Let \(D\) be a representation of a finite group on \(V\), with any inner product \(\braket{\cdot|\cdot}\). Then
+\[ \langle u, v\rangle_G = \frac1{|G|}\sum_{g\in G}\braket{D(g)u|D(g)v} \tag{2.3}\]
+is also an inner product, and every \(D(h)\) preserves it. In a basis that is orthonormal for \(\langle\cdot,\cdot\rangle_G\), every \(D(h)\) is a unitary matrix.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>It is an inner product.</b> It is linear in \(v\) and conjugate-symmetric because each term is. It is positive: \(\langle u,u\rangle_G\) is an average of the non-negative numbers \(\|D(g)u\|^2\), and the term \(g=e\) is \(\|u\|^2&gt;0\) if \(u\ne0\).</p>
+<p><b>It is invariant.</b> Using \(D(g)D(h) = D(gh)\),
+\[ \langle D(h)u, D(h)v\rangle_G = \frac1{|G|}\sum_{g}\braket{D(gh)u|D(gh)v} = \frac1{|G|}\sum_{g'}\braket{D(g')u|D(g')v} = \langle u,v\rangle_G ,\]
+because \(g' = gh\) runs over all of \(G\) exactly once as \(g\) does (the rearrangement theorem, Theorem 1.2, applied to right multiplication).</p>
+<p><b>Unitary matrices.</b> An operator that preserves an inner product is represented, in any basis orthonormal for that inner product, by a unitary matrix. Such a basis exists by Gram–Schmidt. The change from the old basis to the new one is a fixed invertible matrix \(S\), so \(D'(g) = SD(g)S^{-1}\) is unitary for every \(g\).</p></div>
+
+<p>Two representations related in this way, \(D'(g) = SD(g)S^{-1}\) with one fixed \(S\) for all \(g\), are called <dfn>equivalent</dfn>. They are the same representation written in different bases, and we will not distinguish them. From now on, every representation is taken to be unitary.</p>
+
+<p>The same averaging works for continuous groups such as rotations, provided the sum can be replaced by an integral over a group of finite total volume. Groups for which this is possible are called <em>compact</em>, and Unit 3 shows that \(\SO(3)\), \(\SU(2)\) and \(\SU(3)\) qualify. Every theorem of this unit then carries over to them.</p>
+
+<!-- ============================================================ -->
+<h2 id="s2-3" data-short="2.3 Why symmetry forces degeneracy">2.3 Why symmetry forces degeneracy</h2>
+
+<p>Here is the reason representation theory matters in physics. A group \(G\) is a symmetry of a quantum system with Hamiltonian \(H\) if every symmetry operation commutes with the Hamiltonian: \([H, D(g)] = 0\) for all \(g\). Let \(\ket\psi\) be an energy eigenstate, \(H\ket\psi = E\ket\psi\). Then
+\[ H\big(D(g)\ket\psi\big) = D(g)H\ket\psi = E\big(D(g)\ket\psi\big). \tag{2.4}\]
+The rotated, reflected or permuted state \(D(g)\ket\psi\) has the same energy. In other words, each energy eigenspace \(V_E\) is mapped into itself by every \(D(g)\), so <b>each energy level carries a representation of the symmetry group</b>.</p>
+
+<p>Suppose the group acts on \(V_E\) by a representation that cannot be split into smaller pieces the group maps into themselves (§2.4 makes "split" precise). Then no symmetric Hamiltonian can give different energies to different states in \(V_E\), because any such difference would define a smaller invariant piece. The dimension of the irreducible piece is a degeneracy that symmetry <em>forces</em>.</p>
+
+<p>Hydrogen is the cleanest example. Its Hamiltonian depends only on the distance from the proton, so every rotation is a symmetry, and the three \(2p\) orbitals, which are proportional to \(x\), \(y\) and \(z\) times the same function of \(r\), must share one energy. Rotating the dumbbell-shaped \(2p_x\) orbital by an angle \(\alpha\) about the \(z\) axis does not create anything new: it produces the combination \(\cos\alpha\,2p_x+\sin\alpha\,2p_y\) of two states that were already there, with the same energy.</p>
+
+<figure class="fig" id="fig-2-1">
+<div data-tool="orbital-rotate"></div>
+<figcaption><b>Figure 2.1</b> The hydrogen \(2p_x\) orbital rotated about the \(z\) axis. Rotation maps the three-dimensional space spanned by \(2p_x, 2p_y, 2p_z\) into itself, so these states carry a three-dimensional representation of the rotation group, and they must have one common energy. The plot is an exact slice of \(\psi\) through the \(xy\)-plane in units of the Bohr radius \(a_0\).</figcaption>
+</figure>
+
+<p>Rotations of space form a continuous group, \(\SO(3)\), and Units 3–5 work out its representations in full. The answer is that its irreducible representations come one for each \(\ell = 0,1,2,\dots\), with dimension \(2\ell+1\). The \(s\), \(p\), \(d\) orbitals of hydrogen are bases for the \(\ell = 0, 1, 2\) representations; that is where the familiar counts of 1, 3 and 5 orbitals come from.</p>
+
+<figure class="fig wide" id="fig-2-2">
+<div data-tool="orbital-3d" data-n="3" data-l="2" data-m="1" data-basis="real"></div>
+<figcaption><b>Figure 2.2</b> Hydrogen orbitals in three dimensions, computed exactly. Drag the picture to turn it. Choose \(n\), \(\ell\) and \(m\) with the buttons or by clicking a state in the shell below. Each row of the shell is one irreducible representation of the rotation group \(\SO(3)\): any rotation turns a state into a combination of states in the <em>same row</em>, never into one from another row. The surface is where \(|\psi|^2\) takes the value that encloses the chosen share of the probability; the cloud view shows \(|\psi|^2\) as a glow. In the <em>complex</em> basis each state \(\ket{n\,\ell\,m}\) has a definite \(L_z = m\hbar\), and colour shows the phase of \(\psi\), which turns \(m\) times around the \(z\) axis. In the <em>real</em> basis used in chemistry, \(p_x\), \(d_{xy}\) and the rest are sums and differences of the \(\pm m\) states; blue is \(\psi&gt;0\) and orange \(\psi\lt 0\). The panel beside the picture lists the state's quantum numbers, energy, nodes and formula.</figcaption>
+</figure>
+
+<div class="box note" id="try-orbitals">
+<p class="box-title">Try this with Figure 2.2</p>
+<ul>
+<li>Pick \(3d_{xz}\) and press <em>spin</em>. Then switch to \(3d_{yz}\): it is the same shape turned by \(90^\circ\) about \(z\). Rotations move a state around inside its row.</li>
+<li>Switch the basis to complex. \(3d_{+1}\) and \(3d_{-1}\) have the same \(|\psi|^2\), symmetric about the \(z\) axis, and phases that wind in opposite directions. Adding them (and dividing by \(\sqrt2\)) gives \(3d_{xz}\); the quantum-numbers line in the real basis shows the combination.</li>
+<li>Choose \(4s\) with the quarter cut. The \(n-\ell-1 = 3\) radial nodes appear as gaps between nested shells, and as zeros of \(P(r)\) in the radial plot.</li>
+<li>Set \(n = 3\) and count the states in the shell: \(1+3+5 = 9 = 3^2\). <a href="#ex-2-6">Exercise 2.6</a> asks why the count is always \(n^2\), and how much of it rotation symmetry explains.</li>
+</ul>
+</div>
+
+<p>Hydrogen has more degeneracy than rotations explain: \(2s\) and \(2p\) also share an energy, as do \(3s\), \(3p\), \(3d\). A degeneracy that the known symmetry does not force is called <dfn>accidental</dfn>, and accidental degeneracies are almost always the signature of a larger, hidden symmetry. For hydrogen it is a four-dimensional rotation group, found in Unit 11.</p>
+
+<div class="exercise" id="ex-2-5">
+<p class="box-title">Exercise 2.5 <span class="tag">rotating \(p_x\)</span></p>
+<p>Write \(\psi_{2p_x} = x\,f(r)\) and \(\psi_{2p_y} = y\,f(r)\), with \(r = |\vec x|\). Using \((D(R)\psi)(\vec x) = \psi(R^{-1}\vec x)\) with \(R\) the rotation by \(\alpha\) about the \(z\) axis, show that \(D(R)\psi_{2p_x} = \cos\alpha\,\psi_{2p_x}+\sin\alpha\,\psi_{2p_y}\). What is \(D(R)\psi_{2p_y}\)? Write the \(2\times2\) matrix.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(R^{-1}\) is rotation by \(-\alpha\): \(R^{-1}(x,y,z) = (x\cos\alpha + y\sin\alpha,\ -x\sin\alpha + y\cos\alpha,\ z)\), and \(r\) is unchanged. So \(D(R)\psi_{2p_x} = (x\cos\alpha + y\sin\alpha)f(r) = \cos\alpha\,\psi_{2p_x}+\sin\alpha\,\psi_{2p_y}\), and \(D(R)\psi_{2p_y} = (-x\sin\alpha + y\cos\alpha)f(r) = -\sin\alpha\,\psi_{2p_x}+\cos\alpha\,\psi_{2p_y}\). The matrix, with images as columns, is \(R(\alpha)\) of (2.2): the \(p_x,p_y\) pair transforms exactly like the coordinates \(x,y\). \(\psi_{2p_z}\) is unchanged.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-6">
+<p class="box-title">Exercise 2.6 <span class="tag">counting hydrogen's states</span></p>
+<p>Taking for granted that the \(\ell\) representation has dimension \(2\ell+1\) and that the level \(n\) contains \(\ell = 0,1,\dots,n-1\), show that the \(n\)-th level has \(n^2\) states (ignoring spin). How much of this degeneracy does rotation symmetry explain?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\sum_{\ell=0}^{n-1}(2\ell+1) = 2\cdot\frac{(n-1)n}{2}+n = n^2\). Rotation symmetry explains only the \(2\ell+1\) within each \(\ell\). That states with different \(\ell\) share an energy is the accidental part, explained by the hidden \(\SO(4)\) symmetry of the \(1/r\) potential (Unit 11). In atoms with more than one electron, the potential is no longer \(1/r\), the hidden symmetry is lost, and \(2s\) and \(2p\) separate, but the \(2\ell+1\) degeneracy survives.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-4" data-short="2.4 Reducible and irreducible">2.4 Reducible and irreducible representations</h2>
+
+<div class="box definition" id="def-irrep">
+<p class="box-title">Definition 2.2 <span class="tag">invariant subspace, irreducible</span></p>
+<p>A subspace \(W\subseteq V\) is <dfn>invariant</dfn> if \(D(g)W\subseteq W\) for every \(g\). The representation is <dfn>reducible</dfn> if it has an invariant subspace other than \(\{0\}\) and \(V\), and <dfn>irreducible</dfn> (an <dfn>irrep</dfn>) if it does not.</p>
+</div>
+
+<p>If \(V = W_1\oplus W_2\) with both pieces invariant, then in a basis made of a basis of \(W_1\) followed by one of \(W_2\), every matrix is block diagonal:
+\[ D(g) = \begin{pmatrix} D_1(g)&amp;0\\0&amp;D_2(g)\end{pmatrix}. \tag{2.5}\]
+We write \(D = D_1\oplus D_2\), the <dfn>direct sum</dfn>, and \(D_1,D_2\) are representations in their own right. For unitary representations, one invariant subspace is enough to get such a splitting.</p>
+
+<div class="box theorem" id="thm-2-2">
+<p class="box-title">Theorem 2.2 <span class="tag">Maschke: invariant complements</span></p>
+<p>If \(D\) is unitary and \(W\) is invariant, then its orthogonal complement \(W^\perp = \{v: \braket{w|v}=0\ \text{for all } w\in W\}\) is invariant too, and \(D = D|_W\oplus D|_{W^\perp}\). Consequently every representation of a finite group is a direct sum of irreducible representations (<dfn>complete reducibility</dfn>).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Let \(v\in W^\perp\) and \(w\in W\). Then \(\braket{w|D(g)v} = \braket{D(g)^\dagger w|v} = \braket{D(g^{-1})w|v} = 0\), because \(D(g)^\dagger = D(g)^{-1} = D(g^{-1})\) and \(D(g^{-1})w\in W\). So \(D(g)v\in W^\perp\). For complete reducibility, make the representation unitary (Theorem 2.1) and split off invariant subspaces repeatedly; the dimension drops each time, so the process ends with irreducible pieces.</p></div>
+
+<p>The permutation representation of \(S_3\) shows how this works. The vector \(\ket A+\ket B+\ket C\) is unchanged by every permutation, so it spans an invariant line carrying the trivial representation. Its orthogonal complement, the vectors \(c_A\ket A+c_B\ket B+c_C\ket C\) with \(c_A+c_B+c_C=0\), is invariant by Theorem 2.2. A good orthonormal basis, called a <dfn>symmetry-adapted basis</dfn>, is
+\[ u_0 = \tfrac1{\sqrt3}(1,1,1),\qquad u_x = \tfrac1{\sqrt2}(0,-1,1),\qquad u_y = \tfrac1{\sqrt6}(2,-1,-1), \]
+in components along \(\ket A,\ket B,\ket C\). The components of \(u_x\) and \(u_y\) are proportional to the \(x\) and \(y\) coordinates of the three corners, which is why, in this basis, the group acts on \((u_x,u_y)\) by exactly the defining matrices:
+\[ D_{\text{perm}}(g) = \left(\begin{array}{c|c}1&amp;0\\\hline 0&amp;D_{\text{def}}(g)\end{array}\right),\qquad\text{that is,}\qquad \text{perm} = \text{trivial}\oplus\text{defining}. \]
+Here the lower-right entry is the whole \(2\times2\) block, and the zeros are a row and a column of zeros.</p>
+
+<div class="exercise" id="ex-2-7">
+<p class="box-title">Exercise 2.7 <span class="tag">checking the block form</span></p>
+<p>Compute \(D_{\text{perm}}(r)u_x\) and \(D_{\text{perm}}(r)u_y\), and expand them in \(u_x, u_y\). Confirm that the \(2\times2\) block is \(D(r)\) of the defining representation. Do the same for \(s_A\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(D(r)\) sends the component on \(\ket A\) to \(\ket B\), and so on, so it moves the list of components \((c_A,c_B,c_C)\) to \((c_C,c_A,c_B)\). Thus \(D(r)u_x = \frac1{\sqrt2}(1,0,-1)\) and \(D(r)u_y = \frac1{\sqrt6}(-1,2,-1)\). Taking inner products: \(\langle u_x, D(r)u_x\rangle = \frac12(0+0-1) = -\frac12\), \(\langle u_y, D(r)u_x\rangle = \frac1{\sqrt{12}}(2+0+1) = \frac{\sqrt3}2\), \(\langle u_x, D(r)u_y\rangle = \frac1{\sqrt{12}}(0-2-1) = -\frac{\sqrt3}{2}\), \(\langle u_y, D(r)u_y\rangle = \frac16(-2-2+1) = -\frac12\). The block is \(\begin{pmatrix}-\frac12&amp;-\frac{\sqrt3}2\\ \frac{\sqrt3}2&amp;-\frac12\end{pmatrix} = D(r)\). For \(s_A\), which swaps the \(B\) and \(C\) components: \(u_x\mapsto -u_x\), \(u_y\mapsto u_y\), giving \(\diag(-1,1) = D(s_A)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-8">
+<p class="box-title">Exercise 2.8 <span class="tag">when complements fail</span></p>
+<p>The infinite group \((\Z,+)\) has the two-dimensional representation \(D(n) = \begin{pmatrix}1&amp;n\\0&amp;1\end{pmatrix}\). Check that it is a representation, find an invariant line, and show that no complementary line is invariant. Which hypothesis of Theorems 2.1–2.2 fails?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(D(m)D(n) = \begin{pmatrix}1&amp;m+n\\0&amp;1\end{pmatrix} = D(m+n)\). The line spanned by \((1,0)\) is invariant (\(D(n)(1,0) = (1,0)\)). Any other line is spanned by some \((a,1)\), and \(D(1)(a,1) = (a+1,1)\) is not a multiple of \((a,1)\). So there is no invariant complement, and the representation is reducible but not a direct sum. The averaging of Theorem 2.1 needs a finite group (or a compact one); averaging over \(\Z\) diverges, and indeed \(D(n)\) cannot be made unitary, because its entries grow without bound.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-5" data-short="2.5 Schur's lemma">2.5 Schur's lemma</h2>
+
+<p>Irreducible representations are rigid: almost nothing commutes with them. This rigidity is Schur's lemma, and it powers everything that follows.</p>
+
+<div class="box theorem" id="thm-2-3">
+<p class="box-title">Theorem 2.3 <span class="tag">Schur's lemma</span></p>
+<p>Let \(D^{(\mu)}\) on \(V_\mu\) and \(D^{(\nu)}\) on \(V_\nu\) be irreducible representations of \(G\) over the complex numbers, and let \(M:V_\nu\to V_\mu\) be a linear map with
+\[ D^{(\mu)}(g)\,M = M\,D^{(\nu)}(g)\qquad\text{for all } g. \]
+(Such an \(M\) is called an <dfn>intertwiner</dfn>.)</p>
+<ol>
+<li>If \(D^{(\mu)}\) and \(D^{(\nu)}\) are inequivalent, then \(M = 0\).</li>
+<li>If they are the same representation, then \(M = \lambda\id\) for some number \(\lambda\).</li>
+</ol>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(1) The kernel of \(M\) is invariant: if \(Mv = 0\) then \(MD^{(\nu)}(g)v = D^{(\mu)}(g)Mv = 0\). Since \(D^{(\nu)}\) is irreducible, \(\Ker M\) is \(\{0\}\) or all of \(V_\nu\). Likewise the image of \(M\) is invariant (\(D^{(\mu)}(g)Mv = M D^{(\nu)}(g)v\) is again in the image), so it is \(\{0\}\) or all of \(V_\mu\). If \(M\ne0\), the kernel is \(\{0\}\) and the image is everything, so \(M\) is invertible and \(D^{(\mu)}(g) = MD^{(\nu)}(g)M^{-1}\): the two would be equivalent. Hence \(M = 0\).</p>
+<p>(2) Over \(\C\), \(M\) has at least one eigenvalue \(\lambda\) (the characteristic polynomial has a root). Then \(M - \lambda\id\) is also an intertwiner, and it is not invertible. By the argument in (1), its kernel is everything: \(M = \lambda\id\).</p></div>
+
+<p>Two consequences are immediate.</p>
+<ul>
+<li><b>The degeneracy theorem, precisely.</b> If \([H,D(g)]=0\) and an irrep \(\mu\) occurs exactly once in the state space, then \(H\) restricted to that copy is an intertwiner of \(D^{(\mu)}\) with itself, hence a multiple of \(\id\): all \(d_\mu\) states have one energy.</li>
+<li><b>Abelian groups never force degeneracy.</b> If \(G\) is abelian, each \(D(h)\) commutes with every \(D(g)\), so on an irrep each \(D(h)\) is a number. Then every subspace is invariant, so an irrep must be one-dimensional.</li>
+</ul>
+
+<div class="exercise" id="ex-2-9">
+<p class="box-title">Exercise 2.9 <span class="tag">irreps of the cyclic group</span></p>
+<p>Find all irreducible representations of \(\Z_n\) (equivalently of the rotation group \(C_n\)). How many are there?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\Z_n\) is abelian, so every irrep is one-dimensional, a number \(D(1) = z\). From \(n\cdot1 = 0\) we need \(z^n = 1\), so \(z = e^{2\pi i m/n}\) for \(m = 0,1,\dots,n-1\), and \(D(k) = e^{2\pi i mk/n}\). There are \(n\) of them, one per element, as expected from §2.7 (each element is its own class). In a crystal, these are Bloch's phases \(e^{ikx}\) for translations by the lattice spacing.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-10">
+<p class="box-title">Exercise 2.10 <span class="tag">why complex numbers</span></p>
+<p>\(C_4\) acts on the real plane \(\R^2\) by rotations by multiples of \(90^\circ\). Show that this real representation has no invariant line, yet the rotation matrix \(R(90^\circ)\) commutes with all of it and is not a multiple of the identity. Which step of Schur's lemma fails over \(\R\), and what happens over \(\C\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>A \(90^\circ\) rotation turns every line in \(\R^2\) into the perpendicular line, so there is no invariant line. \(R(90^\circ)\) commutes with all the rotations, but it is not \(\lambda\id\). The failing step is "\(M\) has an eigenvalue": \(R(90^\circ)\) has eigenvalues \(\pm i\), which are not real. Over \(\C\), the eigenvectors \((1,\mp i)/\sqrt2\) span invariant lines, and the representation splits into the two one-dimensional irreps \(e^{\pm 2\pi i k/4}\) of Exercise 2.9. In quantum mechanics state spaces are complex, which is why Schur's lemma applies as stated.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-6" data-short="2.6 The orthogonality theorem">2.6 The great orthogonality theorem</h2>
+
+<p>Schur's lemma says intertwiners are scarce. The group average manufactures intertwiners. Together they give a sharp statement about the matrix entries of irreps. Let \(D^{(\mu)}\) and \(D^{(\nu)}\) be unitary irreps, and take <em>any</em> \(d_\mu\times d_\nu\) matrix \(X\). Form
+\[ M = \sum_{g\in G} D^{(\mu)}(g)\,X\,D^{(\nu)}(g^{-1}). \tag{2.6}\]
+<b>\(M\) is an intertwiner.</b> For any \(h\),
+\[ D^{(\mu)}(h)M = \sum_{g} D^{(\mu)}(hg)\,X\,D^{(\nu)}(g^{-1}) = \sum_{g'} D^{(\mu)}(g')\,X\,D^{(\nu)}(g'^{-1}h) = M\,D^{(\nu)}(h), \]
+where we substituted \(g' = hg\), so that \(g^{-1} = g'^{-1}h\), and used the rearrangement theorem.</p>
+
+<p><b>Apply Schur.</b> If \(\mu\ne\nu\) (inequivalent), then \(M = 0\). If \(\mu = \nu\), then \(M = \lambda\id\), and taking the trace of (2.6) fixes \(\lambda\): \(\Tr M = \sum_g\Tr\big(D(g)XD(g)^{-1}\big) = |G|\Tr X\), while \(\Tr(\lambda\id) = \lambda d_\mu\). So \(\lambda = |G|\Tr X/d_\mu\).</p>
+
+<p><b>Choose \(X\).</b> Let \(X\) have a single \(1\) in row \(j\), column \(l\), and zeros elsewhere, so \(\Tr X = \delta_{jl}\). Then the \((i,k)\) entry of \(M\) is \(\sum_g D^{(\mu)}_{ij}(g)D^{(\nu)}_{lk}(g^{-1})\), and we have shown that it equals \(\frac{|G|}{d_\mu}\delta_{\mu\nu}\delta_{jl}\delta_{ik}\). Finally, unitarity gives \(D^{(\nu)}_{lk}(g^{-1}) = [D^{(\nu)}(g)^\dagger]_{lk} = D^{(\nu)}_{kl}(g)^*\).</p>
+
+<div class="box theorem" id="thm-2-4">
+<p class="box-title">Theorem 2.4 <span class="tag">great orthogonality theorem</span></p>
+<p>For unitary irreps \(\mu,\nu\) of a finite group,
+\[ \sum_{g\in G} D^{(\nu)}_{kl}(g)^*\,D^{(\mu)}_{ij}(g) = \frac{|G|}{d_\mu}\,\delta_{\mu\nu}\,\delta_{ik}\,\delta_{jl}. \tag{2.7}\]</p>
+</div>
+
+<p>Here is a way to read (2.7). Each matrix entry \(g\mapsto D^{(\mu)}_{ij}(g)\) is a function on the group, that is, a list of \(|G|\) numbers, one per element: a vector in \(\C^{|G|}\). Equation (2.7) says these vectors are <em>mutually orthogonal</em> for all choices of \(\mu, i, j\), each with squared length \(|G|/d_\mu\). Orthogonal non-zero vectors are linearly independent, and \(\C^{|G|}\) has room for at most \(|G|\) of them. Irrep \(\mu\) supplies \(d_\mu^2\) such vectors, so
+\[ \sum_\mu d_\mu^2 \le |G|. \]
+Section 2.7 shows that equality holds. Figure 2.3 displays the six vectors for \(S_3\).</p>
+
+<figure class="fig" id="fig-2-3">
+<div data-tool="got"></div>
+<figcaption><b>Figure 2.3</b> The six matrix-element functions of \(S_3\): one each from \(A_1\) (trivial) and \(A_2\) (sign), and four from the two-dimensional \(E\) (defining). The matrix at the bottom lists all their mutual inner products. It is diagonal, with \(|G|/d = 6\) for the one-dimensional irreps and \(6/2 = 3\) for \(E\): equation (2.7). Since \(1+1+4 = 6 = |S_3|\), these six functions form an orthogonal basis for all functions on the group.</figcaption>
+</figure>
+
+<div class="exercise" id="ex-2-11">
+<p class="box-title">Exercise 2.11 <span class="tag">one entry by hand</span></p>
+<p>Using the matrices of §2.1, list \(D_{11}(g)\) and \(D_{22}(g)\) of the defining representation for the six elements. Verify \(\sum_g D_{11}(g)^2 = 3\) and \(\sum_g D_{11}(g)D_{22}(g) = 0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>In the order \(e,r,r^2,s_A,s_B,s_C\): \(D_{11} = (1,-\tfrac12,-\tfrac12,-1,\tfrac12,\tfrac12)\) and \(D_{22} = (1,-\tfrac12,-\tfrac12,1,-\tfrac12,-\tfrac12)\). Then \(\sum D_{11}^2 = 1+\tfrac14+\tfrac14+1+\tfrac14+\tfrac14 = 3 = 6/2\), and \(\sum D_{11}D_{22} = 1+\tfrac14+\tfrac14-1-\tfrac14-\tfrac14 = 0\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-7" data-short="2.7 Characters">2.7 Characters</h2>
+
+<p>A matrix depends on the choice of basis, but its trace does not: \(\Tr(SDS^{-1}) = \Tr D\). The trace therefore captures the part of a representation that is physically meaningful.</p>
+
+<div class="box definition" id="def-character">
+<p class="box-title">Definition 2.3 <span class="tag">character, class function</span></p>
+<p>The <dfn>character</dfn> of a representation \(D\) is the function \(\chi(g) = \Tr D(g)\) on the group. A <dfn>class function</dfn> is a function on \(G\) that takes the same value on all elements of a conjugacy class. For class functions we use the inner product
+\[ \inner{\chi}{\psi} = \frac1{|G|}\sum_{g\in G}\chi(g)^*\psi(g) = \frac1{|G|}\sum_{c}n_c\,\chi(c)^*\psi(c), \tag{2.8}\]
+where the second sum runs over the conjugacy classes \(c\), \(n_c\) is the number of elements in class \(c\), and \(\chi(c)\) is the common value on that class.</p>
+</div>
+
+<p>Basic properties: equivalent representations have the same character; \(\chi(e) = \dim V\); a character is a class function, because \(\chi(hgh^{-1}) = \Tr(D(h)D(g)D(h)^{-1}) = \chi(g)\); the character of a direct sum is the sum of the characters; and for unitary representations \(\chi(g^{-1}) = \chi(g)^*\).</p>
+
+<p><b>Character orthogonality from (2.7).</b> Set \(j = i\) and \(l = k\) in (2.7), and sum over \(i\) and \(k\). The left side becomes \(\sum_g\chi^{(\nu)}(g)^*\chi^{(\mu)}(g)\). On the right, \(\sum_{i,k}\delta_{ik}\delta_{ik} = d_\mu\) cancels the \(1/d_\mu\). Dividing by \(|G|\):</p>
+
+<div class="box theorem" id="thm-2-5">
+<p class="box-title">Theorem 2.5 <span class="tag">orthogonality of characters</span></p>
+<p>The characters of inequivalent irreps are orthonormal:
+\[ \inner{\chi^{(\nu)}}{\chi^{(\mu)}} = \frac1{|G|}\sum_c n_c\,\chi^{(\nu)}(c)^*\chi^{(\mu)}(c) = \delta_{\mu\nu}. \tag{2.9}\]</p>
+</div>
+
+<p>This one equation does most of the practical work of the subject. Suppose a representation decomposes as \(D = \bigoplus_\mu n_\mu D^{(\mu)}\), meaning irrep \(\mu\) occurs \(n_\mu\) times (Theorem 2.2 guarantees such a decomposition). Taking traces, \(\chi = \sum_\mu n_\mu\chi^{(\mu)}\). Take the inner product with \(\chi^{(\nu)}\) and use (2.9):</p>
+
+\[ n_\nu = \inner{\chi^{(\nu)}}{\chi} = \frac1{|G|}\sum_c n_c\,\chi^{(\nu)}(c)^*\,\chi(c). \tag{2.10}\]
+
+<p>This has three consequences, each derived in one line.</p>
+<ul>
+<li><b>Decomposing a representation is a dot product.</b> To find how often each irrep occurs, we need only the character, which is a short list of numbers, and (2.10). No matrix needs to be diagonalised.</li>
+<li><b>The character determines the representation</b> up to equivalence, because it determines every \(n_\nu\).</li>
+<li><b>A test for irreducibility.</b> \(\inner{\chi}{\chi} = \sum_\mu n_\mu^2\), which equals \(1\) exactly when a single irrep occurs once.</li>
+</ul>
+
+<p><b>The regular representation contains everything.</b> In the regular representation, \(D(g)\ket h = \ket{gh}\) and \(gh = h\) only when \(g=e\), so no basis vector is fixed unless \(g = e\). The character is \(\chi_{\text{reg}}(e) = |G|\) and \(\chi_{\text{reg}}(g) = 0\) otherwise. By (2.10), \(n_\mu = \frac1{|G|}\chi^{(\mu)}(e)^*\,|G| = d_\mu\): <em>every irrep occurs in the regular representation, as many times as its dimension</em>. Counting dimensions,</p>
+\[ \sum_\mu d_\mu^2 = |G|. \tag{2.11}\]
+
+<div class="box theorem" id="thm-2-6">
+<p class="box-title">Theorem 2.6 <span class="tag">number of irreps</span></p>
+<p>The number of inequivalent irreducible representations of a finite group equals its number of conjugacy classes.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Class functions form a vector space whose dimension \(k\) is the number of classes (one free value per class). By (2.9), the irreducible characters are orthonormal vectors in this space, so there are at most \(k\) of them. To show there are at least \(k\), we show that the characters <em>span</em> the class functions.</p>
+<p>By (2.7) and (2.11), the \(|G|\) functions \(D^{(\mu)}_{ij}\) are orthogonal and there are as many of them as the dimension of the space of all functions on \(G\), so they form a basis. Expand a class function: \(f = \sum_{\mu,i,j}c^\mu_{ij}D^{(\mu)}_{ij}\). Because \(f\) is a class function, it equals its own average over conjugation:
+\[ f(g) = \frac1{|G|}\sum_{h}f(hgh^{-1}) = \sum_{\mu,i,j}c^\mu_{ij}\Big[\frac1{|G|}\sum_h D^{(\mu)}(h)D^{(\mu)}(g)D^{(\mu)}(h)^{-1}\Big]_{ij}. \]
+The matrix in brackets has the form (2.6) with \(X = D^{(\mu)}(g)\), so it is \(\frac{\Tr D^{(\mu)}(g)}{d_\mu}\id = \frac{\chi^{(\mu)}(g)}{d_\mu}\id\). Therefore \(f = \sum_\mu\big(\frac1{d_\mu}\sum_i c^\mu_{ii}\big)\chi^{(\mu)}\), a combination of characters.</p></div>
+
+<p>In summary, a finite group has as many irreps as classes, their dimensions satisfy \(\sum d_\mu^2 = |G|\), and their characters, arranged in a square <dfn>character table</dfn> with one row per irrep and one column per class, have orthonormal rows in the sense of (2.9).</p>
+
+<div class="exercise" id="ex-2-12">
+<p class="box-title">Exercise 2.12 <span class="tag">columns are orthogonal too</span></p>
+<p>Let \(U\) be the square matrix with entries \(U_{\mu c} = \sqrt{n_c/|G|}\,\chi^{(\mu)}(c)\). Show that (2.9) says \(UU^\dagger = \id\). Deduce the <dfn>second orthogonality relation</dfn>
+\[ \sum_\mu\chi^{(\mu)}(c)^*\,\chi^{(\mu)}(c') = \frac{|G|}{n_c}\,\delta_{cc'}. \tag{2.12}\]
+What does the case \(c = c' = \{e\}\) say?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((UU^\dagger)_{\mu\nu} = \sum_c\frac{n_c}{|G|}\chi^{(\mu)}(c)\chi^{(\nu)}(c)^* = \delta_{\mu\nu}\) by (2.9). \(U\) is square by Theorem 2.6, and for square matrices \(UU^\dagger=\id\) implies \(U^\dagger U = \id\), that is, \(\sum_\mu\frac{\sqrt{n_cn_{c'}}}{|G|}\chi^{(\mu)}(c)^*\chi^{(\mu)}(c') = \delta_{cc'}\), which rearranges to (2.12). For \(c = c' = \{e\}\): \(\sum_\mu d_\mu^2 = |G|\), which is (2.11) again.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-13">
+<p class="box-title">Exercise 2.13 <span class="tag">characters of finite groups are sums of roots of unity</span></p>
+<p>Show that if \(g^n = e\), the eigenvalues of \(D(g)\) are \(n\)-th roots of unity, and deduce \(|\chi(g)|\le\chi(e)\) and \(\chi(g^{-1}) = \chi(g)^*\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(D(g)^n = D(g^n) = \id\), so every eigenvalue \(\lambda\) satisfies \(\lambda^n = 1\). A unitary matrix is diagonalisable, so \(\chi(g) = \sum_i\lambda_i\) is a sum of \(\chi(e)\) numbers of modulus one, and \(|\chi(g)|\le\chi(e)\) by the triangle inequality. The eigenvalues of \(D(g^{-1}) = D(g)^{-1}\) are \(\lambda_i^{-1} = \lambda_i^*\), so \(\chi(g^{-1}) = \chi(g)^*\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-8" data-short="2.8 The character table of S₃">2.8 Building the character table of \(S_3\)</h2>
+
+<p>The theorems turn finding all irreps of \(S_3\) into a short calculation, with no guessing.</p>
+<ol>
+<li><b>How many?</b> \(S_3\) has three classes (Unit 1, (1.3)): \(\{e\}\) with \(n_c=1\), \(\{r,r^2\}\) with \(n_c=2\), and \(\{s_A,s_B,s_C\}\) with \(n_c=3\). So it has three irreps.</li>
+<li><b>Which dimensions?</b> \(d_1^2+d_2^2+d_3^2 = 6\). The trivial representation has \(d=1\), so the others satisfy \(d_2^2+d_3^2 = 5\), forcing \(\{1,2\}\).</li>
+<li><b>The one-dimensional rows.</b> By Exercise 2.4, these are the trivial and sign representations: \((1,1,1)\) and \((1,1,-1)\).</li>
+<li><b>The last row.</b> Write it as \((2, x, y)\). Orthogonality (2.9) to the trivial row gives \(2+2x+3y = 0\), and to the sign row gives \(2+2x-3y=0\). Hence \(y = 0\) and \(x=-1\). As a check, the defining matrices have traces \(\Tr D(e) = 2\), \(\Tr R(120^\circ) = 2\cos120^\circ = -1\), and \(\Tr\Sigma(\varphi) = 0\).</li>
+</ol>
+
+<table class="center chars" id="table-s3">
+<tbody><tr><th>\(S_3\cong C_{3v}\)</th><th>\(e\)<br><span class="muted">\(n_c=1\)</span></th><th>\(\{r,r^2\}\)<br><span class="muted">\(n_c=2\)</span></th><th>\(\{s_A,s_B,s_C\}\)<br><span class="muted">\(n_c=3\)</span></th><th>example</th></tr>
+<tr><td>\(A_1\) (trivial)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(z\), \(x^2+y^2\)</td></tr>
+<tr><td>\(A_2\) (sign)</td><td>\(1\)</td><td>\(1\)</td><td>\(-1\)</td><td>rotation about \(z\)</td></tr>
+<tr><td>\(E\) (defining)</td><td>\(2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\((x,y)\)</td></tr>
+<tr><td class="muted">permutation</td><td class="muted">\(3\)</td><td class="muted">\(0\)</td><td class="muted">\(1\)</td><td class="muted">\(\ket A,\ket B,\ket C\)</td></tr>
+</tbody></table>
+
+<p>The names are <dfn>Mulliken symbols</dfn>, the standard labels in chemistry and solid-state physics. \(A\) (or \(B\)) marks a one-dimensional irrep that is symmetric (or antisymmetric) under the main rotation axis; \(E\) marks a two-dimensional irrep and \(T\) a three-dimensional one. Subscripts \(1, 2\) mark symmetric or antisymmetric behaviour under a mirror or a secondary axis, and \(g, u\) (from the German <i>gerade</i> and <i>ungerade</i>) mark even or odd under inversion. The "example" column lists simple functions that transform in each way when \(S_3\) is realised as \(C_{3v}\), the symmetry group of a triangular pyramid with its axis along \(z\).</p>
+
+<p>The last row decomposes by (2.10): \(n_{A_1} = \frac16(3+0+3) = 1\), \(n_{A_2} = \frac16(3+0-3) = 0\), \(n_E = \frac16(6+0+0) = 1\). So perm \(= A_1\oplus E\), as found by hand in §2.4. The calculator below does such decompositions for any list of characters.</p>
+
+<div class="tool" id="tool-2-1">
+<div class="tool-head"><span>Tool 2.1 · Decomposing a representation of \(S_3\)</span><span class="hint-text">enter a character, or pick a preset</span></div>
+<div class="tool-body" data-tool="decompose"></div>
+</div>
+
+<div class="exercise" id="ex-2-14">
+<p class="box-title">Exercise 2.14 <span class="tag">the regular representation of \(S_3\)</span></p>
+<p>Decompose the regular representation of \(S_3\) using its character \((6,0,0)\). Check the dimension count.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(n_{A_1} = \frac16\cdot6 = 1\), \(n_{A_2} = 1\), \(n_E = \frac16\cdot 2\cdot 6 = 2\). So reg \(= A_1\oplus A_2\oplus 2E\), dimension \(1+1+2\cdot2 = 6\). Each irrep appears \(d_\mu\) times.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-15">
+<p class="box-title">Exercise 2.15 <span class="tag">a fake character</span></p>
+<p>Show that no representation of \(S_3\) has character \((2,1,1)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(n_{A_1} = \frac16(2+2\cdot1+3\cdot1) = \frac76\), which is not an integer, but multiplicities count copies, so they must be non-negative integers. (The bound \(|\chi(g)|\le\chi(e)\) of Exercise 2.13 holds here, so that test alone would not catch this one.)</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-16">
+<p class="box-title">Exercise 2.16 <span class="tag">a complex character table</span></p>
+<p>Write the character table of \(C_3 = \{e,r,r^2\}\). Check that its rows are orthonormal with the inner product (2.8), including the complex conjugate.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Let \(\omega = e^{2\pi i/3}\). By Exercise 2.9, the irreps are \(\chi_m(r^k) = \omega^{mk}\):</p>
+\[ \begin{array}{c|ccc} &amp; e &amp; r &amp; r^2\\\hline \chi_0 &amp; 1&amp;1&amp;1\\ \chi_1 &amp; 1&amp;\omega&amp;\omega^2\\ \chi_2&amp;1&amp;\omega^2&amp;\omega\end{array} \]
+<p>For example, \(\inner{\chi_1}{\chi_2} = \frac13(1+\omega^*\omega^2+\omega^{2*}\omega) = \frac13(1+\omega+\omega^2) = 0\), using \(\omega^* = \omega^2\) and \(1+\omega+\omega^2=0\). And \(\inner{\chi_1}{\chi_1} = \frac13(1+1+1) = 1\). Without the complex conjugate, \(\chi_1\cdot\chi_1 = \frac13(1+\omega^2+\omega^4) = 0\): the conjugate is essential.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-9" data-short="2.9 Tensor products">2.9 Tensor products</h2>
+
+<p>When a system has two parts, such as two electrons or an electron and a nucleus, its state space is the <dfn>tensor product</dfn> \(V_1\otimes V_2\), spanned by the products \(\ket{i}\ket{j}\) of basis states, with \(\dim(V_1\otimes V_2) = \dim V_1\dim V_2\). A symmetry acts on both parts at once:
+\[ (D_1\otimes D_2)(g)\,\ket i\ket j = D_1(g)\ket i\ \ D_2(g)\ket j. \]
+In matrix terms \(D_1(g)\otimes D_2(g)\) is the Kronecker product, with entries \(D_1(g)_{ii'}D_2(g)_{jj'}\). Its trace is \(\sum_{i,j}D_1(g)_{ii}D_2(g)_{jj}\), so
+\[ \chi_{D_1\otimes D_2}(g) = \chi_{1}(g)\,\chi_{2}(g). \tag{2.13}\]
+Characters of products are products of characters. For example, \(E\otimes E\) has character \((4,1,0)\), and (2.10) gives \(E\otimes E = A_1\oplus A_2\oplus E\). The dimension check is \(2\times2 = 1+1+2\).</p>
+
+<p>When the two parts are identical, for example two electrons in the same set of orbitals, the product space splits further into symmetric and antisymmetric combinations, \(\ket i\ket j\pm\ket j\ket i\). Both pieces are invariant, because \(D(g)\otimes D(g)\) commutes with swapping the two factors. Their characters are:</p>
+\[ \chi_{S}(g) = \tfrac12\big[\chi(g)^2+\chi(g^2)\big],\qquad \chi_{A}(g) = \tfrac12\big[\chi(g)^2-\chi(g^2)\big]. \tag{2.14}\]
+<p>For \(E\) we need \(\chi(g^2)\): \(e^2 = e\) gives \(2\); \(r^2\) is in the rotation class, giving \(-1\); and \(s^2 = e\) gives \(2\). So \(\chi_S = (3,0,1) = A_1\oplus E\) and \(\chi_A = (1,1,-1) = A_2\). This matters for electrons: the total wavefunction of two electrons must be antisymmetric (the sign representation of \(S_2\), Unit 1). So a symmetric spatial state \((A_1\) or \(E)\) must be paired with an antisymmetric spin state (the singlet), and the antisymmetric spatial state \(A_2\) with the symmetric spin states (the triplet).</p>
+
+<div class="exercise" id="ex-2-17">
+<p class="box-title">Exercise 2.17 <span class="tag">deriving (2.14)</span></p>
+<p>Diagonalise \(D(g)\) (it is unitary), with eigenvalues \(\lambda_1,\dots,\lambda_d\). Find the eigenvalues of \(D(g)\otimes D(g)\) on the symmetric and antisymmetric subspaces, and derive (2.14).</p>
+<details class="solution"><summary>Solution</summary>
+<p>In the eigenbasis, \(\ket i\ket j\pm\ket j\ket i\) is an eigenvector with eigenvalue \(\lambda_i\lambda_j\). The symmetric space is spanned by these with \(i\le j\), the antisymmetric space by those with \(i\lt j\). So \(\chi_S = \sum_{i\le j}\lambda_i\lambda_j\) and \(\chi_A = \sum_{i\lt j}\lambda_i\lambda_j\). Since \((\sum_i\lambda_i)^2 = \sum_i\lambda_i^2 + 2\sum_{i\lt j}\lambda_i\lambda_j\), and \(\sum_i\lambda_i^2 = \Tr D(g)^2 = \chi(g^2)\), we get \(\chi_A = \frac12[\chi(g)^2-\chi(g^2)]\) and \(\chi_S = \chi_A+\chi(g^2) = \frac12[\chi(g)^2+\chi(g^2)]\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-18">
+<p class="box-title">Exercise 2.18 <span class="tag">more products</span></p>
+<p>Decompose \(A_2\otimes E\) and \(E\otimes E\otimes E\). (Tool 2.1 can check you.)</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(A_2\otimes E\): \(\chi = (1\cdot2, 1\cdot(-1), (-1)\cdot0) = (2,-1,0) = E\). \(E^{\otimes3}\): \(\chi = (8,-1,0)\). Then \(n_{A_1} = \frac16(8-2) = 1\), \(n_{A_2} = 1\), \(n_E = \frac16(16+2) = 3\). So \(E^{\otimes 3} = A_1\oplus A_2\oplus3E\), and \(1+1+6 = 8\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-10" data-short="2.10 Projection and selection rules">2.10 Projection operators and selection rules</h2>
+
+<p>Characters say <em>how many</em> times each irrep occurs. To find the actual states, we project. For a representation \(D\) and an irrep \(\mu\), define
+\[ P^{(\mu)} = \frac{d_\mu}{|G|}\sum_{g\in G}\chi^{(\mu)}(g)^*\,D(g). \tag{2.15}\]</p>
+
+<div class="box theorem" id="thm-2-7">
+<p class="box-title">Theorem 2.7 <span class="tag">projection operators</span></p>
+<p>\(P^{(\mu)}\) is the identity on every copy of irrep \(\mu\) inside \(V\) and zero on every copy of any other irrep. So it projects any vector onto its "\(\mu\) part", and \(\sum_\mu P^{(\mu)} = \id\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>On a copy of \(\nu\), in a basis where \(D = D^{(\nu)}\), the matrix entries of (2.15) are
+\[ \frac{d_\mu}{|G|}\sum_g\sum_i D^{(\mu)}_{ii}(g)^*\,D^{(\nu)}_{kl}(g) = \frac{d_\mu}{|G|}\sum_i\frac{|G|}{d_\mu}\delta_{\mu\nu}\delta_{ik}\delta_{il} = \delta_{\mu\nu}\delta_{kl}, \]
+using (2.7). By complete reducibility \(V\) is a direct sum of such copies, and summing over \(\mu\) gives the identity on each.</p></div>
+
+<p>In the permutation representation, \(D(g)\ket A = \ket{g(A)}\). Over the six elements, \(g(A)\) is \(A\) for \(e, s_A\); \(B\) for \(r, s_C\); and \(C\) for \(r^2, s_B\). So
+\[ P^{(A_1)}\ket A = \tfrac16\big(2\ket A+2\ket B+2\ket C\big) = \tfrac13(\ket A+\ket B+\ket C),\qquad
+P^{(E)}\ket A = \tfrac26\big(2\ket A - \ket B-\ket C\big), \]
+which are \(u_0\) and \(u_y\) of §2.4 up to normalisation: \(P^{(A_1)}\ket A = u_0/\sqrt3\) and \(P^{(E)}\ket A = (\sqrt6/3)\,u_y\). In larger problems, such as the vibrations of a molecule with dozens of atoms, this is how symmetry-adapted combinations are found in practice.</p>
+
+<p>Projection also gives the most-used practical rule in spectroscopy. Let \(P^{(A_1)} = \frac1{|G|}\sum_g D(g)\) be the projection onto the invariant vectors.</p>
+
+<div class="box theorem" id="thm-2-8">
+<p class="box-title">Theorem 2.8 <span class="tag">vanishing integrals and selection rules</span></p>
+<p>Let \(F\) be a function in a space of functions carrying a representation \(\Gamma\), with \(\int F\) taken over a region that the group maps to itself. If \(\Gamma\) does not contain the trivial representation \(A_1\), then \(\int F = 0\). In particular, a matrix element \(\bra{f}O\ket{i} = \int\psi_f^*\,O\,\psi_i\) vanishes unless \(\Gamma_f^*\otimes\Gamma_O\otimes\Gamma_i\) contains \(A_1\), where \(\Gamma_i,\Gamma_O,\Gamma_f\) are the representations carried by the initial state, the operator and the final state.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>A change of variables shows that moving the function does not change the integral: \(\int (D(g)F) = \int F(g^{-1}\vec x)\,\dd^3x = \int F\). Averaging over \(g\), \(\int F = \int P^{(A_1)}F\). If \(\Gamma\) contains no \(A_1\), Theorem 2.7 gives \(P^{(A_1)}F = 0\). The integrand \(\psi_f^*O\psi_i\) lies in a product of three spaces, which carries \(\Gamma_f^*\otimes\Gamma_O\otimes\Gamma_i\).</p></div>
+
+<p>For instance, an electric-dipole transition is driven by the operator \(\vec x\). In \(C_{3v}\), \(z\) transforms as \(A_1\) and \((x,y)\) as \(E\). Light polarised along \(z\) therefore connects \(A_1\) only to \(A_1\), and never connects \(A_1\) to \(A_2\), because \(A_1\otimes A_1\otimes A_2 = A_2\) contains no \(A_1\).</p>
+
+<div class="exercise" id="ex-2-19">
+<p class="box-title">Exercise 2.19 <span class="tag">projecting by hand</span></p>
+<p>Compute \(P^{(A_2)}\ket A\) and explain the answer. Then compute \(P^{(E)}\ket B\), and show that \(P^{(E)}\ket A\) and \(P^{(E)}\ket B\) span the same plane as \(u_x,u_y\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(P^{(A_2)}\ket A = \frac16[(\ket A+\ket B+\ket C) - (\ket A+\ket C+\ket B)] = 0\): the rotations contribute \(+\) and the reflections \(-\), and they reach the same positions. The permutation representation contains no \(A_2\). For \(\ket B\): \(g(B)\) is \(B\) for \(e,s_B\), \(C\) for \(r, s_A\), and \(A\) for \(r^2,s_C\). So \(P^{(E)}\ket B = \frac13(-\ket A+2\ket B-\ket C)\). Taking inner products with \(u_x\) and \(u_y\) gives \(P^{(E)}\ket B = -\tfrac1{\sqrt2}u_x-\tfrac1{\sqrt6}u_y\), while \(P^{(E)}\ket A = \tfrac{\sqrt6}{3}u_y\). These two vectors are not parallel, so together they span \(\Span\{u_x,u_y\}\), the whole \(E\) subspace.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-11" data-short="2.11 A triangle of atoms">2.11 A triangle of atoms</h2>
+
+<p>Put three identical atoms at the corners of an equilateral triangle, and let each contribute one orbital: \(\ket A,\ket B,\ket C\). The simplest model of the resulting molecular orbitals, the <dfn>Hückel</dfn> or <dfn>tight-binding</dfn> model, has two parameters: an on-site energy \(\alpha\) and a hopping energy \(\beta\) between neighbours (\(\beta\lt0\) for orbitals that overlap constructively). Every pair of corners is a pair of neighbours, so
+\[ H = \begin{pmatrix}\alpha&amp;\beta&amp;\beta\\ \beta&amp;\alpha&amp;\beta\\ \beta&amp;\beta&amp;\alpha\end{pmatrix} = (\alpha-\beta)\id+\beta J, \tag{2.16}\]
+where \(J\) is the matrix of all ones.</p>
+
+<p>Permuting the corners leaves \(J\) unchanged, so \(H\) commutes with the permutation representation: \(S_3\) is a symmetry. The states carry \(A_1\oplus E\), each irrep once. Schur's lemma now gives the full spectrum without solving anything: \(H\) is a single number on \(\Span\{u_0\}\) and a single number on \(\Span\{u_x,u_y\}\). To read off the numbers, note that \(Ju_0 = 3u_0\) and \(J\) annihilates vectors whose components sum to zero. So</p>
+\[ E_{A_1} = \alpha+2\beta,\qquad E_E = \alpha-\beta\ \ \text{(twice)}. \]
+<p>The doubly degenerate level is not approximately degenerate; it is exactly degenerate for <em>any</em> Hamiltonian with the triangle's symmetry, including all the interactions the Hückel model leaves out. Only a change that lowers the symmetry can split it.</p>
+
+<p>Suppose the triangle is squeezed into an isosceles shape: the bond \(BC\) changes to \(\beta_{BC} = \beta(1+\delta)\), and the other two change to \(\beta(1-\delta/2)\). (The three bond changes sum to zero, so this is a pure change of shape. Bond changes form a permutation representation, \(A_1\oplus E\), and this distortion lies in the \(E\) part.) The remaining symmetry is \(\{e,s_A\}\), whose irreps are "even" and "odd" under \(s_A\). \(E\) restricted to it has characters \((2,0)\), so it splits into one even and one odd state. The odd state \(\frac1{\sqrt2}(\ket B-\ket C)\) has energy \(\alpha-\beta(1+\delta)\). The even states, \(\ket A\) and \(\frac1{\sqrt2}(\ket B+\ket C)\), mix through a \(2\times2\) block, and to first order in \(\delta\) the upper even level is at \(\alpha-\beta(1-\delta)\). The pair splits <em>linearly</em> in \(\delta\), by \(\pm\beta\delta\).</p>
+
+<figure class="fig" id="fig-2-4">
+<div data-tool="huckel"></div>
+<figcaption><b>Figure 2.4</b> Hückel levels of a triangle of three orbitals (left) and the total electronic energy plus an elastic cost \(\tfrac12k\delta^2\) (right), as the triangle is distorted. Electrons fill the levels from the bottom with paired spins. With 2 electrons the equilateral shape (\(\delta=0\)) is the minimum. With 3, one electron sits in the degenerate pair, the energy falls linearly as the pair splits, and the minimum moves away from \(\delta = 0\): the Jahn–Teller effect. With 4 and paired spins (the singlet), the same happens; the triplet state of Exercise 2.22 would not distort.</figcaption>
+</figure>
+
+<p>This is not a toy. \(\mathrm{H_3^+}\), three protons sharing two electrons, is an equilateral triangle with both electrons in the \(A_1\) level. It is one of the most abundant molecular ions in interstellar space and was detected there in 1996. The cyclopropenyl cation \(\mathrm{C_3H_3^+}\) has two \(\pi\) electrons in the same \(A_1\) level and is the smallest aromatic ion. With a third electron, the ground state is doubly degenerate, and the <dfn>Jahn–Teller theorem</dfn> applies: a non-linear molecule whose ground state is degenerate for a reason other than spin is unstable to some distortion that lifts the degeneracy. Group theory explains why. A distortion of symmetry \(\Gamma_d\) can split a level of symmetry \(\Gamma\) at first order only if \(\Gamma_d\) appears in the symmetric square of \(\Gamma\) (Theorem 2.8 applied to \(\bra{\psi_a}\partial H/\partial\delta\ket{\psi_b}\)). For the triangle, \(\Gamma = E\), the symmetric square is \(A_1\oplus E\) by §2.9, and it contains the distortion \(E\).</p>
+
+<div class="exercise" id="ex-2-20">
+<p class="box-title">Exercise 2.20 <span class="tag">checking the symmetry</span></p>
+<p>Verify directly that \(D(r)H = HD(r)\) for the matrix \(D(r)\) of the permutation representation and \(H\) in (2.16).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(D(r)\) is a permutation matrix and \(D(r)\id D(r)^{-1} = \id\). For \(J\): \(D(r)J\) permutes the rows of \(J\) and \(JD(r)\) permutes its columns, and both leave a matrix of all ones unchanged. So \(D(r)J = J = JD(r)\), and hence \(D(r)H = HD(r)\). The same holds for every permutation matrix.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-21">
+<p class="box-title">Exercise 2.21 <span class="tag">the distorted triangle</span></p>
+<p>With \(\beta_{BC} = \beta(1+\delta)\) and \(\beta_{AB} = \beta_{AC} = \beta' = \beta(1-\delta/2)\), find the exact energy of \(\frac1{\sqrt2}(\ket B-\ket C)\). Write the \(2\times2\) block on \(\ket A\), \(\frac1{\sqrt2}(\ket B+\ket C)\), and find its eigenvalues to first order in \(\delta\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(H(\ket B-\ket C) = \alpha(\ket B-\ket C) + (\beta'-\beta')\ket A + \beta_{BC}(\ket C-\ket B)\), so the energy is \(\alpha-\beta_{BC} = \alpha-\beta(1+\delta)\). With \(\ket S = \frac1{\sqrt2}(\ket B+\ket C)\): \(\bra AH\ket A = \alpha\), \(\bra AH\ket S = \sqrt2\beta'\), \(\bra SH\ket S = \alpha+\beta_{BC}\). The eigenvalues are \(\alpha+\frac12\big[\beta_{BC}\pm\sqrt{\beta_{BC}^2+8\beta'^2}\big]\). With \(\beta\lt0\), \(\sqrt{\beta_{BC}^2+8\beta'^2} = |\beta|\sqrt{9-6\delta+3\delta^2}\approx -3\beta+\beta\delta\). The two levels are \(\alpha+2\beta+O(\delta^2)\) and \(\alpha-\beta(1-\delta)+O(\delta^2)\). The \(E\) pair has split into \(\alpha-\beta\mp\beta\delta\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-22">
+<p class="box-title">Exercise 2.22 <span class="tag">two electrons in a degenerate pair</span></p>
+<p>The cyclopropenyl anion \(\mathrm{C_3H_3^-}\) has four \(\pi\) electrons: two in \(A_1\) and two in the \(E\) pair. Using §2.9, list the possible symmetries of the two-electron states in the \(E\) pair, with their spin. Which of them is the Jahn–Teller theorem guaranteed to destabilise?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Spatial states: \(E\otimes E = A_1\oplus A_2\oplus E\). The symmetric part \(A_1\oplus E\) pairs with the spin singlet, and the antisymmetric \(A_2\) with the spin triplet. So the states are \({}^3A_2\), \({}^1E\) and \({}^1A_1\) (the superscript is \(2S+1\)). The \({}^1E\) state is orbitally degenerate and must distort. The \({}^3A_2\) state is not orbitally degenerate, so the theorem does not apply to it. (Hund's rule suggests the triplet lies lowest; Figure 2.4, which pairs the spins, shows the singlet behaviour.)</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-12" data-short="2.12 Molecular vibrations">2.12 Worked application: the vibrations of ammonia</h2>
+
+<p>Ammonia, \(\mathrm{NH_3}\), is a flattened pyramid: nitrogen at the apex, three hydrogens forming an equilateral triangle below it. Its symmetry group \(C_{3v}\) consists of the identity, rotations by \(\pm120^\circ\) about the vertical axis through N, and reflections in three vertical planes, each containing N and one H. This is \(S_3\), with the character table of §2.8.</p>
+
+<figure class="fig" id="fig-2-5">
+<svg viewBox="0 0 280 230" width="280" role="img" aria-label="Ammonia seen from above">
+  <g stroke-dasharray="5 4" stroke-width="1.2" style="stroke: var(--accent)">
+    <line x1="140" y1="22" x2="140" y2="200"></line><line x1="63" y1="160" x2="217" y2="71"></line><line x1="217" y1="160" x2="63" y2="71"></line>
+  </g>
+  <g style="stroke: var(--ink-3)" stroke-width="2">
+    <line x1="140" y1="115" x2="140" y2="45"></line><line x1="140" y1="115" x2="79" y2="150"></line><line x1="140" y1="115" x2="201" y2="150"></line>
+  </g>
+  <circle cx="140" cy="115" r="17" style="fill: var(--c2)"></circle><text x="140" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">N</text>
+  <g style="fill: var(--c6)"><circle cx="140" cy="45" r="11"></circle><circle cx="79" cy="150" r="11"></circle><circle cx="201" cy="150" r="11"></circle></g>
+  <g font-size="12" text-anchor="middle" fill="#fff"><text x="140" y="49">H</text><text x="79" y="154">H</text><text x="201" y="154">H</text></g>
+  <g font-size="12" style="fill: var(--accent)"><text x="146" y="214">σ</text><text x="40" y="176">σ</text><text x="222" y="66">σ</text></g>
+  <text x="158" y="84" font-size="13" font-style="italic" style="fill: var(--ink-2)">C<tspan baseline-shift="sub" font-size="9" font-style="normal">3</tspan></text>
+</svg>
+<figcaption><b>Figure 2.5</b> Ammonia viewed down its threefold axis \(C_3\), which points out of the page through N. The dashed lines are the three mirror planes \(\sigma\), each containing the axis and one H. Nitrogen sits above the plane of the hydrogens.</figcaption>
+</figure>
+
+<p>Each of the 4 atoms can be displaced in 3 directions, so small motions of the molecule form a 12-dimensional representation \(\Gamma_{3N}\). To find its character without writing \(12\times12\) matrices, think of the matrix in blocks of \(3\times3\), one block per pair of atoms. An operation that moves atom \(a\) to a different atom's position puts its block off the diagonal, contributing nothing to the trace. An atom left in place contributes the trace of the \(3\times3\) matrix by which the operation acts on an ordinary vector. That trace, \(\chi_{\text{vec}}\), is \(1+2\cos\theta\) for a rotation by \(\theta\) (the \(z\) axis contributes \(1\), the rotated \(xy\) block \(2\cos\theta\)) and \(+1\) for a reflection (eigenvalues \(1,1,-1\)). So</p>
+\[ \chi_{3N}(g) = (\text{number of atoms left in place by } g)\times\chi_{\text{vec}}(g). \tag{2.17}\]
+
+<table class="center">
+<tbody><tr><th></th><th>\(e\)</th><th>\(C_3\) rotations</th><th>reflections</th></tr>
+<tr><td>atoms left in place</td><td>4</td><td>1 (N)</td><td>2 (N and one H)</td></tr>
+<tr><td>\(\chi_{\text{vec}}\)</td><td>3</td><td>\(1+2\cos120^\circ = 0\)</td><td>1</td></tr>
+<tr><td>\(\chi_{3N}\)</td><td>12</td><td>0</td><td>2</td></tr>
+</tbody></table>
+
+<p>By (2.10): \(n_{A_1} = \frac16(12+0+6) = 3\), \(n_{A_2} = \frac16(12+0-6) = 1\), \(n_E = \frac16(24+0+0) = 4\). So \(\Gamma_{3N} = 3A_1\oplus A_2\oplus4E\), and indeed \(3+1+8 = 12\).</p>
+
+<p>Not all of these motions are vibrations. Rigid translations of the whole molecule transform like a vector: \(\chi = (3,0,1) = A_1\oplus E\) (\(z\) and \((x,y)\)). Rigid rotations transform like an <em>axial</em> vector, such as angular momentum, which is unchanged by inversion. A reflection is an inversion followed by a half-turn, so the reflection character for an axial vector is that of a half-turn, \(1+2\cos180^\circ = -1\). This gives \(\chi_{\text{rot}} = (3,0,-1) = A_2\oplus E\). Subtracting,</p>
+\[ \Gamma_{\text{vib}} = \Gamma_{3N}-\Gamma_{\text{trans}}-\Gamma_{\text{rot}} = 2A_1\oplus 2E, \]
+<p>which is \(3N-6 = 6\) vibrational coordinates. Each irrep in the decomposition is one normal-mode frequency, with the degeneracy of its dimension. Ammonia should therefore show <b>four distinct vibrational frequencies</b>, two of them doubly degenerate, and it does: the symmetric N–H stretch (\(A_1\), \(3337\ \mathrm{cm^{-1}}\)), the "umbrella" inversion mode (\(A_1\), about \(950\ \mathrm{cm^{-1}}\)), the asymmetric stretch (\(E\), \(3444\ \mathrm{cm^{-1}}\)) and the asymmetric bend (\(E\), \(1627\ \mathrm{cm^{-1}}\)). By Theorem 2.8, a mode can absorb infrared light only if it transforms like \(x\), \(y\) or \(z\), that is, as \(A_1\) or \(E\). All four modes are infrared-active, as observed. None of this used a single force constant.</p>
+
+<div class="exercise" id="ex-2-23">
+<p class="box-title">Exercise 2.23 <span class="tag">the axial-vector character</span></p>
+<p>Check the claim about reflections directly. The reflection in the \(xz\)-plane is \(\diag(1,-1,1)\). Angular momentum \(\vec L = \vec x\times\vec p\) transforms as \(\vec L\mapsto(\det R)R\vec L\). Compute the trace for this reflection.</p>
+<details class="solution"><summary>Solution</summary>
+<p>For \(R = \diag(1,-1,1)\), \(\det R = -1\), so \(\vec L\mapsto -R\vec L = \diag(-1,1,-1)\vec L\), with trace \(-1\). Physically: reflecting in the \(xz\)-plane reverses the sense of rotation about the \(x\) and \(z\) axes but not about the \(y\) axis.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-2-24">
+<p class="box-title">Exercise 2.24 <span class="tag">water</span></p>
+<p>Water has symmetry \(C_{2v} = \{E, C_2, \sigma_v(xz), \sigma_v'(yz)\}\), with the molecule lying in the \(yz\)-plane and the \(C_2\) axis along \(z\). (a) Derive its character table, using the fact that \(C_{2v}\cong\Z_2\times\Z_2\) (every element is its own inverse; compare Exercise 1.19). (b) Find \(\Gamma_{3N}\), subtract translations and rotations, and predict the number of vibrational frequencies.</p>
+<details class="hint"><summary>Hint</summary><p>An abelian group of order 4 has four one-dimensional irreps. Each element squares to \(E\), so every character is \(\pm1\). Decide which functions among \(z\), \(x\), \(y\), \(R_z\) realise each row.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Four classes, four irreps, all one-dimensional, with values \(\pm1\). Labelled by the functions that realise them:</p>
+\[ \begin{array}{c|cccc|l} C_{2v} &amp; E &amp; C_2 &amp; \sigma_v(xz) &amp; \sigma'_v(yz) &amp; \\\hline A_1 &amp; 1&amp;1&amp;1&amp;1&amp; z\\ A_2&amp;1&amp;1&amp;-1&amp;-1&amp; R_z\\ B_1&amp;1&amp;-1&amp;1&amp;-1&amp; x,\ R_y\\ B_2&amp;1&amp;-1&amp;-1&amp;1&amp; y,\ R_x\end{array} \]
+<p>(b) Atoms left in place: \(E\): 3; \(C_2\): 1 (O); \(\sigma_v(xz)\), perpendicular to the molecule: 1 (O); \(\sigma_v'(yz)\), the molecular plane: 3. \(\chi_{\text{vec}} = (3,-1,1,1)\). So \(\Gamma_{3N} = (9,-1,1,3)\). With \(|G| = 4\), the multiplicities are \(n_{A_1} = \frac14(9-1+1+3) = 3\), \(n_{A_2} = \frac14(9-1-1-3) = 1\), \(n_{B_1} = \frac14(9+1+1-3) = 2\), \(n_{B_2} = \frac14(9+1-1+3) = 3\). Translations are \(A_1\oplus B_1\oplus B_2\) and rotations \(A_2\oplus B_1\oplus B_2\). So \(\Gamma_{\text{vib}} = 2A_1\oplus B_2\): three non-degenerate modes, \(3N-6 = 3\). Observed: symmetric stretch (\(A_1\), \(3657\ \mathrm{cm^{-1}}\)), bend (\(A_1\), \(1595\ \mathrm{cm^{-1}}\)), asymmetric stretch (\(B_2\), \(3756\ \mathrm{cm^{-1}}\)). Water has no degenerate vibrations, because its symmetry group is abelian.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s2-13" data-short="Summary">Summary</h2>
+<ul>
+<li>A <b>representation</b> is a homomorphism \(G\to\GL(V)\). For finite (and compact) groups it can be made <b>unitary</b> by averaging, and it splits into <b>irreps</b> (Maschke).</li>
+<li>If \([H, D(g)] = 0\), each energy level carries a representation. By <b>Schur's lemma</b>, \(H\) is a single number on each irrep that occurs once, so the dimension of an irrep is a degeneracy that symmetry forces. Abelian groups have only one-dimensional irreps.</li>
+<li>Averaging plus Schur gives the <b>great orthogonality theorem</b> (2.7). Taking traces gives <b>character orthogonality</b> (2.9). From these follow the decomposition formula (2.10), \(\sum d_\mu^2 = |G|\), and "number of irreps = number of classes".</li>
+<li>\(S_3\) has irreps \(A_1, A_2, E\) of dimensions \(1,1,2\). Characters multiply under tensor products. Projection operators build symmetry-adapted states, and the same averaging gives selection rules.</li>
+<li>Applications: the exact degeneracy of a triangle's orbitals and the Jahn–Teller instability; the four vibrational frequencies of \(\mathrm{NH_3}\) and the three of \(\mathrm{H_2O}\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s2-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1">
+<p>1. A Hamiltonian commutes with every operator of a symmetry group. Why must the states of an irrep that occurs once have equal energies?</p>
+<ol class="opts"><li>Because irreps are one-dimensional.</li><li>By Schur's lemma: \(H\) restricted to the irrep commutes with every \(D(g)\), so it is a multiple of \(\id\).</li><li>Because \(H\) is Hermitian.</li><li>Because characters are class functions.</li></ol>
+<p class="why">Schur's lemma is exactly the statement that an operator commuting with an irrep is a number. Hermiticity allows any spread of eigenvalues, and irreps can have any dimension.</p>
+</div>
+<div class="q" data-answer="1">
+<p>2. \(S_3\) has three conjugacy classes. How many irreps does it have, and of what dimensions?</p>
+<ol class="opts"><li>Six, all one-dimensional</li><li>Three: 1, 1 and 2</li><li>Two: 1 and 2</li><li>Three: 1, 2 and 3</li></ol>
+<p class="why">Number of irreps = number of classes = 3, and \(\sum d^2 = 6\) forces \(1+1+4\). The permutation representation is three-dimensional but reducible: \(A_1\oplus E\).</p>
+</div>
+<div class="q" data-answer="2">
+<p>3. Three orbitals on an equilateral triangle carry \(A_1\oplus E\). What does symmetry alone guarantee?</p>
+<ol class="opts"><li>The \(A_1\) level is the lowest.</li><li>The level spacing is \(3|\beta|\).</li><li>Two of the three levels are exactly degenerate.</li><li>All three levels are degenerate.</li></ol>
+<p class="why">\(E\) is two-dimensional, so its states share an energy for any symmetric Hamiltonian. Which level is lowest and the size of the gap depend on the sign and size of \(\beta\): that is chemistry, not symmetry.</p>
+</div>
+<div class="q" data-answer="2">
+<p>4. The vibrations of \(\mathrm{NH_3}\) form \(2A_1\oplus2E\). How many distinct frequencies does group theory predict?</p>
+<ol class="opts"><li>Six</li><li>Two</li><li>Four</li><li>Three</li></ol>
+<p class="why">One frequency per irrep in the decomposition: four. Six is the number of vibrational coordinates, \(1+1+2+2\).</p>
+</div>
+<div class="q" data-answer="3">
+<p>5. Why is character orthogonality (2.9) true?</p>
+<ol class="opts"><li>It is an axiom of representation theory.</li><li>Because characters are traces, and traces are basis-independent.</li><li>Because every group is abelian on its classes.</li><li>Averaging \(D^{(\mu)}(g)XD^{(\nu)}(g^{-1})\) over the group gives an intertwiner, which Schur's lemma forces to vanish or be a multiple of \(\id\). Taking traces gives (2.9).</li></ol>
+<p class="why">That is the derivation in §2.6–2.7: group average plus Schur gives the great orthogonality theorem, and setting \(i=j\), \(k=l\) and summing gives (2.9). Basis-independence is why characters are useful, not why they are orthogonal.</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

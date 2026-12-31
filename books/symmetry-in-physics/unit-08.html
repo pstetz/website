@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 · SU(3): a rank-two algebra · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 8 · Part III · Internal symmetries</p>
+<h1>SU(3): a rank-two algebra</h1>
+<p class="lede">Isospin rotates two quarks into each other. Add the strange quark and the symmetry grows to \(\SU(3)\): eight generators, two of which commute. States become points in a plane, the ladders of Unit 5 become six arrows forming a hexagon, and every irreducible representation is fixed by two whole numbers. This unit builds that machinery from scratch; Units 9 and 10 use it for flavour and for colour.</p>
+
+<details class="notation" id="notation-8">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(\SU(3)\)</td><td>the group of \(3\times3\) unitary matrices with determinant 1</td></tr>
+<tr><td>\(\lambda_a,\ a=1,\dots,8\)</td><td>the Gell-Mann matrices (8.1)</td></tr>
+<tr><td>\(T_a = \tfrac12\lambda_a\)</td><td>the generators of \(\SU(3)\); in any representation, the Hermitian operators that represent them. Repeated indices are summed.</td></tr>
+<tr><td>\(f_{abc},\ d_{abc}\)</td><td>the totally antisymmetric structure constants (8.3) and the totally symmetric constants (8.6)</td></tr>
+<tr><td>\(E_{ij}\)</td><td>the matrix unit: 1 in row \(i\), column \(j\), zeros elsewhere</td></tr>
+<tr><td>\(I_\pm,\ U_\pm,\ V_\pm\)</td><td>ladder operators of I-spin, U-spin and V-spin (8.13)</td></tr>
+<tr><td>\(I_3,\ U_3,\ V_3\)</td><td>the diagonal generators of the three \(\SU(2)\) subalgebras (8.8); \(I_3 = T_3\)</td></tr>
+<tr><td>\(Y\)</td><td>hypercharge, \(Y = \tfrac{2}{\sqrt3}T_8\); charge \(Q = I_3 + \tfrac12 Y\)</td></tr>
+<tr><td>\(\mu = (\mu_3,\mu_8)\)</td><td>a weight: the eigenvalues of \((T_3, T_8)\) on a state</td></tr>
+<tr><td>\(\mathrm{mult}(\mu)\)</td><td>the multiplicity of a weight: how many independent states have it</td></tr>
+<tr><td>\(w_1, w_2, w_3\)</td><td>the weights of the quarks \(u, d, s\) (8.10)</td></tr>
+<tr><td>\(\alpha;\ \alpha_1, \alpha_2\)</td><td>a root; the two simple roots</td></tr>
+<tr><td>\(\Lambda;\ \Lambda_1, \Lambda_2;\ \rho\)</td><td>a highest weight; the fundamental weights (8.19); \(\rho = \Lambda_1+\Lambda_2\)</td></tr>
+<tr><td>\((p,q)\)</td><td>the irrep with highest weight \(p\Lambda_1 + q\Lambda_2\), with \(p,q = 0,1,2,\dots\)</td></tr>
+<tr><td>\(\mathbf 3,\ \bar{\mathbf 3},\ \mathbf 8,\ \mathbf{10},\ \dots\)</td><td>irreps named by their dimension; a bar marks the conjugate</td></tr>
+<tr><td>\(\bar D\)</td><td>the conjugate representation, \(\bar D(g) = D(g)^*\)</td></tr>
+<tr><td>\(\psi^{i_1\cdots i_p}_{j_1\cdots j_q}\)</td><td>a tensor with \(p\) upper indices (transforming like \(\mathbf 3\)) and \(q\) lower indices (like \(\bar{\mathbf 3}\))</td></tr>
+<tr><td>\(\varepsilon_{ijk}\)</td><td>the Levi-Civita symbol: \(+1\) for even permutations of \(123\), \(-1\) for odd ones, \(0\) otherwise</td></tr>
+<tr><td>\(x_i,\ y_i\)</td><td>polynomial variables that transform like a quark and like an antiquark (§8.4)</td></tr>
+<tr><td>\(P_{p,q},\ H_{p,q}\)</td><td>polynomials of degree \(p\) in \(x\) and \(q\) in \(y\); the traceless ones, \(\Delta f = 0\)</td></tr>
+<tr><td>\(s,\ \Delta\)</td><td>the invariant \(s = \sum_i x_iy_i\); the trace operator \(\Delta = \sum_i \partial^2/\partial x_i\partial y_i\)</td></tr>
+<tr><td>\(c_1, c_2, c_3\)</td><td>coordinates of a weight, \(\mu = \sum_i c_iw_i\) with \(\sum_i c_i = p-q\) (8.26)</td></tr>
+<tr><td>\(t(p,q)\)</td><td>triality, \((p-q) \bmod 3\); \(\omega = e^{2\pi i/3}\)</td></tr>
+<tr><td>\(C_2,\ C_3\)</td><td>the quadratic and cubic Casimir operators</td></tr>
+<tr><td>\(T(R)\)</td><td>the index of a representation, \(\Tr_R(T_aT_b) = T(R)\,\delta_{ab}\)</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s8-1" data-short="8.1 Eight generators">8.1 Eight generators</h2>
+
+<p>Isospin (Unit 7) treats the up and down quarks as two states of one particle, turned into each other by \(\SU(2)\). The strange particles discovered in the 1950s showed that the pattern goes further: hadrons fall into families of eight and ten with similar masses (Unit 9). The explanation is a third light quark, \(s\), and an approximate symmetry that mixes all three: \(q\mapsto Uq\) with \(q = (u,d,s)^T\) and \(U\) a \(3\times3\) unitary matrix. An overall phase \(e^{i\theta}\) multiplies every quark alike; it expresses the conservation of baryon number, a separate \(\U(1)\), and we remove it by asking for \(\det U = 1\). The group is \(\SU(3)\). The same group returns as an exact symmetry in Unit 10, acting on colour instead of flavour.</p>
+
+<p>Write \(U = e^{-i\theta_aT_a}\) with Hermitian generators \(T_a\). Since \(\det e^{A} = e^{\Tr A}\) (<a href="unit-03.html#s3-6">§3.6</a>), \(\det U = 1\) requires \(\Tr T_a = 0\). A Hermitian \(3\times3\) matrix has three real diagonal entries and three complex entries above the diagonal, nine real numbers; tracelessness removes one. So \(\SU(3)\) has eight generators.</p>
+
+<div class="box definition" id="def-gell-mann">
+<p class="box-title">Definition 8.1 <span class="tag">Gell-Mann matrices</span></p>
+<p>The <dfn>Gell-Mann matrices</dfn> are the eight traceless Hermitian matrices</p>
+\[ \lambda_1=\begin{pmatrix}0&amp;1&amp;0\\1&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix},\ \
+\lambda_2=\begin{pmatrix}0&amp;-i&amp;0\\i&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix},\ \
+\lambda_3=\begin{pmatrix}1&amp;0&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;0\end{pmatrix},\ \
+\lambda_4=\begin{pmatrix}0&amp;0&amp;1\\0&amp;0&amp;0\\1&amp;0&amp;0\end{pmatrix}, \]
+\[ \lambda_5=\begin{pmatrix}0&amp;0&amp;-i\\0&amp;0&amp;0\\i&amp;0&amp;0\end{pmatrix},\ \
+\lambda_6=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix},\ \
+\lambda_7=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;-i\\0&amp;i&amp;0\end{pmatrix},\ \
+\lambda_8=\frac1{\sqrt3}\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;-2\end{pmatrix}. \tag{8.1}\]
+<p>The generators are \(T_a = \tfrac12\lambda_a\), normalised so that</p>
+\[ \Tr(T_aT_b) = \tfrac12\,\delta_{ab}. \tag{8.2}\]
+</div>
+
+<p>The pattern is worth reading. \(\lambda_1,\lambda_2,\lambda_3\) are the Pauli matrices placed in the top-left corner, acting on components 1 and 2. \(\lambda_4,\lambda_5\) have the shape of \(\sigma_x,\sigma_y\) acting on components 1 and 3, and \(\lambda_6,\lambda_7\) on components 2 and 3. \(\lambda_8\) is the one diagonal matrix that is orthogonal to \(\lambda_3\).</p>
+
+<div class="exercise" id="ex-8-1">
+<p class="box-title">Exercise 8.1 <span class="tag">normalisation, and where \(\lambda_8\) comes from</span></p>
+<p>(a) Check (8.2) for \(\lambda_1\) with \(\lambda_1\), \(\lambda_2\) and \(\lambda_4\), and explain why any two Gell-Mann matrices with different off-diagonal patterns have \(\Tr(\lambda_a\lambda_b) = 0\). (b) Find \(\lambda_8\) from these requirements: diagonal, traceless, \(\Tr(\lambda_3\lambda_8) = 0\) and \(\Tr\lambda_8^2 = 2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\lambda_1^2 = \diag(1,1,0)\), trace 2. \(\lambda_1\lambda_2 = \diag(i,-i,0)\), trace 0. \(\lambda_1\lambda_4\) sends \(e_3\mapsto e_2\) and kills \(e_1, e_2\): it is \(E_{23}\), off-diagonal, trace 0. In general a matrix supported on the pair \((i,j)\), \((j,i)\) times one supported on a different pair, or times a diagonal matrix, has nothing on the diagonal.</p>
+<p>(b) Write \(\lambda_8 = \diag(x,y,z)\). Tracelessness gives \(x+y+z=0\); \(\Tr(\lambda_3\lambda_8) = x-y = 0\), so \(y = x\) and \(z = -2x\). Then \(\Tr\lambda_8^2 = 6x^2 = 2\), so \(x = 1/\sqrt3\) (the overall sign is a convention).</p>
+</details>
+</div>
+
+<p>The commutator of two generators is again traceless, and \(i\) times it is Hermitian, so it is a real combination of generators:</p>
+\[ [T_a, T_b] = i f_{abc}\,T_c. \tag{8.3}\]
+<p>Multiplying by \(T_c\), taking the trace and using (8.2) gives a formula for the <dfn>structure constants</dfn>:</p>
+\[ f_{abc} = -2i\,\Tr\!\big([T_a,T_b]\,T_c\big). \tag{8.4}\]
+<p>The trace \(\Tr(T_aT_bT_c) - \Tr(T_bT_aT_c)\) is unchanged by cyclic permutations of \(abc\) and changes sign when two indices are swapped, so \(f_{abc}\) is <em>totally antisymmetric</em>. The non-zero values, up to permutations, are</p>
+\[ f_{123} = 1,\qquad f_{147} = f_{246} = f_{257} = f_{345} = \tfrac12,\qquad f_{156} = f_{367} = -\tfrac12,\qquad f_{458} = f_{678} = \tfrac{\sqrt3}{2}. \tag{8.5}\]
+<p>For \(\SU(2)\) the structure constants were \(\varepsilon_{abc}\), and \(f_{123} = 1\) is exactly that, for the first three generators.</p>
+
+<div class="exercise" id="ex-8-2">
+<p class="box-title">Exercise 8.2 <span class="tag">three structure constants by hand</span></p>
+<p>Use \(\lambda\)'s written with matrix units (\(T_1 = \tfrac12(E_{12}+E_{21})\), \(T_5 = \tfrac{i}{2}(E_{31} - E_{13})\), and so on) and (8.4) to compute \(f_{123}\), \(f_{147}\) and \(f_{458}\). The rule \(E_{ij}E_{kl} = \delta_{jk}E_{il}\) does all the work.</p>
+<details class="hint"><summary>Hint</summary><p>Show first that \([T_4, T_5] = \tfrac{i}{2}(E_{11} - E_{33})\) and \([T_1,T_4] = \tfrac14(E_{23} - E_{32})\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(f_{123}\): \(T_1, T_2, T_3\) are \(\tfrac12\sigma_x, \tfrac12\sigma_y, \tfrac12\sigma_z\) in the top-left block, so \([T_1,T_2] = iT_3\) and \(f_{123} = 1\).</p>
+<p>\(f_{147}\): \([E_{12}+E_{21},\,E_{13}+E_{31}] = -E_{32} + E_{23}\), so \([T_1,T_4] = \tfrac14(E_{23}-E_{32})\). Since \(T_7 = -\tfrac{i}{2}(E_{23} - E_{32})\), this is \(\tfrac{i}{2}T_7\), and \(f_{147} = \tfrac12\).</p>
+<p>\(f_{458}\): with \(T_4 = \tfrac12(E_{13}+E_{31})\) and \(T_5 = \tfrac{i}{2}(E_{31}-E_{13})\), \([T_4,T_5] = \tfrac{i}{4}\big([E_{13},E_{31}] - [E_{31},E_{13}]\big) = \tfrac{i}{2}(E_{11}-E_{33})\). Then \(f_{458} = -2i\cdot\tfrac{i}{2}\Tr\big(\diag(1,0,-1)\,T_8\big) = \tfrac{1}{2\sqrt3}(1+2) = \tfrac{\sqrt3}{2}\). The same commutator gives \(f_{453} = \Tr\big(\diag(1,0,-1)\,T_3\big) = \tfrac12\), which is \(f_{345}\).</p>
+</details>
+</div>
+
+<p>Anticommutators are also useful. \(\{T_a,T_b\}\) is Hermitian with trace \(\delta_{ab}\), so</p>
+\[ \{T_a, T_b\} = \tfrac13\delta_{ab}\,\id + d_{abc}\,T_c,\qquad d_{abc} = 2\Tr\!\big(\{T_a,T_b\}\,T_c\big), \tag{8.6}\]
+<p>with \(d_{abc}\) real and <em>totally symmetric</em>. Its non-zero values, up to permutations, are</p>
+\[ d_{118} = d_{228} = d_{338} = -d_{888} = \tfrac1{\sqrt3},\quad d_{146} = d_{157} = d_{256} = d_{344} = d_{355} = \tfrac12,\quad d_{247} = d_{366} = d_{377} = -\tfrac12,\quad d_{448} = d_{558} = d_{668} = d_{778} = -\tfrac1{2\sqrt3}. \tag{8.7}\]
+<p>\(\SU(2)\) has nothing like \(d_{abc}\): there \(\{\sigma_a,\sigma_b\} = 2\delta_{ab}\), with no generator on the right. The \(d\)'s will be needed once, for the cubic Casimir in §8.7.</p>
+
+<h3>Three copies of SU(2)</h3>
+
+<p>Each pair of off-diagonal matrices acts on two of the three components exactly as \(\sigma_x, \sigma_y\) do on a spin. Adding the matching diagonal matrix gives three \(\SU(2)\) subalgebras, conventionally called <dfn>I-spin</dfn> (components 1, 2), <dfn>V-spin</dfn> (1, 3) and <dfn>U-spin</dfn> (2, 3):</p>
+\[ \{T_1, T_2, I_3\},\quad \{T_4, T_5, V_3\},\quad \{T_6, T_7, U_3\},\qquad I_3 = T_3,\quad V_3 = \tfrac12T_3 + \tfrac{\sqrt3}{2}T_8,\quad U_3 = -\tfrac12T_3 + \tfrac{\sqrt3}{2}T_8. \tag{8.8}\]
+<p>In the defining representation \(I_3 = \tfrac12\diag(1,-1,0)\), \(V_3 = \tfrac12\diag(1,0,-1)\) and \(U_3 = \tfrac12\diag(0,1,-1)\), so</p>
+\[ V_3 = I_3 + U_3. \tag{8.9}\]
+<p>Each triple obeys \([J_x, J_y] = iJ_z\) and its cyclic versions, because on its two components it <em>is</em> the spin-½ algebra. Most of \(\SU(3)\) can be understood as three overlapping copies of \(\SU(2)\), and the rest of the unit uses Unit 5 on each copy.</p>
+
+<div class="exercise" id="ex-8-3">
+<p class="box-title">Exercise 8.3 <span class="tag">V-spin is an SU(2)</span></p>
+<p>Show that \(T_4\), \(T_5\) and \(V_3\) satisfy \([T_4,T_5] = iV_3\), \([T_5,V_3] = iT_4\) and \([V_3,T_4] = iT_5\), using only the table (8.5). Then write \(V_3\) in terms of \(I_3\) and the hypercharge \(Y = \tfrac{2}{\sqrt3}T_8\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\([T_4,T_5] = i(f_{453}T_3 + f_{458}T_8) = i\big(\tfrac12T_3 + \tfrac{\sqrt3}{2}T_8\big) = iV_3\), since \(f_{453} = f_{345}\) and \(f_{458}\) are the only non-zero \(f_{45c}\).</p>
+<p>Next, \([T_5,T_3] = if_{534}T_4 = \tfrac{i}{2}T_4\) and \([T_5,T_8] = if_{584}T_4 = \tfrac{i\sqrt3}{2}T_4\) (both are cyclic permutations of entries in (8.5)). So \([T_5,V_3] = \tfrac12\cdot\tfrac{i}{2}T_4 + \tfrac{\sqrt3}{2}\cdot\tfrac{i\sqrt3}{2}T_4 = iT_4\). Likewise \([T_3,T_4] = if_{345}T_5 = \tfrac{i}{2}T_5\) and \([T_8,T_4] = if_{845}T_5 = \tfrac{i\sqrt3}{2}T_5\), so \([V_3,T_4] = \tfrac{i}{4}T_5 + \tfrac{3i}{4}T_5 = iT_5\). (With matrices it is immediate: on components 1 and 3, \(T_4, T_5, V_3\) are \(\tfrac12\sigma_x, \tfrac12\sigma_y, \tfrac12\sigma_z\).)</p>
+<p>Since \(\tfrac{\sqrt3}{2}T_8 = \tfrac{\sqrt3}{2}\cdot\tfrac{\sqrt3}{2}Y = \tfrac34Y\), we get \(V_3 = \tfrac12I_3 + \tfrac34Y\). Similarly \(U_3 = -\tfrac12I_3 + \tfrac34Y\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-4">
+<p class="box-title">Exercise 8.4 <span class="tag">ordinary rotations inside SU(3)</span></p>
+<p>The three purely imaginary Gell-Mann matrices are \(\lambda_2, \lambda_5, \lambda_7\). Show that \(L_1 = \lambda_7\), \(L_2 = -\lambda_5\), \(L_3 = \lambda_2\) are exactly the vector generators \((L_k)_{ij} = -i\varepsilon_{kij}\) of Unit 3. Conclude that \(\SU(3)\) contains a copy of \(\SO(3)\) under which the \(\mathbf 3\) is an ordinary vector.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((L_1)_{23} = -i\varepsilon_{123} = -i\) and \((L_1)_{32} = -i\varepsilon_{132} = i\), all other entries zero: that is \(\lambda_7\). \((L_2)_{13} = -i\varepsilon_{213} = i\), \((L_2)_{31} = -i\varepsilon_{231} = -i\): that is \(-\lambda_5\). \((L_3)_{12} = -i\varepsilon_{312} = -i\), \((L_3)_{21} = i\): that is \(\lambda_2\).</p>
+<p>These are imaginary and antisymmetric, so \(e^{-i\theta\,\hat n\cdot\vec L}\) is real; it is unitary, hence orthogonal, with determinant 1. So these elements of \(\SU(3)\) form \(\SO(3)\), and they act on the three components as rotations act on \((x,y,z)\). Note the normalisation: the spin-1 generators are \(\lambda\), not \(\tfrac12\lambda\). This is a different \(\SU(2)\)-type subalgebra from I-, U- and V-spin: under it the \(\mathbf 3\) is irreducible (spin 1), whereas under I-spin it splits into a doublet and a singlet. The three-dimensional harmonic oscillator has exactly this \(\SO(3)\subset\SU(3)\) (<a href="unit-11.html#s11-1">§11.1</a>).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-2" data-short="8.2 Two labels: weights">8.2 Two labels: weights</h2>
+
+<p>For \(\SU(2)\), Unit 5 diagonalised one generator, \(J_z\), and labelled states by its eigenvalue \(m\). No second generator commutes with \(J_z\). In \(\SU(3)\) two generators, \(T_3\) and \(T_8\), are diagonal, so they commute, and states can carry two labels at once.</p>
+
+<div class="box definition" id="def-cartan">
+<p class="box-title">Definition 8.2 <span class="tag">Cartan subalgebra, rank</span></p>
+<p>A <dfn>Cartan subalgebra</dfn> is a largest possible set of commuting generators: a subspace of the Lie algebra in which all elements commute, not contained in a larger such subspace. Its dimension is the <dfn>rank</dfn> of the algebra. For \(\SU(3)\) we take the span of \(T_3\) and \(T_8\), the traceless diagonal matrices, so the rank is 2. \(\SU(2)\) has rank 1, and \(\SU(n)\) has rank \(n-1\).</p>
+</div>
+
+<div class="exercise" id="ex-8-5">
+<p class="box-title">Exercise 8.5 <span class="tag">nothing else commutes</span></p>
+<p>Show that a traceless Hermitian \(X\) that commutes with both \(T_3\) and \(T_8\) is a combination of \(T_3\) and \(T_8\). So the rank really is 2.</p>
+<details class="hint"><summary>Hint</summary><p>Find a combination \(H\) of \(T_3\) and \(T_8\) with three different diagonal entries, and compute \([H,X]_{ij}\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(H = T_3 + \sqrt3\,T_8 = \tfrac12\diag(1,-1,0) + \tfrac12\diag(1,1,-2) = \diag(1,0,-1)\) has distinct entries \(h_i\). \([H,X]_{ij} = (h_i - h_j)X_{ij}\), so \([H,X] = 0\) forces \(X_{ij} = 0\) for \(i\ne j\). A traceless diagonal \(3\times3\) matrix has two free entries, and \(T_3\), \(T_8\) span that space.</p>
+</details>
+</div>
+
+<div class="box definition" id="def-weight">
+<p class="box-title">Definition 8.3 <span class="tag">weight, multiplicity</span></p>
+<p>In a unitary representation, \(T_3\) and \(T_8\) are commuting Hermitian operators, so they can be diagonalised together. A <dfn>weight vector</dfn> is a common eigenvector, \(T_3\psi = \mu_3\psi\) and \(T_8\psi = \mu_8\psi\). Its <dfn>weight</dfn> is the point \(\mu = (\mu_3,\mu_8)\) of the plane. The <dfn>multiplicity</dfn> \(\mathrm{mult}(\mu)\) is the dimension of the space of vectors with weight \(\mu\).</p>
+</div>
+
+<p>Weights are eigenvalues, so they do not depend on the basis: equivalent representations have the same weights with the same multiplicities. They will turn out to determine the representation completely.</p>
+
+<p>In the defining representation, the <dfn>quark triplet</dfn> \(\mathbf 3\), the basis vectors are already weight vectors and the weights are read off the diagonals of \(T_3 = \tfrac12\lambda_3\) and \(T_8 = \tfrac12\lambda_8\):</p>
+\[ w_1 = \big(\tfrac12, \tfrac1{2\sqrt3}\big),\qquad w_2 = \big(-\tfrac12, \tfrac1{2\sqrt3}\big),\qquad w_3 = \big(0, -\tfrac1{\sqrt3}\big),\qquad w_1+w_2+w_3 = 0. \tag{8.10}\]
+<p>Physicists rescale the two labels to <dfn>isospin</dfn> and <dfn>hypercharge</dfn>,</p>
+\[ I_3 = T_3,\qquad Y = \tfrac{2}{\sqrt3}T_8,\qquad Q = I_3 + \tfrac12Y, \tag{8.11}\]
+<p>the last being the Gell-Mann–Nishijima formula for the electric charge (Units 7 and 9). For the quarks:</p>
+<div class="u08-scroll"><table class="center u08-tab">
+<tbody><tr><th>quark</th><th>\(T_3 = I_3\)</th><th>\(T_8\)</th><th>\(Y\)</th><th>\(Q\)</th></tr>
+<tr><td>\(u\)</td><td>\(+\tfrac12\)</td><td>\(\tfrac1{2\sqrt3}\)</td><td>\(\tfrac13\)</td><td>\(\tfrac23\)</td></tr>
+<tr><td>\(d\)</td><td>\(-\tfrac12\)</td><td>\(\tfrac1{2\sqrt3}\)</td><td>\(\tfrac13\)</td><td>\(-\tfrac13\)</td></tr>
+<tr><td>\(s\)</td><td>\(0\)</td><td>\(-\tfrac1{\sqrt3}\)</td><td>\(-\tfrac23\)</td><td>\(-\tfrac13\)</td></tr>
+</tbody></table></div>
+
+<p>The three weights are the corners of an equilateral triangle of side 1, centred on the origin and pointing down (Figure 8.1). We draw weights in the \((T_3,T_8)\) plane because \(T_3\) and \(T_8\) are normalised alike, \(\Tr T_3^2 = \Tr T_8^2 = \tfrac12\); in these coordinates the symmetries of the diagrams are ordinary rotations and reflections. Units 9 and 10 plot hadrons in the \((I_3, Y)\) plane instead, where the numbers are simple fractions; that stretches the vertical axis by \(2/\sqrt3\) and the triangle becomes isosceles.</p>
+
+<div class="box definition" id="def-conjugate-rep">
+<p class="box-title">Definition 8.4 <span class="tag">conjugate representation</span></p>
+<p>If \(D\) is a representation, so is the <dfn>conjugate representation</dfn> \(\bar D(g) = D(g)^*\) (complex-conjugate entries). Conjugating \(e^{-i\theta_aT_a}\) gives \(e^{-i\theta_a(-T_a^*)}\), so the generators of \(\bar D\) are</p>
+\[ \bar T_a = -T_a^* = -T_a^{T}. \tag{8.12}\]
+<p>(The second form holds because \(T_a\) is Hermitian.) The conjugate of the \(\mathbf 3\) is called \(\bar{\mathbf 3}\); its basis vectors are the antiquarks \(\bar u, \bar d, \bar s\).</p>
+</div>
+
+<p>\(T_3\) and \(T_8\) are real and diagonal, so \(\bar T_3 = -T_3\) and \(\bar T_8 = -T_8\): <em>the weights of \(\bar D\) are the negatives of the weights of \(D\)</em>. The \(\bar{\mathbf 3}\) has weights \(-w_1, -w_2, -w_3\), a triangle pointing up, and the antiquarks have the opposite charges and hypercharges of the quarks.</p>
+
+<div class="exercise" id="ex-8-6">
+<p class="box-title">Exercise 8.6 <span class="tag">charges add to zero</span></p>
+<p>(a) Show that \(Q = T_3 + \tfrac1{\sqrt3}T_8\), which in the \(\mathbf 3\) is \(\diag(\tfrac23,-\tfrac13,-\tfrac13)\). (b) Show that every generator of \(\SU(3)\) is a combination of commutators of generators, and conclude that in <em>any</em> representation the charges of the states add up to zero. (c) Check this on the ten states \(\Delta^{++},\Delta^+,\Delta^0,\Delta^-,\Sigma^{*+},\Sigma^{*0},\Sigma^{*-},\Xi^{*0},\Xi^{*-},\Omega^-\) of the baryon decuplet.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(Q = I_3 + \tfrac12Y = T_3 + \tfrac12\cdot\tfrac{2}{\sqrt3}T_8\). On the quarks, \(\tfrac12\diag(1,-1,0) + \tfrac16\diag(1,1,-2) = \diag(\tfrac23,-\tfrac13,-\tfrac13)\).</p>
+<p>(b) By (8.3), \(T_c = -\tfrac{i}{f_{abc}}[T_a,T_b]\) for any \(a,b\) with \(f_{abc}\ne0\), and every \(c\) appears in (8.5). In a representation the operators obey the same commutators, and the trace of a commutator is zero, so \(\Tr D(T_a) = 0\) for every \(a\), and in particular \(\Tr D(Q) = 0\): the charges in any multiplet add to zero.</p>
+<p>(c) \(2+1+0-1+1+0-1+0-1-1 = 0\). (So do the quark charges, \(\tfrac23-\tfrac13-\tfrac13\).)</p>
+</details>
+</div>
+
+<p>Is \(\bar{\mathbf 3}\) just the \(\mathbf 3\) in a different basis? For \(\SU(2)\) the answer was yes: the antiquark doublet of <a href="unit-07.html#s7-4">§7.4</a> transforms like a quark doublet. For \(\SU(3)\) the answer is no, and the weights show it at a glance: \(-w_3 = (0, \tfrac1{\sqrt3})\) is not one of \(w_1,w_2,w_3\).</p>
+
+<div class="exercise" id="ex-8-7">
+<p class="box-title">Exercise 8.7 <span class="tag">\(\bar{\mathbf 2}\cong\mathbf 2\) but \(\bar{\mathbf 3}\not\cong\mathbf 3\)</span></p>
+<p>(a) Show that \(\sigma_y\sigma_a^*\sigma_y = -\sigma_a\) for \(a = x,y,z\), so that the conjugate of the \(\SU(2)\) doublet is equivalent to the doublet. (b) Show that there is no invertible \(S\) with \(S\bar T_aS^{-1} = T_a\) for all eight \(\SU(3)\) generators.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\sigma_x^* = \sigma_x\), \(\sigma_y^* = -\sigma_y\), \(\sigma_z^* = \sigma_z\), and \(\sigma_y\) anticommutes with \(\sigma_x,\sigma_z\) and commutes with itself. So \(\sigma_y\sigma_x\sigma_y = -\sigma_x\), \(\sigma_y(-\sigma_y)\sigma_y = -\sigma_y\), \(\sigma_y\sigma_z\sigma_y = -\sigma_z\). Hence \(\sigma_y\bar S_a\sigma_y = \sigma_y(-\sigma_a^*/2)\sigma_y = \sigma_a/2\), and \(\sigma_y\) is the equivalence.</p>
+<p>(b) Such an \(S\) would give \(S\bar T_8S^{-1} = T_8\), so \(\bar T_8 = -T_8\) and \(T_8\) would have the same eigenvalues. But \(T_8\) has eigenvalues \(\tfrac1{2\sqrt3},\tfrac1{2\sqrt3},-\tfrac1{\sqrt3}\) and \(-T_8\) has \(-\tfrac1{2\sqrt3},-\tfrac1{2\sqrt3},\tfrac1{\sqrt3}\). A quark and an antiquark are genuinely different kinds of object for \(\SU(3)\).</p>
+</details>
+</div>
+
+<div class="box physics" id="phys-flavour-colour">
+<p class="box-title">Physics · one group, two jobs</p>
+<p><b>Flavour.</b> \(\SU(3)\) acting on \((u,d,s)\) is an approximate symmetry. The quark masses that break it, \(m_u\approx 2.2\), \(m_d \approx 4.7\) and \(m_s\approx 93\ \mathrm{MeV}\) (the PDG values at a scale of 2 GeV), are small next to the 1 GeV scale of hadron masses, but \(m_s\) is not negligible: the octet baryons run from 939 MeV (nucleon) to about 1320 MeV (\(\Xi\)). Charge is in the Cartan subalgebra, \(Q = T_3 + T_8/\sqrt3\), so electromagnetism respects \(T_3\) and \(T_8\) but not the ladders that change charge. It does commute with U-spin, since \(d\) and \(s\) have the same charge. Unit 9 builds the hadron multiplets.</p>
+<p><b>Colour.</b> Every quark also carries one of three colours \(r, g, b\), and \(\SU(3)\) acting on colour is an <em>exact</em> symmetry, the gauge symmetry of the strong force. Its eight generators are the eight gluons. Unit 10 shows why only colour singlets are seen. The mathematics of this unit serves both.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-3" data-short="8.3 Roots: six ladders">8.3 Roots: six ladders</h2>
+
+<p>For \(\SU(2)\), the off-diagonal generators were combined into \(J_\pm = J_x\pm iJ_y\), which raise and lower \(m\) by one. The same recipe applied to the three pairs of off-diagonal Gell-Mann matrices gives six <dfn>ladder operators</dfn>:</p>
+\[ I_\pm = T_1\pm iT_2,\qquad V_\pm = T_4\pm iT_5,\qquad U_\pm = T_6\pm iT_7. \tag{8.13}\]
+<p>In the \(\mathbf 3\) they are single matrix units: \(I_+ = E_{12}\), \(V_+ = E_{13}\), \(U_+ = E_{23}\), and the lowering operators are the transposes, \(I_- = E_{21}\), \(V_- = E_{31}\), \(U_- = E_{32}\). They are not Hermitian; \(I_+^\dagger = I_-\), and so on.</p>
+
+<p>Their commutators with the diagonal generators follow from one line of matrix algebra. If \(H = \diag(h_1,h_2,h_3)\), then \(HE_{ij} = h_iE_{ij}\) and \(E_{ij}H = h_jE_{ij}\), so</p>
+\[ [H, E_{ij}] = (h_i - h_j)\,E_{ij}. \tag{8.14}\]
+<p>Applied to \(H = T_3\) and \(H = T_8\), whose diagonals are the components of \(w_1, w_2, w_3\), this says that \(E_{ij}\) is an eigenvector of commutation with both, with eigenvalues given by the vector \(w_i - w_j\).</p>
+
+<div class="box definition" id="def-root">
+<p class="box-title">Definition 8.5 <span class="tag">root</span></p>
+<p>A <dfn>root</dfn> is a non-zero vector \(\alpha = (\alpha_3,\alpha_8)\) for which some (complex) combination \(E_\alpha\) of generators satisfies \([T_3, E_\alpha] = \alpha_3E_\alpha\) and \([T_8,E_\alpha] = \alpha_8E_\alpha\). By (8.14) the roots of \(\SU(3)\) are the six differences</p>
+\[ \alpha = w_i - w_j\quad (i\ne j),\qquad E_\alpha = E_{ij}. \tag{8.15}\]
+</div>
+
+<div class="box theorem" id="thm-ladders">
+<p class="box-title">Theorem 8.1 <span class="tag">ladders move weights by roots</span></p>
+<p>In any representation, if \(\psi\) has weight \(\mu\) and \(E_\alpha\) has root \(\alpha\), then \(E_\alpha\psi\) is either zero or a weight vector of weight \(\mu+\alpha\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>A representation preserves commutators, so (8.14) holds for the operators. For \(k = 3, 8\): \(T_k(E_\alpha\psi) = E_\alpha T_k\psi + [T_k,E_\alpha]\psi = (\mu_k + \alpha_k)\,E_\alpha\psi\). This is the argument that showed \(J_+\) raises \(m\) by one in Unit 5.</p>
+</div>
+
+<p>Working out \(w_i - w_j\) from (8.10) gives the six roots:</p>
+\[ I_\pm:\ \pm(1, 0),\qquad V_\pm:\ \pm\big(\tfrac12, \tfrac{\sqrt3}{2}\big),\qquad U_\pm:\ \pm\big({-\tfrac12}, \tfrac{\sqrt3}{2}\big). \tag{8.16}\]
+<p>All six have length 1 and they are spaced at \(60^\circ\): they are the corners of a regular hexagon. In the \((I_3,Y)\) plane the same steps are \(I_+: (1,0)\), \(V_+: (\tfrac12, 1)\), \(U_+: (-\tfrac12, 1)\). So \(I_\pm\) change isospin but not hypercharge, while \(U_+\) turns \(s\) into \(d\) and \(V_+\) turns \(s\) into \(u\), raising the hypercharge by one.</p>
+
+<figure class="fig wide" id="fig-8-1">
+<svg viewBox="0 0 790 270" width="790" role="img" aria-label="Weights of the 3 and 3-bar, and the six roots of SU(3)"><line x1="20" y1="150" x2="230" y2="150" class="u08-axis"></line><line x1="125" y1="50" x2="125" y2="250" class="u08-axis"></line><text x="228" y="163" text-anchor="end" class="u08-axlab serif">T<tspan dy="3" font-size="8">3</tspan></text><text x="120" y="59" text-anchor="end" class="u08-axlab serif">T<tspan dy="3" font-size="8">8</tspan></text><polygon points="180,118.2 70,118.2 125,213.5" class="u08-tri3"></polygon><circle cx="180" cy="118.2" r="4.2" class="u08-w"></circle><text x="194" y="110.2" text-anchor="start" class="u08-lab serif">u</text><circle cx="70" cy="118.2" r="4.2" class="u08-w"></circle><text x="56" y="110.2" text-anchor="end" class="u08-lab serif">d</text><circle cx="125" cy="213.5" r="4.2" class="u08-w"></circle><text x="137" y="231.5" text-anchor="start" class="u08-lab serif">s</text><text x="25" y="28" class="u08-title"><tspan font-weight="700">3</tspan> quarks</text><line x1="270" y1="150" x2="480" y2="150" class="u08-axis"></line><line x1="375" y1="50" x2="375" y2="250" class="u08-axis"></line><text x="478" y="163" text-anchor="end" class="u08-axlab serif">T<tspan dy="3" font-size="8">3</tspan></text><text x="370" y="59" text-anchor="end" class="u08-axlab serif">T<tspan dy="3" font-size="8">8</tspan></text><polygon points="320,181.8 430,181.8 375,86.5" class="u08-tri3b"></polygon><circle cx="320" cy="181.8" r="4.2" class="u08-w"></circle><text x="306" y="199.8" text-anchor="end" class="u08-lab serif">ū</text><circle cx="430" cy="181.8" r="4.2" class="u08-w"></circle><text x="444" y="199.8" text-anchor="start" class="u08-lab serif">d̄</text><circle cx="375" cy="86.5" r="4.2" class="u08-w"></circle><text x="387" y="78.5" text-anchor="start" class="u08-lab serif">s̄</text><text x="275" y="28" class="u08-title"><tspan font-weight="700" class="u08-bar">3</tspan> antiquarks</text><line x1="510" y1="150" x2="770" y2="150" class="u08-axis"></line><line x1="640" y1="30" x2="640" y2="270" class="u08-axis"></line><text x="768" y="163" text-anchor="end" class="u08-axlab serif">T<tspan dy="3" font-size="8">3</tspan></text><text x="635" y="39" text-anchor="end" class="u08-axlab serif">T<tspan dy="3" font-size="8">8</tspan></text><polygon points="592.5,232.3 687.5,232.3 735,150 687.5,67.7 592.5,67.7 545,150" class="u08-hex"></polygon><line x1="640" y1="150" x2="728" y2="150" class="u08-root"></line><polygon points="735,150 728,153.2 728,146.8" class="u08-root-head"></polygon><circle cx="735" cy="150" r="4.2" class="u08-w"></circle><text x="741" y="139" text-anchor="start" class="u08-lab serif">I<tspan dy="3" font-size="10">+</tspan></text><line x1="640" y1="150" x2="552" y2="150" class="u08-root"></line><polygon points="545,150 552,146.8 552,153.2" class="u08-root-head"></polygon><circle cx="545" cy="150" r="4.2" class="u08-w"></circle><text x="539" y="139" text-anchor="end" class="u08-lab serif">I<tspan dy="3" font-size="10">−</tspan></text><line x1="640" y1="150" x2="684" y2="73.8" class="u08-root"></line><polygon points="687.5,67.7 686.7,75.4 681.3,72.2" class="u08-root-head"></polygon><circle cx="687.5" cy="67.7" r="4.2" class="u08-w"></circle><text x="698" y="54.5" text-anchor="middle" class="u08-lab serif">V<tspan dy="3" font-size="10">+</tspan></text><line x1="640" y1="150" x2="596" y2="226.2" class="u08-root"></line><polygon points="592.5,232.3 593.3,224.6 598.7,227.8" class="u08-root-head"></polygon><circle cx="592.5" cy="232.3" r="4.2" class="u08-w"></circle><text x="582" y="255.5" text-anchor="middle" class="u08-lab serif">V<tspan dy="3" font-size="10">−</tspan></text><line x1="640" y1="150" x2="596" y2="73.8" class="u08-root"></line><polygon points="592.5,67.7 598.7,72.2 593.3,75.4" class="u08-root-head"></polygon><circle cx="592.5" cy="67.7" r="4.2" class="u08-w"></circle><text x="582" y="54.5" text-anchor="middle" class="u08-lab serif">U<tspan dy="3" font-size="10">+</tspan></text><line x1="640" y1="150" x2="684" y2="226.2" class="u08-root"></line><polygon points="687.5,232.3 681.3,227.8 686.7,224.6" class="u08-root-head"></polygon><circle cx="687.5" cy="232.3" r="4.2" class="u08-w"></circle><text x="698" y="255.5" text-anchor="middle" class="u08-lab serif">U<tspan dy="3" font-size="10">−</tspan></text><circle cx="640" cy="150" r="4.2" class="u08-w"></circle><circle cx="640" cy="150" r="7.6" class="u08-ring"></circle><text x="510" y="28" class="u08-title">roots and the <tspan font-weight="700">8</tspan></text></svg>
+<figcaption><b>Figure 8.1</b> Left: the weights of the \(\mathbf 3\), the quarks \(u, d, s\) at \(w_1, w_2, w_3\) of (8.10). Middle: the \(\bar{\mathbf 3}\), with every weight negated. Right: the six roots (8.16), the steps taken by the six ladder operators. They are also the non-zero weights of the adjoint representation, whose two states of weight zero (\(T_3\) and \(T_8\)) are marked by the ring at the centre; together, these eight states are the \(\mathbf 8\). All three panels are in the \((T_3,T_8)\) plane at the same scale; to read off hypercharge, use \(Y = \tfrac{2}{\sqrt3}T_8\).</figcaption>
+</figure>
+
+<p>The generators themselves carry a representation of \(\SU(3)\): the <dfn>adjoint representation</dfn> of <a href="unit-03.html#s3-5">§3.5</a>, in which a generator \(X\) acts on a generator \(Y\) by \([X,Y]\). By (8.14) each \(E_{ij}\) is a weight vector of this representation with weight equal to its root, and \(T_3, T_8\) have weight zero because they commute with each other. So the adjoint has the six roots as weights, plus the origin twice: eight states, the <dfn>octet</dfn> \(\mathbf 8\). The doubled centre counts the rank.</p>
+
+<p>Ladders also combine with each other. Using \(E_{ij}E_{kl} = \delta_{jk}E_{il}\):</p>
+\[ [I_+, U_+] = [E_{12}, E_{23}] = E_{13} = V_+,\qquad [I_+, V_+] = [U_+, V_+] = 0, \tag{8.17}\]
+\[ [I_+, I_-] = 2I_3,\qquad [V_+, V_-] = 2V_3,\qquad [U_+, U_-] = 2U_3. \tag{8.18}\]
+<p>Roots add under commutators, as Theorem 8.1 requires: \((1,0) + (-\tfrac12,\tfrac{\sqrt3}{2}) = (\tfrac12,\tfrac{\sqrt3}{2})\). The sum of the \(I_+\) and \(V_+\) roots is not a root, so that commutator has nowhere to go and vanishes. And each ladder pair closes on its own diagonal generator, as for \(\SU(2)\).</p>
+
+<div class="box definition" id="def-simple-root">
+<p class="box-title">Definition 8.6 <span class="tag">positive and simple roots</span></p>
+<p>Call \(I_+, U_+, V_+\) (the matrix units \(E_{ij}\) with \(i\lt j\)) the <dfn>raising operators</dfn> and their roots the <dfn>positive roots</dfn>. The <dfn>simple roots</dfn> are</p>
+\[ \alpha_1 = (1,0)\ \ (\text{from } I_+),\qquad \alpha_2 = \big({-\tfrac12}, \tfrac{\sqrt3}{2}\big)\ \ (\text{from } U_+); \]
+<p>every positive root is a sum of simple roots with non-negative integer coefficients: the \(V_+\) root is \(\alpha_1+\alpha_2\).</p>
+</div>
+
+<p>Two simple roots of equal length at \(120^\circ\): this picture is the whole of \(\SU(3)\)'s structure, and Unit 13 classifies every possible such picture (<a href="unit-13.html#s13-2">§13.2</a>, <a href="unit-13.html#s13-3">§13.3</a>). In any representation \(I_\pm, I_3\) form an \(\SU(2)\), so the states sort into I-spin multiplets lying along horizontal lines; U-spin multiplets lie along lines in the direction of \(\alpha_2\), and V-spin multiplets along \(\alpha_1+\alpha_2\). In the \(\mathbf 3\): \((u,d)\) is an I-spin doublet and \(s\) a singlet; \((d,s)\) is a U-spin doublet and \(u\) a singlet; \((u,s)\) is a V-spin doublet and \(d\) a singlet.</p>
+
+<div class="exercise" id="ex-8-8">
+<p class="box-title">Exercise 8.8 <span class="tag">roots from the diagonals</span></p>
+<p>Use (8.14) and the diagonals of \(T_3\) and \(T_8\) to compute the roots of \(E_{13}\) and \(E_{23}\). Convert them to \((I_3, Y)\), and check that \(V_+\) turns \(s\) into \(u\) and \(U_+\) turns \(s\) into \(d\) with the right change of charge.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(T_3\) has diagonal \((\tfrac12,-\tfrac12,0)\) and \(T_8\) has \((\tfrac1{2\sqrt3},\tfrac1{2\sqrt3},-\tfrac1{\sqrt3})\). For \(E_{13}\): \((\tfrac12 - 0,\ \tfrac1{2\sqrt3}+\tfrac1{\sqrt3}) = (\tfrac12, \tfrac{3}{2\sqrt3}) = (\tfrac12,\tfrac{\sqrt3}{2})\). For \(E_{23}\): \((-\tfrac12, \tfrac{\sqrt3}{2})\). Multiplying the second component by \(2/\sqrt3\) gives \((\tfrac12, 1)\) and \((-\tfrac12, 1)\) in \((I_3,Y)\).</p>
+<p>\(E_{13}e_3 = e_1\): \(V_+\,s = u\), with \((I_3,Y)\) going from \((0,-\tfrac23)\) to \((\tfrac12,\tfrac13)\), a step \((\tfrac12,1)\), and \(Q\) from \(-\tfrac13\) to \(\tfrac23\): \(\Delta Q = \Delta I_3 + \tfrac12\Delta Y = 1\). \(E_{23}e_3 = e_2\): \(U_+\,s = d\), a step \((-\tfrac12, 1)\) with \(\Delta Q = 0\), as it must be for U-spin.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-9">
+<p class="box-title">Exercise 8.9 <span class="tag">which ladders commute</span></p>
+<p>(a) Prove (8.17) with matrix units. (b) Without computing, decide from the root diagram whether \([I_-, V_+]\) and \([U_-, I_-]\) vanish, and identify them if not. Then check with matrix units.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(E_{12}E_{23} = E_{13}\) and \(E_{23}E_{12} = 0\), so \([I_+,U_+] = E_{13}\). \(E_{12}E_{13} = E_{13}E_{12} = 0\) and \(E_{23}E_{13} = E_{13}E_{23} = 0\), so the other two vanish.</p>
+<p>(b) \([I_-,V_+]\) has root \((-1,0)+(\tfrac12,\tfrac{\sqrt3}{2}) = (-\tfrac12,\tfrac{\sqrt3}{2})\), the \(U_+\) root, so it is a multiple of \(U_+\): indeed \([E_{21},E_{13}] = E_{23} = U_+\). \([U_-,I_-]\) has root \((\tfrac12,-\tfrac{\sqrt3}{2}) + (-1,0) = (-\tfrac12,-\tfrac{\sqrt3}{2})\), the \(V_-\) root: \([E_{32},E_{21}] = E_{31} = V_-\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-10">
+<p class="box-title">Exercise 8.10 <span class="tag">the sign in the antiquark doublet</span></p>
+<p>In the \(\bar{\mathbf 3}\), with basis \(\bar u,\bar d,\bar s\), the generators are \(\bar T_a = -T_a^T\) by (8.12). Show that \(I_+\) acts as \(-E_{21}\), and hence \(I_+\bar u = -\bar d\) and \(I_+\bar d = 0\). With the Condon–Shortley convention \(I_+\ket{\tfrac12,-\tfrac12} = +\ket{\tfrac12,+\tfrac12}\), what is the antiquark isospin doublet?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\bar I_+ = \bar T_1 + i\bar T_2 = -(T_1+iT_2)^T = -E_{12}^T = -E_{21}\). Acting on basis vectors: \(-E_{21}\bar u = -\bar d\), \(-E_{21}\bar d = 0\), \(-E_{21}\bar s = 0\). \(\bar u\) has \(I_3 = -\tfrac12\) and \(\bar d\) has \(I_3 = +\tfrac12\). Taking \(\ket{\tfrac12,-\tfrac12} = \bar u\), the convention requires \(\ket{\tfrac12,+\tfrac12} = I_+\bar u = -\bar d\). The doublet is \((-\bar d, \bar u)\), in agreement with <a href="unit-07.html#s7-4">§7.4</a>, and \(\bar s\) is an isospin singlet.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-4" data-short="8.4 Every irrep: (p,q)">8.4 Every irrep, labelled by two integers</h2>
+
+<p>For \(\SU(2)\) the whole classification came from one idea: start at the top of the ladder. A state with the largest \(m\) is killed by \(J_+\); the ladder down from it must end, which forces \(2j\) to be a whole number; and that one number fixes the irrep. We now run the same argument with two labels.</p>
+
+<p>Order weights by their <dfn>height</dfn> \(\mu\cdot\rho\), where \(\rho = \alpha_1+\alpha_2 = (\tfrac12,\tfrac{\sqrt3}{2})\). Each positive root has positive height (\(\tfrac12\), \(\tfrac12\) and 1), so raising operators increase the height.</p>
+
+<div class="box definition" id="def-highest-weight">
+<p class="box-title">Definition 8.7 <span class="tag">highest weight</span></p>
+<p>A <dfn>highest-weight vector</dfn> is a non-zero weight vector killed by all three raising operators, \(I_+\psi = U_+\psi = V_+\psi = 0\). (Killing \(I_+\) and \(U_+\) is enough, since \(V_+ = [I_+,U_+]\).) Its weight is a <dfn>highest weight</dfn>. Every finite-dimensional representation has one: take any weight vector whose weight has the greatest height; a raising operator would take it to a higher weight, which does not exist, so it gives zero.</p>
+<p>The <dfn>fundamental weights</dfn> are the highest weights of the \(\mathbf 3\) and the \(\bar{\mathbf 3}\):</p>
+\[ \Lambda_1 = w_1 = \big(\tfrac12, \tfrac1{2\sqrt3}\big),\qquad \Lambda_2 = -w_3 = \big(0,\tfrac1{\sqrt3}\big),\qquad 2\Lambda_i\cdot\alpha_j = \delta_{ij}. \tag{8.19}\]
+</div>
+
+<div class="box theorem" id="thm-two-integers">
+<p class="box-title">Theorem 8.2 <span class="tag">two whole numbers</span></p>
+<p>If \(\Lambda\) is a highest weight, then \(p = 2\Lambda\cdot\alpha_1\) and \(q = 2\Lambda\cdot\alpha_2\) are non-negative integers, and</p>
+\[ \Lambda = p\Lambda_1 + q\Lambda_2. \tag{8.20}\]
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>\(I_\pm, I_3\) form an \(\SU(2)\) by (8.18). On a vector of weight \(\mu\), \(I_3 = T_3\) has eigenvalue \(\mu_3 = \mu\cdot\alpha_1\). The highest-weight vector \(\psi\) is killed by \(I_+\), so it is the top of an I-spin ladder, and by <a href="unit-05.html#s5-2">§5.2</a> its \(I_3\) is some \(j\) with \(2j\in\{0,1,2,\dots\}\). So \(p = 2\Lambda\cdot\alpha_1\) is a non-negative integer. In the same way \(U_\pm, U_3\) form an \(\SU(2)\), \(U_3 = -\tfrac12T_3+\tfrac{\sqrt3}{2}T_8\) has eigenvalue \(\mu\cdot\alpha_2\), and \(U_+\psi = 0\); so \(q = 2\Lambda\cdot\alpha_2\) is a non-negative integer. Finally, by (8.19) the vector \(p\Lambda_1+q\Lambda_2\) has the same dot products with \(\alpha_1\) and \(\alpha_2\) as \(\Lambda\), and two vectors in the plane with the same components along two independent directions are equal.</p>
+</div>
+
+<p>The same argument applied to any weight vector (not only the highest) shows that \(2\mu\cdot\alpha_1\) and \(2\mu\cdot\alpha_2\) are integers for <em>every</em> weight of every representation: all weights lie on the lattice of points \(a\Lambda_1+b\Lambda_2\) with \(a, b\in\Z\). The irrep whose highest weight is \(p\Lambda_1 + q\Lambda_2\) is called \((p,q)\). So far we know only that each irrep has <em>some</em> highest weight; the next theorem shows that the highest weight determines the irrep.</p>
+
+<div class="box theorem" id="thm-highest-weight">
+<p class="box-title">Theorem 8.3 <span class="tag">the highest weight determines the irrep</span></p>
+<p>Let \(\psi\) be a highest-weight vector of weight \(\Lambda\) in an irrep \(V\). Then (i) \(V\) is spanned by \(\psi\) and the vectors obtained from it by lowering operators; (ii) every weight of \(V\) is \(\Lambda - n_1\alpha_1 - n_2\alpha_2\) with \(n_1,n_2\ge0\), and \(\Lambda\) has multiplicity 1; (iii) two irreps with the same highest weight are equivalent.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(i) Let \(W\) be the span of \(\psi\) and all products \(L_1L_2\cdots L_k\psi\) with each \(L_i\in\{I_-,U_-,V_-\}\). Lowering operators map \(W\) into itself, and so do \(T_3, T_8\) (each such vector is a weight vector, by Theorem 8.1). For \(I_+\), move it to the right: \(I_+L_1\cdots L_k\psi = [I_+,L_1]L_2\cdots L_k\psi + L_1I_+L_2\cdots L_k\psi\). With matrix units, \([I_+,I_-] = 2I_3\), \([I_+,U_-] = 0\) and \([I_+,V_-] = -U_-\): each commutator is a diagonal generator or a lowering operator. By induction on \(k\) (the case \(k=0\) being \(I_+\psi = 0\)), \(I_+W\subseteq W\). The same works for \(U_+\), since \([U_+,U_-] = 2U_3\), \([U_+,I_-] = 0\) and \([U_+,V_-] = I_-\). And \(V_+ = [I_+,U_+]\) then also preserves \(W\). So \(W\) is invariant and non-zero, and in an irrep \(W = V\).</p>
+<p>(ii) Lowering operators shift weights by \(-\alpha_1\), \(-\alpha_2\) and \(-(\alpha_1+\alpha_2)\), so \(L_1\cdots L_k\psi\) has weight \(\Lambda - n_1\alpha_1-n_2\alpha_2\) with \(n_1+n_2\ge k\). The weight \(\Lambda\) itself occurs only for \(k=0\), so its weight space is spanned by \(\psi\).</p>
+<p>(iii) Let \(\psi\in V\) and \(\psi'\in V'\) be highest-weight vectors of the same weight \(\Lambda\). In \(V\oplus V'\) the vector \(\Psi = (\psi,\psi')\) is again a highest-weight vector; let \(W\) be the subspace built from it as in (i), which is invariant. By (ii), applied inside \(W\), the \(\Lambda\) weight space of \(W\) is spanned by \(\Psi\). Then \(W\) is irreducible: if \(W = A\oplus B\) with \(A, B\) invariant (complete reducibility, <a href="unit-02.html#thm-2-2">Theorem 2.2</a> and <a href="unit-03.html#s3-7">§3.7</a>), the projections onto \(A\) and \(B\) commute with \(T_3, T_8\), so \(\Psi\) splits into weight-\(\Lambda\) pieces in \(A\) and \(B\); as that weight space is one-dimensional, \(\Psi\) lies in \(A\) or in \(B\), say \(A\), and then \(W\subseteq A\). Now the projection \(W\to V\), \((v,v')\mapsto v\), commutes with the group and sends \(\Psi\) to \(\psi\ne0\). A non-zero intertwiner between irreps is an isomorphism (<a href="unit-02.html#thm-2-3">Schur's lemma</a>), so \(W\cong V\). Likewise \(W\cong V'\).</p>
+</div>
+
+<p>Two questions remain: does every pair \((p,q)\) actually occur, and what are the irreps? We answer both by building them.</p>
+
+<h3>Tensors and polynomials</h3>
+
+<p>Quarks carry an upper index, \(q^i\mapsto U_{ik}q^k\), and antiquarks a lower one, \(\bar q_j \mapsto U^*_{jl}\bar q_l\) (Definition 8.4). Products of \(p\) quarks and \(q\) antiquarks carry \(p\) upper and \(q\) lower indices.</p>
+
+<div class="box definition" id="def-tensor">
+<p class="box-title">Definition 8.8 <span class="tag">tensors of type \((p,q)\)</span></p>
+<p>A <dfn>tensor</dfn> of type \((p,q)\) is a set of components \(\psi^{i_1\cdots i_p}_{j_1\cdots j_q}\) (each index running over 1, 2, 3) that transform as \(\mathbf 3^{\otimes p}\otimes\bar{\mathbf 3}^{\otimes q}\): every upper index with \(U\), every lower index with \(U^*\). It is <dfn>symmetric</dfn> if it is unchanged by any permutation of its upper indices and by any permutation of its lower indices, and <dfn>traceless</dfn> if contracting an upper index with a lower index gives zero, \(\sum_i\psi^{i\,i_2\cdots i_p}_{i\,j_2\cdots j_q} = 0\).</p>
+</div>
+
+<p>Why these two conditions? The contraction \(\sum_i \psi^{i\cdots}_{i\cdots}\) is itself a tensor of type \((p-1,q-1)\), because \(\sum_iU_{ik}U^*_{il} = (U^\dagger U)_{lk} = \delta_{kl}\): a trace is a smaller representation hiding inside, and setting it to zero removes it. And an antisymmetric pair of upper indices is equivalent to one lower index, via the invariant symbol \(\varepsilon_{ijk}\) (Exercise 8.11), so it too would give a smaller representation. What is left after removing both should be irreducible. To prove that, it is easiest to turn tensors into polynomials.</p>
+
+<p>Take six variables: \(x_1,x_2,x_3\) transforming like the quark basis states and \(y_1,y_2,y_3\) like the antiquark basis states. A symmetric tensor of type \((p,q)\) is the same thing as a polynomial of degree \(p\) in \(x\) and \(q\) in \(y\),</p>
+\[ f(x,y) = \sum \psi^{i_1\cdots i_p}_{j_1\cdots j_q}\,x_{i_1}\cdots x_{i_p}\,y_{j_1}\cdots y_{j_q}, \]
+<p>since a product of variables does not care about their order. Call the space of such polynomials \(P_{p,q}\). A generator \(X\) (any \(3\times3\) matrix, extended to complex combinations) acts on \(f\) as the differential operator</p>
+\[ D(X) = \sum_{k,l} X_{kl}\Big(x_k\frac{\partial}{\partial x_l} - y_l\frac{\partial}{\partial y_k}\Big),\qquad\text{so}\qquad D(E_{kl}) = x_k\frac{\partial}{\partial x_l} - y_l\frac{\partial}{\partial y_k}. \tag{8.21}\]
+<p>The first term sends \(x_l\mapsto x_k\), as \(E_{kl}\) does to a quark; the second sends \(y_k\mapsto -y_l\), as \(-E_{kl}^T = -E_{lk}\) does to an antiquark (8.12). Each \(D(X)\) is a derivation (it obeys the product rule), and a short calculation gives \([D(X),D(Y)] = D([X,Y])\), so this is a representation of the algebra. A monomial is a weight vector:</p>
+\[ x_1^{a_1}x_2^{a_2}x_3^{a_3}\,y_1^{b_1}y_2^{b_2}y_3^{b_3}\ \text{ has weight }\ \sum_i (a_i-b_i)\,w_i, \tag{8.22}\]
+<p>because each \(x_i\) contributes the weight \(w_i\) of a quark and each \(y_i\) the weight \(-w_i\) of an antiquark.</p>
+
+<p>Two operators are special. The polynomial \(s = x_1y_1+x_2y_2+x_3y_3\) (the meson singlet \(\sum_i q^i\bar q_i\)) is killed by every generator, since \(D(E_{kl})s = x_ky_l - y_lx_k = 0\); as \(D(X)\) obeys the product rule, multiplying by \(s\) commutes with every \(D(X)\). Its partner is the <dfn>trace operator</dfn></p>
+\[ \Delta = \sum_i \frac{\partial^2}{\partial x_i\,\partial y_i}, \]
+<p>which on the tensor is \(pq\) times the contraction of an upper with a lower index. Let \(H_{p,q}\) be the traceless polynomials: those in \(P_{p,q}\) with \(\Delta f = 0\).</p>
+
+<p>To compare the two we need an inner product. The <dfn>Fischer inner product</dfn> makes distinct monomials orthogonal and gives \(x^ay^b\) the squared norm \(a_1!a_2!a_3!\,b_1!b_2!b_3!\). With it, the adjoint of multiplying by \(x_i\) is \(\partial/\partial x_i\), and the same for \(y_i\) (Exercise 8.12). Two consequences: \(D(X)^\dagger = D(X^\dagger)\), so the generators \(D(T_a)\) are Hermitian and the representation is unitary; and \(\Delta\) is the adjoint of multiplication by \(s\), so \(\Delta\) also commutes with every \(D(T_a)\), and \(H_{p,q}\) is an invariant subspace.</p>
+
+<div class="box theorem" id="thm-traceless">
+<p class="box-title">Theorem 8.4 <span class="tag">splitting off the traces; the dimension formula</span></p>
+<p>For \(p,q\ge1\),</p>
+\[ P_{p,q} = H_{p,q}\oplus s\,P_{p-1,q-1}, \tag{8.23}\]
+<p>an orthogonal sum of invariant subspaces (for \(p=0\) or \(q=0\), \(H_{p,q} = P_{p,q}\)). Consequently</p>
+\[ \dim H_{p,q} = \tfrac12(p+1)(q+1)(p+q+2). \tag{8.24}\]
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Multiplication by \(s\) is a map \(P_{p-1,q-1}\to P_{p,q}\), and \(\Delta\) is its adjoint. In finite dimensions the kernel of an adjoint is the orthogonal complement of the image, so \(P_{p,q} = s P_{p-1,q-1}\oplus\Ker\Delta\), which is (8.23). Multiplying by the non-zero polynomial \(s\) is injective, so \(\dim sP_{p-1,q-1} = \dim P_{p-1,q-1}\). The monomials of degree \(p\) in three variables number \(\binom{p+2}{2}\), so \(\dim P_{p,q} = \tfrac14(p+1)(p+2)(q+1)(q+2)\), and</p>
+\[ \dim H_{p,q} = \tfrac14(p+1)(q+1)\big[(p+2)(q+2) - pq\big] = \tfrac14(p+1)(q+1)\cdot2(p+q+2). \]
+</div>
+
+<div class="box theorem" id="u08-thm-classification">
+<p class="box-title">Theorem 8.5 <span class="tag">every irrep of SU(3)</span></p>
+<p>\(H_{p,q}\) is irreducible, with highest-weight vector \(x_1^p\,y_3^q\) and highest weight \(p\Lambda_1+q\Lambda_2\). Every irrep of \(\SU(3)\) is equivalent to exactly one \(H_{p,q}\), \(p,q = 0,1,2,\dots\)</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The polynomial \(x_1^py_3^q\) is traceless (no \(x_i\) meets a \(y_i\) with the same index) and has weight \(pw_1 - qw_3 = p\Lambda_1 + q\Lambda_2\) by (8.22). A raising operator \(D(E_{kl})\), \(k\lt l\), differentiates with respect to \(x_l\) with \(l\ge2\), or \(y_k\) with \(k\le2\); neither variable occurs, so \(x_1^py_3^q\) is a highest-weight vector.</p>
+<p>Next we find <em>every</em> highest-weight vector in \(P_{p,q}\). Where \(x_1\ne0\), use \((x_1,x_2,x_3,y_2,y_3,s)\) as coordinates instead of \((x_1,x_2,x_3,y_1,y_2,y_3)\): \(y_1 = (s - x_2y_2 - x_3y_3)/x_1\). A first-order operator is fixed by what it does to the six coordinates. \(D(E_{12}) = x_1\partial_{x_2} - y_2\partial_{y_1}\) sends \(x_2\mapsto x_1\) and kills the other five (it kills \(s\) and \(y_2\)), so in the new coordinates it is \(x_1\,\partial/\partial x_2\). Likewise \(D(E_{13})\) becomes \(x_1\,\partial/\partial x_3\), and \(D(E_{23})\) becomes \(x_2\,\partial/\partial x_3 - y_3\,\partial/\partial y_2\). A function killed by all three is therefore independent of \(x_2\), \(x_3\) and \(y_2\): it is a function of \(x_1\), \(y_3\) and \(s\) alone. Each weight component of a highest-weight vector is again one, and \(x_1^ay_3^bs^c\) has weight \(aw_1 - bw_3\), different for different \((a,b)\); with the degrees fixed, the highest-weight vectors of \(P_{p,q}\) are the multiples of \(s^c x_1^{p-c} y_3^{q-c}\), \(0\le c\le\min(p,q)\). (A negative power of \(x_1\) cannot appear in a polynomial.) Those with \(c\ge1\) lie in \(sP_{p-1,q-1}\), which meets \(H_{p,q}\) only in zero. So the highest-weight vectors in \(H_{p,q}\) are the multiples of \(x_1^py_3^q\).</p>
+<p>Now \(H_{p,q}\) is unitary, so it is a direct sum of irreps, and each of them contains its own highest-weight vector (Definition 8.7). There is only one, up to scale, so there is only one summand: \(H_{p,q}\) is irreducible. Finally, any irrep has a highest weight \(p\Lambda_1+q\Lambda_2\) (Theorem 8.2) and so is equivalent to \(H_{p,q}\) (Theorem 8.3); different \((p,q)\) have different highest weights, so are inequivalent.</p>
+</div>
+
+<p>Applying (8.23) repeatedly peels off one trace at a time:</p>
+\[ P_{p,q} = H_{p,q}\oplus sH_{p-1,q-1}\oplus s^2H_{p-2,q-2}\oplus\cdots,\qquad\text{i.e.}\qquad \mathrm{Sym}^p\mathbf 3\otimes\mathrm{Sym}^q\bar{\mathbf 3} \cong \bigoplus_{k=0}^{\min(p,q)}(p-k,\,q-k). \tag{8.25}\]
+<p>The smallest irreps, which return throughout Units 9 and 10:</p>
+<div class="u08-scroll"><table class="center u08-tab">
+<tbody><tr><th>\((p,q)\)</th><td>\((0,0)\)</td><td>\((1,0)\)</td><td>\((0,1)\)</td><td>\((2,0)\)</td><td>\((1,1)\)</td><td>\((3,0)\)</td><td>\((2,1)\)</td><td>\((4,0)\)</td><td>\((3,1)\)</td><td>\((2,2)\)</td><td>\((3,3)\)</td></tr>
+<tr><th>dimension</th><td>1</td><td>3</td><td>3</td><td>6</td><td>8</td><td>10</td><td>15</td><td>15</td><td>24</td><td>27</td><td>64</td></tr>
+<tr><th>name</th><td>\(\mathbf 1\)</td><td>\(\mathbf 3\)</td><td>\(\bar{\mathbf 3}\)</td><td>\(\mathbf 6\)</td><td>\(\mathbf 8\)</td><td>\(\mathbf{10}\)</td><td>\(\mathbf{15}\)</td><td>\(\mathbf{15}'\)</td><td>\(\mathbf{24}\)</td><td>\(\mathbf{27}\)</td><td>\(\mathbf{64}\)</td></tr>
+</tbody></table></div>
+<p>The singlet is a scalar; \(\mathbf 6\) is a symmetric tensor \(\psi^{ij}\); the octet is a traceless \(\psi^i_j\) (a traceless \(3\times3\) matrix, like the generators themselves); the decuplet is a symmetric \(\psi^{ijk}\). Conjugates have the indices up and down exchanged: \((p,q)\) and \((q,p)\) have the same dimension, and §8.7 shows that they are conjugate to each other.</p>
+
+<div class="exercise" id="ex-8-11">
+<p class="box-title">Exercise 8.11 <span class="tag">the invariant \(\varepsilon\), and \(\bar{\mathbf 3}\) inside \(\mathbf 3\otimes\mathbf 3\)</span></p>
+<p>(a) Show that \(\sum_{ijk}\varepsilon_{ijk}U_{il}U_{jm}U_{kn} = \det U\,\varepsilon_{lmn}\), so \(\varepsilon_{ijk}\) is an invariant tensor of \(\SU(3)\). (b) Deduce that for two quarks \(\psi^i, \phi^j\), the three numbers \(\chi_k = \sum_{ij}\varepsilon_{kij}\psi^i\phi^j\) transform like an antiquark, \(\chi_k\mapsto\sum_n U^*_{kn}\chi_n\). (c) Why is the invariant \(\varepsilon\) not available for \(\U(3)\)?</p>
+<details class="hint"><summary>Hint</summary><p>For (b), multiply the identity in (a) by \(U^*_{k'n}\), sum over \(n\), and use \(UU^\dagger = \id\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The left side is antisymmetric in \(lmn\) (swapping two of them is the same as swapping two dummy indices, which flips \(\varepsilon\)), so it is \(c\,\varepsilon_{lmn}\), and at \(lmn = 123\) it is the expansion of \(\det U\). For \(U\in\SU(3)\), \(\det U = 1\).</p>
+<p>(b) Write (a) with the first index singled out: \(\sum_{kij}\varepsilon_{kij}U_{kn}U_{il}U_{jm} = \varepsilon_{nlm}\). Multiply by \(U^*_{k'n}\) and sum over \(n\); since \(\sum_nU_{kn}U^*_{k'n} = (UU^\dagger)_{kk'} = \delta_{kk'}\), we get \(\sum_{ij}\varepsilon_{k'ij}U_{il}U_{jm} = \sum_nU^*_{k'n}\varepsilon_{nlm}\). So the transformed \(\chi'_{k'} = \sum\varepsilon_{k'ij}U_{il}U_{jm}\psi^l\phi^m = \sum_nU^*_{k'n}\chi_n\). An antisymmetric pair of quark indices is an antiquark index. (Similarly, an antisymmetric pair of lower indices becomes an upper index, using \(\varepsilon^{ijk}\).)</p>
+<p>(c) For \(U = e^{i\theta}\id\in\U(3)\), \(\det U = e^{3i\theta}\ne1\): \(\varepsilon\) picks up a phase. That phase is baryon number: three quarks have baryon number 1, an antiquark \(-\tfrac13\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-12">
+<p class="box-title">Exercise 8.12 <span class="tag">the Fischer inner product</span></p>
+<p>(a) Show that, for the Fischer inner product, \(\inner{x_if}{g} = \inner{f}{\partial g/\partial x_i}\) for all polynomials \(f, g\). (b) Deduce that \(D(E_{kl})^\dagger = D(E_{lk})\), and hence \(D(T_a)^\dagger = D(T_a)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Both sides are linear, so take monomials. Write \(m = x^ay^b\). Then \(x_im\) has exponent \(a_i+1\) in \(x_i\), and \(\inner{x_im}{g}\) is non-zero only for \(g = x_im\), where it is \((a_i+1)\,a!\,b!\) (with \(a! = a_1!a_2!a_3!\)). On the right, \(\partial(x_im)/\partial x_i = (a_i+1)m\), and \(\inner{m}{(a_i+1)m} = (a_i+1)\,a!\,b!\). For any other monomial \(g\), \(\partial g/\partial x_i\) is not a multiple of \(m\), and both sides vanish.</p>
+<p>(b) The adjoint of a product reverses the order: \((x_k\partial_{x_l})^\dagger = \partial_{x_l}^\dagger x_k^\dagger = x_l\partial_{x_k}\), and similarly \((y_l\partial_{y_k})^\dagger = y_k\partial_{y_l}\). So \(D(E_{kl})^\dagger = x_l\partial_{x_k} - y_k\partial_{y_l} = D(E_{lk})\). Since \(T_a = \sum(T_a)_{kl}E_{kl}\) with \((T_a)_{kl}^* = (T_a)_{lk}\), \(D(T_a)^\dagger = \sum(T_a)^*_{kl}D(E_{lk}) = \sum(T_a)_{lk}D(E_{lk}) = D(T_a)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-13">
+<p class="box-title">Exercise 8.13 <span class="tag">dimensions</span></p>
+<p>Use (8.24) to confirm the table above, including \(\dim(3,1)\) and \(\dim(4,0)\). Show that \(\dim(p,q) = \dim(q,p)\), and find the smallest dimension shared by two irreps that are not conjugate to each other.</p>
+<details class="solution"><summary>Solution</summary>
+<p>For example \((2,1)\): \(\tfrac12\cdot3\cdot2\cdot5 = 15\). \((3,1)\): \(\tfrac12\cdot4\cdot2\cdot6 = 24\). \((4,0)\): \(\tfrac12\cdot5\cdot1\cdot6 = 15\). \((2,2)\): \(\tfrac12\cdot3\cdot3\cdot6 = 27\). \((3,3)\): \(\tfrac12\cdot4\cdot4\cdot8 = 64\).</p>
+<p>The formula is unchanged by \(p\leftrightarrow q\), as it must be: \((q,p)\) is the conjugate of \((p,q)\) (§8.7), and the conjugate has the same number of states. The two inequivalent 15-dimensional pairs, \((2,1),(1,2)\) and \((4,0),(0,4)\), are the first coincidence: dimension alone does not name an irrep, which is why \((4,0)\) is written \(\mathbf{15}'\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-14">
+<p class="box-title">Exercise 8.14 <span class="tag">\((p,0)\) and the oscillator</span></p>
+<p>(a) Show that \(H_{p,0} = P_{p,0}\) is the space of homogeneous polynomials of degree \(p\) in \(x_1,x_2,x_3\), of dimension \(\tfrac12(p+1)(p+2)\). (b) The three-dimensional isotropic oscillator has \(\tfrac12(N+1)(N+2)\) states at energy \((N+\tfrac32)\hbar\omega\): the states \((a_1^\dagger)^{n_1}(a_2^\dagger)^{n_2}(a_3^\dagger)^{n_3}\ket0\) with \(n_1+n_2+n_3 = N\). Which irrep of \(\SU(3)\) is level \(N\), and what plays the role of \(D(E_{kl})\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) With \(q=0\) there is no \(y\), so \(\Delta f = 0\) always. The monomials \(x_1^{a_1}x_2^{a_2}x_3^{a_3}\) with \(a_1+a_2+a_3 = p\) number \(\binom{p+2}{2} = \tfrac12(p+1)(p+2)\), which is also (8.24) at \(q = 0\).</p>
+<p>(b) Replace \(x_i\) by \(a_i^\dagger\) and \(\partial/\partial x_i\) by \(a_i\): both pairs obey \([\partial_i, x_j] = [a_i, a_j^\dagger] = \delta_{ij}\). Level \(N\) is \((N,0)\): the 1, 3, 6, 10, … states of the levels \(N = 0, 1, 2, 3,\dots\) are \(\mathbf 1,\mathbf 3,\mathbf 6,\mathbf{10},\dots\), and the operators \(a_k^\dagger a_l\) play the role of \(D(E_{kl}) = x_k\partial_{x_l}\). They commute with the Hamiltonian \(\hbar\omega(\sum_i a_i^\dagger a_i + \tfrac32)\), which is why the degeneracy is so large (<a href="unit-11.html#s11-1">§11.1</a>).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-5" data-short="8.5 Weight diagrams">8.5 Weight diagrams</h2>
+
+<div class="box definition" id="def-weight-diagram">
+<p class="box-title">Definition 8.9 <span class="tag">weight diagram</span></p>
+<p>The <dfn>weight diagram</dfn> of a representation is the set of its weights drawn in the \((T_3,T_8)\) plane, each marked with its multiplicity.</p>
+</div>
+
+<p>The diagrams of \(\SU(2)\) were evenly spaced points on a line, symmetric under \(m\mapsto-m\), each with multiplicity one. For \(\SU(3)\) they are hexagons and triangles with multiplicities that grow towards the centre. Two facts explain the shapes: a symmetry, and a counting rule.</p>
+
+<div class="box theorem" id="thm-weyl">
+<p class="box-title">Theorem 8.6 <span class="tag">Weyl symmetry</span></p>
+<p>The weight diagram of any representation, with multiplicities, is unchanged by reflection in each of the three lines through the origin perpendicular to a root. These reflections generate a group of six symmetries, the <dfn>Weyl group</dfn> of \(\SU(3)\), which acts on \(w_1, w_2, w_3\) by all permutations; it is \(S_3\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>\(T_8\) commutes with \(I_\pm\), by (8.14), because its first two diagonal entries are equal. So each eigenspace of \(T_8\) is invariant under I-spin, and is a representation of that \(\SU(2)\). In an \(\SU(2)\) representation the eigenvalues \(m\) and \(-m\) of the diagonal generator occur equally often (<a href="unit-05.html#s5-2">§5.2</a>). Here that says: \((\mu_3,\mu_8)\) and \((-\mu_3,\mu_8)\) have equal multiplicities, which is reflection in the line perpendicular to \(\alpha_1\).</p>
+<p>For U-spin, the generator that commutes with \(U_\pm\) is the charge \(Q = \diag(\tfrac23,-\tfrac13,-\tfrac13)\), whose last two entries are equal. The same argument, with \(U_3\) (eigenvalue \(\mu\cdot\alpha_2\)) in place of \(I_3\), gives symmetry under \(\mu\mapsto\mu - 2(\mu\cdot\alpha_2)\alpha_2\), the reflection in the line perpendicular to \(\alpha_2\). The first reflection swaps \(w_1\leftrightarrow w_2\) and fixes \(w_3\); the second swaps \(w_2\leftrightarrow w_3\) and fixes \(w_1\). Two transpositions generate all six permutations of \(w_1,w_2,w_3\) (<a href="unit-01.html#def-symmetric-group">\(S_3\)</a>): the identity, three reflections and two rotations by \(\pm120^\circ\). The third reflection, swapping \(w_1\leftrightarrow w_3\), is the one perpendicular to the V-spin root.</p>
+</div>
+
+<p>The Weyl group of every simple Lie algebra is generated in this way by reflections in its roots (<a href="unit-13.html#s13-5">§13.5</a>). For \(\SU(3)\) it means the diagram of \((p,q)\) is fixed once we know one sixth of it. The outer boundary is the hexagon whose corners are the six images of \(\Lambda\). From \(\Lambda\), the I-spin string runs down to \(\Lambda - p\alpha_1\) (\(p+1\) weights, since \(I_3 = p/2\) at the top) and the U-spin string to \(\Lambda - q\alpha_2\) (\(q+1\) weights). So the hexagon's sides have lengths \(p, q, p, q, p, q\) in turn, in units of the root length. When \(q = 0\) the \(q\)-sides shrink to points and the hexagon becomes a triangle pointing down, like the \(\mathbf 3\); when \(p = 0\), a triangle pointing up, like the \(\bar{\mathbf 3}\).</p>
+
+<p>For the counting rule, write a weight in terms of the quark weights. Since \(w_1 + w_2 + w_3 = 0\), every \(\mu\) on the lattice of \((p,q)\) can be written in exactly one way as</p>
+\[ \mu = c_1w_1 + c_2w_2 + c_3w_3,\qquad c_1+c_2+c_3 = p - q,\qquad c_i\in\Z. \tag{8.26}\]
+<p>(In the polynomial model \(c_i = a_i - b_i\): the number of \(x_i\) minus the number of \(y_i\) in a monomial.) The six lines \(c_i = p\) and \(c_i = -q\) are the six sides of the hexagon.</p>
+
+<div class="box theorem" id="thm-layers">
+<p class="box-title">Theorem 8.7 <span class="tag">the layer rule</span></p>
+<p>Let \(\mu\) be given by (8.26). Then \(\mu\) is a weight of \((p,q)\) if and only if \(-q\le c_i\le p\) for \(i = 1,2,3\), and then</p>
+\[ \mathrm{mult}(\mu) = 1 + \min(d, p, q),\qquad d = \min_i\,\min(p - c_i,\ q + c_i). \tag{8.27}\]
+<p>Here \(d\) is the depth of \(\mu\): the number of layers it lies inside the boundary. In words: multiplicity 1 on the outer hexagon, rising by one at each layer inwards while the layers are hexagons. After \(\min(p,q)\) steps the layer is the triangle of \((p-q,0)\) or \((0,q-p)\), and from there inwards the multiplicity stays at \(\min(p,q)+1\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>By (8.23), \(\mathrm{mult}_{H_{p,q}}(\mu) = N_{p,q}(c) - N_{p-1,q-1}(c)\), where \(N_{p,q}(c)\) counts the monomials \(x^ay^b\) of \(P_{p,q}\) with \(a - b = c\) (multiplying by \(s\) does not change the weight). The map \((a,b)\mapsto(a+e_1,b+e_1)\), which raises the powers of \(x_1\) and \(y_1\) by one, is a bijection from the monomials counted by \(N_{p-1,q-1}(c)\) onto those counted by \(N_{p,q}(c)\) that have \(a_1\ge1\) and \(b_1\ge1\). So the multiplicity counts the monomials with \(a - b = c\) and \(a_1b_1 = 0\). Call that number \(M_{p,q}(c)\).</p>
+<p>Repeat with index 2: by the same bijection, \(M_{p,q}(c) - M_{p-1,q-1}(c)\) counts monomials with \(a - b = c\), \(a_1b_1 = 0\) and \(a_2b_2 = 0\). Those are rigid: \(a_1b_1 = 0\) and \(a_1 - b_1 = c_1\) force \(a_1 = c_1^+\), \(b_1 = c_1^-\) (positive and negative parts), the same for index 2, and then \(a_3 = p - c_1^+ - c_2^+\), \(b_3 = q - c_1^- - c_2^-\). So the count is 1 if \(c_1^+ + c_2^+\le p\) and \(c_1^- + c_2^-\le q\), and 0 otherwise. Summing the differences, \(\mathrm{mult}(\mu) = M_{p,q}(c)\) is the number of \(k\ge0\) for which these hold with \((p,q)\) replaced by \((p-k, q-k)\):</p>
+\[ \mathrm{mult}(\mu) = 1 + K\ \ (\text{or 0 if } K\lt0),\qquad K = \min\big(p,\ q,\ p - c_1^+ - c_2^+,\ q - c_1^- - c_2^-\big). \]
+<p>It remains to see that \(K = \min(p,q,d)\). Suppose \(c_1, c_2\ge0\). Then \(p - c_1 - c_2 = q + c_3\), and the other five terms in \(d\) are at least \(\min(q, q+c_3)\): for instance \(p - c_1\ge p - c_1 - c_2\) and \(p - c_3 = q + c_1 + c_2\ge q\). So both sides equal \(\min(p,q,q+c_3)\). The other three sign patterns of \((c_1,c_2)\) work the same way. Finally \(K\ge0\) exactly when \(d\ge0\), which is \(-q\le c_i\le p\) for all \(i\).</p>
+</div>
+
+<p>Check it on the octet, \((1,1)\). The roots have \(c = (1,-1,0)\) and its permutations, with depth \(d = 0\): multiplicity 1. The origin has \(c = (0,0,0)\) and \(d = 1\): multiplicity \(1 + \min(1,1,1) = 2\). That is the doubled centre of Figure 8.1, the two Cartan generators. For the decuplet, \((3,0)\), \(\min(p,q) = 0\): every weight has multiplicity 1, including the centre, and the diagram is the triangle of side 3 with ten points.</p>
+
+<figure class="fig wide" id="fig-8-2">
+<svg viewBox="0 0 750 460" width="750" role="img" aria-label="Weight diagrams of the 6, 8, 10, 15, 27 and 35 of SU(3)"><polygon points="125,154.4 159,95.6 91,95.6" class="u08-hull"></polygon><circle cx="91" cy="95.6" r="3.6" class="u08-w"></circle><circle cx="108" cy="125" r="3.6" class="u08-w"></circle><circle cx="125" cy="154.4" r="3.6" class="u08-w"></circle><circle cx="125" cy="95.6" r="3.6" class="u08-w"></circle><circle cx="142" cy="125" r="3.6" class="u08-w"></circle><circle cx="159" cy="95.6" r="3.6" class="u08-w"></circle><text x="12" y="20" class="u08-title"><tspan font-weight="700">6</tspan> = (2,0)</text><text x="238" y="20" text-anchor="end" class="u08-small">6 = 6</text><polygon points="358,154.4 392,154.4 409,125 392,95.6 358,95.6 341,125" class="u08-hull"></polygon><circle cx="341" cy="125" r="3.6" class="u08-w"></circle><circle cx="358" cy="154.4" r="3.6" class="u08-w"></circle><circle cx="358" cy="95.6" r="3.6" class="u08-w"></circle><circle cx="375" cy="125" r="3.6" class="u08-w"></circle><circle cx="375" cy="125" r="6.8" class="u08-ring"></circle><circle cx="392" cy="154.4" r="3.6" class="u08-w"></circle><circle cx="392" cy="95.6" r="3.6" class="u08-w"></circle><circle cx="409" cy="125" r="3.6" class="u08-w"></circle><text x="262" y="20" class="u08-title"><tspan font-weight="700">8</tspan> = (1,1)</text><text x="488" y="20" text-anchor="end" class="u08-small">8 = 6 + 2</text><polygon points="625,169.2 676,80.8 574,80.8" class="u08-hull"></polygon><circle cx="574" cy="80.8" r="3.6" class="u08-w"></circle><circle cx="591" cy="110.3" r="3.6" class="u08-w"></circle><circle cx="608" cy="139.7" r="3.6" class="u08-w"></circle><circle cx="608" cy="80.8" r="3.6" class="u08-w"></circle><circle cx="625" cy="169.2" r="3.6" class="u08-w"></circle><circle cx="625" cy="110.3" r="3.6" class="u08-w"></circle><circle cx="642" cy="139.7" r="3.6" class="u08-w"></circle><circle cx="642" cy="80.8" r="3.6" class="u08-w"></circle><circle cx="659" cy="110.3" r="3.6" class="u08-w"></circle><circle cx="676" cy="80.8" r="3.6" class="u08-w"></circle><text x="512" y="20" class="u08-title"><tspan font-weight="700">10</tspan> = (3,0)</text><text x="738" y="20" text-anchor="end" class="u08-small">10 = 9 + 1</text><polygon points="108,399.2 142,399.2 176,340.3 159,310.8 91,310.8 74,340.3" class="u08-hull"></polygon><polygon points="125,369.7 142,340.3 108,340.3" class="u08-layer"></polygon><circle cx="74" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="91" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="91" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="108" cy="399.2" r="3.6" class="u08-w"></circle><circle cx="108" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="108" cy="340.3" r="6.8" class="u08-ring"></circle><circle cx="125" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="125" cy="369.7" r="6.8" class="u08-ring"></circle><circle cx="125" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="142" cy="399.2" r="3.6" class="u08-w"></circle><circle cx="142" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="142" cy="340.3" r="6.8" class="u08-ring"></circle><circle cx="159" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="159" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="176" cy="340.3" r="3.6" class="u08-w"></circle><text x="12" y="250" class="u08-title"><tspan font-weight="700">15</tspan> = (2,1)</text><text x="238" y="250" text-anchor="end" class="u08-small">15 = 9 + 3·2</text><polygon points="341,413.9 409,413.9 443,355 409,296.1 341,296.1 307,355" class="u08-hull"></polygon><polygon points="358,384.4 392,384.4 409,355 392,325.6 358,325.6 341,355" class="u08-layer"></polygon><circle cx="307" cy="355" r="3.6" class="u08-w"></circle><circle cx="324" cy="384.4" r="3.6" class="u08-w"></circle><circle cx="324" cy="325.6" r="3.6" class="u08-w"></circle><circle cx="341" cy="413.9" r="3.6" class="u08-w"></circle><circle cx="341" cy="355" r="3.6" class="u08-w"></circle><circle cx="341" cy="355" r="6.8" class="u08-ring"></circle><circle cx="341" cy="296.1" r="3.6" class="u08-w"></circle><circle cx="358" cy="384.4" r="3.6" class="u08-w"></circle><circle cx="358" cy="384.4" r="6.8" class="u08-ring"></circle><circle cx="358" cy="325.6" r="3.6" class="u08-w"></circle><circle cx="358" cy="325.6" r="6.8" class="u08-ring"></circle><circle cx="375" cy="413.9" r="3.6" class="u08-w"></circle><circle cx="375" cy="355" r="3.6" class="u08-w"></circle><circle cx="375" cy="355" r="6.8" class="u08-ring"></circle><circle cx="375" cy="355" r="10" class="u08-ring"></circle><circle cx="375" cy="296.1" r="3.6" class="u08-w"></circle><circle cx="392" cy="384.4" r="3.6" class="u08-w"></circle><circle cx="392" cy="384.4" r="6.8" class="u08-ring"></circle><circle cx="392" cy="325.6" r="3.6" class="u08-w"></circle><circle cx="392" cy="325.6" r="6.8" class="u08-ring"></circle><circle cx="409" cy="413.9" r="3.6" class="u08-w"></circle><circle cx="409" cy="355" r="3.6" class="u08-w"></circle><circle cx="409" cy="355" r="6.8" class="u08-ring"></circle><circle cx="409" cy="296.1" r="3.6" class="u08-w"></circle><circle cx="426" cy="384.4" r="3.6" class="u08-w"></circle><circle cx="426" cy="325.6" r="3.6" class="u08-w"></circle><circle cx="443" cy="355" r="3.6" class="u08-w"></circle><text x="262" y="250" class="u08-title"><tspan font-weight="700">27</tspan> = (2,2)</text><text x="488" y="250" text-anchor="end" class="u08-small">27 = 12 + 6·2 + 3</text><polygon points="608,428.6 642,428.6 710,310.8 693,281.4 557,281.4 540,310.8" class="u08-hull"></polygon><polygon points="625,399.2 676,310.8 574,310.8" class="u08-layer"></polygon><circle cx="540" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="557" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="557" cy="281.4" r="3.6" class="u08-w"></circle><circle cx="574" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="574" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="574" cy="310.8" r="6.8" class="u08-ring"></circle><circle cx="591" cy="399.2" r="3.6" class="u08-w"></circle><circle cx="591" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="591" cy="340.3" r="6.8" class="u08-ring"></circle><circle cx="591" cy="281.4" r="3.6" class="u08-w"></circle><circle cx="608" cy="428.6" r="3.6" class="u08-w"></circle><circle cx="608" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="608" cy="369.7" r="6.8" class="u08-ring"></circle><circle cx="608" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="608" cy="310.8" r="6.8" class="u08-ring"></circle><circle cx="625" cy="399.2" r="3.6" class="u08-w"></circle><circle cx="625" cy="399.2" r="6.8" class="u08-ring"></circle><circle cx="625" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="625" cy="340.3" r="6.8" class="u08-ring"></circle><circle cx="625" cy="281.4" r="3.6" class="u08-w"></circle><circle cx="642" cy="428.6" r="3.6" class="u08-w"></circle><circle cx="642" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="642" cy="369.7" r="6.8" class="u08-ring"></circle><circle cx="642" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="642" cy="310.8" r="6.8" class="u08-ring"></circle><circle cx="659" cy="399.2" r="3.6" class="u08-w"></circle><circle cx="659" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="659" cy="340.3" r="6.8" class="u08-ring"></circle><circle cx="659" cy="281.4" r="3.6" class="u08-w"></circle><circle cx="676" cy="369.7" r="3.6" class="u08-w"></circle><circle cx="676" cy="310.8" r="3.6" class="u08-w"></circle><circle cx="676" cy="310.8" r="6.8" class="u08-ring"></circle><circle cx="693" cy="340.3" r="3.6" class="u08-w"></circle><circle cx="693" cy="281.4" r="3.6" class="u08-w"></circle><circle cx="710" cy="310.8" r="3.6" class="u08-w"></circle><text x="512" y="250" class="u08-title"><tspan font-weight="700">35</tspan> = (4,1)</text><text x="738" y="250" text-anchor="end" class="u08-small">35 = 15 + 10·2</text></svg>
+<figcaption><b>Figure 8.2</b> Weight diagrams of six irreps, in the \((T_3,T_8)\) plane, all at the same scale. The shaded hexagon or triangle is the boundary; dashed lines are the inner layers \((p-k,q-k)\). A dot is a weight of multiplicity 1; each ring around it adds one. The count at the top right adds up the layers. In \(\mathbf{15} = (2,1)\) the inner layer is already the triangle \((1,0)\), so its three weights have multiplicity 2; in \(\mathbf{27} = (2,2)\) the second layer is a hexagon and the multiplicity reaches 3 at the centre; in \(\mathbf{35} = (4,1)\) the multiplicity stops at 2 on the whole inner triangle \((3,0)\).</figcaption>
+</figure>
+
+<p>Weight diagrams are where \(\SU(3)\) meets experiment. Points on a horizontal line share \(T_8\), hence hypercharge, and Theorem 8.6's argument shows that each such row is a sum of isospin multiplets. Reading the octet in rows gives an isospin doublet at \(Y = 1\), a triplet and a singlet at \(Y = 0\) and a doublet at \(Y = -1\): exactly the pattern of \(N\); \(\Sigma, \Lambda\); \(\Xi\) in the baryon octet of Unit 9.</p>
+
+<div class="tool" id="tool-8-1">
+<div class="tool-head"><span>Tool 8.1 · Weight diagram of any \((p,q)\)</span><span class="hint-text">step p and q or pick a preset; point at or tap a weight</span></div>
+<div class="tool-body" data-tool="u08-weights" data-p="2" data-q="1"></div>
+</div>
+
+<p>Tool 8.1 draws the diagram of any \((p,q)\) up to \((6,6)\) from (8.27). Try the following. Step \(p\) up with \(q = 0\): the triangle grows and every multiplicity stays 1. Then raise \(q\) one step at a time and watch a new layer, and a new ring, appear at each step. Pick a weight and read off its I-, U- and V-strings: each is an \(\SU(2)\) multiplet, so its length is \(2j+1\) for some spin \(j\), and it is symmetric about the corresponding mirror line. Switch to the \((I_3,Y)\) plane to see the diagrams as Units 9 and 10 draw them.</p>
+
+<div class="exercise" id="ex-8-15">
+<p class="box-title">Exercise 8.15 <span class="tag">two diagrams by hand</span></p>
+<p>Use (8.26) and (8.27) to list the weights of \(\mathbf 6 = (2,0)\) and of \(\mathbf{15} = (2,1)\) with their multiplicities, and check the totals against (8.24).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((2,0)\): \(c_1+c_2+c_3 = 2\) with \(0\le c_i\le2\). The solutions are the three permutations of \((2,0,0)\) (the corners \(2w_i\)) and the three of \((1,1,0)\) (the midpoints \(w_i + w_j\) of the sides). Since \(\min(p,q) = 0\), all have multiplicity 1: six weights on a downward triangle of side 2, with nothing inside.</p>
+<p>\((2,1)\): \(c_1+c_2+c_3 = 1\) with \(-1\le c_i\le2\). The solutions are the six permutations of \((2,0,-1)\), the three of \((1,1,-1)\) and the three of \((1,0,0)\). For \((2,0,-1)\): \(d = \min(2-2, \dots) = 0\), multiplicity 1. For \((1,1,-1)\): \(q + c_3 = 0\), so \(d = 0\), multiplicity 1. For \((1,0,0)\): \(d = \min(2-1, 1+1, 2-0, 1+0, \dots) = 1\), multiplicity \(1+\min(1,2,1) = 2\). Total \(6 + 3 + 3\times2 = 15\). The three weights \(w_1, w_2, w_3\) (\(c = (1,0,0)\) and permutations) form the inner triangle \((1,0)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-16">
+<p class="box-title">Exercise 8.16 <span class="tag">rows are isospin multiplets</span></p>
+<p>(a) Explain why, in a row of fixed \(Y\), the number of isospin multiplets with \(I = j\) equals \(\mathrm{mult}(I_3 = j) - \mathrm{mult}(I_3 = j+1)\), the multiplicities being those of weights in that row. (b) Use it to find the isospin content of each row of the \(\mathbf 8\) and the \(\mathbf{10}\), and match the rows with the baryons of <a href="unit-09.html#s9-2">§9.2</a>: \(N, \Sigma, \Lambda, \Xi\) and \(\Delta, \Sigma^*, \Xi^*, \Omega^-\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The row is a representation of I-spin (\(Y\) commutes with \(I_\pm\)). A spin-\(j'\) multiplet contributes one state to each \(I_3 = j', j'-1,\dots,-j'\); so the number of states with \(I_3 = j\) counts the multiplets with \(j'\ge j\), and subtracting those with \(j'\ge j+1\) leaves exactly \(j' = j\).</p>
+<p>(b) Octet: at \(Y = 1\), \(I_3 = \pm\tfrac12\) each once: \(I = \tfrac12\) (the nucleon \(p, n\)). At \(Y = 0\), \(I_3 = \pm1\) once and \(0\) twice: one \(I = 1\) (\(\Sigma^{+,0,-}\)) and \(2 - 1 = 1\) multiplet with \(I = 0\) (\(\Lambda\)). At \(Y = -1\): \(I = \tfrac12\) (\(\Xi^0,\Xi^-\)). Decuplet: the rows have 4, 3, 2, 1 weights, each with multiplicity 1, so \(I = \tfrac32\) (\(\Delta\)) at \(Y = 1\), \(I = 1\) (\(\Sigma^*\)) at \(Y = 0\), \(I = \tfrac12\) (\(\Xi^*\)) at \(Y = -1\), \(I = 0\) (\(\Omega^-\)) at \(Y = -2\). Tool 8.1 shows the content of any row when you select a weight.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-17">
+<p class="box-title">Exercise 8.17 <span class="tag">the Weyl group, and why \(-1\) is not in it</span></p>
+<p>(a) Verify that the reflection \(\mu\mapsto\mu - 2(\mu\cdot\alpha_2)\alpha_2\) swaps \(w_2\) and \(w_3\) and fixes \(w_1\). (b) Show that the map \(\mu\mapsto-\mu\) is not in the Weyl group of \(\SU(3)\), although it is in the Weyl group \(\{m\mapsto\pm m\}\) of \(\SU(2)\). What does this say about \(\mathbf 3\) and \(\bar{\mathbf 3}\)? (c) For a permutation \(\sigma\) of \(\{1,2,3\}\), let \(S_\sigma\) be its permutation matrix times \(\sgn\sigma\). Show that \(S_\sigma\in\SU(3)\) and that it carries each weight space to the permuted one, which proves Theorem 8.6 a second way.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(w_1\cdot\alpha_2 = -\tfrac14 + \tfrac1{2\sqrt3}\cdot\tfrac{\sqrt3}{2} = 0\), so \(w_1\) is fixed. \(\alpha_2 = w_2 - w_3\) with \(|w_2| = |w_3|\), so \(w_2\cdot\alpha_2 = \tfrac12\) and \(w_2\mapsto w_2 - \alpha_2 = w_3\); and \(w_3\cdot\alpha_2 = -\tfrac12\), so \(w_3\mapsto w_3+\alpha_2 = w_2\).</p>
+<p>(b) The Weyl group permutes \(\{w_1,w_2,w_3\}\), while \(-1\) sends it to \(\{-w_1,-w_2,-w_3\}\), a different set. So the weights of a representation need not be symmetric under \(\mu\mapsto-\mu\), and those of the \(\mathbf 3\) are not; the \(\bar{\mathbf 3}\), whose weights are the negatives, is a different representation. For \(\SU(2)\), \(m\mapsto-m\) is the Weyl reflection, every weight diagram is symmetric, and every irrep is equivalent to its conjugate.</p>
+<p>(c) \(\det S_\sigma = (\sgn\sigma)^3\det P_\sigma = (\sgn\sigma)^4 = 1\), and \(S_\sigma\) is real orthogonal, hence unitary. Conjugating a diagonal matrix by a permutation matrix permutes its diagonal entries, so \(D(S_\sigma)\) maps a vector of weight \(\sum c_iw_i\) to one of weight \(\sum c_iw_{\sigma(i)}\), and is invertible: the two weight spaces have equal dimension.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-6" data-short="8.6 Products and triality">8.6 Products and triality</h2>
+
+<p>Hadrons are built from quarks, so the question that matters most for Units 9 and 10 is how products such as \(\mathbf 3\otimes\bar{\mathbf 3}\) and \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\) split into irreps. For \(\SU(2)\) the answer was the Clebsch–Gordan series of <a href="unit-06.html#s6-2">§6.2</a>, and the method carries over. In a tensor product (<a href="unit-02.html#s2-9">§2.9</a>) the generators act as \(T_a\otimes\id + \id\otimes T_a\), so <em>weights add</em>: if \(\psi\) has weight \(\mu\) and \(\phi\) has weight \(\nu\), then \(\psi\otimes\phi\) has weight \(\mu+\nu\). The weight diagram of a product is found by placing a copy of the second diagram at every weight of the first.</p>
+
+<p>To decompose, peel. The product is a direct sum of irreps, and its weights, with multiplicity, are those of the pieces taken together. A weight of greatest height must be the highest weight of one of the pieces, say \((p,q)\), because no piece has a weight above it. Remove all the weights of \((p,q)\), with the multiplicities of (8.27), and repeat with what is left. By Theorem 8.3 this determines the decomposition completely.</p>
+
+<figure class="fig" id="fig-8-3">
+<svg viewBox="0 0 680 330" width="680" role="img" aria-label="Building 3 x 3-bar and 3 x 3 by placing a copy of the second triangle at each weight of the first"><line x1="20" y1="170" x2="300" y2="170" class="u08-axis"></line><line x1="160" y1="40" x2="160" y2="300" class="u08-axis"></line><polygon points="207.5,142.6 112.5,142.6 160,224.8" class="u08-tribig"></polygon><polygon points="160,170 255,170 207.5,87.7" class="u08-copy u08-c1"></polygon><polygon points="65,170 160,170 112.5,87.7" class="u08-copy u08-c2"></polygon><polygon points="112.5,252.3 207.5,252.3 160,170" class="u08-copy u08-c3"></polygon><circle cx="160" cy="170" r="4.2" class="u08-w"></circle><circle cx="160" cy="170" r="7.6" class="u08-ring"></circle><circle cx="160" cy="170" r="11" class="u08-ring"></circle><circle cx="255" cy="170" r="4.2" class="u08-w"></circle><circle cx="207.5" cy="87.7" r="4.2" class="u08-w"></circle><circle cx="65" cy="170" r="4.2" class="u08-w"></circle><circle cx="112.5" cy="87.7" r="4.2" class="u08-w"></circle><circle cx="112.5" cy="252.3" r="4.2" class="u08-w"></circle><circle cx="207.5" cy="252.3" r="4.2" class="u08-w"></circle><circle cx="207.5" cy="142.6" r="2.6" class="u08-c1-fill"></circle><circle cx="112.5" cy="142.6" r="2.6" class="u08-c2-fill"></circle><circle cx="160" cy="224.8" r="2.6" class="u08-c3-fill"></circle><text x="10" y="24" class="u08-title"><tspan font-weight="700">3</tspan> ⊗ <tspan font-weight="700" class="u08-bar">3</tspan> = <tspan font-weight="700">8</tspan> ⊕ <tspan font-weight="700">1</tspan></text><line x1="360" y1="170" x2="640" y2="170" class="u08-axis"></line><line x1="500" y1="40" x2="500" y2="300" class="u08-axis"></line><polygon points="547.5,142.6 452.5,142.6 500,224.8" class="u08-tribig"></polygon><polygon points="595,115.2 500,115.2 547.5,197.4" class="u08-copy u08-c1"></polygon><polygon points="500,115.2 405,115.2 452.5,197.4" class="u08-copy u08-c2"></polygon><polygon points="547.5,197.4 452.5,197.4 500,279.7" class="u08-copy u08-c3"></polygon><circle cx="595" cy="115.2" r="4.2" class="u08-w"></circle><circle cx="500" cy="115.2" r="4.2" class="u08-w"></circle><circle cx="500" cy="115.2" r="7.6" class="u08-ring"></circle><circle cx="547.5" cy="197.4" r="4.2" class="u08-w"></circle><circle cx="547.5" cy="197.4" r="7.6" class="u08-ring"></circle><circle cx="405" cy="115.2" r="4.2" class="u08-w"></circle><circle cx="452.5" cy="197.4" r="4.2" class="u08-w"></circle><circle cx="452.5" cy="197.4" r="7.6" class="u08-ring"></circle><circle cx="500" cy="279.7" r="4.2" class="u08-w"></circle><circle cx="547.5" cy="142.6" r="2.6" class="u08-c1-fill"></circle><circle cx="452.5" cy="142.6" r="2.6" class="u08-c2-fill"></circle><circle cx="500" cy="224.8" r="2.6" class="u08-c3-fill"></circle><text x="350" y="24" class="u08-title"><tspan font-weight="700">3</tspan> ⊗ <tspan font-weight="700">3</tspan> = <tspan font-weight="700">6</tspan> ⊕ <tspan font-weight="700" class="u08-bar">3</tspan></text></svg>
+<figcaption><b>Figure 8.3</b> Two products of the \(\mathbf 3\), in the \((T_3,T_8)\) plane. Each coloured triangle is a copy of the second factor placed at one weight of the first (the dotted triangle, coloured dots at its corners). Left: \(\mathbf 3\otimes\bar{\mathbf 3}\). The nine weights are the six roots and the origin three times; peeling off the octet, whose centre has multiplicity 2, leaves one weight at the origin, a singlet. Right: \(\mathbf 3\otimes\mathbf 3\). The highest weight \(2w_1\) starts the triangle \(\mathbf 6\) of side 2; the three weights left over at \(w_i+w_j\) (each appears twice and the \(\mathbf 6\) uses one) form an upward triangle, the \(\bar{\mathbf 3}\).</figcaption>
+</figure>
+
+<p>The results, with their dimension checks:</p>
+\[ \mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1\qquad (3\times3 = 8 + 1), \tag{8.28}\]
+\[ \mathbf 3\otimes\mathbf 3 = \mathbf 6\oplus\bar{\mathbf 3}\qquad (3\times 3 = 6+3), \tag{8.29}\]
+\[ \mathbf 3\otimes\mathbf 3\otimes\mathbf 3 = (\mathbf 6\oplus\bar{\mathbf 3})\otimes\mathbf 3 = \mathbf{10}\oplus\mathbf 8\oplus\mathbf 8\oplus\mathbf 1\qquad (27 = 10+8+8+1). \tag{8.30}\]
+<p>In (8.29) the \(\mathbf 6\) is the symmetric part of two quarks and the \(\bar{\mathbf 3}\) the antisymmetric part (Exercises 8.11 and 8.19). In (8.30) we used \(\mathbf 6\otimes\mathbf 3 = \mathbf{10}\oplus\mathbf 8\) and (8.28) for \(\bar{\mathbf 3}\otimes\mathbf 3\). These two lines contain the quark model: mesons are \(q\bar q\), a nonet \(\mathbf 8\oplus\mathbf 1\); baryons are \(qqq\), and the octet and decuplet of Unit 9 are two of the pieces of (8.30). The singlet in (8.30) is \(\tfrac1{\sqrt6}\sum\varepsilon_{ijk}q^iq^jq^k\), the totally antisymmetric combination; in Unit 10 it becomes the colour wavefunction of every baryon.</p>
+
+<p>Multiplying by one more quark is a rule worth knowing by heart:</p>
+\[ (p,q)\otimes\mathbf 3 = (p+1,q)\oplus(p-1,q+1)\oplus(p,q-1), \tag{8.31}\]
+<p>leaving out any term with a negative label. Each term is the highest weight \(p\Lambda_1+q\Lambda_2\) plus one weight of the \(\mathbf 3\) (which are \(\Lambda_1\), \(\Lambda_2-\Lambda_1\) and \(-\Lambda_2\)). It is a special case of a general rule for products (Pieri's rule, in the language of Young diagrams; see Fulton and Harris, cited in the summary), which we will not prove; Exercise 8.20 checks the dimensions, and peeling confirms each case. For example \(\mathbf 8\otimes\mathbf 3 = (2,1)\oplus(0,2)\oplus(1,0) = \mathbf{15}\oplus\bar{\mathbf 6}\oplus\mathbf 3\).</p>
+
+<p>Which products can contain the singlet? A pattern in the examples: \(\mathbf 3\otimes\bar{\mathbf 3}\) and \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\) do; \(\mathbf 3\otimes\mathbf 3\) does not. The reason is a \(\Z_3\) charge.</p>
+
+<div class="box definition" id="def-triality">
+<p class="box-title">Definition 8.10 <span class="tag">triality</span></p>
+<p>The <dfn>triality</dfn> of the irrep \((p,q)\) is</p>
+\[ t(p,q) = (p - q)\bmod 3\ \in\{0,1,2\}. \tag{8.32}\]
+<p>So \(t(\mathbf 3) = 1\), \(t(\bar{\mathbf 3}) = 2\), and \(t = 0\) for \(\mathbf 1, \mathbf 8, \mathbf{10}, \mathbf{27}\).</p>
+</div>
+
+<div class="box theorem" id="thm-triality">
+<p class="box-title">Theorem 8.8 <span class="tag">triality is conserved</span></p>
+<p>Let \(\omega = e^{2\pi i/3}\). The matrix \(\omega\id\) belongs to \(\SU(3)\) and commutes with every element; in the irrep \((p,q)\) it acts as \(\omega^{t(p,q)}\). Every state of \((p,q)\) has \(3Y\equiv t\pmod 3\). Trialities add (mod 3) in tensor products, so every irrep in \(R_1\otimes R_2\) has triality \(t(R_1)+t(R_2)\), and a product can contain the singlet only if its total triality is 0.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>\(\det(\omega\id) = \omega^3 = 1\). Since \(\omega = \omega^{-2}\), \(\omega\id = \diag(\omega,\omega,\omega^{-2}) = \exp\!\big(\tfrac{2\pi i}{3}\diag(1,1,-2)\big) = \exp(2\pi i\,Y)\), using \(Y = \tfrac{2}{\sqrt3}T_8 = \tfrac13\diag(1,1,-2)\) in the \(\mathbf 3\). In any representation, then, \(\omega\id\) acts on a state of hypercharge \(Y\) as \(e^{2\pi iY}\). The highest weight of \((p,q)\) has \(Y = \tfrac13(p+2q)\), and every other weight differs from it by roots (Theorem 8.3), whose \(Y\) components are 0 or \(\pm1\). So every state has \(3Y\equiv p+2q\equiv p - q\pmod 3\), and \(e^{2\pi iY} = \omega^{p-q} = \omega^t\). In a product the hypercharges add, so \(\omega\id\) acts as \(\omega^{t_1+t_2}\) on every state of \(R_1\otimes R_2\), and every irrep inside has that triality. The singlet has \(t = 0\).</p>
+</div>
+
+<p>For quarks, \(3Y\) is congruent mod 3 to the number of quarks minus the number of antiquarks, so triality is that number mod 3. In \(\mathbf 8\otimes\mathbf 8\) the triality is 0 and a singlet is allowed; peeling (or Tool 8.2) gives</p>
+\[ \mathbf 8\otimes\mathbf 8 = \mathbf{27}\oplus\mathbf{10}\oplus\overline{\mathbf{10}}\oplus\mathbf 8\oplus\mathbf 8\oplus\mathbf 1\qquad(64 = 27+10+10+8+8+1). \tag{8.33}\]
+
+<div class="box physics" id="u08-phys-exotics">
+<p class="box-title">Physics · colour singlets and exotic hadrons</p>
+<p>Every hadron ever observed is a colour singlet (<a href="unit-10.html#s10-2">§10.2</a>). With colour \(\SU(3)\), triality decides which combinations of quarks <em>can</em> form one: \(q\bar q\) (\(t = 1+2 = 0\)) and \(qqq\) (\(t = 3\equiv0\)) can, and so can \(qq\bar q\bar q\) (\(t = 6\)) and \(qqqq\bar q\) (\(t = 6\)). A lone quark (\(t = 1\)), \(qq\) (\(t = 2\)) and \(qqqq\) (\(t = 4\equiv1\)) cannot, so they never appear as free particles. Exotic combinations have now been seen: in 2015 the LHCb experiment found pentaquark states \(P_c\) (quark content \(uudc\bar c\)) in the decay \(\Lambda_b^0\to J/\psi\,K^-p\), and in 2021 the doubly charmed tetraquark \(T_{cc}^+\) (\(cc\bar u\bar d\)). Triality says nothing about whether such states bind, or how; it says which compositions are possible at all.</p>
+</div>
+
+<div class="tool" id="tool-8-2">
+<div class="tool-head"><span>Tool 8.2 · Tensor products by peeling</span><span class="hint-text">pick a product or step the labels; tap a step to outline that irrep</span></div>
+<div class="tool-body" data-tool="u08-products"></div>
+</div>
+
+<p>Tool 8.2 adds the weights of two or three irreps (labels up to 4) and peels the result, highest weight first. Each step names an irrep and removes its states; the dashed outlines are the boundaries of the irreps found. Compare \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\) with (8.30), then try \(\mathbf{10}\otimes\mathbf 8 = \mathbf{35}\oplus\mathbf{27}\oplus\mathbf{10}\oplus\mathbf 8\) and \(\mathbf 3\otimes\mathbf 3\otimes\bar{\mathbf 3}\), whose triality forbids a singlet.</p>
+
+<div class="exercise" id="ex-8-18">
+<p class="box-title">Exercise 8.18 <span class="tag">the octet from a quark and an antiquark</span></p>
+<p>List the nine weights of \(\mathbf 3\otimes\bar{\mathbf 3}\) in the \((I_3,Y)\) plane by adding each weight of the \(\mathbf 3\) to each weight of the \(\bar{\mathbf 3}\). How many lie at the origin? Use the layer rule to show that \(\mathbf 3\otimes\bar{\mathbf 3}\) is not irreducible, and identify the pieces. Write down the singlet state.</p>
+<details class="solution"><summary>Solution</summary>
+<p>In \((I_3,Y)\), the \(\mathbf 3\) has \(u = (\tfrac12,\tfrac13)\), \(d = (-\tfrac12,\tfrac13)\), \(s = (0,-\tfrac23)\), and the \(\bar{\mathbf 3}\) has the negatives. Then \(u\bar u\), \(d\bar d\), \(s\bar s\) are all at \((0,0)\): three at the origin. The other six are \(u\bar d = (1,0)\), \(d\bar u = (-1,0)\), \(u\bar s = (\tfrac12,1)\), \(s\bar u = (-\tfrac12,-1)\), \(d\bar s = (-\tfrac12,1)\), \(s\bar d = (\tfrac12,-1)\): the six roots.</p>
+<p>The highest weight is \(u\bar s\), which is \(\Lambda_1+\Lambda_2\): the irrep \((1,1)\). Its outer layer is the hexagon of roots, and the next layer is a single point with multiplicity 2. That uses \(6 + 2\) weights and leaves one at the origin: \(\mathbf 8\oplus\mathbf 1\). The singlet is the invariant \(s\) of §8.4: \(\tfrac1{\sqrt3}(u\bar u + d\bar d + s\bar s)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-19">
+<p class="box-title">Exercise 8.19 <span class="tag">symmetric and antisymmetric pairs</span></p>
+<p>For two quarks, write the three antisymmetric combinations \(\ket i\ket j - \ket j\ket i\) and find their weights in the \((I_3,Y)\) plane. Show that they form a \(\bar{\mathbf 3}\), and that the six symmetric combinations form the \(\mathbf 6\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(ud - du\): weight \((\tfrac12-\tfrac12,\ \tfrac13+\tfrac13) = (0,\tfrac23)\). \(us - su\): \((\tfrac12,-\tfrac13)\). \(ds - sd\): \((-\tfrac12,-\tfrac13)\). These are the weights of \(\bar s\), \(\bar d\), \(\bar u\): an upward triangle, the \(\bar{\mathbf 3}\) (as Exercise 8.11 showed with \(\varepsilon\)).</p>
+<p>The symmetric ones are \(uu, dd, ss\) at \((1,\tfrac23)\), \((-1,\tfrac23)\), \((0,-\tfrac43)\), the corners, and \(ud+du\), \(us+su\), \(ds+sd\) at the midpoints of the sides: a downward triangle of side 2 with nothing inside, \((2,0)\). Both pieces are invariant because the generators \(T_a\otimes\id+\id\otimes T_a\) commute with swapping the two factors.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-20">
+<p class="box-title">Exercise 8.20 <span class="tag">one more quark</span></p>
+<p>(a) Show that the dimensions in (8.31) add up: \(\dim(p+1,q)+\dim(p-1,q+1)+\dim(p,q-1) = 3\dim(p,q)\), where (8.24) gives 0 when a label is \(-1\). (b) Use (8.31) to find \(\mathbf 6\otimes\mathbf 3\), \(\bar{\mathbf 3}\otimes\mathbf 3\) and \(\mathbf{10}\otimes\mathbf 3\).</p>
+<details class="hint"><summary>Hint</summary><p>Multiply through by 2 and expand both sides as polynomials in \(p\) and \(q\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Twice the three dimensions are</p>
+\[ (p+2)(q+1)(p+q+3) = p^2q + pq^2 + p^2 + 6pq + 2q^2 + 5p + 8q + 6, \]
+\[ p(q+2)(p+q+2) = p^2q + pq^2 + 2p^2 + 4pq + 4p, \]
+\[ (p+1)q(p+q+1) = p^2q + pq^2 + 2pq + q^2 + q. \]
+<p>Their sum is \(3p^2q + 3pq^2 + 3p^2 + 12pq + 3q^2 + 9p + 9q + 6 = 3(p+1)(q+1)(p+q+2)\), which is \(3\times2\dim(p,q)\). If \(p = 0\), the middle term has a factor \(p\) and vanishes; if \(q = 0\), the last one does. So dropping the negative labels is consistent.</p>
+<p>(b) \(\mathbf 6\otimes\mathbf 3 = (3,0)\oplus(1,1) = \mathbf{10}\oplus\mathbf 8\) (18 = 10 + 8). \(\bar{\mathbf 3}\otimes\mathbf 3 = (1,1)\oplus(0,0) = \mathbf 8\oplus\mathbf 1\), the term \((-1,2)\) being dropped. \(\mathbf{10}\otimes\mathbf 3 = (4,0)\oplus(2,1) = \mathbf{15}'\oplus\mathbf{15}\) (30 = 15 + 15).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-21">
+<p class="box-title">Exercise 8.21 <span class="tag">the centre of SU(3)</span></p>
+<p>(a) Show that a matrix commuting with every element of \(\SU(3)\) is a multiple of \(\id\), so the centre of \(\SU(3)\) is \(\{\id,\omega\id,\omega^2\id\}\cong\Z_3\). (b) Check Theorem 8.8 directly on the \(\mathbf 8\), in which \(g\) acts on traceless matrices \(M\) by \(M\mapsto gMg^{-1}\). (c) Which irreps are representations of \(\SU(3)/\Z_3\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) If \(Z\) commutes with all of \(\SU(3)\), it commutes with all the generators, and these, with \(\id\), span all \(3\times3\) matrices. So \(Z\) commutes with every matrix and \(Z = \lambda\id\) (Schur's lemma for the \(\mathbf 3\)). \(\det Z = \lambda^3 = 1\) gives \(\lambda\in\{1,\omega,\omega^2\}\).</p>
+<p>(b) \((\omega\id)M(\omega\id)^{-1} = M\): the centre acts trivially, \(\omega^0\), and \(t(\mathbf 8) = 0\). (In the \(\mathbf 3\) it acts as \(\omega = \omega^1\), and in the \(\bar{\mathbf 3}\) as \(\omega^* = \omega^2\).)</p>
+<p>(c) Exactly those on which \(\omega\id\) acts as 1: the irreps with \(t = 0\), such as \(\mathbf 1,\mathbf 8,\mathbf{10},\overline{\mathbf{10}},\mathbf{27}\). Just as integer-spin irreps are the representations of \(\SO(3) = \SU(2)/\Z_2\) (Unit 4), zero-triality irreps are those of \(\SU(3)/\Z_3\). Since physical hadrons have \(t = 0\), the colour symmetry they see is \(\SU(3)/\Z_3\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-22">
+<p class="box-title">Exercise 8.22 <span class="tag">which products contain a singlet?</span></p>
+<p>Using triality, decide which of these contain \(\mathbf 1\): \(\mathbf 3\otimes\mathbf 3\); \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\); \(\mathbf 3\otimes\mathbf 3\otimes\bar{\mathbf 3}\); \(\mathbf 8\otimes\mathbf 8\); \(\mathbf 3^{\otimes4}\); \(\mathbf 3^{\otimes4}\otimes\bar{\mathbf 3}\). For the cases with triality 0, is a singlet then guaranteed?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Trialities: \(1+1 = 2\), no. \(1+1+1\equiv0\), yes (8.30). \(1+1+2\equiv1\), no. \(0+0 = 0\), yes (8.33). \(4\equiv1\), no. \(4+2 = 6\equiv0\), yes. To count the singlets, apply (8.31) to (8.30): \(\mathbf 3^{\otimes4} = \mathbf{15}'\oplus3\cdot\mathbf{15}\oplus2\cdot\bar{\mathbf 6}\oplus3\cdot\mathbf 3\) (81 states), and a singlet in \(R\otimes\bar{\mathbf 3}\) needs \(R\cong\mathbf 3\) (see below), so \(\mathbf 3^{\otimes4}\otimes\bar{\mathbf 3}\) contains three singlets. This is a pentaquark, four quarks and an antiquark.</p>
+<p>Triality 0 is necessary, not sufficient. A singlet in \(R_1\otimes R_2\) (for irreps) is an invariant pairing between them, which by Schur's lemma exists only if \(R_2\cong\bar R_1\). So \(\mathbf 8\otimes\mathbf{10}\) has triality 0 but no singlet, since \(\overline{\mathbf 8} = \mathbf 8\ne\mathbf{10}\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-7" data-short="8.7 Casimir and conjugate">8.7 The Casimir and the conjugate representation</h2>
+
+<p>For \(\SU(2)\), \(\vec J^2\) commutes with every generator and equals \(j(j+1)\) on the irrep \(j\). The \(\SU(3)\) analogue is the <dfn>quadratic Casimir operator</dfn></p>
+\[ C_2 = \sum_{a=1}^8 T_aT_a. \tag{8.34}\]
+<p>It commutes with every generator: \([C_2, T_b] = \sum_a\big(T_a[T_a,T_b] + [T_a,T_b]T_a\big) = i\sum_{a,c}f_{abc}(T_aT_c + T_cT_a)\), which vanishes because \(f_{abc}\) is antisymmetric in \(a,c\) and \(T_aT_c+T_cT_a\) is symmetric.</p>
+
+<div class="box theorem" id="u08-thm-casimir">
+<p class="box-title">Theorem 8.9 <span class="tag">the value of \(C_2\)</span></p>
+<p>On the irrep \((p,q)\) with highest weight \(\Lambda\),</p>
+\[ C_2 = \Lambda\cdot(\Lambda+2\rho) = \tfrac13\big(p^2+q^2+pq\big) + p + q. \tag{8.35}\]
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>\(C_2\) commutes with the irrep, so by <a href="unit-02.html#thm-2-3">Schur's lemma</a> it is a number, which we can evaluate on the highest-weight vector \(\psi\). Rewrite pairs of generators with ladders, as for \(\vec J^2\): \(I_-I_+ = T_1^2+T_2^2 + i[T_1,T_2] = T_1^2+T_2^2 - I_3\), so \(T_1^2+T_2^2 = I_-I_+ + I_3\); likewise \(T_4^2+T_5^2 = V_-V_+ + V_3\) and \(T_6^2+T_7^2 = U_-U_+ + U_3\). Hence</p>
+\[ C_2 = I_-I_+ + V_-V_+ + U_-U_+ + (I_3 + V_3 + U_3) + T_3^2 + T_8^2. \]
+<p>On \(\psi\) the raising operators give zero. By (8.9), \(I_3+U_3+V_3 = 2V_3 = T_3 + \sqrt3\,T_8\), which on weight \(\Lambda\) is \(\Lambda_3+\sqrt3\Lambda_8 = 2\rho\cdot\Lambda\), and \(T_3^2+T_8^2\) gives \(\abs{\Lambda}^2\). So \(C_2 = \abs{\Lambda}^2 + 2\rho\cdot\Lambda\). With \(\abs{\Lambda_1}^2 = \abs{\Lambda_2}^2 = \tfrac13\), \(\Lambda_1\cdot\Lambda_2 = \tfrac16\) and \(\rho\cdot\Lambda_i = \tfrac12\), this is \(\tfrac13(p^2+q^2+pq) + p + q\).</p>
+</div>
+
+<div class="u08-scroll"><table class="center u08-tab">
+<tbody><tr><th>irrep</th><td>\(\mathbf 1\)</td><td>\(\mathbf 3,\ \bar{\mathbf 3}\)</td><td>\(\mathbf 6\)</td><td>\(\mathbf 8\)</td><td>\(\mathbf{10}\)</td><td>\(\mathbf{15}\)</td><td>\(\mathbf{24}\)</td><td>\(\mathbf{27}\)</td><td>\(\mathbf{15}'\)</td></tr>
+<tr><th>\(C_2\)</th><td>0</td><td>\(\tfrac43\)</td><td>\(\tfrac{10}{3}\)</td><td>3</td><td>6</td><td>\(\tfrac{16}{3}\)</td><td>\(\tfrac{25}{3}\)</td><td>8</td><td>\(\tfrac{28}{3}\)</td></tr>
+</tbody></table></div>
+
+<p>The formula is symmetric in \(p\) and \(q\), and that is no accident.</p>
+
+<div class="box theorem" id="thm-conjugate">
+<p class="box-title">Theorem 8.10 <span class="tag">the conjugate of \((p,q)\)</span></p>
+<p>The conjugate of \((p,q)\) is \((q,p)\). In particular \((p,q)\) is equivalent to its conjugate (self-conjugate) exactly when \(p = q\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The weights of \(\bar D\) are the negatives of those of \(D\), with the same multiplicities (§8.2). Negating \(\mu = \sum c_iw_i\) replaces \(c\) by \(-c\). The conditions of Theorem 8.7 for \((p,q)\), \(\sum c_i = p-q\) and \(-q\le c_i\le p\), become \(\sum(-c_i) = q-p\) and \(-p\le -c_i\le q\): the conditions for \((q,p)\). The depth \(\min_i\min(p-c_i, q+c_i)\) is also unchanged when \(c\to-c\) and \(p\leftrightarrow q\). So the conjugate of \((p,q)\) has the weights and multiplicities of \((q,p)\); in particular its highest weight is \(q\Lambda_1+p\Lambda_2\), and Theorem 8.3 finishes the proof. In the polynomial model the lowest-weight vector of \(H_{p,q}\) is \(x_3^p\,y_1^q\), of weight \(pw_3 - qw_1 = -(q\Lambda_1+p\Lambda_2)\).</p>
+</div>
+
+<p>So \(\bar{\mathbf 3} = (0,1)\), \(\bar{\mathbf 6} = (0,2)\) and \(\overline{\mathbf{10}} = (0,3)\) are new irreps, while \(\mathbf 8\), \(\mathbf{27}\) and \(\mathbf{64}\) are their own conjugates. A conjugate pair always shares \(C_2\), since \(\sum_a(-T_a^*)^2 = C_2^*\) and \(C_2\) is a real number. A second invariant tells them apart. \(\SU(3)\) has rank 2, and an algebra of rank \(r\) has \(r\) independent Casimir operators (a theorem of Racah); the second one for \(\SU(3)\) is cubic,</p>
+\[ C_3 = \sum_{a,b,c}d_{abc}T_aT_bT_c = \tfrac1{18}(p-q)(2p+q+3)(p+2q+3), \tag{8.36}\]
+<p>which changes sign under \(p\leftrightarrow q\) and vanishes on self-conjugate irreps. We state its value without proof; Exercise 8.24 checks it on the \(\mathbf 3\), where it is \(\tfrac{10}{9}\).</p>
+
+<div class="box physics" id="phys-colour-factors">
+<p class="box-title">Physics · colour factors and the strong coupling</p>
+<p>When two coloured particles in irreps \(R_1, R_2\) exchange a gluon, the interaction carries the colour factor \(\vec T_1\cdot\vec T_2 = \sum_a T_a^{(1)}T_a^{(2)}\). Since \((\vec T_1+\vec T_2)^2\) is the Casimir of the combined state, exactly as for \(\vec S_1\cdot\vec S_2\) in hyperfine splitting,</p>
+\[ \vec T_1\cdot\vec T_2 = \tfrac12\big[C_2(R) - C_2(R_1) - C_2(R_2)\big] \tag{8.37}\]
+<p>on the irrep \(R\subset R_1\otimes R_2\). For a quark and an antiquark in the singlet, \(\tfrac12(0 - \tfrac43-\tfrac43) = -\tfrac43\): strong attraction, the mesons. In the octet, \(\tfrac12(3 - \tfrac83) = +\tfrac16\): weak repulsion. For two quarks in the \(\bar{\mathbf 3}\), \(\tfrac12(\tfrac43-\tfrac83) = -\tfrac23\), attractive (half the \(q\bar q\) value); in the \(\mathbf 6\), \(+\tfrac13\). For three quarks in the singlet, the three pair factors add up to \(\tfrac12(0 - 3\cdot\tfrac43) = -2\). Unit 10 (<a href="unit-10.html#s10-5">§10.5</a>) builds on these numbers.</p>
+<p>The same group theory fixes the running of the strong coupling. With \(C_F = C_2(\mathbf 3) = \tfrac43\), \(C_A = C_2(\mathbf 8) = 3\) and \(T_F = T(\mathbf 3) = \tfrac12\) (Exercise 8.25), the one-loop coefficient of the beta function is \(\beta_0 = \tfrac{11}{3}C_A - \tfrac43T_Fn_f = 11 - \tfrac23n_f\). It is positive, which means asymptotic freedom, as long as there are at most 16 quark flavours (<a href="unit-10.html#s10-6">§10.6</a>).</p>
+</div>
+
+<div class="exercise" id="ex-8-23">
+<p class="box-title">Exercise 8.23 <span class="tag">Casimir values</span></p>
+<p>Evaluate \(C_2\) on \(\mathbf 1\), \(\mathbf 3\), \(\bar{\mathbf 3}\), \(\mathbf 6\), \(\mathbf 8\), \(\mathbf{10}\). Which share a value, and why must \(\mathbf 3\) and \(\bar{\mathbf 3}\)? Check \(C_2(\mathbf 3)\) directly from the matrices.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\mathbf 1\): 0. \(\mathbf 3, \bar{\mathbf 3}\): \(\tfrac13 + 1 = \tfrac43\). \(\mathbf 6\): \(\tfrac43 + 2 = \tfrac{10}{3}\). \(\mathbf 8\): \(\tfrac13\cdot3 + 2 = 3\). \(\mathbf{10}\): \(\tfrac93 + 3 = 6\). Only conjugate pairs coincide here; they always must, because conjugation maps \(C_2\) to \(C_2^*\) and a real number is its own conjugate.</p>
+<p>Directly: each \(\lambda_a^2\) has trace 2, so \(\Tr C_2 = 8\cdot\tfrac14\cdot2 = 4\). As \(C_2\) is a multiple of \(\id\) on the irrep \(\mathbf 3\), \(C_2 = \tfrac43\id\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-24">
+<p class="box-title">Exercise 8.24 <span class="tag">the Fierz identity, \(C_F\) and \(C_3(\mathbf 3)\)</span></p>
+<p>(a) The nine matrices \(\sqrt2\,T_a\) and \(\id/\sqrt3\) are orthonormal for \(\inner AB = \Tr(A^\dagger B)\). Use completeness to prove the Fierz identity</p>
+\[ \sum_a(T_a)_{ij}(T_a)_{kl} = \tfrac12\Big(\delta_{il}\delta_{kj} - \tfrac13\delta_{ij}\delta_{kl}\Big), \]
+<p>and deduce \(C_F = \tfrac43\) by setting \(j = k\) and summing. (b) In the \(\mathbf 3\), show that \(T_aT_b = \tfrac16\delta_{ab}\id + \tfrac12(d_{abc}+if_{abc})T_c\). Given that \(\sum_ad_{aac} = 0\) and \(\sum_{a,b}d_{abc}d_{abe} = \tfrac53\delta_{ce}\), show that \(C_3(\mathbf 3) = \tfrac{10}{9}\), as (8.36) predicts.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Call the nine matrices \(B_n\). Any matrix expands as \(M = \sum_n\Tr(B_n^\dagger M)\,B_n\). Take \(M = E_{lk}\), for which \(\Tr(B_n^\dagger E_{lk}) = (B_n^\dagger)_{kl} = (B_n)^*_{lk}\), and reading off entry \((i,j)\): \(\delta_{il}\delta_{jk} = \sum_n(B_n)^*_{lk}(B_n)_{ij}\). The \(B_n\) are Hermitian, so \((B_n)^*_{lk} = (B_n)_{kl}\), and \(\delta_{il}\delta_{kj} = 2\sum_a(T_a)_{ij}(T_a)_{kl} + \tfrac13\delta_{ij}\delta_{kl}\), which rearranges to the identity. Setting \(j = k\) and summing: \(\sum_a(T_aT_a)_{il} = \tfrac12(3\delta_{il} - \tfrac13\delta_{il}) = \tfrac43\delta_{il}\).</p>
+<p>(b) \(T_aT_b = \tfrac12\{T_a,T_b\} + \tfrac12[T_a,T_b]\); insert (8.6) and (8.3). Then</p>
+\[ \sum_{a,b}d_{abc}T_aT_b = \tfrac16\sum_ad_{aac}\,\id + \tfrac12\sum_{a,b}d_{abc}d_{abe}T_e + \tfrac{i}{2}\sum_{a,b}d_{abc}f_{abe}T_e = 0 + \tfrac56T_c + 0, \]
+<p>the last sum vanishing because \(d\) is symmetric and \(f\) antisymmetric in \(a,b\). So \(C_3 = \tfrac56\sum_cT_cT_c = \tfrac56\cdot\tfrac43 = \tfrac{10}{9}\). And (8.36) at \((1,0)\): \(\tfrac1{18}\cdot1\cdot5\cdot4 = \tfrac{10}{9}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-25">
+<p class="box-title">Exercise 8.25 <span class="tag">the index of a representation</span></p>
+<p>In any irrep \(R\), \(\Tr_R(T_aT_b) = T(R)\,\delta_{ab}\) for a number \(T(R)\) called the index. (a) By summing over \(a = b\), show \(T(R) = \dim R\cdot C_2(R)/8\), and evaluate it for \(\mathbf 3, \mathbf 6, \mathbf 8, \mathbf{10}, \mathbf{27}\). (b) In the adjoint representation \((T_a)_{bc} = -if_{abc}\). Deduce \(\sum_{c,d}f_{acd}f_{bcd} = 3\delta_{ab}\), and check it for \(a = b = 1\) from (8.5).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\sum_a\Tr_R(T_aT_a) = \Tr_R C_2 = \dim R\cdot C_2(R)\), and the left side is \(8\,T(R)\). So \(T(\mathbf 3) = 3\cdot\tfrac43/8 = \tfrac12\) (this is (8.2)), \(T(\mathbf 6) = 6\cdot\tfrac{10}{3}/8 = \tfrac52\), \(T(\mathbf 8) = 8\cdot3/8 = 3\), \(T(\mathbf{10}) = 10\cdot6/8 = \tfrac{15}{2}\), \(T(\mathbf{27}) = 27\cdot8/8 = 27\).</p>
+<p>(b) \(\Tr(T_aT_b) = \sum_{c,d}(-if_{acd})(-if_{bdc}) = -\sum f_{acd}f_{bdc} = \sum f_{acd}f_{bcd}\), and this equals \(T(\mathbf 8)\delta_{ab} = 3\delta_{ab}\). For \(a = b = 1\): the non-zero \(f_{1cd}\) are \(f_{123}\), \(f_{147}\), \(f_{156}\) and their antisymmetric partners, so \(\sum f_{1cd}^2 = 2\big(1 + \tfrac14 + \tfrac14\big) = 3\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s8-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>\(\SU(3)\) has eight generators \(T_a = \tfrac12\lambda_a\) (8.1) with structure constants \(f_{abc}\) (8.5). Three overlapping \(\SU(2)\) subalgebras, I-, U- and V-spin, act on pairs of the three components.</li>
+<li>The <b>rank</b> is 2: \(T_3\) and \(T_8\) commute, so states carry a <b>weight</b> \((\mu_3,\mu_8)\), a point in a plane. The quarks sit at the corners of a triangle (8.10); antiquarks at the negatives, and \(\bar{\mathbf 3}\not\cong\mathbf 3\).</li>
+<li>The six ladder operators shift weights by the six <b>roots</b>, a regular hexagon (8.16). The adjoint, the \(\mathbf 8\), has the roots as weights plus the origin twice.</li>
+<li>Every irrep has a unique <b>highest weight</b> \(p\Lambda_1+q\Lambda_2\) with \(p,q\in\{0,1,2,\dots\}\), which determines it. The irrep \((p,q)\) is realised on symmetric traceless tensors with \(p\) upper and \(q\) lower indices, and \(\dim(p,q) = \tfrac12(p+1)(q+1)(p+q+2)\) (8.24).</li>
+<li><b>Weight diagrams</b> are hexagons with sides \(p,q,p,q,p,q\), symmetric under the Weyl group \(S_3\); multiplicities rise by one per layer until the layers become triangles (8.27).</li>
+<li>Weights add in products: \(\mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1\), \(\mathbf 3\otimes\mathbf 3 = \mathbf 6\oplus\bar{\mathbf 3}\), \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3 = \mathbf{10}\oplus\mathbf 8\oplus\mathbf 8\oplus\mathbf 1\). <b>Triality</b> \((p-q)\bmod3\) adds, and only \(t = 0\) products contain singlets.</li>
+<li>\(C_2(p,q) = \tfrac13(p^2+q^2+pq)+p+q\), so \(C_2(\mathbf 3) = \tfrac43\) and \(C_2(\mathbf 8) = 3\): the colour factors of QCD. The conjugate of \((p,q)\) is \((q,p)\).</li>
+<li>Further reading: W. Fulton and J. Harris, <i>Representation Theory: A First Course</i> (Springer, 1991), Lectures 12–13; H. Georgi, <i>Lie Algebras in Particle Physics</i> (2nd ed., Westview, 1999), the chapters on SU(3) and on tensor methods.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s8-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2">
+<p>1. Why are \(\SU(3)\) weight diagrams drawn in a plane, while those of \(\SU(2)\) lie on a line?</p>
+<ol class="opts"><li>Because \(\SU(3)\) has eight generators.</li><li>Because there are three quarks.</li><li>Because the rank is 2: two generators, \(T_3\) and \(T_8\), can be diagonalised together.</li><li>Because the roots form a hexagon.</li></ol>
+<p class="why">A weight is a list of simultaneous eigenvalues of commuting generators, and \(\SU(3)\) has a maximal set of two. Eight is the dimension of the algebra, not the rank; the hexagon of roots is a consequence of the two-dimensional weights, not the cause.</p>
+</div>
+<div class="q" data-answer="1">
+<p>2. What is the dimension of the irrep \((2,1)\)?</p>
+<ol class="opts"><li>10</li><li>15</li><li>18</li><li>24</li></ol>
+<p class="why">\(\tfrac12(p+1)(q+1)(p+q+2) = \tfrac12\cdot3\cdot2\cdot5 = 15\). It shares that dimension with \((4,0) = \mathbf{15}'\), a different irrep.</p>
+</div>
+<div class="q" data-answer="1">
+<p>3. Which decomposition is correct?</p>
+<ol class="opts"><li>\(\mathbf 3\otimes\mathbf 3 = \mathbf 8\oplus\mathbf 1\)</li><li>\(\mathbf 3\otimes\mathbf 3 = \mathbf 6\oplus\bar{\mathbf 3}\)</li><li>\(\mathbf 3\otimes\mathbf 3 = \mathbf 6\oplus\mathbf 3\)</li><li>\(\mathbf 3\otimes\bar{\mathbf 3} = \mathbf 6\oplus\bar{\mathbf 3}\)</li></ol>
+<p class="why">The symmetric pairs form the \(\mathbf 6\) and the antisymmetric ones the \(\bar{\mathbf 3}\) (via \(\varepsilon_{ijk}\)). \(\mathbf 8\oplus\mathbf 1\) is \(\mathbf 3\otimes\bar{\mathbf 3}\). Triality also rules out \(\mathbf 6\oplus\mathbf 3\): every piece of \(\mathbf 3\otimes\mathbf 3\) must have \(t = 2\), and \(t(\mathbf 3) = 1\).</p>
+</div>
+<div class="q" data-answer="2">
+<p>4. Which of these can contain a colour singlet?</p>
+<ol class="opts"><li>\(qq\)</li><li>\(qqqq\)</li><li>\(qqq\)</li><li>\(qq\bar q\)</li></ol>
+<p class="why">Triality must be 0: \(qqq\) has \(1+1+1\equiv0\). The others have \(2\), \(4\equiv1\) and \(1+1+2\equiv1\).</p>
+</div>
+<div class="q" data-answer="1">
+<p>5. The octet has two states of weight zero. Why?</p>
+<ol class="opts"><li>Because every weight of every irrep has multiplicity 2 at the centre.</li><li>Its states are the generators, and the two that commute with \(T_3\) and \(T_8\), namely \(T_3\) and \(T_8\) themselves, both have weight zero.</li><li>Because the octet contains a singlet.</li><li>Because the \(\mathbf 3\) has two quarks with the same hypercharge.</li></ol>
+<p class="why">In the adjoint, a generator's weight is its root, and the Cartan generators have weight zero: the multiplicity at the centre is the rank. The layer rule agrees: depth 1, \(\min(p,q) = 1\), multiplicity 2. The decuplet's centre has multiplicity 1, and the octet is irreducible.</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

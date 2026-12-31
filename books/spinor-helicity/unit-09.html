@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 9 · Little-group scaling and three-point amplitudes · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 9 · Part III · Amplitudes without diagrams</p>
+<h1>Little-group scaling and three-point amplitudes</h1>
+<p class="lede">Rescale one particle's spinors and every amplitude responds with a fixed power of the scale, set by that particle's helicity. At three points this rule, with a little dimensional analysis, fixes the amplitude completely, with no Feynman diagram needed. This unit proves both facts and builds the catalogue of three-point amplitudes from which Units 10 and 11 assemble everything else.</p>
+<details class="notation" id="notation-9"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(h_i\)</td><td>helicity of particle \(i\), read as an incoming particle (all momenta incoming)</td></tr>
+<tr><td>\(t\)</td><td>little-group scale: \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\), with \(t\in\C\), \(t\neq0\) (§9.1)</td></tr>
+<tr><td>weight \(t^{-2h_i}\)</td><td>how an amplitude responds to rescaling leg \(i\) (Theorem 9.1)</td></tr>
+<tr><td>\([\,]=0\) kinematics</td><td>complex three-point momenta with every \(\sq{i}{j}=0\) (all \(\lamt_i\) parallel) (§9.2)</td></tr>
+<tr><td>\(\langle\rangle=0\) kinematics</td><td>complex three-point momenta with every \(\ang{i}{j}=0\) (all \(\lambda_i\) parallel) (§9.2)</td></tr>
+<tr><td>\(c_i,\ \lamt\)</td><td>on \([\,]=0\) kinematics, \(\lamt_i=c_i\lamt\) for one fixed spinor \(\lamt\) (§9.2)</td></tr>
+<tr><td>\(d_1,d_2,d_3\)</td><td>exponents of \(\ang{2}{3},\ang{3}{1},\ang{1}{2}\) in a three-point amplitude (§9.3)</td></tr>
+<tr><td>\(h_\Sigma\)</td><td>total helicity \(h_1+h_2+h_3\) (§9.3)</td></tr>
+<tr><td>\(c\), \([c]\)</td><td>the constant in a three-point amplitude and its mass dimension (§9.3)</td></tr>
+<tr><td>\(\M_3\)</td><td>a three-point amplitude without colour ordering (photons, gravitons) (§9.4)</td></tr>
+</table></details>
+
+<p>Part II computed amplitudes the honest way: Feynman rules, polarization vectors, pages of algebra that collapse to one line. Part III turns the logic around. We ask what an amplitude <em>can</em> be, given only Lorentz invariance, the helicities of the particles and the locations of its poles. This unit supplies the first and most powerful constraint. The key fact is small: a massless momentum fixes its spinors only up to a rescaling, and the amplitude must respond to that rescaling in a definite way.</p>
+
+<h2 id="s9-1" data-short="9.1 Little-group scaling">9.1 The little-group scaling theorem</h2>
+
+<p>A null momentum factorizes as \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\) (Unit 2). The factorization is not unique. For any nonzero complex number \(t\),</p>
+\[\lambda\to t\,\lambda,\qquad \lamt\to t^{-1}\lamt \qquad\Longrightarrow\qquad p_{\alpha\dot\alpha}\to p_{\alpha\dot\alpha}. \tag{9.1}\]
+<p>For real momenta, reality ties \(\lamt\) to \(\lambda^*\) (up to a sign), so only \(\abs{t}=1\) is allowed: \(t=e^{i\theta/2}\). This phase is the action on spinors of the little group of \(p\), the rotations about \(\vec p\) that leave a massless momentum fixed. For complex momenta \(\lambda\) and \(\lamt\) are independent, and any \(t\in\C^\times\) is allowed. Both versions are called <dfn>little-group scaling</dfn>.</p>
+
+<div class="box definition" id="def-9-1"><p class="box-title">Definition 9.1 <span class="tag">little-group scaling of leg i</span></p>
+<p>Rescale particle \(i\) alone: \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\), with every other spinor fixed. All momenta are unchanged. On brackets,</p>
+\[\ang{i}{j}\to t\,\ang{i}{j},\qquad \sq{i}{j}\to t^{-1}\sq{i}{j},\qquad \asb{i}{K}{j}\to t\,\asb{i}{K}{j},\qquad \asb{j}{K}{i}\to t^{-1}\asb{j}{K}{i},\]
+<p>and \(s_{ij}\), or any \(\asb{a}{K}{b}\) with \(a,b\neq i\), is invariant even when \(K\) contains \(p_i\).</p>
+</div>
+
+<p>Now look at the external wavefunctions an amplitude is built from. The negative-helicity polarization \(\eps_-^\mu(p;r)=\asb{p}{\gamma^\mu}{r}/(\sqrt2\,\sq{p}{r})\) has one \(\aket{p}\) upstairs and one \(\sket{p}\) downstairs, so it scales as \(t\cdot t=t^2\). The positive one, \(\eps_+^\mu(p;r)=\asb{r}{\gamma^\mu}{p}/(\sqrt2\,\ang{r}{p})\), scales as \(t^{-1}\cdot t^{-1}=t^{-2}\). Fermion wavefunctions are the spinors themselves. All of them follow one rule:</p>
+<table>
+<tr><th>external state (incoming)</th><th>wavefunction</th><th>weight</th></tr>
+<tr><td>scalar, \(h=0\)</td><td>\(1\)</td><td>\(t^{0}\)</td></tr>
+<tr><td>fermion \(h=-\tfrac12\); antifermion \(h=-\tfrac12\)</td><td>\(\aket{p}\); \(\abra{p}\)</td><td>\(t^{1}\)</td></tr>
+<tr><td>fermion \(h=+\tfrac12\); antifermion \(h=+\tfrac12\)</td><td>\(\sket{p}\); \(\sbra{p}\)</td><td>\(t^{-1}\)</td></tr>
+<tr><td>gluon or photon, \(h=\mp1\)</td><td>\(\eps_\mp^\mu\)</td><td>\(t^{\pm2}\)</td></tr>
+<tr><td>graviton, \(h=\mp2\)</td><td>\(\eps_\mp^\mu\eps_\mp^\nu\)</td><td>\(t^{\pm4}\)</td></tr>
+</table>
+<p>In every row the weight is \(t^{-2h}\). That is the whole theorem.</p>
+
+<div class="box theorem" id="thm-9-1"><p class="box-title">Theorem 9.1 <span class="tag">little-group scaling</span></p>
+<p>Let \(A\) be any on-shell amplitude of massless particles, written in terms of spinors. Rescaling leg \(i\) gives</p>
+\[A\big(\dots,\{t\aket{i},\,t^{-1}\sket{i}\},\dots\big)=t^{-2h_i}\,A\big(\dots,\{\aket{i},\sket{i}\},\dots\big). \tag{9.2}\]
+<p>Equivalently, for \(t=1+\delta\) with \(\delta\) small, \(\big(\lambda_i^\alpha\,\partial/\partial\lambda_i^\alpha-\lamt_i^{\dot\alpha}\,\partial/\partial\lamt_i^{\dot\alpha}\big)A=-2h_i\,A\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Feynman rules produce \(A\) as a sum of terms, each linear in every external wavefunction. Vertices and propagators depend only on momenta, which (9.1) leaves fixed. So each term, and hence \(A\), picks up the product of the wavefunction weights, \(t^{-2h_i}\) for leg \(i\).</p>
+<p>One subtlety: the reference spinors. If another gluon \(j\) uses \(r_j=p_i\) as its reference, then \(\eps(j)\) contains the spinors of \(i\). They appear only in degree-zero combinations, such as \(\asb{i}{\gamma^\mu}{j}/\ang{i}{j}\) in \(\eps_+(j;i)\) or \(\asb{j}{\gamma^\mu}{i}/\sq{j}{i}\) in \(\eps_-(j;i)\), which (9.1) leaves alone. In any case the amplitude is independent of the references.</p>
+</div>
+
+<p>The weight measures helicity directly: the exponent of \(t\) on leg \(i\) is \(-2h_i\), whatever the rest of the process is. An amplitude is therefore not a function of the momenta alone. It is a function of spinors, which carry this extra label.</p>
+
+<div class="box physics" id="phys-9-1"><p class="box-title">Physics: phases and observables</p>
+<p>For real momenta, \(t=e^{i\theta/2}\) and (9.2) says \(A\to e^{-ih_i\theta}A\). This is the phase a state of helicity \(h_i\) acquires under a rotation by \(\theta\) about its own momentum. A different spinor phase convention, such as a different branch of the square root in our explicit \(\lambda\), changes helicity amplitudes by phases of exactly this kind. \(\abs{A}^2\), and every cross section, is unchanged. This is why Part II could compare spin-summed \(\abs{\M}^2\) with textbook results even where overall phases of fermion amplitudes were convention-laden.</p>
+</div>
+
+<div class="box example" id="eg-9-1"><p class="box-title">Example 9.1 <span class="tag">weights of a four-gluon amplitude</span></p>
+<p>Take \(A_4(1^-2^-3^+4^+)=i\ang{1}{2}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})=i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\) and count powers of \(t\) leg by leg.</p>
+<ul>
+<li>Leg 1 sits in \(\ang{1}{2}^3\) upstairs and \(\ang{4}{1}\) downstairs: \(t^{3-1}=t^{2}=t^{-2(-1)}\).</li>
+<li>Leg 2: \(\ang{1}{2}^3\) up, \(\ang{2}{3}\) down: \(t^{2}\).</li>
+<li>Leg 3: \(\ang{2}{3}\ang{3}{4}\) down: \(t^{-2}=t^{-2(+1)}\).</li>
+<li>Leg 4: \(\ang{3}{4}\ang{4}{1}\) down: \(t^{-2}\).</li>
+</ul>
+<p>So with \(t=2\) on leg 1 the amplitude quadruples, and with \(t=2\) on leg 3 it drops to a quarter. The same amplitude can also be written \(i\sq{3}{4}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1})=i\sq{3}{4}^3/(\sq{1}{2}\sq{2}{3}\sq{4}{1})\) (Exercise 9.16). There leg 1 appears only in \(\sq{1}{2}\sq{4}{1}\) downstairs, each factor scaling as \(t^{-1}\), for \(t^{+2}\) again. The two forms must agree leg by leg, and they do. The script <code>scripts/verify/unit-09.mjs</code> checks (9.2) for every leg of Berends–Giele amplitudes at \(n=4,5,6\) with random complex \(t\).</p>
+</div>
+
+<div class="box derive" id="der-9-1"><p class="box-title">Derivation 9.1 · fill in the blanks <span class="tag">weights of Parke–Taylor</span></p>
+<p>Take the MHV amplitude \(A_n=i\ang{i}{j}^4/(\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1})\) with gluons \(i,j\) of negative helicity. Every leg appears in exactly <span class="blank"><span>two</span></span> brackets of the cyclic denominator, so the denominator contributes \(t^{-2}\) for every leg.</p>
+<p>A positive-helicity leg \(k\) appears nowhere else, so its total weight is <span style="white-space:nowrap"><span class="blank">\(t^{-2}\)</span>,</span> which is \(t^{-2h_k}\) with \(h_k=\)<span style="white-space:nowrap"><span class="blank">\(+1\)</span>.</span></p>
+<p>Leg \(i\) also appears in the numerator \(\ang{i}{j}^4\), which gives <span style="white-space:nowrap"><span class="blank">\(t^{4}\)</span>.</span> Its total is <span style="white-space:nowrap"><span class="blank">\(t^{4-2}=t^{2}\)</span>,</span> which is \(t^{-2h_i}\) with \(h_i=-1\).</p>
+<p>For anti-MHV, \(i(-1)^n\sq{i}{j}^4/(\sq{1}{2}\cdots\sq{n}{1})\), each square bracket containing leg \(k\) scales as \(t^{-1}\). The denominator gives <span class="blank">\(t^{+2}\)</span> to every leg (correct for the negative-helicity legs), and the numerator gives the two positive legs an extra <span style="white-space:nowrap"><span class="blank">\(t^{-4}\)</span>,</span> for a total of \(t^{-2}\). The constants \(i\) and \((-1)^n\) play no role in any of this.</p>
+</div>
+
+<div class="exercise" id="ex-9-1">
+<p class="box-title">Exercise 9.1 <span class="tag">quick</span></p>
+<p>(a) Using the explicit formulas, show that \(\eps_-^\mu(p;r)\to t^2\eps_-^\mu(p;r)\) and \(\eps_+^\mu(p;r)\to t^{-2}\eps_+^\mu(p;r)\) under (9.1), and that rescaling the reference spinors of \(r\) does nothing. (b) A graviton's polarization tensor is \(\eps_\pm^{\mu\nu}=\eps_\pm^\mu\eps_\pm^\nu\). What is its weight, and which helicity does Theorem 9.1 assign to it?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\eps_-^\mu=\asb{p}{\gamma^\mu}{r}/(\sqrt2\sq{p}{r})\). The numerator is linear in \(\aket{p}\) <span style="white-space:nowrap">(factor \(t\))</span> and the denominator is linear in \(\sket{p}\) (factor \(t^{-1}\)), so the ratio scales as \(t/t^{-1}=t^2\). For \(\eps_+^\mu=\asb{r}{\gamma^\mu}{p}/(\sqrt2\ang{r}{p})\), the numerator scales as \(t^{-1}\) and the denominator as \(t\), so the ratio scales as \(t^{-2}\). The reference: \(\eps_-\) contains \(\sket{r}\) once upstairs and once downstairs, and \(\eps_+\) contains \(\aket{r}\) the same way, so a rescaling of \(r\) cancels.</p>
+<p>(b) \(\eps_\pm^\mu\eps_\pm^\nu\) scales as \((t^{\mp2})^2=t^{\mp4}=t^{-2h}\) with \(h=\pm2\). Theorem 9.1 assigns it helicity \(\pm2\), as it should for a graviton.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-2">
+<p class="box-title">Exercise 9.2 <span class="tag">numbers</span></p>
+<p>Let \(A=A_5(1^-2^+3^-4^+5^+)=i\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\). By what factor does \(A\) change when (a) \(t=3\) on leg 2, (b) \(t=3\) on leg 3, (c) \(t=-1\) on leg 1, i.e. \(\aket{1}\to-\aket{1}\), \(\sket{1}\to-\sket{1}\)? (d) Why would (c) flip the sign of an amplitude with an external fermion?</p>
+<details class="hint"><summary>Hint</summary><p>Only \(h_i\) matters, not the details of the formula.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(h_2=+1\): factor \(3^{-2}=1/9\). Directly, leg 2 appears only in \(\ang{1}{2}\ang{2}{3}\) downstairs, giving \(3^{-2}\).</p>
+<p>(b) \(h_3=-1\): factor \(3^{2}=9\). Directly, \(\ang{1}{3}^4\) gives \(3^4\) and \(\ang{2}{3}\ang{3}{4}\) gives \(3^{-2}\), for \(3^{2}\) in total.</p>
+<p>(c) \(t^{-2h_1}=(-1)^{2}=1\): \(A\) is unchanged.</p>
+<p>(d) A fermion has \(h=\pm\tfrac12\), so its weight is \(t^{\mp1}=-1\) at \(t=-1\). The pair \((\lambda,\lamt)\) and \((-\lambda,-\lamt)\) give the same momentum, so amplitudes with an odd number of fermions are defined only up to a sign. This is the familiar double-valuedness of spinors under \(2\pi\) rotations, and it drops out of \(\abs{A}^2\). Parts (a)–(c) are checked with Berends–Giele in <code>unit-09.mjs</code>.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-3">
+<p class="box-title">Exercise 9.3 <span class="tag">fermions</span></p>
+<p>Unit 5 meets four-fermion amplitudes proportional to \(\ang{1}{3}\sq{2}{4}/(\ang{1}{2}\sq{2}{1})\). Read off the helicities \(h_1,\dots,h_4\) from the little-group weights, and say which legs could be a fermion–antifermion pair.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Leg 1 appears in \(\ang{1}{3}\) up (\(t\)), and in \(\ang{1}{2}\) <span style="white-space:nowrap">(\(t\))</span> and \(\sq{2}{1}\) (\(t^{-1}\)) down. Its net weight is \(t^{1-1+1}=t\), so \(h_1=-\tfrac12\). Leg 2 appears in \(\sq{2}{4}\) up (\(t^{-1}\)), and in \(\ang{1}{2}\) <span style="white-space:nowrap">(\(t\))</span> and \(\sq{2}{1}\) (\(t^{-1}\)) down. Its net weight is \(t^{-1}\), so \(h_2=+\tfrac12\). Leg 3 has \(t\), so \(h_3=-\tfrac12\). Leg 4 has \(t^{-1}\), so \(h_4=+\tfrac12\).</p>
+<p>The denominator \(\ang{1}{2}\sq{2}{1}=s_{12}\) is invariant. Helicity is conserved along a massless vector-coupled fermion line, so for all-incoming particles each line joins a \(-\tfrac12\) leg to a \(+\tfrac12\) leg. The lines are (1,2) and (3,4), or (1,4) and (3,2). The weights are checked numerically in <code>unit-09.mjs</code>.</p>
+</details>
+</div>
+
+<h2 id="s9-2" data-short="9.2 Three-point kinematics">9.2 Three-point kinematics</h2>
+
+<p>Three massless momenta with \(p_1+p_2+p_3=0\) are extremely constrained. Square \(p_1+p_2=-p_3\) to get \(2p_1\cdot p_2=p_3^2=0\), and likewise for the other pairs:</p>
+\[s_{12}=s_{23}=s_{31}=0,\qquad\text{so}\qquad \ang{1}{2}\sq{2}{1}=\ang{2}{3}\sq{3}{2}=\ang{3}{1}\sq{1}{3}=0. \tag{9.3}\]
+
+<h3>Real momenta: everything vanishes</h3>
+<p>For real momenta, \(\sq{i}{j}=\pm\ang{i}{j}^*\) (Unit 2), so (9.3) says \(\abs{\ang{i}{j}}^2=0\). Every angle and every square bracket vanishes. Physically, \(2p\cdot q=2E_pE_q(1-\cos\theta_{pq})\) for real null vectors, so \(p\cdot q=0\) forces the three-momenta to be parallel. A massless particle cannot decay into two massless particles except exactly collinearly, with zero phase space. Any function of the brackets is then \(0\) or \(0/0\). This is why three-point on-shell amplitudes never appear as physical processes in Part II.</p>
+
+<h3>Complex momenta: one chirality survives</h3>
+<div class="box theorem" id="thm-9-2"><p class="box-title">Theorem 9.2 <span class="tag">three-point kinematics</span></p>
+<p>Let \(p_1+p_2+p_3=0\) with complex null \(p_i\), not all brackets zero. Then either all \(\sq{i}{j}=0\) (and \(\lamt_1\parallel\lamt_2\parallel\lamt_3\)) or all \(\ang{i}{j}=0\) (and \(\lambda_1\parallel\lambda_2\parallel\lambda_3\)).</p>
+</div>
+
+<div class="box derive" id="der-9-2"><p class="box-title">Derivation 9.2 · fill in the blanks <span class="tag">proof of Theorem 9.2</span></p>
+<p>Suppose some angle bracket is nonzero; relabel so that \(\ang{1}{2}\neq0\). Then (9.3) gives \(\sq{1}{2}=\)<span style="white-space:nowrap"><span class="blank">\(0\)</span>.</span></p>
+<p>Momentum conservation, sandwiched as \(\sum_k\ang{1}{k}\sq{k}{3}=0\), has only one surviving term because <span class="blank"><span>\(\ang{1}{1}=0\) and \(\sq{3}{3}=0\)</span></span>. It reads <span style="white-space:nowrap"><span class="blank">\(\ang{1}{2}\sq{2}{3}=0\)</span>,</span> so \(\sq{2}{3}=0\).</p>
+<p>Likewise \(\sum_k\ang{2}{k}\sq{k}{3}=0\) reduces to <span style="white-space:nowrap"><span class="blank">\(\ang{2}{1}\sq{1}{3}=0\)</span>,</span> so \(\sq{1}{3}=0\). All square brackets vanish.</p>
+<p>A square bracket of two-component spinors vanishes exactly when they are <span class="blank"><span>proportional</span></span>, so \(\lamt_i=c_i\lamt\) for one fixed \(\lamt\). Momentum conservation then reads \(\sum_i\lambda_i\lamt_i=\big(\sum_ic_i\lambda_i\big)\lamt=0\), i.e.</p>
+\[c_1\lambda_1+c_2\lambda_2+c_3\lambda_3=0. \tag{9.4}\]
+<p>Exchanging the roles of \(\lambda\) and \(\lamt\) in this argument gives the other case.</p>
+</div>
+
+<p>Conversely, any \(\lambda_1,\lambda_2\), any \(\lamt\) and any \(c_i\) with \(c_3\neq0\) give \([\,]=0\) kinematics once \(\lambda_3=-(c_1\lambda_1+c_2\lambda_2)/c_3\). The library's <code>complexKinematics(3)</code>, used by the calculator below, also lands on \([\,]=0\) kinematics. It picks \(\lambda_1,\lambda_2,\lambda_3,\lamt_1\) at random and solves for \(\lamt_2,\lamt_3\), which come out proportional to \(\lamt_1\). Exchanging \(\lambda\leftrightarrow\lamt\) for every particle turns \([\,]=0\) kinematics into \(\langle\rangle=0\) kinematics. The momentum matrix is transposed, which flips the sign of \(p^2\) and leaves the other components alone, and in our conventions \(\ang{i}{j}\to-\sq{i}{j}\) and \(\sq{i}{j}\to-\ang{i}{j}\) (Exercise 9.6). The minus sign comes from the opposite index orderings in the definitions of the two brackets.</p>
+
+<div class="box example" id="eg-9-2"><p class="box-title">Example 9.2 <span class="tag">explicit complex three-point momenta</span></p>
+<p>Take \(\lambda_1=(1,0)\), \(\lambda_2=(0,1)\), \(\lamt=(1,2)\) and \(c=(1,1,-1)\). Then (9.4) gives \(\lambda_3=\lambda_1+\lambda_2=(1,1)\), and \(\lamt_1=\lamt_2=(1,2)\), \(\lamt_3=(-1,-2)\).</p>
+<p><b>Brackets.</b> With \(\ang{i}{j}=\lambda_{i2}\lambda_{j1}-\lambda_{i1}\lambda_{j2}\):</p>
+\[\ang{1}{2}=0\cdot0-1\cdot1=-1,\qquad \ang{2}{3}=1\cdot1-0\cdot1=1,\qquad \ang{3}{1}=1\cdot1-1\cdot0=1.\]
+<p>Every \(\sq{i}{j}=c_ic_j\sq{\lamt}{\lamt}=0\).</p>
+<p><b>Momenta.</b> \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\) and \(p_{\alpha\dot\alpha}=\begin{pmatrix}p^0-p^3&-(p^1-ip^2)\\-(p^1+ip^2)&p^0+p^3\end{pmatrix}\). For particle 1,</p>
+\[\begin{gathered}\lambda_1\lamt_1=\begin{pmatrix}1&2\\0&0\end{pmatrix}:\quad p^0-p^3=1,\ \ p^0+p^3=0,\ \ p^1-ip^2=-2,\ \ p^1+ip^2=0\\ \Longrightarrow\quad p_1=\big(\tfrac12,\,-1,\,-i,\,-\tfrac12\big).\end{gathered}\]
+<p>In the same way \(p_2=(1,-\tfrac12,\tfrac i2,1)\) and \(p_3=(-\tfrac32,\tfrac32,\tfrac i2,-\tfrac12)\). The components add to zero, and each is null: \(p_1^2=\tfrac14-1-(-i)^2-\tfrac14=0\). The \(y\)-components are imaginary, so no real frame contains these momenta. As promised, \(p_1\cdot p_2=\tfrac12\cdot1-(-1)(-\tfrac12)-(-i)(\tfrac i2)-(-\tfrac12)(1)=\tfrac12-\tfrac12-\tfrac12+\tfrac12=0\).</p>
+</div>
+
+<div class="tool" id="tool-9-1"><div class="tool-head"><span>Tool 9.1 · Three-point kinematics</span><span class="hint-text">press "new point": every [ij] is zero, every ⟨ij⟩ is not</span></div><div class="tool-body" data-tool="calc" data-n="3" data-kin="complex" data-brackets="1" data-lhs="&lt;1|2|3]" data-rhs="0"></div></div>
+
+<div class="exercise" id="ex-9-4">
+<p class="box-title">Exercise 9.4 <span class="tag">real collinearity</span></p>
+<p>Show that two real null momenta \(p,q\) with \(p\cdot q=0\) are proportional, \(q=a\,p\) with real \(a\), whether or not their energies have the same sign. Conclude that real three-point kinematics is \(p_1=a_1k\), \(p_2=a_2k\), \(p_3=-(a_1+a_2)k\) for one null \(k\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Write \(p=E_p(1,\hat n_p)\) and \(q=E_q(1,\hat n_q)\) with real nonzero energies of either sign and unit vectors \(\hat n\). Then \(p\cdot q=E_pE_q(1-\hat n_p\cdot\hat n_q)\). Since \(E_pE_q\neq0\), this vanishes only if \(\hat n_p\cdot\hat n_q=1\), i.e. \(\hat n_p=\hat n_q\). Then \(q=(E_q/E_p)\,p\). For three momenta, all pairs are proportional, so all are multiples of one null \(k\), and conservation fixes the third multiple. Every bracket then vanishes: \(\ang{1}{2}\propto\ang{k}{k}=0\). The verify script builds such momenta and checks that all six brackets vanish.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-5">
+<p class="box-title">Exercise 9.5 <span class="tag">numbers</span></p>
+<p>For the kinematics of Example 9.2, compute \(p_2\cdot p_3\) from the four-vectors and confirm it is zero. Then confirm \(\ang{2}{3}\sq{3}{2}=0\) from the spinors.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(p_2\cdot p_3=1\cdot(-\tfrac32)-(-\tfrac12)(\tfrac32)-(\tfrac i2)(\tfrac i2)-(1)(-\tfrac12)=-\tfrac32+\tfrac34+\tfrac14+\tfrac12=0\). From the spinors, \(\sq{3}{2}=c_3c_2\sq{\lamt}{\lamt}=0\) while \(\ang{2}{3}=1\), so the product vanishes, consistent with \(2p_2\cdot p_3=0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-6">
+<p class="box-title">Exercise 9.6 <span class="tag">parity swap</span></p>
+<p>Define new spinors \(\lambda'_i=\lamt_i\), \(\lamt'_i=\lambda_i\) for every particle. (a) Show \(\ang{i}{j}'=-\sq{i}{j}\) and \(\sq{i}{j}'=-\ang{i}{j}\). (b) Show the new momentum is \(p'=(p^0,p^1,-p^2,p^3)\), so momentum is still conserved. (c) What does this map do to \([\,]=0\) kinematics?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\ang{i}{j}'=\lambda'_{i2}\lambda'_{j1}-\lambda'_{i1}\lambda'_{j2}=\lamt_{i2}\lamt_{j1}-\lamt_{i1}\lamt_{j2}=-(\lamt_{i1}\lamt_{j2}-\lamt_{i2}\lamt_{j1})=-\sq{i}{j}\). The same steps give \(\sq{i}{j}'=-\ang{i}{j}\).</p>
+<p>(b) \(p'_{\alpha\dot\alpha}=\lamt_\alpha\lambda_{\dot\alpha}=p_{\dot\alpha\alpha}\) is the transpose. Transposing the matrix exchanges \(-(p^1-ip^2)\) and \(-(p^1+ip^2)\), i.e. \(p^2\to-p^2\). This is linear, so \(\sum p'_i=0\).</p>
+<p>(c) All \(\sq{i}{j}=0\) becomes all \(\ang{i}{j}'=0\): it maps \([\,]=0\) kinematics to \(\langle\rangle=0\) kinematics. Since \(p^2\to-p^2\) is a reflection, the map acts as parity; §9.4 uses it to relate the two Yang–Mills three-point amplitudes. All three statements are checked in <code>unit-09.mjs</code>.</p>
+</details>
+</div>
+
+<h2 id="s9-3" data-short="9.3 A₃ is fixed">9.3 Three-point amplitudes are fixed by the little group</h2>
+
+<p>On \([\,]=0\) kinematics, every Lorentz invariant made of square brackets vanishes. So do the \(s_{ij}\) and all the sandwiches \(\asb{i}{K}{j}=\sum_k\ang{i}{k}\sq{k}{j}\). The only nonzero invariants are the three angle brackets \(\ang{1}{2},\ang{2}{3},\ang{3}{1}\), so a three-point amplitude there is some function \(A_3=f(\ang{1}{2},\ang{2}{3},\ang{3}{1})\). Now impose (9.2) for each leg separately. Leg 1 lives in \(\ang{1}{2}\) and \(\ang{3}{1}\), leg 2 in \(\ang{1}{2}\) and \(\ang{2}{3}\), and leg 3 in \(\ang{2}{3}\) and \(\ang{3}{1}\). These are three independent scalings acting on three variables, invertibly. Every monomial in a (Laurent) expansion of \(f\) must carry the same three weights, and the weights fix all three exponents. Only one monomial survives:</p>
+\[A_3=c\,\ang{1}{2}^{d_3}\ang{2}{3}^{d_1}\ang{3}{1}^{d_2},\]
+<p>where \(d_k\) is the exponent of the bracket that does <em>not</em> contain leg \(k\).</p>
+
+<div class="box derive" id="der-9-3"><p class="box-title">Derivation 9.3 · fill in the blanks <span class="tag">the exponents</span></p>
+<p>Under the scaling of leg 1, \(A_3\to t^{d_3+d_2}A_3\). Theorem 9.1 demands \(d_3+d_2=\)<span style="white-space:nowrap"><span class="blank">\(-2h_1\)</span>.</span> Similarly leg 2 gives <span class="blank">\(d_3+d_1=-2h_2\)</span> and leg 3 gives <span style="white-space:nowrap"><span class="blank">\(d_1+d_2=-2h_3\)</span>.</span></p>
+<p>Adding all three: \(2(d_1+d_2+d_3)=-2(h_1+h_2+h_3)\), so \(d_1+d_2+d_3=\)<span style="white-space:nowrap"><span class="blank">\(-h_\Sigma\)</span>.</span> Subtracting each equation from this sum:</p>
+<p>\(d_1=\)<span style="white-space:nowrap"><span class="blank">\(h_1-h_2-h_3\)</span>,</span> \(\quad d_2=\)<span style="white-space:nowrap"><span class="blank">\(h_2-h_3-h_1\)</span>,</span> \(\quad d_3=\)<span style="white-space:nowrap"><span class="blank">\(h_3-h_1-h_2\)</span>.</span></p>
+<p>On \(\langle\rangle=0\) kinematics the same steps with \(\sq{i}{j}\to t^{-1}\sq{i}{j}\) flip every sign: the exponent of \(\sq{2}{3}\) is <span style="white-space:nowrap"><span class="blank">\(h_2+h_3-h_1\)</span>.</span></p>
+</div>
+
+<div class="box theorem" id="thm-9-3"><p class="box-title">Theorem 9.3 <span class="tag">the general three-point amplitude</span></p>
+<p>For massless particles of helicities \(h_1,h_2,h_3\),</p>
+\[[\,]=0:\qquad A_3=c\;\ang{1}{2}^{h_3-h_1-h_2}\,\ang{2}{3}^{h_1-h_2-h_3}\,\ang{3}{1}^{h_2-h_3-h_1}, \tag{9.5}\]
+\[\langle\rangle=0:\qquad A_3=c'\;\sq{1}{2}^{h_1+h_2-h_3}\,\sq{2}{3}^{h_2+h_3-h_1}\,\sq{3}{1}^{h_3+h_1-h_2}. \tag{9.6}\]
+<p>The constants \(c,c'\) are the only freedom: they hold the coupling constant and convention-dependent factors of \(i\) and \(-1\).</p>
+</div>
+
+<h3>Which of the two? Dimension and the real limit</h3>
+<p>A bracket has mass dimension 1 (\(\aket{p}\sim\sqrt{E}\)). A colour-stripped \(n\)-point amplitude has dimension \(4-n\), so \(A_3\) has dimension 1. The angle form (9.5) has total bracket degree \(d_1+d_2+d_3=-h_\Sigma\) and the square form has degree \(+h_\Sigma\). Hence</p>
+\[[c]=1+h_\Sigma\ \ \text{(angle form)},\qquad [c']=1-h_\Sigma\ \ \text{(square form)}. \tag{9.7}\]
+<p>Now let the complex kinematics approach the real configuration of §9.2, with all brackets going to zero like \(\varepsilon\). The angle form behaves as \(\varepsilon^{-h_\Sigma}\) and the square form as \(\varepsilon^{+h_\Sigma}\). An amplitude generated by a local interaction should vanish in this limit, not blow up: its coupling constant then has dimension \(1-\abs{h_\Sigma}\le1\), as couplings in local Lagrangians do. So</p>
+<ul>
+<li>\(h_\Sigma\lt0\): the angle form, on \([\,]=0\) kinematics. The amplitude vanishes on \(\langle\rangle=0\) kinematics.</li>
+<li>\(h_\Sigma\gt0\): the square form, on \(\langle\rangle=0\) kinematics.</li>
+<li>\(h_\Sigma=0\): both forms are dimensionless, and \([c]=1\).</li>
+</ul>
+<p>The opposite choice would need a coupling of dimension \(1+\abs{h_\Sigma}\gt1\). For \((1^-2^-3^+)\), the square form is \(\sq{2}{3}\sq{3}{1}/\sq{1}{2}^3\), with a coupling of dimension 2, which no local cubic interaction of gluons provides. The same "dimension plus locality" argument appears in Elvang–Huang ch. 2 and in Arkani-Hamed, Cachazo and Kaplan, "What is the simplest quantum field theory?" (2008).</p>
+
+<table>
+<tr><th>particles</th><th>\((h_1,h_2,h_3)\)</th><th>\(h_\Sigma\)</th><th>\(A_3\propto\)</th><th>\([c]\)</th><th>interaction</th></tr>
+<tr><td>three scalars</td><td>\((0,0,0)\)</td><td>0</td><td>\(1\)</td><td>1</td><td>\(\phi^3\)</td></tr>
+<tr><td>Yukawa</td><td>\((+\tfrac12,+\tfrac12,0)\)</td><td>1</td><td>\(\sq{1}{2}\)</td><td>0</td><td>\(y\,\phi\bar\psi\psi\)</td></tr>
+<tr><td>scalar QED</td><td>\((0,0,+1)\)</td><td>1</td><td>\(\sq{2}{3}\sq{3}{1}/\sq{1}{2}\)</td><td>0</td><td>\(e\)</td></tr>
+<tr><td>QED</td><td>\((-\tfrac12,+\tfrac12,-1)\)</td><td>\(-1\)</td><td>\(\ang{1}{3}^2/\ang{1}{2}\)</td><td>0</td><td>\(e\,\bar\psi\gamma^\mu\psi A_\mu\)</td></tr>
+<tr><td>Yang–Mills</td><td>\((-1,-1,+1)\)</td><td>\(-1\)</td><td>\(\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\)</td><td>0</td><td>\(g\)</td></tr>
+<tr><td>Higgs–gluon</td><td>\((-1,-1,0)\)</td><td>\(-2\)</td><td>\(\ang{1}{2}^2\)</td><td>\(-1\)</td><td>\(\phi\Tr F_{\mu\nu}F^{\mu\nu}\)</td></tr>
+<tr><td>gravity</td><td>\((-2,-2,+2)\)</td><td>\(-2\)</td><td>\(\ang{1}{2}^6/(\ang{2}{3}^2\ang{3}{1}^2)\)</td><td>\(-1\)</td><td>\(\kappa=\sqrt{32\pi G}\)</td></tr>
+<tr><td>\(F^3\)</td><td>\((+1,+1,+1)\)</td><td>3</td><td>\(\sq{1}{2}\sq{2}{3}\sq{3}{1}\)</td><td>\(-2\)</td><td>\(\Tr F^3/\Lambda^2\)</td></tr>
+</table>
+<p>Every row follows from (9.5)–(9.7) in one line, and every coupling dimension matches the Lagrangian on the right. The script checks the little-group weights of all these forms numerically. Notice what the table does <em>not</em> know: the dimension of a coupling, but not whether it is nonzero, or whether two such couplings can coexist. §9.5 shows that consistency fixes some of those too.</p>
+
+<div class="exercise" id="ex-9-7">
+<p class="box-title">Exercise 9.7 <span class="tag">square exponents</span></p>
+<p>Derive (9.6) by repeating Derivation 9.3 with square brackets. Then use it to write the \((1^+2^+3^-)\) Yang–Mills amplitude, the photon-plus scalar-QED amplitude \((0,0,+1)\) and the \(F^3\) amplitude \((+,+,+)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(A_3=c'\sq{1}{2}^{e_3}\sq{2}{3}^{e_1}\sq{3}{1}^{e_2}\) and \(\sq{i}{j}\to t^{-1}\sq{i}{j}\) for leg \(i\), leg 1 gives \(t^{-(e_3+e_2)}=t^{-2h_1}\), so \(e_3+e_2=2h_1\). Likewise \(e_3+e_1=2h_2\) and \(e_1+e_2=2h_3\). Then \(e_1+e_2+e_3=h_\Sigma\), \(e_1=h_2+h_3-h_1\), \(e_2=h_3+h_1-h_2\) and \(e_3=h_1+h_2-h_3\).</p>
+<p>\((+1,+1,-1)\): \(e_3=3\), \(e_1=-1\), \(e_2=-1\), giving \(\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\). \((0,0,+1)\): \(e_3=-1\), \(e_1=1\), \(e_2=1\), giving \(\sq{2}{3}\sq{3}{1}/\sq{1}{2}\). \((+,+,+)\): all \(e_i=1\), giving \(\sq{1}{2}\sq{2}{3}\sq{3}{1}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-8">
+<p class="box-title">Exercise 9.8 <span class="tag">table entries</span></p>
+<p>Use (9.5) and (9.7) to derive the gravity, Higgs–gluon and \((-s,-s,+s)\) rows: give the bracket structure and \([c]\) for general spin \(s\). Check \(s=1,2\) against the table.</p>
+<details class="solution"><summary>Solution</summary>
+<p>For \((-s,-s,+s)\): \(d_3=s+s+s=3s\), \(d_1=-s+s-s=-s\), \(d_2=-s-s+s=-s\), so \(A_3\propto\ang{1}{2}^{3s}/(\ang{2}{3}\ang{3}{1})^s=\big[\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\big]^s\). Since \(h_\Sigma=-s\), (9.7) gives \([c]=1-s\). At \(s=1\) this is Yang–Mills with dimensionless \(g\). At \(s=2\) it is gravity with \([\kappa]=-1\), and the amplitude is the square of the Yang–Mills one.</p>
+<p>Higgs–gluon \((-1,-1,0)\): \(d_3=0+2=2\), \(d_1=-1+1-0=0\), \(d_2=0\), giving \(\ang{1}{2}^2\). Here \(h_\Sigma=-2\), so \([c]=-1\): the effective \(\phi\Tr F^2\) coupling of a Higgs boson to gluons through a heavy-quark loop has dimension \(-1\) (it is \(\propto\alpha_s/v\)).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-9">
+<p class="box-title">Exercise 9.9 <span class="tag">when h<sub>Σ</sub> = 0</span></p>
+<p>(a) Write the little-group-allowed amplitude for \((1^{+1/2}_f,\,2^{-1/2}_{\bar f},\,3_\phi)\) in angle form. What coupling dimension would it need? (b) Explain why a Yukawa coupling cannot produce it. (c) Check (b) with 4-component spinors: compute \(\bar v_-(2)u_+(1)\) in our conventions.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(d_3=0-\tfrac12+\tfrac12=0\), \(d_1=\tfrac12+\tfrac12-0=1\), \(d_2=-\tfrac12-0-\tfrac12=-1\), giving \(A\propto\ang{2}{3}/\ang{3}{1}\). Since \(h_\Sigma=0\), \([c]=1\).</p>
+<p>(b) The Yukawa coupling \(y\) is dimensionless, so it cannot multiply a dimension-0 bracket structure to make a dimension-1 amplitude. Equivalently, \(\phi\bar\psi\psi=\phi(\psi_L^\dagger\psi_R+\psi_R^\dagger\psi_L)\) flips chirality, and for incoming particles it connects \(h=+\tfrac12\) to \(h=+\tfrac12\), or \(-\tfrac12\) to \(-\tfrac12\).</p>
+<p>(c) \(\bar v_-(2)=\abra{2}=(\lambda_2^\alpha,0)\) and \(u_+(1)=\sket{1}=(0,\lamt_1^{\dot\alpha})^T\). Their product pairs the upper half of one with the lower half of the other, so it is identically \(0\). The nonzero ones are \(\bar v_+(2)u_+(1)=[2|1]=\sq{2}{1}\) and \(\bar v_-(2)u_-(1)=\ang{2}{1}\). With vertex \(-iy\) these give \(A(1_f^+2_{\bar f}^+3_\phi)=iy\sq{1}{2}\) and \(A(1_f^-2_{\bar f}^-3_\phi)=iy\ang{1}{2}\), matching the Yukawa row of the table. All four spinor products are checked with explicit 4-component spinors in <code>unit-09.mjs</code>.</p>
+</details>
+</div>
+
+<h2 id="s9-4" data-short="9.4 The catalogue">9.4 The catalogue, with exact factors</h2>
+
+<h3>Yang–Mills</h3>
+<p>With the colour-ordered Feynman rules of Unit 6, the three-gluon amplitudes are</p>
+\[A_3(1^-2^-3^+)=i\,\frac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{1}}\qquad\text{on }[\,]=0\text{ kinematics}, \tag{9.8}\]
+\[A_3(1^+2^+3^-)=-i\,\frac{\sq{1}{2}^3}{\sq{2}{3}\sq{3}{1}}=i(-1)^3\frac{\sq{1}{2}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{1}}\qquad\text{on }\langle\rangle=0\text{ kinematics}, \tag{9.9}\]
+<p>together with their cyclic relabellings. All other configurations vanish: \((+++)\) and \((---)\) everywhere, (9.8)'s helicities on \(\langle\rangle=0\) kinematics, and (9.9)'s on \([\,]=0\) kinematics. In (9.5) and (9.6) this means \(c=i\) and \(c'=-i\). These are exactly the \(n=3\) cases of the Parke–Taylor formula \(i\ang{i}{j}^4/(\ang{1}{2}\cdots)\) and of the anti-MHV formula \(i(-1)^n\sq{i}{j}^4/(\sq{1}{2}\cdots)\).</p>
+<p>All of this is verified in <code>unit-09.mjs</code>: for all eight helicity configurations on both kinds of kinematics, Berends–Giele with random reference vectors (the default references \(p_{i+1}\) are useless here, since all \(p_i\cdot p_j=0\)) agrees with (9.8), (9.9) or zero. The tool below does the same check live.</p>
+
+<div class="tool" id="tool-9-2"><div class="tool-head"><span>Tool 9.2 · All eight three-gluon amplitudes</span><span class="hint-text">switch the kinematics; drag t to rescale one leg</span></div><div class="tool-body" data-tool="u09-threept"></div></div>
+
+<p>Why \(-i\) and not \(+i\) in (9.9)? Parity. The swap \(\lambda\leftrightarrow\lamt\) of Exercise 9.6 is a reflection, Yang–Mills is parity invariant, and so \(A_n(\text{flipped helicities};k)=A_n(\text{helicities};k')\), where \(k'\) is the swapped kinematics. The script checks this for \(n=3\) to 6. Evaluate (9.8) on swapped kinematics using \(\ang{i}{j}'=-\sq{i}{j}\):</p>
+\[i\frac{(-\sq{1}{2})^3}{(-\sq{2}{3})(-\sq{3}{1})}=-i\frac{\sq{1}{2}^3}{\sq{2}{3}\sq{3}{1}}.\]
+<p>In general the \(n\) brackets of the cyclic denominator supply \((-1)^n\), and the numerator \(\sq{i}{j}^4\) supplies none. This is the origin of the \((-1)^n\) in our anti-MHV formula.</p>
+
+<figure class="fig" id="fig-9-1"><div data-tool="feyn" data-spec='{"w":300,"h":150,"n":{"a":[52,25],"b":[52,125],"v":[150,75],"c":[252,75]},"e":[["a","v","g"],["b","v","g"],["v","c","g"]],"dot":["v"],"t":[["1^-",44,30,"end"],["2^-",44,132,"end"],["3^+",260,80,"start"]]}'></div><figcaption><b>Figure 9.1</b> The single diagram for \(A_3\): one colour-ordered vertex \(V_3\) contracted with three polarization vectors. For complex momenta with all \(\sq{i}{j}=0\), it evaluates to (9.8). Derivation 9.4 does this by hand.</figcaption></figure>
+
+<div class="box derive" id="der-9-4"><p class="box-title">Derivation 9.4 · fill in the blanks <span class="tag">(9.8) from the vertex</span></p>
+<p>Contract \(V_3^{\mu\nu\rho}\) with \(\eps_{1\mu}\eps_{2\nu}\eps_{3\rho}\). Using \(\eps_i\cdot p_i=0\) and \(p_3=-p_1-p_2\), each momentum difference becomes twice one momentum, e.g. \((p_2-p_3)\cdot\eps_1=\)<span style="white-space:nowrap"><span class="blank">\(2p_2\cdot\eps_1\)</span>.</span> So</p>
+\[A_3=i\sqrt2\,\big[(\eps_2\cdot\eps_3)(p_2\cdot\eps_1)+(\eps_3\cdot\eps_1)(p_3\cdot\eps_2)+(\eps_1\cdot\eps_2)(p_1\cdot\eps_3)\big].\]
+<p>Choose references: the same \(r\) for gluons 1 and 2 (both negative), and \(r_3=p_1\) for gluon 3. From \(\eps_-(i;r)\cdot\eps_-(j;s)=\ang{i}{j}\sq{s}{r}/(\sq{i}{r}\sq{j}{s})\), the choice \(s=r\) gives \(\eps_1\cdot\eps_2=\)<span style="white-space:nowrap"><span class="blank">\(0\)</span>.</span> From \(\eps_+(3;p_1)\cdot\eps_-(1;r)=\ang{1}{1}\sq{r}{3}/(\cdots)\), we get \(\eps_3\cdot\eps_1=\)<span style="white-space:nowrap"><span class="blank">\(0\)</span>.</span> Only the first term survives.</p>
+<p>The two surviving factors are \(\eps_+(3;p_1)\cdot\eps_-(2;r)=\)<span class="blank">\(\dfrac{\ang{1}{2}\sq{r}{3}}{\ang{1}{3}\sq{2}{r}}\)</span> and \(p_2\cdot\eps_-(1;r)=\)<span style="white-space:nowrap"><span class="blank">\(\dfrac{\ang{1}{2}\sq{2}{r}}{\sqrt2\,\sq{1}{r}}\)</span>.</span> The \(\sq{2}{r}\) cancels and the \(\sqrt2\)'s combine:</p>
+\[A_3=i\,\frac{\ang{1}{2}^2\,\sq{r}{3}}{\ang{1}{3}\,\sq{1}{r}}.\]
+<p>It remains to remove \(r\). Sandwich momentum conservation as \(\sum_k\ang{2}{k}\sq{k}{r}=0\): \(\ang{2}{1}\sq{1}{r}+\ang{2}{3}\sq{3}{r}=0\), so \(\sq{r}{3}/\sq{1}{r}=\)<span style="white-space:nowrap"><span class="blank">\(-\ang{1}{2}/\ang{2}{3}\)</span>.</span> Therefore</p>
+\[A_3=-i\frac{\ang{1}{2}^3}{\ang{1}{3}\ang{2}{3}}=i\frac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{1}}.\]
+<p>The script checks every intermediate expression in this derivation with Berends–Giele, using exactly these references.</p>
+</div>
+
+<div class="box example" id="eg-9-3"><p class="box-title">Example 9.3 <span class="tag">numbers on Example 9.2</span></p>
+<p>On the kinematics of Example 9.2, \(\ang{1}{2}=-1\) and \(\ang{2}{3}=\ang{3}{1}=1\). So</p>
+\[A_3(1^-2^-3^+)=i\frac{(-1)^3}{1\cdot1}=-i,\qquad A_3(1^-3^+2^-)=i\frac{\ang{2}{1}^3}{\ang{1}{3}\ang{3}{2}}=i\frac{1}{(-1)(-1)}=+i,\]
+<p>and \(A_3(1^-2^+3^+)=0\). Now rescale leg 1 by \(t=2\): \(\lambda_1=(2,0)\) and \(\lamt_1=(\tfrac12,1)\), so the momentum is unchanged. Then \(\ang{1}{2}=-2\) and \(\ang{3}{1}=2\), and \(A_3(1^-2^-3^+)=i(-8)/(1\cdot2)=-4i=2^2\cdot(-i)\), as Theorem 9.1 requires for \(h_1=-1\). Berends–Giele, given these explicit spinors and random references, returns \(-i\), \(+i\), \(0\) and \(-4i\). Note \(A_3(1,3,2)=-A_3(1,2,3)\); §9.5 explains why this matters.</p>
+</div>
+
+<div class="exercise" id="ex-9-10">
+<p class="box-title">Exercise 9.10 <span class="tag">(9.9) from the vertex</span></p>
+<p>Repeat Derivation 9.4 for \(A_3(1^+2^+3^-)\) on \(\langle\rangle=0\) kinematics. Use references \(r\) for gluons 1 and 2 and \(r_3=p_1\). Find the intermediate form and reduce it to (9.9).</p>
+<details class="hint"><summary>Hint</summary><p>Use \(\eps_+(i;r)\cdot\eps_-(j;s)=\ang{r}{j}\sq{s}{i}/(\ang{r}{i}\sq{j}{s})\) and \(\eps_+(i;r)\cdot p_j=\ang{r}{j}\sq{j}{i}/(\sqrt2\ang{r}{i})\). Then sandwich momentum conservation as \(\sum_k\ang{r}{k}\sq{k}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Again \(\eps_1\cdot\eps_2\propto\ang{r}{r}=0\), and \(\eps_+(1;r)\cdot\eps_-(3;p_1)=\ang{r}{3}\sq{1}{1}/(\cdots)=0\). The surviving term is \(i\sqrt2\,(\eps_2\cdot\eps_3)(p_2\cdot\eps_1)\), with</p>
+\[\eps_+(2;r)\cdot\eps_-(3;p_1)=\frac{\ang{r}{3}\sq{1}{2}}{\ang{r}{2}\sq{3}{1}},\qquad p_2\cdot\eps_+(1;r)=\frac{\ang{r}{2}\sq{2}{1}}{\sqrt2\ang{r}{1}}.\]
+<p>The product times \(i\sqrt2\) is \(i\ang{r}{3}\sq{1}{2}\sq{2}{1}/(\sq{3}{1}\ang{r}{1})=-i\sq{1}{2}^2\ang{r}{3}/(\sq{3}{1}\ang{r}{1})\). Now \(\sum_k\ang{r}{k}\sq{k}{2}=0\) gives \(\ang{r}{1}\sq{1}{2}+\ang{r}{3}\sq{3}{2}=0\), so \(\ang{r}{3}/\ang{r}{1}=-\sq{1}{2}/\sq{3}{2}=\sq{1}{2}/\sq{2}{3}\). Hence \(A_3=-i\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\), which is (9.9). Both the intermediate and the final form are checked against Berends–Giele.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-11">
+<p class="box-title">Exercise 9.11 <span class="tag">numbers</span></p>
+<p>Take \(\lambda_1=(1,0)\), \(\lambda_2=(0,1)\), \(\lamt=(1,1)\) and \(c=(2,1,-1)\). Find \(\lambda_3\), the three angle brackets, \(A_3(1^-2^-3^+)\) and \(A_3(1^+2^-3^-)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(9.4): \(2\lambda_1+\lambda_2-\lambda_3=0\), so \(\lambda_3=(2,1)\). Then \(\ang{1}{2}=0\cdot0-1\cdot1=-1\), \(\ang{2}{3}=\lambda_{22}\lambda_{31}-\lambda_{21}\lambda_{32}=1\cdot2-0=2\), and \(\ang{3}{1}=\lambda_{32}\lambda_{11}-\lambda_{31}\lambda_{12}=1\cdot1-2\cdot0=1\).</p>
+<p>\(A_3(1^-2^-3^+)=i(-1)^3/(2\cdot1)=-i/2\). For \((1^+2^-3^-)\) the negative legs are 2 and 3, and the cyclic relabelling of (9.8) is \(i\ang{2}{3}^3/(\ang{3}{1}\ang{1}{2})=i\cdot8/(1\cdot(-1))=-8i\). Berends–Giele on these spinors gives the same two numbers.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-12">
+<p class="box-title">Exercise 9.12 <span class="tag">all-plus and all-minus</span></p>
+<p>Show from the vertex that pure Yang–Mills gives \(A_3(1^+2^+3^+)=0\) and \(A_3(1^-2^-3^-)=0\) on any three-point kinematics. Why does this not contradict the \(F^3\) row of the table?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Use one reference \(r\) for all three gluons. Then every \(\eps_+(i;r)\cdot\eps_+(j;r)=\ang{r}{r}\sq{j}{i}/(\cdots)=0\), and each term of the contracted vertex contains one \(\eps_i\cdot\eps_j\), so the amplitude is 0. The same holds for all-minus with \(\sq{r}{r}=0\). The amplitude is reference independent, so it vanishes for every choice. The \(F^3\) amplitude \(\sq{1}{2}\sq{2}{3}\sq{3}{1}\) is allowed by the little group, but it needs a coupling of dimension \(-2\), i.e. a higher-dimension operator \(\Tr F^3\) that the Yang–Mills Lagrangian does not contain. Berends–Giele confirms the zeros on both kinematics.</p>
+</details>
+</div>
+
+<h3>Scalars, fermions and photons</h3>
+
+<div class="box example" id="eg-9-4"><p class="box-title">Example 9.4 <span class="tag">the QED vertex</span></p>
+<p>Incoming electron 1 with \(h=-\tfrac12\), incoming positron 2 with \(h=+\tfrac12\), and photon 3 with \(h=-1\). Then \(h_\Sigma=-1\), so (9.5) predicts \(\ang{1}{2}^{-1}\ang{2}{3}^{0}\ang{3}{1}^{2}\), i.e. \(A\propto\ang{1}{3}^2/\ang{1}{2}\) on \([\,]=0\) kinematics. Now the Feynman rule, with vertex \(-ie\gamma^\mu\):</p>
+\[A=\bar v_+(2)(-ie\gamma^\mu)u_-(1)\,\eps_{-\mu}(3;r)=-ie\,\asb{1}{\gamma^\mu}{2}\,\frac{\asb{3}{\gamma_\mu}{r}}{\sqrt2\,\sq{3}{r}},\]
+<p>using \(\bar v_+(2)\gamma^\mu u_-(1)=[2|\gamma^\mu|1\rangle=\asb{1}{\gamma^\mu}{2}\). Fierz gives \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{r}=2\ang{1}{3}\sq{r}{2}\). So \(A=-i\sqrt2\,e\,\ang{1}{3}\sq{r}{2}/\sq{3}{r}\). Remove \(r\) with \(\sum_k\ang{1}{k}\sq{k}{r}=\ang{1}{2}\sq{2}{r}+\ang{1}{3}\sq{3}{r}=0\), which gives \(\sq{r}{2}/\sq{3}{r}=\ang{1}{3}/\ang{1}{2}\):</p>
+\[A(1_{e^-}^-,2_{e^+}^+,3_\gamma^-)=-i\sqrt2\,e\,\frac{\ang{1}{3}^2}{\ang{1}{2}}. \tag{9.10}\]
+<p>The little group fixed the shape, and the Feynman rule fixed the constant \(c=-i\sqrt2e\). On \(\langle\rangle=0\) kinematics this amplitude is zero, as the general argument says. Both statements are checked numerically. The overall sign depends on the fermion phase conventions, which is harmless.</p>
+</div>
+
+<div class="exercise" id="ex-9-13">
+<p class="box-title">Exercise 9.13 <span class="tag">photon plus; scalar QED</span></p>
+<p>(a) Redo Example 9.4 with a positive-helicity photon on \(\langle\rangle=0\) kinematics. (b) For scalar QED with vertex \(-ie(p_1-p_2)^\mu\) (scalar 1, antiscalar 2, both incoming), compute \(A(1_\phi,2_{\phi^*},3^+_\gamma)\) on \(\langle\rangle=0\) kinematics.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\eps_+(3;r)=\asb{r}{\gamma^\mu}{3}/(\sqrt2\ang{r}{3})\), and Fierz gives \(\asb{1}{\gamma^\mu}{2}\asb{r}{\gamma_\mu}{3}=2\ang{1}{r}\sq{3}{2}\). So \(A=-i\sqrt2e\ang{1}{r}\sq{3}{2}/\ang{r}{3}\). From \(\sum_k\ang{r}{k}\sq{k}{2}=0\): \(\ang{r}{3}=-\ang{r}{1}\sq{1}{2}/\sq{3}{2}\). Hence \(\ang{1}{r}\sq{3}{2}/\ang{r}{3}=\sq{3}{2}^2/\sq{1}{2}\) and</p>
+\[A(1^-_{e^-},2^+_{e^+},3^+_\gamma)=-i\sqrt2\,e\,\frac{\sq{2}{3}^2}{\sq{1}{2}},\]
+<p>matching (9.6) for \((-\tfrac12,+\tfrac12,+1)\): \(\sq{1}{2}^{-1}\sq{2}{3}^{2}\sq{3}{1}^{0}\).</p>
+<p>(b) Since \(\eps\cdot p_3=0\) and \(p_2=-p_1-p_3\), \((p_1-p_2)\cdot\eps=2p_1\cdot\eps=\sqrt2\ang{r}{1}\sq{1}{3}/\ang{r}{3}\). Substituting \(\ang{r}{3}\) from above gives \(-\sqrt2\sq{1}{3}\sq{3}{2}/\sq{1}{2}\). Multiplying by \(-ie\),</p>
+\[A(1_\phi,2_{\phi^*},3^+_\gamma)=i\sqrt2\,e\,\frac{\sq{2}{3}\sq{3}{1}}{\sq{1}{2}}.\]
+<p>This is the scalar-QED row of the table, with \(c'=i\sqrt2e\). Both results are verified with explicit polarization vectors.</p>
+</details>
+</div>
+
+<h3>Gravity and \(F^3\)</h3>
+<p>For gravitons, (9.5) with \((-2,-2,+2)\) gives</p>
+\[\M_3(1^{-2}2^{-2}3^{+2})\ \propto\ \frac{\ang{1}{2}^6}{\ang{2}{3}^2\ang{3}{1}^2}=-\Big(i\frac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{1}}\Big)^2=-\big[A_3(1^-2^-3^+)\big]^2. \tag{9.11}\]
+<p>The graviton amplitude is the square of the gluon one. This is the first glimpse of "gravity = (gauge theory)²", which Unit 12 develops into the KLT relations and the double copy. Unlike the gluon amplitude, (9.11) is <em>even</em> under \(1\leftrightarrow2\), so gravitons need no colour factor (§9.5). The constant, proportional to \(\kappa\), is fixed in Unit 12. The \(F^3\) amplitude \(\sq{1}{2}\sq{2}{3}\sq{3}{1}\) is totally antisymmetric, so it too needs a colour factor <span style="white-space:nowrap">\(f^{abc}\).</span> It is the leading higher-dimension correction to Yang–Mills. It is absent from the Yang–Mills Lagrangian, and Berends–Giele indeed returns zero for \((+++)\).</p>
+
+<div class="box note" id="note-9-1"><p class="box-title">Note <span class="tag">conventions in other references</span></p>
+<p>We use all-incoming momenta, as Schwartz does in ch. 27. Dixon and Elvang–Huang use all-outgoing momenta. Their formulas look the same, but their "\(1^-2^-3^+\)" describes physically opposite helicities to ours. Most references also strip the \(i\) (and couplings) from \(A_n\), and many define the square bracket with the opposite sign, \(\ang{i}{j}\sq{i}{j}=s_{ij}\) instead of our \(\ang{i}{j}\sq{j}{i}=s_{ij}\). With that sign the \((-1)^n\) in the anti-MHV formula disappears, and (9.9) reads \(+\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\). None of this affects \(\abs{A}^2\). When you compare with a reference, first match its bracket sign and its in/out convention.</p>
+</div>
+
+<h2 id="s9-5" data-short="9.5 Consequences">9.5 Consequences: colour, photons and higher spin</h2>
+
+<h3>The three-gluon amplitude needs \(f^{abc}\)</h3>
+<p>The full three-gluon amplitude is the colour decomposition of Unit 6 with two orderings:</p>
+\[i\M_3=g\big[\Tr(\Tt^{a_1}\Tt^{a_2}\Tt^{a_3})\,A_3(1,2,3)+\Tr(\Tt^{a_1}\Tt^{a_3}\Tt^{a_2})\,A_3(1,3,2)\big].\]
+<p>Reversing the order of three legs reverses the cyclic denominator, \(\ang{1}{3}\ang{3}{2}\ang{2}{1}=(-1)^3\ang{1}{2}\ang{2}{3}\ang{3}{1}\), so \(A_3(1,3,2)=-A_3(1,2,3)\) (Example 9.3). Then with \(\Tr(\Tt^a[\Tt^b,\Tt^c])=i\sqrt2f^{abc}\),</p>
+\[i\M_3=g\,\Tr\big(\Tt^{a_1}[\Tt^{a_2},\Tt^{a_3}]\big)A_3(1,2,3)=i\sqrt2\,g\,f^{a_1a_2a_3}A_3(1,2,3). \tag{9.12}\]
+<p>Bose symmetry is now manifest. Under \(1\leftrightarrow2\) both \(f^{abc}\) and \(\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\) are odd, so their product is even. Read backwards, this is a theorem. The <em>only</em> three-point amplitude of spin-1 particles with dimensionless coupling is odd under exchange. Identical spin-1 particles can therefore interact cubically only through a totally antisymmetric constant \(f^{abc}\). Unit 11's four-point consistency then forces \(f^{abc}\) to obey the Jacobi identity: the structure constants of a Lie algebra.</p>
+
+<div class="box physics" id="phys-9-2"><p class="box-title">Physics: no photon self-coupling, and why gravity can be abelian</p>
+<p>Three identical photons carry no colour index. Their amplitude \(c\,\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\) would have to be symmetric under \(1^-\leftrightarrow2^-\), but it is antisymmetric, so \(c=0\). The free Maxwell field has no cubic self-interaction, and the little group alone knows it. For gravitons, (9.11) is even under exchange, so a single graviton with a single coupling \(\kappa\) is consistent.</p>
+<p>More generally, for spin \(s\) the \((-s,-s,+s)\) amplitude is \([A_3^{\rm YM}]^s\), with \([c]=1-s\). Benincasa and Cachazo (2007) showed that four-point amplitudes built from these three-point amplitudes are consistent only for \(s\le2\). At \(s=1\) the couplings must form a Lie algebra; at \(s=2\) every particle must couple to the graviton with the same strength (the equivalence principle); \(s\gt2\) admits no consistent coupling. These echo Weinberg's 1964 soft-theorem arguments. We do not reproduce the proof; see also Elvang–Huang §2.</p>
+</div>
+
+<h3>Why three points determine everything</h3>
+<p>Theorem 9.3 says three-point amplitudes are fixed up to constants, and the constants are the couplings. Unit 10 shows that tree amplitudes are rational functions whose poles sit where an internal momentum goes on shell, and that their residues are products of lower-point amplitudes. Unit 11 turns this into the BCFW recursion, whose seeds are exactly (9.8) and (9.9). So the entire tree-level S-matrix of Yang–Mills follows from Lorentz invariance, locality, the gauge group and one number \(g\), without a Lagrangian.</p>
+
+<div class="exercise" id="ex-9-14">
+<p class="box-title">Exercise 9.14 <span class="tag">colour factor</span></p>
+<p>(a) Derive (9.12) from \(A_3(1,3,2)=-A_3(1,2,3)\) and \(f^{abc}=-(i/\sqrt2)\Tr(\Tt^a[\Tt^b,\Tt^c])\). (b) For SU(2) with \(\Tt^a=\sigma^a/\sqrt2\), show \(f^{abc}=\epsilon^{abc}\), and evaluate \(i\M_3/g\) for \((a_1,a_2,a_3)=(1,2,3)\) on the kinematics of Example 9.2 with helicities \((1^-2^-3^+)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Substituting, \(i\M_3=g[\Tr(\Tt^{a_1}\Tt^{a_2}\Tt^{a_3})-\Tr(\Tt^{a_1}\Tt^{a_3}\Tt^{a_2})]A_3(1,2,3)=g\Tr(\Tt^{a_1}[\Tt^{a_2},\Tt^{a_3}])A_3\). The definition of \(f\) gives \(\Tr(\Tt^a[\Tt^b,\Tt^c])=i\sqrt2f^{abc}\), hence (9.12).</p>
+<p>(b) \([\sigma^b,\sigma^c]=2i\epsilon^{bcd}\sigma^d\), so \([\Tt^b,\Tt^c]=\tfrac12\cdot2i\epsilon^{bcd}\sigma^d=i\epsilon^{bcd}\sigma^d\). Then \(\Tr(\Tt^a[\Tt^b,\Tt^c])=i\epsilon^{bcd}\Tr(\sigma^a\sigma^d)/\sqrt2=i\sqrt2\epsilon^{abc}\), and \(f^{abc}=-(i/\sqrt2)(i\sqrt2\epsilon^{abc})=\epsilon^{abc}\). With \(A_3=-i\) from Example 9.3, \(i\M_3/g=i\sqrt2\cdot1\cdot(-i)=\sqrt2\). The script checks (9.12) for all 27 colour choices with explicit Pauli matrices and Berends–Giele amplitudes.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-15">
+<p class="box-title">Exercise 9.15 <span class="tag">higher spin</span></p>
+<p>Write the \((-3,-3,+3)\) amplitude allowed by (9.5). What is \([c]\)? Is it symmetric or antisymmetric under \(1\leftrightarrow2\), and what would identical spin-3 particles need?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(d_3=9\) and \(d_1=d_2=-3\), giving \(\ang{1}{2}^9/(\ang{2}{3}^3\ang{3}{1}^3)\), with \(h_\Sigma=-3\) and \([c]=-2\). Under \(1\leftrightarrow2\), \(\ang{1}{2}^9\to-\ang{1}{2}^9\) and \(\ang{2}{3}^3\ang{3}{1}^3\to\ang{1}{3}^3\ang{3}{2}^3=\ang{3}{1}^3\ang{2}{3}^3\), so the amplitude is odd. Like spin 1, identical spin-3 particles need an antisymmetric "colour" constant. Even with one, the four-particle test of Benincasa–Cachazo fails for \(s\gt2\). Its little-group weights are checked in the script along with the other entries of the table.</p>
+</details>
+</div>
+
+<h2 id="s9-6" data-short="9.6 Design by counting">9.6 Little group and dimension as a design tool</h2>
+<p>The same counting that fixed \(A_3\) is a powerful way to guess higher-point amplitudes. The recipe:</p>
+<ol>
+<li><b>Weights:</b> leg \(i\) must scale as \(t^{-2h_i}\).</li>
+<li><b>Dimension:</b> \(A_n\) has mass dimension \(4-n\) (times couplings).</li>
+<li><b>Poles:</b> tree amplitudes have only simple poles at \(P^2=0\) for internal momenta \(P\). A colour-ordered amplitude has them only in channels of <em>adjacent</em> legs, \(P=p_i+p_{i+1}+\cdots\).</li>
+<li><b>Symmetry:</b> cyclic and reflection symmetry for colour-ordered amplitudes; full Bose symmetry for photons and gravitons.</li>
+<li><b>Normalization:</b> fixed by factorization (Unit 10), or by comparing with one Feynman-diagram value.</li>
+</ol>
+
+<div class="box example" id="eg-9-5"><p class="box-title">Example 9.5 <span class="tag">guessing A<sub>4</sub>(1⁻2⁺3⁻4⁺)</span></p>
+<p>Colour ordering allows poles only in \(s_{12}=s_{34}\) and \(s_{23}=s_{14}\). Holomorphic denominators with exactly these poles are products of \(\ang{1}{2}\) or \(\ang{3}{4}\) with \(\ang{2}{3}\) or \(\ang{4}{1}\). The cyclic product \(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}\) is the symmetric choice, and it gives every leg weight \(t^{-2}\).</p>
+<p>The positive legs 2 and 4 need \(t^{-2}\): already done, so the numerator must not contain them. The negative legs 1 and 3 need \(t^{+2}\), so the numerator must supply \(t^4\) to each: \(\ang{1}{3}^4\). Dimension: \(4-4=0\) ✓. So</p>
+\[A_4(1^-2^+3^-4^+)=c\,\frac{\ang{1}{3}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}},\]
+<p>and the constant turns out to be \(c=i\), the Parke–Taylor value. Try it in the calculator below. The guessing has limits. For \((1^-2^-3^+4^+)\), the guess \(\ang{1}{2}^3\ang{3}{4}/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\) fails at once: leg 4 has weight \(t^{-1}\) instead of \(t^{-2}\).</p>
+</div>
+
+<div class="tool" id="tool-9-3"><div class="tool-head"><span>Tool 9.3 · Test a guess</span><span class="hint-text">A(…) is the Feynman-diagram (Berends–Giele) amplitude</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="complex" data-lhs="A(-+-+)" data-rhs="i*&lt;13&gt;^4/(&lt;12&gt;&lt;23&gt;&lt;34&gt;&lt;41&gt;)"></div></div>
+
+<div class="box example" id="eg-9-6"><p class="box-title">Example 9.6 <span class="tag">guessing four gravitons</span></p>
+<p>For \(\M_4(1^{-2}2^{-2}3^{+2}4^{+2})\) there is no colour ordering, so all of \(s,t,u\) may appear. The book's Mandelstams, with all momenta incoming, are \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\) and \(s+t+u=0\). For the physical process \(12\to34\) this \(t\) is Schwartz's \((p_1-p_3^{\rm phys})^2\). Requirements:</p>
+<ul>
+<li>weights \(t^{4}\) on legs 1, 2 and \(t^{-4}\) on legs 3, 4;</li>
+<li>Bose symmetry under \(1\leftrightarrow2\) and \(3\leftrightarrow4\);</li>
+<li>mass dimension 2, since \(\M_4\propto\kappa^2\) with \([\kappa^2]=-2\), and the full amplitude is dimensionless at four points;</li>
+<li>simple poles in \(s\), \(t\) and \(u\).</li>
+</ul>
+<p>Try \(\ang{1}{2}^4\sq{3}{4}^4/(stu)\). Its weights are right (\(\ang{1}{2}^4\) gives \(t^4\) to legs 1 and 2, and \(\sq{3}{4}^4\) gives \(t^{-4}\) to legs 3 and 4). Its dimension is \(8-6=2\). It is symmetric under \(1\leftrightarrow2\) (\(\ang{1}{2}^4\) is even, and \(t\leftrightarrow u\) leaves \(stu\) alone), and likewise under \(3\leftrightarrow4\). The numerics give a striking bonus:</p>
+\[\frac{\ang{1}{2}^4\sq{3}{4}^4}{stu}=-s\,A_4(1^-2^-3^+4^+)\,A_4(1^-2^-4^+3^+).\]
+<p>This is the four-point KLT relation, "gravity = gauge × gauge", in our conventions. Unit 12 fixes the coupling constant and proves the relation.</p>
+</div>
+
+<div class="exercise" id="ex-9-16">
+<p class="box-title">Exercise 9.16 <span class="tag">angle form = square form</span></p>
+<p>Show that \(\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})=\sq{3}{4}^3/(\sq{1}{2}\sq{2}{3}\sq{4}{1})\) for four-point kinematics, so that \(A_4(1^-2^-3^+4^+)\) is both MHV and anti-MHV. Check it numerically in Tool 9.3.</p>
+<details class="hint"><summary>Hint</summary><p>\(\ang{1}{2}\sq{2}{1}=s_{12}=s_{34}=\ang{3}{4}\sq{4}{3}\), and sandwich momentum conservation as \(\sum_k\ang{1}{k}\sq{k}{3}=0\) and \(\sum_k\sq{4}{k}\ang{k}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>From \(s_{12}=s_{34}\): \(\ang{1}{2}\sq{1}{2}=\ang{3}{4}\sq{3}{4}\), so \(\sq{3}{4}/\sq{1}{2}=\ang{1}{2}/\ang{3}{4}\). From \(\sum_k\ang{1}{k}\sq{k}{3}=0\): \(\ang{1}{2}\sq{2}{3}=-\ang{1}{4}\sq{4}{3}=\ang{1}{4}\sq{3}{4}\), so \(\sq{2}{3}=\ang{1}{4}\sq{3}{4}/\ang{1}{2}\). From \(\sum_k\sq{4}{k}\ang{k}{2}=0\): \(\sq{4}{1}\ang{1}{2}+\sq{4}{3}\ang{3}{2}=0\), so \(\sq{4}{1}=-\sq{3}{4}\ang{2}{3}/\ang{1}{2}\). Then</p>
+\[\frac{\sq{3}{4}^3}{\sq{1}{2}\sq{2}{3}\sq{4}{1}}=\frac{\sq{3}{4}}{\sq{1}{2}}\cdot\frac{\sq{3}{4}^2\,\ang{1}{2}^2}{-\ang{1}{4}\ang{2}{3}\,\sq{3}{4}^2}=\frac{\ang{1}{2}}{\ang{3}{4}}\cdot\frac{\ang{1}{2}^2}{\ang{4}{1}\ang{2}{3}}=\frac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{1}}.\]
+<p>In the calculator, set lhs to <code>A(--++)</code> and rhs to <code>i*[34]^4/([12][23][34][41])</code>. At \(n=4\), \(i(-1)^4=i\), consistent with the anti-MHV formula.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-17">
+<p class="box-title">Exercise 9.17 <span class="tag">a guess the little group cannot kill</span></p>
+<p>Consider \(F=\sq{1}{2}\sq{3}{4}/(\ang{1}{2}\ang{3}{4})\) as a candidate for \(A_4(1^+2^+3^+4^+)\). (a) Check its weights and dimension. (b) Show \(F=\sq{1}{2}^2\sq{3}{4}^2/s^2\) and that \(F\) is cyclically symmetric. (c) Why is it nevertheless not a tree amplitude?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Leg 1 sits in \(\sq{1}{2}\) up (\(t^{-1}\)) and \(\ang{1}{2}\) down (\(t^{-1}\)), for \(t^{-2}\) ✓. The same holds for each leg. The dimension is \(2-2=0\) ✓.</p>
+<p>(b) Multiply the numerator and denominator by \(\sq{1}{2}\sq{3}{4}\). The denominator becomes \(\ang{1}{2}\sq{1}{2}\,\ang{3}{4}\sq{3}{4}=(-s_{12})(-s_{34})=s^2\), since \(s_{34}=s_{12}=s\). For cyclic symmetry, compare \(F\) with its image \(1\to2\to3\to4\to1\), which is \(\sq{2}{3}\sq{4}{1}/(\ang{2}{3}\ang{4}{1})\). Momentum conservation gives \(\ang{4}{1}\sq{1}{2}=-\ang{4}{3}\sq{3}{2}\) (from \(\sum_k\ang{4}{k}\sq{k}{2}=0\)) and \(\ang{2}{3}\sq{3}{4}=-\ang{2}{1}\sq{1}{4}\) (from \(\sum_k\ang{2}{k}\sq{k}{4}=0\)). Multiplying the two,</p>
+\[\ang{4}{1}\sq{1}{2}\,\ang{2}{3}\sq{3}{4}=\ang{4}{3}\sq{3}{2}\,\ang{2}{1}\sq{1}{4}=\ang{3}{4}\sq{2}{3}\,\ang{1}{2}\sq{4}{1},\]
+<p>which rearranges to \(\sq{1}{2}\sq{3}{4}/(\ang{1}{2}\ang{3}{4})=\sq{2}{3}\sq{4}{1}/(\ang{2}{3}\ang{4}{1})\). The script checks all three statements numerically.</p>
+<p>(c) For real momenta, \(\abs{\sq{i}{j}}=\abs{\ang{i}{j}}\), so \(F\) is a pure phase, with no pole at all. For complex momenta, \(F\) has a pole as \(\ang{1}{2}\to0\) with \(\sq{1}{2}\) fixed: \(s_{12}F\to-\sq{1}{2}^2\sq{3}{4}/\ang{3}{4}\neq0\). Unit 10 shows that a tree amplitude's residue there must be \(\sum_hA_3(1^+,2^+,(-P)^h)\,A_3(P^{-h},3^+,4^+)\). The left factor lives on \(\langle\rangle=0\) kinematics, so it needs \(h=-1\), and then the right factor is the all-plus \(A_3\), which is zero. The tree residue vanishes and \(F\)'s does not, so \(F\) is not a tree amplitude. Indeed the all-plus tree amplitude is zero. But up to a constant, \(F\) is the well-known <em>one-loop</em> all-plus four-gluon amplitude (see Dixon's TASI lectures), whose poles are not governed by tree factorization.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-18">
+<p class="box-title">Exercise 9.18 <span class="tag">graviton guess, numerically</span></p>
+<p>In the calculator (\(n=4\)), enter</p>
+<ul><li>lhs <code>&lt;12&gt;^4[34]^4/(s12*s13*s14)</code></li><li>rhs <code>-s12*A(--++)*i*&lt;12&gt;^4/(&lt;12&gt;&lt;24&gt;&lt;43&gt;&lt;31&gt;)</code></li></ul>
+<p>Explain why the rhs is \(-s\,A_4(1^-2^-3^+4^+)A_4(1^-2^-4^+3^+)\), and confirm the two sides agree on several points, real and complex.</p>
+<details class="solution"><summary>Solution</summary>
+<p>The calculator's <code>A(--++)</code> is \(A_4(1^-2^-3^+4^+)\) in the order 1234. For the order 1243 we use Parke–Taylor: \(A_4(1^-2^-4^+3^+)=i\ang{1}{2}^4/(\ang{1}{2}\ang{2}{4}\ang{4}{3}\ang{3}{1})\). The two sides agree to machine precision at every point, which is the statement of Example 9.6. The weights of the left side are \(t^{4},t^{4},t^{-4},t^{-4}\), and the script also checks Bose symmetry.</p>
+</details>
+</div>
+
+<h2 id="s9-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>Rescaling \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\) leaves momenta fixed and multiplies any amplitude by \(t^{-2h_i}\) (Theorem 9.1). The weight comes from the external wavefunctions.</li>
+<li>Three-point kinematics forces \(s_{ij}=0\). Real momenta are collinear, and every bracket vanishes. Complex momenta allow all \(\sq{i}{j}=0\) or all \(\ang{i}{j}=0\), never both nonzero (Theorem 9.2).</li>
+<li>On each kind of kinematics, the little group fixes \(A_3\) to a single monomial, (9.5) or (9.6). Dimension and locality choose angles for \(h_\Sigma\lt0\) and squares for \(h_\Sigma\gt0\), and the coupling has dimension \(1-\abs{h_\Sigma}\).</li>
+<li>Yang–Mills in our conventions: \(A_3(1^-2^-3^+)=i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\) and \(A_3(1^+2^+3^-)=-i\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\). The \(-1\) comes from parity and the bracket conventions. Both are verified against Berends–Giele.</li>
+<li>QED, scalar QED, Yukawa, Higgs–gluon, gravity and \(F^3\) three-point amplitudes all follow the same pattern; gravity is the square of Yang–Mills.</li>
+<li>\(A_3^{\rm YM}\) is odd under exchange, so spin-1 self-interactions need \(f^{abc}\), and photons have none. Consistency limits massless interacting particles to spin \(\le2\).</li>
+<li>Weights, dimension, poles and symmetry are a fast way to guess and test amplitudes. Factorization (Unit 10) fixes what they leave open.</li>
+</ul>
+
+<h2 id="s9-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1"><p>Under \(\aket{3}\to2\aket{3}\), \(\sket{3}\to\tfrac12\sket{3}\), the amplitude \(A_4(1^-2^-3^+4^+)\) becomes</p>
+<ol class="opts"><li>\(4A_4\)</li><li>\(A_4/4\)</li><li>\(A_4\), since momenta are unchanged</li><li>\(2A_4\)</li></ol>
+<p class="why">\(h_3=+1\), so the factor is \(t^{-2}=1/4\). Leg 3 sits twice in the denominator, in \(\ang{2}{3}\ang{3}{4}\).</p></div>
+<div class="q" data-answer="2"><p>For three massless momenta summing to zero with real components,</p>
+<ol class="opts"><li>all \(\sq{i}{j}=0\) but the \(\ang{i}{j}\) are generic</li><li>the brackets are generic but the \(s_{ij}\) vanish</li><li>every \(\ang{i}{j}\) and every \(\sq{i}{j}\) vanishes</li><li>no such momenta exist</li></ol>
+<p class="why">\(s_{ij}=0\) and \(\abs{\sq{i}{j}}=\abs{\ang{i}{j}}\) for real momenta force all brackets to zero, and the momenta are collinear. They do exist, e.g. \(k,\,k,\,-2k\).</p></div>
+<div class="q" data-answer="1"><p>On complex kinematics with all \(\sq{i}{j}=0\), which pure Yang–Mills amplitude is nonzero?</p>
+<ol class="opts"><li>\(A_3(1^+2^+3^-)\)</li><li>\(A_3(1^-2^-3^+)\)</li><li>\(A_3(1^+2^+3^+)\)</li><li>\(A_3(1^-2^-3^-)\)</li></ol>
+<p class="why">\(h_\Sigma=-1\) for \((--+)\), so it is the angle-bracket (holomorphic) form \(i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\). \((++-)\) lives on the other kinematics; all-plus and all-minus vanish in Yang–Mills.</p></div>
+<div class="q" data-answer="3"><p>The coupling of the three-graviton amplitude \((-2,-2,+2)\) has mass dimension</p>
+<ol class="opts"><li>\(+1\)</li><li>\(0\)</li><li>\(-2\)</li><li>\(-1\)</li></ol>
+<p class="why">\(h_\Sigma=-2\), and (9.7) gives \([c]=1+h_\Sigma=-1\), the dimension of \(\kappa=\sqrt{32\pi G}\).</p></div>
+<div class="q" data-answer="0"><p>Why must a cubic self-coupling of identical massless spin-1 particles carry an antisymmetric constant \(f^{abc}\)?</p>
+<ol class="opts"><li>The only allowed kinematic factor \(\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\) is odd under exchanging two legs</li><li>Gauge invariance requires a Lie algebra at every vertex</li><li>The coupling \(g\) is dimensionless</li><li>Spin-1 particles are fermions</li></ol>
+<p class="why">Bose symmetry needs an even total amplitude. With an odd kinematic factor, the colour factor must be odd too. Without one (photons) the amplitude vanishes.</p></div>
+<div class="q" data-answer="2"><p>In this book's conventions, \(A_3(1^+2^+3^-)\) on \(\langle\rangle=0\) kinematics equals</p>
+<ol class="opts"><li>\(i\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\)</li><li>\(\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\)</li><li>\(-i\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\)</li><li>\(0\)</li></ol>
+<p class="why">It is the \(n=3\) anti-MHV formula \(i(-1)^3\sq{1}{2}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{1})\). The \(-1\) appears because parity maps \(\ang{i}{j}\to-\sq{i}{j}\) in our conventions.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/feyn.js"></script>
+<script src="assets/tools/u09-threept.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

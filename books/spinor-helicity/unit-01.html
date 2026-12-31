@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1 · Why helicity amplitudes · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 1 · Part I · Spinors for massless particles</p>
+<h1>Why helicity amplitudes</h1>
+<p class="lede">Gluon scattering computed with Feynman diagrams produces an explosion of terms that collapses, at the end, to a single line. This unit explains why that happens. Massless particles are labelled by helicity, and helicity is the natural thing to fix before computing. It then reviews the Weyl spinors and polarization vectors that the rest of the book rebuilds from scratch, and fixes the book's conventions.</p>
+
+<details class="notation" id="notation-1"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(n\)</td><td>number of external particles (§1.1)</td></tr>
+<tr><td>\(A_n(1^{h_1}\cdots n^{h_n})\)</td><td>colour-ordered partial amplitude with helicity labels \(h_i\); includes the factor \(i\) (§1.1, §1.5)</td></tr>
+<tr><td>\(h\)</td><td>helicity: angular momentum along the direction of motion, \(\hat{\mathbf p}\cdot\mathbf J\) (§1.2)</td></tr>
+<tr><td>\(\sigma^\mu,\ \bar\sigma^\mu\)</td><td>\((1,\vec\sigma)\) and \((1,-\vec\sigma)\) (§1.3)</td></tr>
+<tr><td>\(p\cdot\sigma,\ p\cdot\bar\sigma\)</td><td>\(p_\mu\sigma^\mu = E-\vec p\cdot\vec\sigma\) and \(p_\mu\bar\sigma^\mu = E+\vec p\cdot\vec\sigma\) (§1.3)</td></tr>
+<tr><td>\(\Lambda_L,\ \Lambda_R\)</td><td>\(2\times2\) matrices acting on left- and right-handed Weyl spinors, with \(\Lambda_R = (\Lambda_L^\dagger)^{-1}\) (§1.3)</td></tr>
+<tr><td>\(u_\pm(p)\)</td><td>massless Dirac spinors of helicity \(\pm\tfrac12\) (§1.3)</td></tr>
+<tr><td>\(\eps_\pm^\mu(k)\)</td><td>polarization vectors of helicity \(\pm1\) (§1.4)</td></tr>
+<tr><td>\(N(a)\)</td><td>null rotation: a little-group element that shifts \(\eps\) by a multiple of \(k\) (§1.4)</td></tr>
+<tr><td>\(s_{ij}\), \(s,t,u\)</td><td>\((p_i+p_j)^2\); \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\) (§1.5)</td></tr>
+<tr><td>\(\Tt^a\)</td><td>\(\sqrt2\,T^a\), colour generators with \(\Tr(\Tt^a\Tt^b)=\delta^{ab}\) (§1.5)</td></tr>
+</table></details>
+
+<h2 id="s1-1" data-short="1.1 The problem">1.1 The problem: gluon scattering by Feynman diagrams</h2>
+<p>At a hadron collider most events start with two gluons. To predict how often two gluons turn into four jets, you need the tree amplitude for \(gg\to gggg\), and you already know how to get it: write down the Yang–Mills Feynman rules (Schwartz ch. 26), draw every tree diagram, contract the indices, and square.</p>
+<p>The trouble is the number of diagrams. Gluons interact through a three-gluon vertex and a four-gluon vertex, so a tree with \(n\) external gluons can be built in many ways. The counts are:</p>
+<table class="center" id="tab-1-1">
+<tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>tree diagrams</td><td>4</td><td>25</td><td>220</td><td>2,485</td><td>34,300</td><td>559,405</td><td>10,525,900</td></tr>
+<tr><td>colour-ordered diagrams</td><td>3</td><td>10</td><td>38</td><td>154</td><td>654</td><td>2,871</td><td>12,925</td></tr>
+</table>
+<p>The first row counts every tree diagram for \(n\) gluons. The second counts only the "planar" diagrams for one fixed cyclic ordering of the gluons. These are the diagrams that contribute to a single colour-ordered amplitude (<a href="unit-06.html">Unit 6</a> explains colour ordering). Both rows grow faster than exponentially.</p>
+<p>The diagram count is only half the problem. Each three-gluon vertex is a sum of six terms, each with a momentum in it, and the four-gluon vertex has several index structures. So a six-gluon diagram expands to many terms, each a product of polarization vectors and momenta. Squaring and summing over polarizations with the "Casimir trick" squares the number of terms again.</p>
+
+<figure class="fig" id="fig-1-1">
+<div data-tool="feyn" data-spec='{"w":150,"h":152,"n":{"p1":[20,22],"p2":[20,118],"a":[54,70],"b":[96,70],"p3":[130,118],"p4":[130,22]},"e":[["p1","a","g"],["p2","a","g"],["a","b","g"],["b","p3","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1",11,20],["2",11,130],["3",140,130],["4",140,20],["s‑channel",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":152,"n":{"p1":[20,16],"p3":[130,16],"a":[75,44],"b":[75,94],"p2":[20,122],"p4":[130,122]},"e":[["p1","a","g"],["p3","a","g"],["a","b","g"],["p2","b","g"],["p4","b","g"]],"dot":["a","b"],"t":[["1",11,16],["3",140,16],["2",11,132],["4",140,132],["t‑channel",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":152,"n":{"p1":[20,16],"p4":[130,16],"a":[75,44],"b":[75,94],"p2":[20,122],"p3":[130,122]},"e":[["p1","a","g"],["p4","a","g"],["a","b","g"],["p2","b","g"],["p3","b","g"]],"dot":["a","b"],"t":[["1",11,16],["4",140,16],["2",11,132],["3",140,132],["u‑channel",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":152,"n":{"p1":[24,22],"p2":[24,118],"v":[75,70],"p3":[126,118],"p4":[126,22]},"e":[["p1","v","g"],["p2","v","g"],["p3","v","g"],["p4","v","g"]],"dot":["v"],"t":[["1",14,20],["2",14,130],["3",136,130],["4",136,20],["contact",75,148]]}'></div>
+<figcaption><b>Figure 1.1</b> The four tree diagrams for four gluons. The internal gluon carries \(p_1+p_2\), \(p_1+p_3\) or \(p_1+p_4\), whose squares are \(s\), \(t\) and \(u\). For the cyclic ordering \((1234)\) only three are planar: the \(s\)-channel, the \(u\)-channel (which pairs the neighbours \(2,3\) and \(4,1\)) and the contact diagram.</figcaption>
+</figure>
+
+<div class="box example" id="eg-1-1"><p class="box-title">Example 1.1 <span class="tag">counting five-gluon diagrams</span></p>
+<p>Take \(n=5\). A tree with only three-gluon vertices and five external legs has three vertices and two internal lines. Count them by building up leg by leg. With three legs there is one diagram, a single vertex. Each new leg can be attached to the middle of any existing line, and a cubic tree with \(m\) external legs has \(2m-3\) lines. So there are \(3\) diagrams with four legs and \(3\times5=15\) with five. In general the cubic-only count is \((2n-5)!!\).</p>
+<p>Now allow one four-gluon vertex. Five legs need one quartic and one cubic vertex joined by a propagator. The cubic vertex holds two external legs and the quartic vertex holds the other three. Choosing the pair gives \(\binom{5}{2}=10\) diagrams. Two quartic vertices joined by a line would have \(3+3=6\) external legs, too many. So</p>
+\[ 15 + 10 = 25 . \]
+<p>The same bookkeeping, organized as a recursion on the number of legs that merge into an off-shell line, gives every entry of the table. Tool 1.1 runs that recursion.</p>
+</div>
+
+<div class="tool" id="tool-1-1"><div class="tool-head"><span>Tool 1.1 · How fast the diagrams grow</span><span class="hint-text">move the slider or click a column</span></div><div class="tool-body" data-tool="u01-count"></div></div>
+
+<p>Now the punchline. In 1985 Parke and Taylor computed the six-gluon tree amplitude, \(gg\to gggg\), from its 220 diagrams. The calculation and its simplification filled many pages and needed a computer (<i>Nucl. Phys.</i> B269 (1986) 410). Organized by helicity, the result turned out to be startlingly simple for the configurations with exactly two negative helicities. They guessed a formula valid for every \(n\) (<i>Phys. Rev. Lett.</i> 56 (1986) 2459), and Berends and Giele proved it in 1988 with the recursion that the library behind this book uses. Here is the four-gluon case, written in the notation that Units 2 and 3 build:</p>
+\[ A_4(1^-2^-3^+4^+) = i\,\frac{\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}} = i\,\frac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{1}} . \tag{1.1} \]
+<p>The general "maximally helicity violating" (MHV) amplitude, with gluons \(i\) and \(j\) of negative helicity and all others positive, is</p>
+\[ A_n(1^+\cdots i^-\cdots j^-\cdots n^+) = i\,\frac{\ang{i}{j}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}} . \tag{1.2} \]
+<p>You cannot read these formulas yet. Each \(\ang{i}{j}\) is a complex number built from the momenta \(p_i\) and \(p_j\), a square root of \(2p_i\cdot p_j\) with a phase. <a href="unit-02.html">Unit 2</a> defines them, <a href="unit-03.html">Unit 3</a> teaches you to manipulate them, and <a href="unit-08.html">Unit 8</a> derives (1.2). The aim of this book is to make (1.1) and (1.2) as transparent as \(\sigma = 4\pi\alpha^2/3s\). The rest of this unit explains why such a formula is possible: we stop summing over spins at the start and fix the helicity of every particle instead.</p>
+
+<div class="exercise" id="ex-1-1">
+<p class="box-title">Exercise 1.1 <span class="tag">four gluons</span></p>
+<p>(a) List the four tree diagrams for four gluons by which pairs of gluons meet at a vertex. (b) For the cyclic ordering \((1234)\), a diagram is planar if it can be drawn with the legs on a circle in that order and no lines crossing. Which three are planar? (c) Which diagram is planar for the ordering \((1324)\) but not for \((1234)\)?</p>
+<details class="hint"><summary>Hint</summary><p>A cubic tree with four legs is fixed by the pair of legs on one vertex: \(\{12\}\), \(\{13\}\) or \(\{14\}\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) The pairing \(\{12\}\{34\}\) is the \(s\)-channel, \(\{13\}\{24\}\) the \(t\)-channel and \(\{14\}\{23\}\) the \(u\)-channel. Add the single contact diagram and the total is \(3+1=4\). (b) Neighbours on the circle \((1234)\) are \(12\), \(23\), \(34\) and \(41\). Pairing neighbours gives \(\{12\}\{34\}\) and \(\{23\}\{41\}\), the \(s\)- and \(u\)-channels. The contact diagram is always planar. That makes 3, matching the table. (c) The \(t\)-channel pairing \(\{13\}\{24\}\) pairs neighbours on the circle \((1324)\), so it is planar there.</p></details>
+</div>
+
+<div class="exercise" id="ex-1-2">
+<p class="box-title">Exercise 1.2 <span class="tag">five-point colour-ordered count</span></p>
+<p>Show that a five-gluon colour-ordered amplitude has \(10\) diagrams: \(5\) with only cubic vertices and \(5\) with one quartic vertex.</p>
+<details class="hint"><summary>Hint</summary><p>Each internal line of a planar tree separates a block of consecutive legs from the rest.</p></details>
+<details class="solution"><summary>Solution</summary><p>A planar cubic tree with five legs has two internal lines. Each one separates a pair of neighbours from the other three legs. The possible pairs of neighbours are \(12\), \(23\), \(34\), \(45\) and \(51\), and the two pairs must not overlap: \(\{12\}\{34\}\), \(\{12\}\{45\}\), \(\{23\}\{45\}\), \(\{23\}\{51\}\), \(\{34\}\{51\}\). That makes \(5\), the Catalan number \(C_3\), which also counts triangulations of a pentagon. With one quartic vertex there is one propagator, separating two neighbours (on the cubic vertex) from the other three (on the quartic vertex): \(5\) choices. In total \(5+5=10\).</p></details>
+</div>
+
+<h2 id="s1-2" data-short="1.2 Helicity">1.2 Massless particles carry helicity</h2>
+<p>Recall how Wigner classified particles (Schwartz ch. 8). Pick a standard momentum \(k\) and find its <em>little group</em>, the Lorentz transformations that leave \(k\) unchanged. One-particle states with momentum \(k\) form a representation of the little group, and that representation is the particle's spin. States with other momenta are obtained by boosting.</p>
+<p>For a massive particle at rest, \(k=(m,0,0,0)\), the little group is the rotation group \(SO(3)\). Its representations are labelled by the spin \(j\), with \(2j+1\) states. For a massless particle there is no rest frame. Take \(k=(E,0,0,E)\) along \(z\). The little group is three-dimensional:</p>
+<ul>
+<li>rotations about the \(z\)-axis, generated by \(J_z\);</li>
+<li>two "null rotations", each a boost transverse to \(z\) combined with a compensating rotation. The one in the \(x\)–\(z\) plane is written out in (1.12). The two null rotations commute with each other and act like translations of a plane.</li>
+</ul>
+<p>So the little group is \(ISO(2)\), the symmetry group of the Euclidean plane. In its finite-dimensional unitary representations the "translations" act trivially. These representations are one-dimensional, labelled by the eigenvalue \(h\) of \(J_z\). Since \(k\) points along \(z\), this \(J_z\) is the angular momentum along the direction of motion, the <strong>helicity</strong>. Under a rotation by \(\theta\) about \(\hat{\mathbf k}\), a helicity-\(h\) state picks up a phase:</p>
+\[ |k,h\rangle \;\to\; e^{-ih\theta}\,|k,h\rangle . \tag{1.3} \]
+<p>The Lorentz group is doubly covered by \(SL(2,\C)\), so \(h\) is an integer or a half-integer. Photons and gluons have \(h=\pm1\), quarks and massless leptons \(h=\pm\tfrac12\), gravitons \(h=\pm2\). Parity maps \(h\to -h\), so a parity-invariant theory such as QED or QCD contains both signs. The null rotations act trivially on the states, but they do act on the photon's polarization <em>vector</em>. This turns out to be the origin of gauge invariance (§1.4).</p>
+
+<div class="box physics" id="phys-1-1"><p class="box-title">Why helicity is Lorentz invariant for massless particles <span class="tag">physics</span></p>
+<p>For a massive particle helicity depends on the observer. Run faster than the particle and you see it move backwards. Its spin is unchanged, so its helicity flips. A massless particle moves at the speed of light, and no observer can overtake it. A boost along its direction of motion changes the energy but not the direction. A general proper Lorentz transformation changes the direction too, but it maps the state \(|k,h\rangle\) to a state \(|\Lambda k,h\rangle\) with the <em>same</em> \(h\), up to a phase. So for massless particles helicity is a Lorentz-invariant label, as good as the particle species.</p>
+</div>
+
+<div class="box example" id="eg-1-2"><p class="box-title">Example 1.2 <span class="tag">overtaking a massive particle</span></p>
+<p>An electron moves along \(+z\) with speed \(v=0.6\), spin up along \(z\). Its helicity is \(+\tfrac12\). An observer moves along \(+z\) with speed \(\beta=0.8\). By relativistic velocity addition the observer sees the electron move with</p>
+\[ v' = \frac{v-\beta}{1-v\beta} = \frac{0.6-0.8}{1-0.48} = -\frac{5}{13} \approx -0.385 . \]
+<p>A boost along \(z\) does not change the spin component \(S_z\), but the electron now moves along \(-z\). So its helicity is \(-\tfrac12\). For a massless particle, \(v=1\) gives \(v'=(1-\beta)/(1-\beta)=1\) for every \(\beta\lt 1\). The direction never reverses.</p>
+</div>
+
+<h3>Helicity amplitudes</h3>
+<p>For massless external particles, then, each particle comes with a momentum \(p_i\) and a helicity \(h_i\), and the scattering amplitude is a function</p>
+\[ \M(1^{h_1},2^{h_2},\ldots,n^{h_n}) , \qquad h_i=\pm1 \text{ for gluons}. \]
+<p>There are \(2^n\) helicity configurations. For an unpolarized cross section you average over initial and sum over final helicities:</p>
+\[ \sum_{\text{spins}}|\M|^2 = \sum_{h_1,\ldots,h_n}\big|\M(1^{h_1},\ldots,n^{h_n})\big|^2 . \tag{1.4} \]
+<p>This equation says something useful: <strong>different helicity configurations do not interfere</strong>. Each one is a different external state, and states with different helicities are orthogonal. So you can compute each helicity amplitude as a complex number, square its modulus, and add. The textbook route instead squares first and sums with \(\sum\eps^\mu\eps^{*\nu}\to-g^{\mu\nu}\) and Dirac traces. That squares the number of terms, and the trace of a product of \(2k\) gamma matrices has \((2k-1)!!\) terms.</p>
+<p>The helicity route also exposes structure that the spin sum hides. At tree level many helicity amplitudes vanish identically. For \(n\ge4\) gluons,</p>
+\[ A_n(1^+2^+\cdots n^+) = 0, \qquad A_n(1^-2^+\cdots n^+) = 0 , \tag{1.5} \]
+<p>and the same holds with all helicities flipped. Part II of the book proves this with a clever choice of polarization vectors. The first nonvanishing configurations have two helicities opposite to the rest. These are the MHV amplitudes (1.2) and their parity conjugates, the anti-MHV amplitudes. Tool 1.1 shows the budget. At \(n=6\), of the \(64\) configurations \(14\) vanish, \(15\) are MHV, \(15\) are anti-MHV, and only \(20\) (three of each sign, "next-to-MHV") are genuinely more complicated.</p>
+
+<div class="exercise" id="ex-1-3">
+<p class="box-title">Exercise 1.3 <span class="tag">helicity budget</span></p>
+<p>(a) Show that for \(n\ge5\) gluons the number of helicity configurations that vanish at tree level by (1.5) and its parity conjugate is \(2n+2\), and that the numbers of MHV and anti-MHV configurations are both \(\binom n2\). (b) Fill in the budget for \(n=6\) and \(n=7\). (c) Why is \(n=4\) special?</p>
+<details class="solution"><summary>Solution</summary><p>(a) The vanishing configurations are all plus (1), exactly one minus (\(n\)), all minus (1) and exactly one plus (\(n\)), which makes \(2n+2\). MHV means exactly two minus: \(\binom n2\). Anti-MHV means exactly two plus: \(\binom n2\). For \(n\ge5\) these four classes do not overlap. (b) For \(n=6\), \(64 = 14+15+15+20\), where the \(20=\binom63\) configurations have three of each sign. For \(n=7\), \(128 = 16+21+21+70\), where \(70=\binom73+\binom74\). (c) At \(n=4\), "two minus" is the same as "two plus". The \(6\) configurations with two of each are both MHV and anti-MHV, and \(16 = 10+6\). This is why every nonzero four-gluon amplitude has a Parke–Taylor form in angle brackets <em>and</em> one in square brackets.</p></details>
+</div>
+
+<div class="exercise" id="ex-1-4">
+<p class="box-title">Exercise 1.4 <span class="tag">gg → gg in helicities</span></p>
+<p>For four gluons, how many of the 16 helicity amplitudes vanish at tree level? Use the calculator in §1.6 to confirm that \(A_4(1^+2^-3^+4^+)\) is zero to rounding error while \(A_4(1^-2^+3^-4^+)\) is not.</p>
+<details class="solution"><summary>Solution</summary><p>Ten vanish: one with all plus, four with one minus, one with all minus and four with one plus. The other \(\binom42=6\) are nonzero. In the calculator, set the left side to <code>A(+-++)</code>. It returns a number around \(10^{-15}\) or smaller, compared with typical amplitudes of order one. <code>A(-+-+)</code> returns an order-one complex number.</p></details>
+</div>
+
+<h2 id="s1-3" data-short="1.3 Weyl spinors">1.3 Review: Weyl spinors and the Lorentz group</h2>
+<p>This section collects what we need from Schwartz ch. 10–11, in his conventions, which are the book's. Little here is new, but everything later rests on it.</p>
+<h3>Two kinds of two-component spinor</h3>
+<p>The Lorentz algebra splits into two commuting copies of \(su(2)\), so its finite-dimensional representations are labelled by a pair of spins. The two smallest nontrivial ones are two-dimensional: the left-handed spinor \(\psi_L\) in \((\tfrac12,0)\) and the right-handed spinor \(\psi_R\) in \((0,\tfrac12)\). A Lorentz transformation acts on them by \(2\times2\) complex matrices of unit determinant:</p>
+\[ \psi_L\to\Lambda_L\psi_L,\qquad \psi_R\to\Lambda_R\psi_R,\qquad \Lambda_R = (\Lambda_L^\dagger)^{-1},\qquad \det\Lambda_L=\det\Lambda_R=1 . \tag{1.6} \]
+<p>The group of such matrices is \(SL(2,\C)\). For an active rotation by angle \(\theta\) about the unit vector \(\hat{\mathbf n}\), and an active boost with rapidity \(\eta\) along \(\hat{\mathbf n}\),</p>
+\[ \text{rotation: } \Lambda_L=\Lambda_R=e^{-i\theta\,\hat{\mathbf n}\cdot\vec\sigma/2},\qquad \text{boost: } \Lambda_L=e^{-\eta\,\hat{\mathbf n}\cdot\vec\sigma/2},\quad \Lambda_R=e^{+\eta\,\hat{\mathbf n}\cdot\vec\sigma/2} . \]
+<p>Rotations are unitary, so the two kinds of spinor rotate alike. Boosts are Hermitian, and the two kinds boost oppositely.</p>
+<p>Define four \(2\times2\) matrices of each kind,</p>
+\[ \sigma^\mu = (1,\vec\sigma),\qquad \bar\sigma^\mu = (1,-\vec\sigma), \]
+<p>and for a four-vector \(p^\mu=(E,\vec p)\) the contractions</p>
+\[ p\cdot\sigma \equiv p_\mu\sigma^\mu = E-\vec p\cdot\vec\sigma = \begin{pmatrix} E-p^3 & -(p^1-ip^2)\\ -(p^1+ip^2) & E+p^3\end{pmatrix},\qquad p\cdot\bar\sigma = E+\vec p\cdot\vec\sigma . \tag{1.7} \]
+<p>The lowered index carries the minus signs: \(p_\mu\sigma^\mu = p^0 - p^i\sigma^i\). The key property, checked numerically for this book, is that these matrices transform like the four-vector:</p>
+\[ \Lambda_L\,(p\cdot\sigma)\,\Lambda_L^\dagger = (\Lambda p)\cdot\sigma,\qquad \Lambda_R\,(p\cdot\bar\sigma)\,\Lambda_R^\dagger = (\Lambda p)\cdot\bar\sigma . \tag{1.8} \]
+<p>Also \(\det(p\cdot\sigma) = E^2-|\vec p|^2 = p^2\), which \(SL(2,\C)\) preserves. Unit 2 starts from exactly this fact.</p>
+
+<div class="box note" id="note-1-1"><p class="box-title">Sign conventions for the generators <span class="tag">convention</span></p>
+<p>Books differ in the signs of \(\theta\) and \(\eta\) in the exponents, depending on whether transformations are active or passive and on the sign convention for the generators. Nothing in this book depends on that choice. What matters is (1.6), \(\Lambda_R=(\Lambda_L^\dagger)^{-1}\), and (1.8). The exponents above are the active ones that make (1.8) hold, so that a boost along \(+z\) multiplies \(E+p^3\) by \(e^{\eta}\).</p>
+</div>
+
+<h3>The Weyl representation and the massless Dirac equation</h3>
+<p>A Dirac spinor is a pair \(\psi=(\psi_L,\psi_R)\). In the Weyl (chiral) basis</p>
+\[ \gamma^\mu = \begin{pmatrix} 0 & \sigma^\mu\\ \bar\sigma^\mu & 0\end{pmatrix},\qquad \gamma_5 = i\gamma^0\gamma^1\gamma^2\gamma^3 = \begin{pmatrix} -1 & 0\\ 0 & 1\end{pmatrix},\qquad P_{L,R}=\frac{1\mp\gamma_5}{2} . \tag{1.9} \]
+<p>The plane wave \(\psi = u(p)e^{-ip\cdot x}\) solves the Dirac equation if \((\sla{p}-m)u=0\), where</p>
+\[ \sla{p} = \gamma^\mu p_\mu = \begin{pmatrix} 0 & p\cdot\sigma\\ p\cdot\bar\sigma & 0\end{pmatrix} . \]
+<p>With a mass the two blocks talk to each other through \(m\). When \(m=0\) they decouple: \((p\cdot\sigma)u_R = 0\) and \((p\cdot\bar\sigma)u_L=0\). Each is a \(2\times2\) system with zero determinant (\(p^2=0\)), so each has a one-dimensional space of solutions. What do they mean physically?</p>
+
+<div class="box derive" id="der-1-1"><p class="box-title">Derivation 1.1 · fill in the blanks <span class="tag">chirality is helicity</span></p>
+<p>Write \(\vec p = E\hat{\mathbf p}\) with \(E>0\). By (1.7), \(p\cdot\bar\sigma = \) <span class="blank">\(E(1+\hat{\mathbf p}\cdot\vec\sigma)\)</span>. So the left-handed equation \((p\cdot\bar\sigma)u_L=0\) says \((\hat{\mathbf p}\cdot\vec\sigma)\,u_L =\) <span class="blank">\(-u_L\)</span>.</p>
+<p>For a spin-\(\tfrac12\) particle the spin operator is \(\vec S=\vec\sigma/2\), so the helicity of \(u_L\) is \(\hat{\mathbf p}\cdot\vec S = \) <span class="blank">\(-\tfrac12\)</span>. Likewise \(p\cdot\sigma = E(1-\hat{\mathbf p}\cdot\vec\sigma)\), so \((p\cdot\sigma)u_R=0\) gives \((\hat{\mathbf p}\cdot\vec\sigma)u_R=\) <span class="blank">\(+u_R\)</span>, and \(u_R\) has helicity <span class="blank">\(+\tfrac12\)</span>.</p>
+<p>The solutions are Lorentz covariant. Suppose \((p\cdot\bar\sigma)u_L=0\). By (1.8), \(\big((\Lambda p)\cdot\bar\sigma\big)(\Lambda_L u_L) = \Lambda_R(p\cdot\bar\sigma)\Lambda_R^\dagger\Lambda_L u_L\). Since \(\Lambda_R^\dagger\Lambda_L=\) <span class="blank">\(1\)</span>, this vanishes. So the left-handed spinor of \(p\) is carried to the left-handed spinor of \(\Lambda p\), and the helicity label stays \(-\tfrac12\), as §1.2 promised.</p>
+</div>
+
+<p>For massless particles of positive energy, then, chirality and helicity coincide. We name the two solutions by their helicity and normalize them so that \(u^\dagger u = 2E\):</p>
+\[ u_-(p) = \begin{pmatrix} u_L\\ 0\end{pmatrix},\quad (p\cdot\bar\sigma)u_L=0;\qquad u_+(p) = \begin{pmatrix} 0\\ u_R\end{pmatrix},\quad (p\cdot\sigma)u_R=0 . \tag{1.10} \]
+<p>Each is fixed only up to a phase. Unit 2 fixes the phase and renames \(u_-(p)\) and \(u_+(p)\) as \(\aket{p}\) and \(\sket{p}\).</p>
+
+<div class="box example" id="eg-1-3"><p class="box-title">Example 1.3 <span class="tag">spinors for p along z</span></p>
+<p>Take \(p=(E,0,0,E)\). Then</p>
+\[ p\cdot\bar\sigma = E(1+\sigma_3) = \begin{pmatrix}2E&0\\0&0\end{pmatrix},\qquad p\cdot\sigma = E(1-\sigma_3) = \begin{pmatrix}0&0\\0&2E\end{pmatrix} . \]
+<p>The kernel of the first is spanned by \((0,1)\) and the kernel of the second by \((1,0)\). With \(u^\dagger u=2E\),</p>
+\[ u_-(p) = \begin{pmatrix}0\\ \sqrt{2E}\\ 0\\ 0\end{pmatrix},\qquad u_+(p) = \begin{pmatrix}0\\ 0\\ \sqrt{2E}\\ 0\end{pmatrix} . \]
+<p>Check: \(u_L=(0,\sqrt{2E})\) is spin-down along \(z\), helicity \(-\tfrac12\), and \(u_R=(\sqrt{2E},0)\) is spin-up, helicity \(+\tfrac12\). Also \(\gamma_5u_-=-u_-\) and \(\gamma_5u_+=+u_+\).</p>
+</div>
+
+<div class="box example" id="eg-1-4"><p class="box-title">Example 1.4 <span class="tag">a general direction</span></p>
+<p>For \(\hat{\mathbf p}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)\), the spin-down and spin-up eigenvectors of \(\hat{\mathbf p}\cdot\vec\sigma\) are, up to phases,</p>
+\[ \xi_-(\hat{\mathbf p}) = \begin{pmatrix}-\sin\frac\theta2\,e^{-i\phi}\\ \cos\frac\theta2\end{pmatrix},\qquad \xi_+(\hat{\mathbf p}) = \begin{pmatrix}\cos\frac\theta2\\ \sin\frac\theta2\,e^{i\phi}\end{pmatrix} . \]
+<p>Check the first one. With \(\hat{\mathbf p}\cdot\vec\sigma = \begin{pmatrix}\cos\theta & \sin\theta\, e^{-i\phi}\\ \sin\theta\, e^{i\phi} & -\cos\theta\end{pmatrix}\), the top component of \((\hat{\mathbf p}\cdot\vec\sigma)\xi_-\) is</p>
+\[ -\cos\theta\sin\tfrac\theta2\,e^{-i\phi}+\sin\theta\cos\tfrac\theta2\,e^{-i\phi} = e^{-i\phi}\sin\tfrac\theta2\,\big(2\cos^2\tfrac\theta2-\cos\theta\big) = e^{-i\phi}\sin\tfrac\theta2 , \]
+<p>which is \(-1\) times the top component of \(\xi_-\), as required. The bottom component works the same way. So for a massless momentum of energy \(E\),</p>
+\[ u_L = \sqrt{2E}\,\xi_-(\hat{\mathbf p}),\qquad u_R=\sqrt{2E}\,\xi_+(\hat{\mathbf p}) . \]
+<p>At \(\theta=0\) these reduce to Example 1.3. These phase choices are exactly the ones Unit 2 derives from a different starting point.</p>
+</div>
+
+<p>Finally, the spin sum. With \(\bar u=u^\dagger\gamma^0\), the massive completeness relation \(\sum_s u_s\bar u_s = \sla{p}+m\) becomes, for massless momenta with \(E>0\),</p>
+\[ u_+(p)\bar u_+(p) + u_-(p)\bar u_-(p) = \sla{p} . \]
+<p>Unit 2 rewrites this as \(\sla{p} = \aket{p}\sbra{p}+\sket{p}\abra{p}\). That form is the workhorse of spinor-helicity calculations with fermions.</p>
+
+<div class="exercise" id="ex-1-5">
+<p class="box-title">Exercise 1.5 <span class="tag">gamma matrices</span></p>
+<p>Using (1.9), check \(\{\gamma^0,\gamma^0\}=2\), \(\{\gamma^1,\gamma^1\}=-2\) and \(\{\gamma^0,\gamma^3\}=0\), and compute \(\gamma_5 = i\gamma^0\gamma^1\gamma^2\gamma^3\).</p>
+<details class="hint"><summary>Hint</summary><p>Block multiplication gives \(\gamma^\mu\gamma^\nu = \mathrm{diag}(\sigma^\mu\bar\sigma^\nu,\ \bar\sigma^\mu\sigma^\nu)\).</p></details>
+<details class="solution"><summary>Solution</summary><p>By the hint, \(\{\gamma^\mu,\gamma^\nu\} = \mathrm{diag}(\sigma^\mu\bar\sigma^\nu+\sigma^\nu\bar\sigma^\mu,\ \bar\sigma^\mu\sigma^\nu+\bar\sigma^\nu\sigma^\mu)\). For \(\mu=\nu=0\) both blocks are \(2\cdot1\). For \(\mu=\nu=1\), \(\sigma^1\bar\sigma^1 = \sigma_1(-\sigma_1)=-1\), so we get \(-2\). For \((0,3)\), \(\sigma^0\bar\sigma^3+\sigma^3\bar\sigma^0 = -\sigma_3+\sigma_3=0\). For \(\gamma_5\), the product \(\gamma^0\gamma^1\gamma^2\gamma^3\) is block-diagonal. Its upper block is \(\sigma^0\bar\sigma^1\sigma^2\bar\sigma^3 = (-\sigma_1)\sigma_2(-\sigma_3) = \sigma_1\sigma_2\sigma_3 = i\), and its lower block is \(\bar\sigma^0\sigma^1\bar\sigma^2\sigma^3 = \sigma_1(-\sigma_2)\sigma_3 = -i\). Multiplying by \(i\) gives \(\gamma_5=\mathrm{diag}(-1,-1,+1,+1)\).</p></details>
+</div>
+
+<div class="exercise" id="ex-1-6">
+<p class="box-title">Exercise 1.6 <span class="tag">p·σ for a massive vector</span></p>
+<p>For \(p=(5,1,-2,3)\), write \(p\cdot\sigma\) and \(p\cdot\bar\sigma\) as matrices. Check that \((p\cdot\sigma)(p\cdot\bar\sigma) = p^2\cdot 1\) and \(\det(p\cdot\sigma)=p^2\).</p>
+<details class="solution"><summary>Solution</summary><p>By (1.7), \(p\cdot\sigma = \begin{pmatrix}5-3 & -(1+2i)\\ -(1-2i) & 5+3\end{pmatrix} = \begin{pmatrix}2 & -1-2i\\ -1+2i & 8\end{pmatrix}\) and \(p\cdot\bar\sigma = \begin{pmatrix}8 & 1+2i\\ 1-2i & 2\end{pmatrix}\). Their product has diagonal entries \(16-(1+2i)(1-2i) = 16-5=11\) and off-diagonal entries \(2(1+2i)-2(1+2i)=0\). So the product is \(11\cdot1\), and indeed \(p^2=25-1-4-9=11\). The determinant is \(16-5=11\). In general \((E-\vec p\cdot\vec\sigma)(E+\vec p\cdot\vec\sigma)=E^2-(\vec p\cdot\vec\sigma)^2 = E^2-|\vec p|^2\).</p></details>
+</div>
+
+<div class="exercise" id="ex-1-7">
+<p class="box-title">Exercise 1.7 <span class="tag">spinors along x and y</span></p>
+<p>Find \(u_\pm(p)\) with \(u^\dagger u=2E\) for (a) \(p=(E,E,0,0)\) and (b) \(p=(E,0,E,0)\). Check the helicities directly. Then compare with Example 1.4 at \((\theta,\phi)=(\pi/2,0)\) and \((\pi/2,\pi/2)\).</p>
+<details class="solution"><summary>Solution</summary><p>(a) \(p\cdot\bar\sigma = E(1+\sigma_1)=E\begin{pmatrix}1&1\\1&1\end{pmatrix}\), whose kernel is spanned by \((-1,1)\). And \(p\cdot\sigma=E(1-\sigma_1)\) has kernel \((1,1)\). Normalizing, \(u_-=\sqrt E(-1,1,0,0)\) and \(u_+=\sqrt E(0,0,1,1)\). Check: \(\sigma_1(-1,1)=(1,-1)=-(-1,1)\), helicity \(-\tfrac12\). (b) \(\sigma_2(i,1) = (-i,\ i\cdot i) = -(i,1)\), so \(u_-=\sqrt E(i,1,0,0)\). And \(\sigma_2(1,i) = (-i\cdot i,\ i) = (1,i)\), so \(u_+=\sqrt E(0,0,1,i)\). Example 1.4 at \(\theta=\pi/2\) gives \(u_L=\sqrt E(-e^{-i\phi},1)\) and \(u_R=\sqrt E(1,e^{i\phi})\). At \(\phi=0\) this is (a). At \(\phi=\pi/2\), \(-e^{-i\pi/2}=i\) and \(e^{i\pi/2}=i\), which is (b). The phases agree with Example 1.4.</p></details>
+</div>
+
+<div class="exercise" id="ex-1-8">
+<p class="box-title">Exercise 1.8 <span class="tag">spin sum along z</span></p>
+<p>For \(p=(E,0,0,E)\), compute \(u_+\bar u_+ + u_-\bar u_-\) from Example 1.3 and show it equals \(\sla{p}\).</p>
+<details class="solution"><summary>Solution</summary><p>\(\gamma^0\) swaps the upper and lower blocks, so \(\bar u_- = u_-^\dagger\gamma^0 = (0,0,0,\sqrt{2E})\) and \(\bar u_+ = (\sqrt{2E},0,0,0)\). Then \(u_-\bar u_-\) has a single entry \(2E\) in row 2, column 4, and \(u_+\bar u_+\) has a single entry \(2E\) in row 3, column 1. On the other side, \(\sla{p}\) has upper-right block \(p\cdot\sigma = \mathrm{diag}(0,2E)\), which puts \(2E\) at row 2, column 4, and lower-left block \(p\cdot\bar\sigma = \mathrm{diag}(2E,0)\), which puts \(2E\) at row 3, column 1. They agree.</p></details>
+</div>
+
+<h2 id="s1-4" data-short="1.4 Polarizations">1.4 Spin-1 polarizations and helicity</h2>
+<p>An external gluon of momentum \(k\) enters a Feynman diagram through its polarization vector \(\eps^\mu\). For \(k=(E,0,0,E)\) the transverse circular polarizations are</p>
+\[ \eps_+^\mu(k) = \frac{1}{\sqrt2}(0,1,i,0),\qquad \eps_-^\mu(k)=\frac{1}{\sqrt2}(0,1,-i,0) . \tag{1.11} \]
+<p>They satisfy \(\eps_\pm\cdot k=0\), \(\eps_+\cdot\eps_-=-1\), \(\eps_\pm\cdot\eps_\pm=0\) and \(\eps_+^*=\eps_-\).</p>
+
+<div class="box example" id="eg-1-5"><p class="box-title">Example 1.5 <span class="tag">which one is helicity +1?</span></p>
+<p>A rotation by \(\theta\) about \(z\) acts on the \((x,y)\) components as \(x'=x\cos\theta-y\sin\theta\) and \(y'=x\sin\theta+y\cos\theta\). Apply it to \(\eps_+\):</p>
+\[ (1,i)\to(\cos\theta - i\sin\theta,\ \sin\theta+i\cos\theta) = e^{-i\theta}(1,i) . \]
+<p>So \(R(\theta)\eps_+=e^{-i\theta}\eps_+\), and similarly \(R(\theta)\eps_-=e^{+i\theta}\eps_-\). Comparing with (1.3), \(\eps_+\) has \(h=+1\) and \(\eps_-\) has \(h=-1\) for a particle of positive energy moving along \(+z\). In this book's all-incoming convention (§1.5), these describe a gluon of helicity \(+1\) or \(-1\) entering the diagram.</p>
+</div>
+
+<h3>The rest of the little group is gauge invariance</h3>
+<p>Rotations about \(\hat{\mathbf k}\) multiply \(\eps_\pm\) by phases, as (1.3) requires. What do the null rotations do? Here is one explicitly, with parameter \(a\):</p>
+\[ N(a):\quad t'=t+a x+\tfrac{a^2}{2}(t-z),\quad x'=x+a(t-z),\quad y'=y,\quad z'=z+ax+\tfrac{a^2}{2}(t-z) . \tag{1.12} \]
+<p>It preserves \(t^2-x^2-y^2-z^2\) (Exercise 1.10). It fixes \(k=(E,0,0,E)\), because \(t-z=0\) and \(x=0\) for \(k\). It also satisfies \(N(a)N(b)=N(a+b)\). To first order in \(a\), it is a boost along \(x\) combined with a rotation about \(y\) by the angle \(-a\).</p>
+
+<div class="box derive" id="der-1-2"><p class="box-title">Derivation 1.2 · fill in the blanks <span class="tag">null rotations shift ε by k</span></p>
+<p>Apply (1.12) to \(\eps_+=(0,1,i,0)/\sqrt2\), so \(t=0\), \(x=1/\sqrt2\), \(y=i/\sqrt2\) and \(z=0\). Then \(t-z=0\), and</p>
+<p>\(t' = \) <span class="blank">\(a/\sqrt2\)</span>, \(\ x' = \) <span class="blank">\(1/\sqrt2\)</span>, \(\ y'=i/\sqrt2\), \(\ z' = \) <span class="blank">\(a/\sqrt2\)</span>.</p>
+<p>So \(N(a)\eps_+ = \eps_+ + \) <span class="blank">\(\dfrac{a}{\sqrt2}(1,0,0,1) = \dfrac{a}{\sqrt2\,E}\,k\)</span>, and the same shift appears for \(\eps_-\). A little-group transformation leaves the state of the gluon unchanged up to a phase. It does change the polarization vector, but only by a multiple of \(k\). Amplitudes must therefore be unchanged under \(\eps^\mu\to\eps^\mu+c\,k^\mu\). This is the Ward identity, <span class="blank">\(k_\mu\M^\mu=0\)</span>. For massless spin-1 particles, Lorentz invariance forces gauge invariance (Schwartz ch. 8–9).</p>
+</div>
+
+<h3>Summing over helicities</h3>
+<p>Write a one-gluon amplitude as \(\M = \eps_\mu\M^\mu\). The Ward identity \(k_\mu\M^\mu=0\) lets us sum over the two helicities without explicit vectors.</p>
+
+<div class="box derive" id="der-1-3"><p class="box-title">Derivation 1.3 · fill in the blanks <span class="tag">helicity sum = polarization sum</span></p>
+<p>For \(k\) along \(z\), the outer products of (1.11) sum to</p>
+\[ \sum_{h=\pm}\eps_h^\mu\eps_h^{\nu*} = \mathrm{diag}(0,1,1,0) . \]
+<p>Write this covariantly with a second null vector \(r=(E,0,0,-E)\), so that \(k\cdot r = \) <span class="blank">\(2E^2\)</span>. The tensor \(-g^{\mu\nu}=\mathrm{diag}(-1,1,1,1)\) has the right transverse part but wrong entries in the \(t\)–\(z\) block. Adding \((k^\mu r^\nu+r^\mu k^\nu)/(k\cdot r)\) changes the \(tt\) entry by <span class="blank">\(+1\)</span>, the \(zz\) entry by <span class="blank">\(-1\)</span> and the \(tz\) entries by \(0\). Hence</p>
+\[ \sum_{h=\pm}\eps_h^\mu\eps_h^{\nu*} = -g^{\mu\nu}+\frac{k^\mu r^\nu+r^\mu k^\nu}{k\cdot r} . \tag{1.13} \]
+<p>Contract with \(\M_\mu\M_\nu^*\). The two extra terms are each proportional to <span class="blank">\(k\cdot\M = 0\)</span> or its conjugate, so</p>
+\[ \sum_{h=\pm}|\eps_h\cdot\M|^2 = -\M\cdot\M^* . \]
+<p>That is the familiar replacement \(\sum\eps\eps^*\to-g\). Computing helicity amplitudes and adding their squares gives the same answer as the textbook spin sum, as (1.4) promised.</p>
+</div>
+
+<h3>A preview: polarization vectors are made of spinors</h3>
+<p>Here is a fact that will look like a coincidence now and like the whole point by Unit 4. Contract \(\eps_+\) of (1.11) with \(\sigma^\mu\), exactly as in (1.7):</p>
+\[ \eps_{+\mu}\sigma^\mu = -\frac{\sigma_1+i\sigma_2}{\sqrt2} = \begin{pmatrix}0 & -\sqrt2\\ 0 & 0\end{pmatrix} = -\sqrt2\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}0 & 1\end{pmatrix} . \tag{1.14} \]
+<p>The \(2\times2\) matrix has rank one: it is a column spinor times a row spinor. The row \((0,1)\) is proportional to the spinor \(u_L\) of \(k\) from Example 1.3. The column \((1,0)\) is proportional to the left-handed spinor of the opposite direction \(r=(E,0,0,-E)\). Similarly \(\eps_{-\mu}\sigma^\mu = \begin{pmatrix}0&0\\-\sqrt2&0\end{pmatrix}\), built from the same two spinors the other way round (Exercise 1.12). A polarization vector is a product of two spinors. One belongs to the gluon and one to an auxiliary reference direction, whose choice is the gauge freedom of Derivation 1.2. <a href="unit-04.html">Unit 4</a> turns this into the formula \(\eps_+^\mu(k;r)\propto\asb{r}{\gamma^\mu}{k}/\ang{r}{k}\) used everywhere in the book.</p>
+
+<div class="exercise" id="ex-1-9">
+<p class="box-title">Exercise 1.9 <span class="tag">polarizations along x</span></p>
+<p>For \(k=(E,E,0,0)\), find vectors \(\eps_\pm\) orthogonal to \(k\), with zero time component and \(\eps_+\cdot\eps_-=-1\), such that a rotation by \(\theta\) about \(x\) gives \(R\eps_\pm = e^{\mp i\theta}\eps_\pm\).</p>
+<details class="hint"><summary>Hint</summary><p>A rotation about \(x\) acts on \((y,z)\) the way a rotation about \(z\) acts on \((x,y)\).</p></details>
+<details class="solution"><summary>Solution</summary><p>The rotation about \(x\) sends \(y\to y\cos\theta - z\sin\theta\) and \(z\to y\sin\theta+z\cos\theta\). Just as in Example 1.5, \((y,z)=(1,i)\) goes to \(e^{-i\theta}(1,i)\). So \(\eps_+=(0,0,1,i)/\sqrt2\) and \(\eps_-=(0,0,1,-i)/\sqrt2\), each up to a phase. Both are orthogonal to \(k\), and \(\eps_+\cdot\eps_- = -(1\cdot1 + i\cdot(-i))/2=-1\).</p></details>
+</div>
+
+<div class="exercise" id="ex-1-10">
+<p class="box-title">Exercise 1.10 <span class="tag">null rotations form a group</span></p>
+<p>Verify from (1.12) that \(N(a)\) preserves the Minkowski norm of a general vector and that \(N(a)N(b)=N(a+b)\). Then check that \(N(a)\) preserves \(\eps_+\cdot\eps_+=0\) and \(\eps_+\cdot k=0\), as it must.</p>
+<details class="hint"><summary>Hint</summary><p>Use light-cone combinations: \(t-z\) is invariant, and \(t'+z' = t+z+2ax+a^2(t-z)\).</p></details>
+<details class="solution"><summary>Solution</summary><p>Let \(v=t-z\) and \(w=t+z\). From (1.12), \(v'=v\), \(x'=x+av\), \(y'=y\) and \(w'=w+2ax+a^2v\). The norm is \(t^2-z^2-x^2-y^2 = vw-x^2-y^2\), and \(v'w'-x'^2 = vw+2axv+a^2v^2-x^2-2axv-a^2v^2 = vw-x^2\). So the norm is preserved. Composing, \(N(b)\) gives \(x_1=x+bv\) and \(w_1=w+2bx+b^2v\). Then \(N(a)\) gives \(x_2 = x+(a+b)v\) and \(w_2 = w_1+2ax_1+a^2v = w+2(a+b)x+(a+b)^2v\), which is \(N(a+b)\). Finally, \(N(a)\eps_+=\eps_++c\,k\) with \(c=a/(\sqrt2E)\). So \((\eps_++ck)^2 = \eps_+^2+2c\,\eps_+\cdot k+c^2k^2 = 0\) and \((\eps_++ck)\cdot k=0\).</p></details>
+</div>
+
+<div class="exercise" id="ex-1-11">
+<p class="box-title">Exercise 1.11 <span class="tag">basis independence</span></p>
+<p>For \(k\) along \(z\), let \(e_1=(0,1,0,0)\) and \(e_2=(0,0,1,0)\) be linear polarizations. Show that \(\sum_{h=\pm}|\eps_h\cdot\M|^2 = |e_1\cdot\M|^2+|e_2\cdot\M|^2\) for any \(\M^\mu\). Why must this be so?</p>
+<details class="solution"><summary>Solution</summary><p>\(\eps_\pm\cdot\M = -(\M^1\pm i\M^2)/\sqrt2\). So \(|\eps_+\cdot\M|^2+|\eps_-\cdot\M|^2 = \tfrac12\big(|\M^1+i\M^2|^2+|\M^1-i\M^2|^2\big) = |\M^1|^2+|\M^2|^2\), since the cross terms cancel. And \(e_i\cdot\M = -\M^i\). It must be so because \(\{\eps_+,\eps_-\}\) and \(\{e_1,e_2\}\) are two orthonormal bases of the same two-dimensional space of physical polarizations, related by a unitary matrix. A sum of squared projections onto an orthonormal basis does not depend on the basis. This is why we may use the helicity basis without changing any cross section.</p></details>
+</div>
+
+<div class="exercise" id="ex-1-12">
+<p class="box-title">Exercise 1.12 <span class="tag">ε₋ as a matrix</span></p>
+<p>Compute \(\eps_{-\mu}\sigma^\mu\) for (1.11) and write it as a column spinor times a row spinor.</p>
+<details class="solution"><summary>Solution</summary><p>\(\eps_{-\mu}=(0,-1,i,0)/\sqrt2\), so \(\eps_{-\mu}\sigma^\mu = (-\sigma_1+i\sigma_2)/\sqrt2\). Now \(i\sigma_2 = \begin{pmatrix}0&1\\-1&0\end{pmatrix}\), so \(-\sigma_1+i\sigma_2 = \begin{pmatrix}0&0\\-2&0\end{pmatrix}\). Hence \(\eps_{-\mu}\sigma^\mu = \begin{pmatrix}0&0\\-\sqrt2&0\end{pmatrix} = -\sqrt2\begin{pmatrix}0\\1\end{pmatrix}\begin{pmatrix}1&0\end{pmatrix}\). The column now belongs to \(k\) and the row to \(r\), the reverse of (1.14).</p></details>
+</div>
+
+<h2 id="s1-5" data-short="1.5 Conventions">1.5 Conventions of this book</h2>
+<p>Spinor-helicity formulas are notorious for differing by signs and factors of \(i\) and \(\sqrt2\) between references. This book fixes one set of conventions, Schwartz's, and checks every formula numerically against them. Here they are in one place.</p>
+
+<h3>All momenta incoming, and crossing</h3>
+<p>We treat every external particle as <strong>incoming</strong>, so momentum conservation reads</p>
+\[ p_1+p_2+\cdots+p_n = 0 . \tag{1.15} \]
+<p>A physical incoming particle has \(p^0\gt 0\). A physical outgoing particle with momentum \(k\) (\(k^0\gt0\)) is described as an incoming particle with \(p=-k\), which has negative energy. Crossing also flips the helicity label and turns particles into antiparticles.</p>
+<div class="box definition" id="def-1-1"><p class="box-title">Definition 1.1 <span class="tag">helicity labels</span></p>
+<p>The label \(h_i\) in \(A_n(1^{h_1}\cdots n^{h_n})\) is the physical helicity the particle would have if it were incoming. An outgoing particle with momentum \(k\) and helicity \(h\) is written as an incoming particle with momentum \(p=-k\) and label \(-h\). An outgoing fermion is written as an incoming antifermion.</p>
+</div>
+<p>The minus sign on the helicity is natural. Turning an outgoing particle around reverses its momentum but not its spin, so its helicity flips.</p>
+
+<div class="box example" id="eg-1-6"><p class="box-title">Example 1.6 <span class="tag">reading physical processes</span></p>
+<p><b>Gluons.</b> In \(g(p_1,h_1)\,g(p_2,h_2)\to g(k_3,h_3')\,g(k_4,h_4')\) the labels are \(1^{h_1}2^{h_2}3^{-h_3'}4^{-h_4'}\), with \(p_3=-k_3\) and \(p_4=-k_4\). The nonzero amplitudes have two minus and two plus labels, so \(h_1+h_2-h_3'-h_4'=0\): the total physical helicity is conserved, \(h_1+h_2=h_3'+h_4'\). For example, \(A_4(1^-2^-3^+4^+)\) describes \(g^-g^-\to g^-g^-\), and \(A_4(1^-2^+3^-4^+)\) describes \(g^-g^+\to g^+g^-\).</p>
+<p><b>Fermions.</b> For \(e^-(p_1)\,e^+(p_2)\to\mu^-(k_3)\,\mu^+(k_4)\), the outgoing muon becomes an incoming antimuon and vice versa. If the physical \(\mu^-\) has helicity \(-\tfrac12\) and the \(\mu^+\) has \(+\tfrac12\), then label 3 is an incoming \(\mu^+\) with label \(+\), and label 4 is an incoming \(\mu^-\) with label \(-\). <a href="unit-05.html">Unit 5</a> builds the external-state rules on this.</p>
+</div>
+
+<h3>Mandelstam variables</h3>
+<p>With all momenta incoming, \(s_{ij}=(p_i+p_j)^2 = 2p_i\cdot p_j\) for massless particles, and for four particles</p>
+\[ s=s_{12},\qquad t=s_{13},\qquad u=s_{14},\qquad s+t+u=0 . \tag{1.16} \]
+<p>This matches Schwartz's \(t=(p_1-k_3)^2\) for \(12\to34\), because \(p_3=-k_3\). In the centre-of-mass frame with scattering angle \(\theta\) between \(\vec p_1\) and \(\vec k_3\), \(t=-\tfrac{s}{2}(1-\cos\theta)\) and \(u=-\tfrac s2(1+\cos\theta)\).</p>
+
+<div class="box note" id="note-1-2"><p class="box-title">Conventions compared <span class="tag">convention</span></p>
+<table>
+<tr><th></th><th>this book</th><th>other references</th></tr>
+<tr><td>metric</td><td>\((+,-,-,-)\), as Schwartz</td><td>Elvang–Huang use \((-,+,+,+)\), so their \(s_{ij}=-(p_i+p_j)^2\)</td></tr>
+<tr><td>momenta</td><td>all incoming, as Schwartz ch. 27</td><td>Dixon's reviews and Elvang–Huang take all momenta <em>outgoing</em></td></tr>
+<tr><td>helicity labels</td><td>physical helicity if incoming</td><td>with all outgoing, the label is the helicity if outgoing, so their "\(-\)" is our "\(+\)" for the same physical particle</td></tr>
+<tr><td>colour</td><td>\(\Tt^a=\sqrt2T^a\), \(\Tr(\Tt^a\Tt^b)=\delta^{ab}\)</td><td>Schwartz uses \(\Tr(T^aT^b)=\tfrac12\delta^{ab}\); many reviews use \(\Tt^a\) as here</td></tr>
+<tr><td>amplitude</td><td>\(A_n\) includes the \(i\): \(i\M_n = g^{n-2}\sum\Tr(\Tt\cdots\Tt)A_n\)</td><td>some references strip the \(i\) or absorb other phases</td></tr>
+</table>
+<p>The MHV formula (1.2) looks the same in all-incoming and all-outgoing conventions, but then describes the parity-conjugate physical process. Before you borrow a formula, check three things: how the reference writes \(2p_i\cdot p_j\) in terms of brackets (here \(\ang{i}{j}\sq{j}{i}=2p_i\cdot p_j\)), which way its momenta point, and whether its amplitudes include \(i\) and powers of \(g\).</p>
+</div>
+
+<div class="exercise" id="ex-1-13">
+<p class="box-title">Exercise 1.13 <span class="tag">crossing labels</span></p>
+<p>(a) A physical process has an incoming gluon of helicity \(+1\) and outgoing gluons of helicities \(+1,+1,-1\). Write its helicity labels in the all-incoming convention. Is it MHV, anti-MHV or zero at tree level? (b) Translate the label set \(1^-2^-3^+4^+5^+\) into a physical process \(gg\to ggg\) with gluons 1 and 2 incoming.</p>
+<details class="solution"><summary>Solution</summary><p>(a) The incoming gluon keeps its label \(+\). The outgoing ones flip to \(-,-,+\). The labels are \((+,-,-,+)\), with two minus, so it is MHV (and, at four points, also anti-MHV). It is nonzero. (b) Gluons 1 and 2 are incoming with helicity \(-1\). Labels 3, 4 and 5 are \(+\), so the outgoing gluons have physical helicity \(-1\). The process is \(g^-g^-\to g^-g^-g^-\). The total physical helicity is \(-2\) in and \(-3\) out, so five-point amplitudes do not conserve helicity in this naive sense. Only the labels obey a rule (two minus for MHV).</p></details>
+</div>
+
+<div class="exercise" id="ex-1-14">
+<p class="box-title">Exercise 1.14 <span class="tag">Mandelstams</span></p>
+<p>Two massless particles collide head-on with \(\sqrt s = 2\) and scatter at \(\theta=60^\circ\). Find \(t\) and \(u\) and check \(s+t+u=0\). At which angle is \(t=u\)?</p>
+<details class="solution"><summary>Solution</summary><p>\(s=4\), so \(t=-2(1-\tfrac12)=-1\) and \(u=-2(1+\tfrac12)=-3\). Then \(s+t+u=4-1-3=0\). \(t=u\) requires \(\cos\theta=0\), so \(\theta=90^\circ\), where \(t=u=-s/2\).</p></details>
+</div>
+
+<div class="exercise" id="ex-1-15">
+<p class="box-title">Exercise 1.15 <span class="tag">how many amplitudes for gg → gg?</span></p>
+<p>Using parity (flip every helicity) and the relabelling symmetry of the four-gluon amplitude, argue that only one helicity amplitude is needed for unpolarized \(gg\to gg\) at tree level. Which one?</p>
+<details class="solution"><summary>Solution</summary><p>Ten of the sixteen vanish. The six nonzero ones have two minus labels on a pair \(\{ij\}\subset\{1,2,3,4\}\). Parity maps the configuration \(\{ij\}\) to the complementary pair, which has the same \(|\M|\). That leaves three classes, \(\{12\}\), \(\{13\}\) and \(\{14\}\). These are related by relabelling the gluons, which permutes \(s,t,u\). So one function, for instance \(\M(1^-2^-3^+4^+)\) as a function of \(s,t,u\), determines everything. Part II assembles the cross section this way.</p></details>
+</div>
+
+<h2 id="s1-6" data-short="1.6 Using this book">1.6 How to use this book</h2>
+<ul>
+<li><b>Fill-in derivations.</b> Grey boxes hide steps. Try each one, then click it to compare. The "reveal all" button opens them all.</li>
+<li><b>The calculator.</b> Tools like the one below evaluate bracket expressions at random momentum-conserving points. Two expressions that agree at a few random points are, for all practical purposes, equal. Use it to check exercise answers.</li>
+<li><b>Verification.</b> Every formula stated in this book is checked numerically by <code>npm run verify</code>, with the same library that powers the tools. A formula that disagrees with the calculator is a bug.</li>
+<li><b>Reference.</b> The <a href="reference.html">reference page</a> collects conventions, identities and a glossary.</li>
+</ul>
+
+<div class="tool" id="tool-1-2"><div class="tool-head"><span>Tool 1.2 · Calculator: the four-gluon MHV amplitude</span><span class="hint-text">edit either side, then compare</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="A(--++)" data-rhs="i &lt;12&gt;^3/(&lt;23&gt;&lt;34&gt;&lt;41&gt;)"></div></div>
+<p>The left side is the colour-ordered amplitude computed from Feynman rules, by the Berends–Giele recursion, which sums all the colour-ordered diagrams. The right side is (1.1). They agree at every phase-space point. You do not need to know yet what \(\ang{1}{2}\) means to be impressed.</p>
+
+<div class="exercise" id="ex-1-16">
+<p class="box-title">Exercise 1.16 <span class="tag">calculator: a second MHV amplitude</span></p>
+<p>In Tool 1.2 set the left side to <code>A(-+-+)</code>. Guess the right side from (1.2), using <code>PT(1,3)</code> for \(\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\). Then try <code>A(-++-)</code>.</p>
+<details class="solution"><summary>Solution</summary><p>By (1.2) with \(i,j=1,3\), \(A_4(1^-2^+3^-4^+) = i\,\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\), which is <code>i PT(1,3)</code>. The calculator agrees. Likewise <code>A(-++-)</code> equals <code>i PT(1,4)</code>. The denominator is always the same cyclic chain. Only the numerator knows which gluons have negative helicity.</p></details>
+</div>
+
+<div class="exercise" id="ex-1-17">
+<p class="box-title">Exercise 1.17 <span class="tag">the size of the amplitude</span></p>
+<p>In Tool 1.2 compare <code>abs(A(--++))^2</code> with <code>s12^2/s14^2</code>. Explain the result, given the fact (proved in Unit 2) that \(\abs{\ang{i}{j}}^2 = \abs{s_{ij}}\) for real momenta.</p>
+<details class="hint"><summary>Hint</summary><p>At four points \(s_{34}=s_{12}\) and \(s_{23}=s_{14}\).</p></details>
+<details class="solution"><summary>Solution</summary><p>They agree. From (1.1), \(\abs{A_4}^2 = \abs{\ang{1}{2}}^6/(\abs{\ang{2}{3}}^2\abs{\ang{3}{4}}^2\abs{\ang{4}{1}}^2) = \abs{s_{12}}^3/(\abs{s_{23}}\abs{s_{34}}\abs{s_{41}})\). With \(s_{34}=s_{12}=s\) and \(s_{23}=s_{41}=u\), this is \(s^3/(s\,u^2) = s^2/u^2\). The phase of the amplitude drops out of \(\abs{A}^2\). This is how the "square roots" \(\ang{i}{j}\) turn into rational functions of \(s,t,u\) in a cross section.</p></details>
+</div>
+
+<h2 id="s1-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>Gluon tree amplitudes by Feynman diagrams grow factorially: \(4, 25, 220, 2485,\ldots\) diagrams for \(n=4,5,6,7\), even before the vertices are expanded. Yet the MHV amplitudes are one line, (1.2).</li>
+<li>Massless particles are classified by the little group \(ISO(2)\) of a null momentum. Physical states carry a helicity \(h\), which is Lorentz invariant because no observer can overtake a massless particle.</li>
+<li>Different helicity configurations do not interfere, (1.4). Compute each helicity amplitude as a complex number, then add the \(|\M|^2\). Many vanish at tree level, (1.5).</li>
+<li>In the Weyl basis the massless Dirac equation splits into \((p\cdot\bar\sigma)u_L=0\) and \((p\cdot\sigma)u_R=0\). Left-handed means helicity \(-\tfrac12\) and right-handed means \(+\tfrac12\), giving \(u_\mp\) in (1.10).</li>
+<li>\(p\cdot\sigma\) transforms as \(\Lambda_L(p\cdot\sigma)\Lambda_L^\dagger\), and its determinant is \(p^2\). Unit 2 is built on this.</li>
+<li>For a gluon along \(z\), \(\eps_\pm=(0,1,\pm i,0)/\sqrt2\) carry \(J_z=\pm1\). The null rotations shift \(\eps\) by multiples of \(k\), which is why amplitudes must be gauge invariant. The helicity sum reproduces \(\sum\eps\eps^*\to-g\).</li>
+<li>Conventions: metric \((+,-,-,-)\); all momenta incoming; labels are incoming helicities, so an outgoing \(h\) becomes label \(-h\); \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\); and \(A_n\) includes the \(i\).</li>
+</ul>
+
+<h2 id="s1-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2"><p>How many tree-level Feynman diagrams contribute to six-gluon scattering?</p>
+<ol class="opts"><li>38</li><li>120</li><li>220</li><li>2485</li></ol>
+<p class="why">220 in full colour. 38 is the count for one colour ordering, and 2485 is the count for seven gluons.</p></div>
+<div class="q" data-answer="1"><p>Why is helicity a Lorentz-invariant label for a massless particle but not for a massive one?</p>
+<ol class="opts"><li>Massless particles have no spin.</li><li>No observer can overtake a massless particle, so the direction of motion cannot be reversed relative to the spin.</li><li>Boosts commute with rotations.</li><li>Helicity is defined only in the centre-of-mass frame.</li></ol>
+<p class="why">For a massive particle, a boost past it reverses \(\hat{\mathbf p}\) but not \(\vec S\) (Example 1.2). For a massless particle, proper Lorentz transformations map \(|k,h\rangle\) to \(|\Lambda k,h\rangle\).</p></div>
+<div class="q" data-answer="0"><p>The left-handed massless spinor obeys \((p\cdot\bar\sigma)u_L=0\) with \(p\cdot\bar\sigma=E+\vec p\cdot\vec\sigma\). For \(E\gt0\) its helicity is</p>
+<ol class="opts"><li>\(-\tfrac12\)</li><li>\(+\tfrac12\)</li><li>\(0\)</li><li>undetermined until a phase is chosen</li></ol>
+<p class="why">\((\hat{\mathbf p}\cdot\vec\sigma)u_L=-u_L\), so \(\hat{\mathbf p}\cdot\vec S=-\tfrac12\). This is \(u_-=\aket{p}\) in Unit 2's notation.</p></div>
+<div class="q" data-answer="3"><p>What does a null rotation (a little-group element other than a rotation about \(\hat{\mathbf k}\)) do to a gluon polarization vector?</p>
+<ol class="opts"><li>Multiplies it by a phase \(e^{\pm i\theta}\)</li><li>Flips its helicity</li><li>Leaves it unchanged</li><li>Adds a multiple of \(k^\mu\)</li></ol>
+<p class="why">Derivation 1.2: \(N(a)\eps_\pm = \eps_\pm + \frac{a}{\sqrt2E}k\). Amplitudes are unchanged only because of the Ward identity.</p></div>
+<div class="q" data-answer="1"><p>In the all-incoming convention, a physical outgoing gluon with momentum \(k\) and helicity \(+1\) appears in \(A_n\) as</p>
+<ol class="opts"><li>momentum \(k\), label \(+\)</li><li>momentum \(-k\), label \(-\)</li><li>momentum \(-k\), label \(+\)</li><li>momentum \(k\), label \(-\)</li></ol>
+<p class="why">Crossing reverses the momentum but not the spin, so the label flips (Definition 1.1).</p></div>
+<div class="q" data-answer="2"><p>Of the \(2^5=32\) helicity configurations of five gluons, how many are nonzero at tree level?</p>
+<ol class="opts"><li>10</li><li>12</li><li>20</li><li>32</li></ol>
+<p class="why">12 vanish (all equal, or one different). The remaining 20 are 10 MHV and 10 anti-MHV.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/feyn.js"></script>
+<script src="assets/tools/u01-count.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

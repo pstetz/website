@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3 · The spinor toolkit · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 3 · Part I · Spinors for massless particles</p>
+<h1>The spinor toolkit</h1>
+<p class="lede">Five identities do almost all the work in spinor-helicity calculations: antisymmetry, Fierz, Schouten, momentum conservation and the trace formula. This unit proves each one, shows what it is for, and then drills them until simplifying a bracket expression feels like simplifying a fraction.</p>
+
+<details class="notation" id="notation-3"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(s_{ij}\)</td><td>\((p_i+p_j)^2 = 2p_i\cdot p_j\) for massless momenta (§3.1)</td></tr>
+<tr><td>\(P_{ij\cdots k},\ s_{ij\cdots k}\)</td><td>\(P_{ij\cdots k}=p_i+p_j+\dots+p_k\) and \(s_{ij\cdots k}=P_{ij\cdots k}^2\) (§3.4)</td></tr>
+<tr><td>\(\asb{a}{K}{b}\)</td><td>\(\asb{a}{\gamma^\mu}{b}K_\mu\); for \(K=p_2+p_3\) we write \(\asb{a}{2+3}{b}\) (§3.2)</td></tr>
+<tr><td>\(\sba{b}{K}{a}\)</td><td>the same number as \(\asb{a}{K}{b}\), read from the other end (§3.1)</td></tr>
+<tr><td>\(\sigma^\mu_{\alpha\dot\alpha},\ \bar\sigma^{\mu\,\dot\alpha\alpha}\)</td><td>\((1,\vec\sigma)\) and \((1,-\vec\sigma)\) with their natural index positions (§3.1)</td></tr>
+<tr><td>\(\epsilon^{\alpha\beta},\ \epsilon_{\alpha\beta}\)</td><td>\(\epsilon^{12}=+1\), \(\epsilon_{12}=-1\), so \(\epsilon_{\alpha\beta}\epsilon^{\beta\gamma}=\delta_\alpha^\gamma\) (§3.1)</td></tr>
+<tr><td>\(s,\ t,\ u\)</td><td>\(s_{12},\ s_{13},\ s_{14}\) at four points, with \(s+t+u=0\) (§3.4)</td></tr>
+<tr><td>\(\tr_\pm(1234)\)</td><td>\(\tr\big(\tfrac{1\pm\gamma_5}{2}\sla{p}_1\sla{p}_2\sla{p}_3\sla{p}_4\big)\) (§3.5)</td></tr>
+<tr><td>\(\det(p_1,p_2,p_3,p_4)\)</td><td>the \(4\times4\) determinant of contravariant components, rows = momenta (§3.5)</td></tr>
+<tr><td>\(G_{ij}\)</td><td>the Gram matrix \(p_i\cdot p_j\) (§3.5)</td></tr>
+<tr><td>\(\mathrm{PT}(i,j),\ \overline{\mathrm{PT}}(i,j)\)</td><td>\(\ang{i}{j}^4/(\ang{1}{2}\cdots\ang{n}{1})\) and \(\sq{i}{j}^4/(\sq{1}{2}\cdots\sq{n}{1})\) (§3.6)</td></tr>
+<tr><td>\(w_i\)</td><td>little-group weight in particle \(i\): the expression scales as \(t^{w_i}\) under \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\) (§3.7)</td></tr>
+</table></details>
+
+<p>Unit 2 built the objects: a massless momentum factorises as \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\), and the Lorentz-invariant products of two spinors are the brackets \(\ang{p}{q}\) and \(\sq{p}{q}\). From now on almost every calculation in the book consists of rewriting products and ratios of brackets. The rewriting uses a small set of identities, and a calculation goes quickly once you know which one to reach for. This unit is that set, with proofs, many worked examples, and a drill (§3.7) that checks your simplifications numerically.</p>
+
+<p>Everything here holds for any massless momenta, real or complex, unless an identity involves complex conjugation, in which case it says "real momenta".</p>
+
+<!-- ============================================================ -->
+<h2 id="s3-1" data-short="3.1 Basic identities">3.1 The basic identities, collected</h2>
+
+<p>We first recall the conventions of <a href="unit-02.html">Unit 2</a>, because every sign below depends on them. A massless momentum is a \(2\times2\) matrix of rank one,</p>
+\[
+p_{\alpha\dot\alpha} = p_\mu\sigma^\mu_{\alpha\dot\alpha} = \begin{pmatrix} p^0-p^3 & -(p^1-ip^2)\\ -(p^1+ip^2) & p^0+p^3\end{pmatrix} = \lambda_\alpha\lamt_{\dot\alpha},
+\qquad \sigma^\mu=(1,\vec\sigma),\quad \bar\sigma^\mu=(1,-\vec\sigma).
+\]
+<p>Indices are raised from the left with \(\epsilon^{12}=+1\), \(\lambda^\alpha=\epsilon^{\alpha\beta}\lambda_\beta\), so \(\lambda^1=\lambda_2\) and \(\lambda^2=-\lambda_1\); the same for dotted indices. Lowering uses \(\epsilon_{12}=-1\). The brackets are</p>
+\[
+\ang{p}{q} = \lambda_p^\alpha\lambda_{q\alpha} = \lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2},\qquad
+\sq{p}{q} = \lamt_{p\dot\alpha}\lamt_q^{\dot\alpha} = \lamt_{p1}\lamt_{q2}-\lamt_{p2}\lamt_{q1}. \tag{3.1}
+\]
+<p>Note the opposite placement of the contracted indices: up-down for angles, down-up for squares. This is the convention of Schwartz §27.1, and it is what makes (3.2) below come out without a sign.</p>
+
+<p>In four-component language (Unit 2) the same objects are Weyl spinors sitting inside Dirac spinors:</p>
+\[
+\aket{p}=\begin{pmatrix}\lambda_\alpha\\0\end{pmatrix},\quad
+\sket{p}=\begin{pmatrix}0\\ \lamt^{\dot\alpha}\end{pmatrix},\quad
+\abra{p}=\big(\lambda^\alpha,\ 0\big),\quad
+\sbra{p}=\big(0,\ \lamt_{\dot\alpha}\big),\qquad
+\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{pmatrix}.
+\]
+<p>With \(\gamma_5=\mathrm{diag}(-1,+1)\), \(\aket{p}\) and \(\abra{p}\) live in the upper (left-handed) block, \(\sket{p}\) and \(\sbra{p}\) in the lower (right-handed) block. The only further facts we need about the Pauli matrices are how \(\bar\sigma\) is related to \(\sigma\) by the \(\epsilon\) tensors, and their trace:</p>
+\[
+\bar\sigma^{\mu\,\dot\alpha\alpha} = \epsilon^{\alpha\beta}\epsilon^{\dot\alpha\dot\beta}\sigma^\mu_{\beta\dot\beta},
+\qquad \tr\big(\sigma^\mu\bar\sigma^\nu\big) = 2g^{\mu\nu}. \tag{3.1'}
+\]
+<p>You can check both in a few lines (Exercise 3.3). Here is the toolkit.</p>
+
+<div class="box theorem" id="thm-3-1"><p class="box-title">Theorem 3.1 <span class="tag">basic identities</span></p>
+<p>For massless momenta \(p, q, a, b\) and any four-vector \(K\):</p>
+<ol>
+<li><b>Antisymmetry:</b> \(\ang{p}{q}=-\ang{q}{p}\) and \(\sq{p}{q}=-\sq{q}{p}\); hence \(\ang{p}{p}=\sq{p}{p}=0\).</li>
+<li><b>Invariant mass:</b> \[\ang{p}{q}\sq{q}{p} = 2p\cdot q = s_{pq}. \tag{3.2}\]</li>
+<li><b>Reversal:</b> \[\asb{a}{\gamma^\mu}{b}=\sba{b}{\gamma^\mu}{a},\qquad\text{so}\qquad \asb{a}{K}{b}=\sba{b}{K}{a}. \tag{3.3}\]</li>
+<li><b>Diagonal sandwich:</b> \[\asb{p}{\gamma^\mu}{p}=2p^\mu. \tag{3.4}\]</li>
+<li><b>Chirality:</b> \(\langle p|q] = [p|q\rangle = 0\) and \(\abra{a}\gamma^\mu\aket{b}=\sbra{a}\gamma^\mu\sket{b}=0\). An odd number of \(\gamma\)'s connects \(\langle\,\) to \(\,]\); an even number connects \(\langle\,\) to \(\,\rangle\). \(\quad(3.5)\)</li>
+<li><b>Conjugation (real momenta only):</b> \(\sq{p}{q}=-\ang{p}{q}^*\) if \(p^0,q^0\) have the same sign and \(+\ang{p}{q}^*\) if they have opposite signs. Likewise \(\big(\asb{a}{\gamma^\mu}{b}\big)^* = \pm\asb{b}{\gamma^\mu}{a}\).</li>
+</ol>
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>1.</b> \(\ang{p}{q}=\epsilon^{\alpha\beta}\lambda_{p\beta}\lambda_{q\alpha}\). Swap \(p\leftrightarrow q\) and rename \(\alpha\leftrightarrow\beta\): this gives \(\epsilon^{\beta\alpha}\lambda_{p\beta}\lambda_{q\alpha}=-\ang{p}{q}\). The two-dimensional "inner product" is antisymmetric, like a cross product in the plane.</p>
+<p><b>4.</b> Raise both indices with (3.1′): \(\lambda^\alpha\sigma^\mu_{\alpha\dot\alpha}\lamt^{\dot\alpha} = \epsilon^{\alpha\beta}\epsilon^{\dot\alpha\dot\beta}\sigma^\mu_{\alpha\dot\alpha}\,\lambda_\beta\lamt_{\dot\beta}=\bar\sigma^{\mu\,\dot\beta\beta}p_{\beta\dot\beta} = \tr(p_\nu\sigma^\nu\bar\sigma^\mu)=2p^\mu\).</p>
+<p><b>2.</b> Write the product as one contraction and recognise \(q_{\alpha\dot\alpha}=\lambda_{q\alpha}\lamt_{q\dot\alpha}\):
+\(\ang{p}{q}\sq{q}{p}=\lambda_p^\alpha\lambda_{q\alpha}\lamt_{q\dot\alpha}\lamt_p^{\dot\alpha}=\lambda_p^\alpha\, q_\mu\sigma^\mu_{\alpha\dot\alpha}\,\lamt_p^{\dot\alpha}=q_\mu\asb{p}{\gamma^\mu}{p}=2p\cdot q\), by item 4. The order matters: \(\ang{p}{q}\sq{p}{q}=-s_{pq}\).</p>
+<p><b>3.</b> \(\sba{b}{\gamma^\mu}{a}=\lamt_{b\dot\alpha}\bar\sigma^{\mu\,\dot\alpha\alpha}\lambda_{a\alpha}\). Insert (3.1′) and move the \(\epsilon\)'s onto the spinors: \(\lamt_{b\dot\alpha}\epsilon^{\dot\alpha\dot\beta}=-\lamt_b^{\dot\beta}\) and \(\lambda_{a\alpha}\epsilon^{\alpha\beta}=-\lambda_a^{\beta}\). The two minus signs cancel, leaving \(\lambda_a^\beta\sigma^\mu_{\beta\dot\beta}\lamt_b^{\dot\beta}=\asb{a}{\gamma^\mu}{b}\).</p>
+<p><b>5.</b> \(\abra{p}\) has entries only in the upper block and \(\sket{q}\) only in the lower block, so \(\langle p|q]=0\). Each \(\gamma^\mu\) is block off-diagonal and moves a spinor from one block to the other, so after an odd number of \(\gamma\)'s an upper-block row can meet only a lower-block column.</p>
+<p><b>6.</b> For \(p^0>0\), Unit 2 showed \(\lamt=\lambda^*\); for \(p^0\lt 0\), \(\lamt_p=-\lambda_p^*\). Write \(\lamt_p=\eta_p\lambda_p^*\) with \(\eta=\pm1\) the sign of the energy. Then \(\sq{p}{q}=\lamt_{p1}\lamt_{q2}-\lamt_{p2}\lamt_{q1}=\eta_p\eta_q(\lambda_{p1}\lambda_{q2}-\lambda_{p2}\lambda_{q1})^*=-\eta_p\eta_q\ang{p}{q}^*\). The same bookkeeping, using \((\sigma^\mu)^\dagger=\sigma^\mu\), gives the statement about sandwiches (Exercise 3.4).</p>
+</div>
+
+<p>Two remarks on what this list means. First, for real momenta \(\abs{\ang{p}{q}}=\abs{\sq{p}{q}}=\sqrt{\abs{s_{pq}}}\): the brackets are <em>square roots of invariant masses</em> that carry a phase. That is why amplitudes written with brackets are so compact; a factor \(1/\ang{1}{2}\) is a "square root of a propagator". Second, item 5 is the algebraic form of helicity conservation: a vector current \(\bar\psi\gamma^\mu\psi\) of massless fermions can only connect \(\langle\,\cdot\,|\) to \(|\,\cdot\,]\). Unit 5 uses this throughout QED.</p>
+
+<div class="box example" id="eg-3-1"><p class="box-title">Example 3.1 <span class="tag">every identity with explicit numbers</span></p>
+<p>Take \(p=(1,0,0,1)\) and \(q=(1,1,0,0)\). The formulas of Unit 2 give</p>
+\[
+\lambda_p=\lamt_p=\begin{pmatrix}0\\ \sqrt2\end{pmatrix},\qquad
+\lambda_q=\lamt_q=\begin{pmatrix}-1\\ 1\end{pmatrix}.
+\]
+<p>From (3.1): \(\ang{p}{q}=\lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2}=\sqrt2\cdot(-1)-0=-\sqrt2\), and \(\sq{q}{p}=\lamt_{q1}\lamt_{p2}-\lamt_{q2}\lamt_{p1}=(-1)\sqrt2-0=-\sqrt2\). So \(\ang{p}{q}\sq{q}{p}=2\), and indeed \(2p\cdot q=2(1\cdot1-0)=2\). Also \(\sq{p}{q}=+\sqrt2=-\ang{p}{q}^*\), as item 6 requires for two positive energies.</p>
+<p>The sandwich: \(\lambda_p^\alpha=(\lambda_{p2},-\lambda_{p1})=(\sqrt2,0)\) and \(\lamt_q^{\dot\alpha}=(\lamt_{q2},-\lamt_{q1})=(1,1)\), so \(\asb{p}{\gamma^\mu}{q}=\sqrt2\,(\sigma^\mu_{11}+\sigma^\mu_{12})\). The first rows of \(1,\sigma^1,\sigma^2,\sigma^3\) are \((1,0),(0,1),(0,-i),(1,0)\), hence</p>
+\[
+\asb{p}{\gamma^\mu}{q}=\big(\sqrt2,\ \sqrt2,\ -i\sqrt2,\ \sqrt2\big).
+\]
+<p>Look at this vector. It is <em>null</em> (\(2-2-(-2)-2=0\)), orthogonal to \(p\) (\(\sqrt2-\sqrt2=0\)) and orthogonal to \(q\) (\(\sqrt2-\sqrt2=0\)). A complex null vector orthogonal to \(p\) is, up to normalisation, a polarization vector for a gluon of momentum \(p\). <a href="unit-04.html">Unit 4</a> is built on exactly this observation.</p>
+</div>
+
+<div class="tool" id="tool-3-1"><div class="tool-head"><span>Tool 3.1 · Bracket calculator</span><span class="hint-text">edit LHS and RHS, press Evaluate; a new random point changes the momenta</span></div><div class="tool-body" data-tool="calc" data-n="5" data-kin="real" data-brackets="1" data-lhs="&lt;13&gt;[31]" data-rhs="s13"></div></div>
+
+<p>Tool 3.1 evaluates any bracket expression on random massless momenta that add up to zero. Try \(\ang{1}{3}\sq{1}{3}\) against \(-s_{13}\), and \(\mathrm{abs}(\ang{1}{3})^2\) against \(\mathrm{abs}(s_{13})\). With real momenta, particles 1 and 2 are the beams (positive energy) and 3, 4, 5 are the final state (negative energy in our all-incoming convention). So you can also test item 6: compare \(\sq{1}{2}\) with \(-\mathrm{conj}(\ang{1}{2})\), and \(\sq{1}{3}\) with \(+\mathrm{conj}(\ang{1}{3})\).</p>
+
+<div class="exercise" id="ex-3-1">
+<p class="box-title">Exercise 3.1 <span class="tag">antisymmetry in components</span></p>
+<p>Using only (3.1), show that \(\ang{p}{q}=-\ang{q}{p}\) and \(\sq{p}{p}=0\). Then explain why \(\ang{p}{q}=0\) exactly when \(\lambda_q\propto\lambda_p\), and what that means for the momenta when they are real.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\ang{q}{p}=\lambda_{q2}\lambda_{p1}-\lambda_{q1}\lambda_{p2}=-(\lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2})=-\ang{p}{q}\). Setting \(q=p\) in \(\sq{p}{q}=\lamt_{p1}\lamt_{q2}-\lamt_{p2}\lamt_{q1}\) gives \(\lamt_{p1}\lamt_{p2}-\lamt_{p2}\lamt_{p1}=0\).</p>
+<p>Up to sign, \(\ang{p}{q}\) is the determinant of the \(2\times2\) matrix whose columns are \(\lambda_p\) and \(\lambda_q\), so it vanishes exactly when the columns are parallel. For real momenta \(\lamt=\pm\lambda^*\), so then \(\lamt_q\propto\lamt_p\) as well, and \(q_{\alpha\dot\alpha}\propto p_{\alpha\dot\alpha}\): the momenta are collinear (parallel or antiparallel), and \(s_{pq}=0\). For complex momenta \(\ang{p}{q}=0\) can happen with \(\sq{p}{q}\ne0\). That is what makes three-point amplitudes possible (<a href="unit-09.html">Unit 9</a>).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-2">
+<p class="box-title">Exercise 3.2 <span class="tag">back-to-back beams</span></p>
+<p>Let \(p_1=(1,0,0,1)\) and \(p_2=(1,0,0,-1)\). Take \(\lambda_1=\lamt_1=(0,\sqrt2)^T\) and \(\lambda_2=\lamt_2=(\sqrt2,0)^T\). (For momentum along \(-z\) the general formula has \(p^0+p^3=0\) in a denominator, so one uses the other branch; the phase does not matter here.) Compute \(\ang{1}{2}\), \(\sq{1}{2}\), \(\ang{1}{2}\sq{2}{1}\) and the vectors \(\asb{1}{\gamma^\mu}{2}\) and \(\asb{2}{\gamma^\mu}{1}\). Check that the two vectors are complex conjugates and that both are null.</p>
+<details class="hint"><summary>Hint</summary><p>\(\lambda_1^\alpha=(\sqrt2,0)\) and \(\lamt_2^{\dot\alpha}=(0,-\sqrt2)\), so only \(\sigma^\mu_{12}\) contributes.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(\ang{1}{2}=\lambda_{12}\lambda_{21}-\lambda_{11}\lambda_{22}=\sqrt2\cdot\sqrt2-0=2\). \(\sq{1}{2}=\lamt_{11}\lamt_{22}-\lamt_{12}\lamt_{21}=0-2=-2\). So \(\ang{1}{2}\sq{2}{1}=2\cdot2=4=2p_1\cdot p_2=2(1+1)\). \(\checkmark\)</p>
+<p>\(\asb{1}{\gamma^\mu}{2}=\lambda_1^\alpha\sigma^\mu_{\alpha\dot\alpha}\lamt_2^{\dot\alpha}=\sqrt2\cdot(-\sqrt2)\,\sigma^\mu_{12}=-2\sigma^\mu_{12}\). The \((1,2)\) entries of \(1,\sigma^1,\sigma^2,\sigma^3\) are \(0,1,-i,0\), so \(\asb{1}{\gamma^\mu}{2}=(0,-2,2i,0)\). Similarly \(\lambda_2^\alpha=(0,-\sqrt2)\) and \(\lamt_1^{\dot\alpha}=(\sqrt2,0)\), so \(\asb{2}{\gamma^\mu}{1}=-2\sigma^\mu_{21}=(0,-2,-2i,0)\). They are complex conjugates, as item 6 says for two positive energies, and both are null: \(0-4-(\pm2i)^2-0=0\). Both are proportional to the circular polarizations \((0,1,\mp i,0)\) transverse to the beam axis.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-3">
+<p class="box-title">Exercise 3.3 <span class="tag">the two Pauli facts</span></p>
+<p>Prove (3.1′): (a) \(\tr(\sigma^\mu\bar\sigma^\nu)=2g^{\mu\nu}\); (b) \(\bar\sigma^{\mu\,\dot\alpha\alpha}=\epsilon^{\alpha\beta}\epsilon^{\dot\alpha\dot\beta}\sigma^\mu_{\beta\dot\beta}\). (c) Deduce \((p\cdot\sigma)(p\cdot\bar\sigma)=p^2\,1\) for any four-vector \(p\), massive or not.</p>
+<details class="hint"><summary>Hint</summary><p>For (b), with \(\epsilon=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) the right-hand side is the matrix \(\epsilon M^T\epsilon^T\) with \(M=\sigma^\mu\). Work it out for a general \(2\times2\) matrix \(M\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\sigma^0\bar\sigma^0=1\), with trace 2. \(\sigma^0\bar\sigma^i=-\sigma^i\) and \(\sigma^i\bar\sigma^0=\sigma^i\) are traceless. \(\sigma^i\bar\sigma^j=-\sigma^i\sigma^j=-\delta^{ij}-i\epsilon^{ijk}\sigma^k\), with trace \(-2\delta^{ij}\). Together: \(2\,\mathrm{diag}(1,-1,-1,-1)=2g^{\mu\nu}\).</p>
+<p>(b) For \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\), \(\epsilon M^T\epsilon^T=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\), the adjugate of \(M\), which equals \((\tr M)\,1-M\). For \(M=1\) this is \(1\); for traceless \(M=\sigma^i\) it is \(-\sigma^i\). That is \(\bar\sigma^\mu\).</p>
+<p>(c) By (b), \(p\cdot\bar\sigma=\mathrm{adj}(p\cdot\sigma)\), and \(M\,\mathrm{adj}(M)=\det(M)\,1\). With \(\det(p\cdot\sigma)=p^2\) (Unit 2), \((p\cdot\sigma)(p\cdot\bar\sigma)=p^2\,1\). For massless \(p\) the product vanishes, which is the massless Weyl equation \(p_{\alpha\dot\alpha}\lamt^{\dot\alpha}=0\) in disguise.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-4">
+<p class="box-title">Exercise 3.4 <span class="tag">conjugate sandwiches</span></p>
+<p>For real momenta show \(\big(\asb{a}{\gamma^\mu}{b}\big)^*=\asb{b}{\gamma^\mu}{a}\) when \(a^0,b^0>0\). What changes if \(b^0\lt 0\)? Check the result on \(\asb{q}{\gamma^\mu}{p}\) for the momenta of Example 3.1.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Write the sandwich as a matrix product, \(\asb{a}{\gamma^\mu}{b}=u^T\sigma^\mu v\) with the row \(u^T=(\lambda_a^1,\lambda_a^2)\) and the column \(v=(\lamt_b^{\dot1},\lamt_b^{\dot2})^T\). It is a number, so it equals its own transpose: \(v^T(\sigma^\mu)^Tu\). Conjugating and using \((\sigma^\mu)^{T*}=(\sigma^\mu)^\dagger=\sigma^\mu\) gives \(\big(\asb{a}{\gamma^\mu}{b}\big)^*=v^{*T}\sigma^\mu u^*\). For positive energies \(\lamt=\lambda^*\) (and raising an index commutes with conjugation), so \(v^*\) has the components of \(\lambda_b^\alpha\) and \(u^*\) those of \(\lamt_a^{\dot\alpha}\): the result is \(\asb{b}{\gamma^\mu}{a}\). If \(b^0\lt0\), \(\lamt_b=-\lambda_b^*\) and one minus sign survives: \(\big(\asb{a}{\gamma^\mu}{b}\big)^*=-\asb{b}{\gamma^\mu}{a}\).</p>
+<p>For Example 3.1, \(\lambda_q^\alpha=(1,1)\) and \(\lamt_p^{\dot\alpha}=(\sqrt2,0)\), so \(\asb{q}{\gamma^\mu}{p}=\sqrt2(\sigma^\mu_{11}+\sigma^\mu_{21})=(\sqrt2,\sqrt2,i\sqrt2,\sqrt2)\), the complex conjugate of \(\asb{p}{\gamma^\mu}{q}\). \(\checkmark\)</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-2" data-short="3.2 Fierz">3.2 Fierz rearrangement</h2>
+
+<p>The Fierz identity turns a contraction of two sandwiches over a Lorentz index into a product of brackets. It is what converts Feynman-rule expressions, full of \(\gamma^\mu\) contracted with \(\gamma_\mu\) or with \(\varepsilon_\mu\), into brackets. It rests on one fact: the four matrices \(\sigma^\mu\) form a basis of all \(2\times2\) matrices.</p>
+
+<div class="box derive" id="der-3-1"><p class="box-title">Derivation 3.1 · fill in the blanks <span class="tag">the completeness relation</span></p>
+<p>Any complex \(2\times2\) matrix \(M\) is a combination \(M=c_\mu\sigma^\mu\), because \(1,\sigma^1,\sigma^2,\sigma^3\) are four linearly independent matrices in a four-dimensional space. Multiply by \(\bar\sigma^\nu\) and take the trace. By (3.1′), \(\tr(M\bar\sigma^\nu)=c_\mu\tr(\sigma^\mu\bar\sigma^\nu)=\) <span class="blank">\(2c^\nu\)</span>, so</p>
+\[
+M=\tfrac12\,\tr\big(M\bar\sigma_\mu\big)\,\sigma^\mu .
+\]
+<p>Now write this with indices. The trace is \(\tr(M\bar\sigma_\mu)=M_{\beta\dot\beta}\,\bar\sigma_\mu^{\dot\beta\beta}\), so</p>
+\[
+M_{\alpha\dot\alpha}=\tfrac12\,\sigma^\mu_{\alpha\dot\alpha}\,\bar\sigma_\mu^{\dot\beta\beta}\,M_{\beta\dot\beta}\qquad\text{for every }M.
+\]
+<p>A linear map that returns every \(M\) unchanged is the identity map, so the coefficient \(\tfrac12\sigma^\mu_{\alpha\dot\alpha}\bar\sigma_\mu^{\dot\beta\beta}\) must equal <span class="blank">\(\delta_\alpha^\beta\,\delta_{\dot\alpha}^{\dot\beta}\)</span>:</p>
+\[
+\sigma^\mu_{\alpha\dot\alpha}\,\bar\sigma_\mu^{\dot\beta\beta}=2\,\delta_\alpha^{\beta}\,\delta_{\dot\alpha}^{\dot\beta}. \tag{3.6}
+\]
+<p>Lowering the indices of \(\bar\sigma\) with (3.1′) turns it back into \(\sigma\), and turns each \(\delta\) into an \(\epsilon\):</p>
+\[
+\sigma^\mu_{\alpha\dot\alpha}\,\sigma_{\mu\,\beta\dot\beta}=2\,\epsilon_{\alpha\beta}\,\epsilon_{\dot\alpha\dot\beta}. \tag{3.7}
+\]
+<p>Check one component of (3.7): \(\alpha=\dot\alpha=1\), \(\beta=\dot\beta=2\). Only \(\mu=0\) and \(\mu=3\) contribute, and with the metric the sum is \(\sigma^0_{11}\sigma^0_{22}-\sigma^3_{11}\sigma^3_{22}=1-(1)(-1)=\) <span class="blank">\(2\)</span>, while the right side is \(2\epsilon_{12}\epsilon_{12}=2\). \(\checkmark\)</p>
+</div>
+
+<p>Contracting (3.7) with four spinors gives the bracket Fierz identity.</p>
+
+<div class="box derive" id="der-3-2"><p class="box-title">Derivation 3.2 · fill in the blanks <span class="tag">bracket Fierz</span></p>
+<p>Write both sandwiches in two-component form, \(\asb{1}{\gamma^\mu}{2}=\lambda_1^\alpha\sigma^\mu_{\alpha\dot\alpha}\lamt_2^{\dot\alpha}\) and \(\asb{3}{\gamma_\mu}{4}=\lambda_3^\beta\sigma_{\mu\,\beta\dot\beta}\lamt_4^{\dot\beta}\). Then (3.7) gives</p>
+\[
+\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\,\big(\lambda_1^\alpha\epsilon_{\alpha\beta}\lambda_3^\beta\big)\big(\lamt_2^{\dot\alpha}\epsilon_{\dot\alpha\dot\beta}\lamt_4^{\dot\beta}\big).
+\]
+<p>Lowering an index, \(\epsilon_{\alpha\beta}\lambda_3^\beta=\lambda_{3\alpha}\), so the first factor is <span class="blank">\(\lambda_1^\alpha\lambda_{3\alpha}=\ang{1}{3}\)</span>. In the second factor \(\epsilon_{\dot\alpha\dot\beta}\lamt_4^{\dot\beta}=\lamt_{4\dot\alpha}\), leaving \(\lamt_2^{\dot\alpha}\lamt_{4\dot\alpha}\). Square brackets are defined down-up, \(\sq{p}{q}=\lamt_{p\dot\alpha}\lamt_q^{\dot\alpha}\), so this factor is <span class="blank">\(\sq{4}{2}\)</span>. Altogether:</p>
+\[
+\asb{1}{\gamma^\mu}{2}\,\asb{3}{\gamma_\mu}{4}=2\,\ang{1}{3}\sq{4}{2}. \tag{3.8}
+\]
+<p>Mnemonic: angles pair with angles and squares with squares, and the square bracket comes out "crossed", \([4\,2]\) rather than \([2\,4]\).</p>
+</div>
+
+<p>Several consequences follow at once.</p>
+<ul>
+<li>\(\asb{1}{\gamma^\mu}{2}\asb{1}{\gamma_\mu}{3}=2\ang{1}{1}\sq{3}{2}=0\). In particular <b>\(\asb{1}{\gamma^\mu}{2}\) is a null vector</b>, \[\asb{1}{\gamma^\mu}{2}\asb{1}{\gamma_\mu}{2}=0, \tag{3.9}\] and it is orthogonal to \(p_1=\tfrac12\asb{1}{\gamma^\mu}{1}\) and to \(p_2\). This is the observation of Example 3.1, now proved.</li>
+<li>\(\asb{p}{\gamma^\mu}{p}\asb{q}{\gamma_\mu}{q}=2\ang{p}{q}\sq{q}{p}=2s_{pq}\), consistent with \(4p\cdot q\).</li>
+<li>\(\asb{p}{\gamma^\mu}{q}\asb{q}{\gamma_\mu}{p}=2\ang{p}{q}\sq{p}{q}=-2s_{pq}\). The order of the labels matters.</li>
+<li>Contract with a sum of massless momenta \(K=\sum_k p_k\) and use \(p_k^\mu=\tfrac12\asb{k}{\gamma^\mu}{k}\):
+\[
+\asb{a}{K}{b}=\tfrac12\sum_k\asb{a}{\gamma^\mu}{b}\asb{k}{\gamma_\mu}{k}=\sum_k\ang{a}{k}\sq{k}{b}. \tag{3.10}
+\]
+This is how sandwiches with momenta inside are always evaluated. In four-component form it is just \(\sla{p}_k=\aket{k}\sbra{k}+\sket{k}\abra{k}\) inserted between \(\abra{a}\) and \(\sket{b}\).</li>
+</ul>
+
+<div class="box note" id="note-3-1"><p class="box-title">Note <span class="tag">Fierz in other forms and other books</span></p>
+<p>Sandwiching (3.7) between arbitrary spinors gives the matrix form, handy inside longer Dirac strings:</p>
+\[
+\asb{1}{\gamma^\mu}{2}\,\gamma_\mu = 2\big(\aket{1}\sbra{2}+\sket{2}\abra{1}\big).
+\]
+<p>It cuts a \(\gamma_\mu\) contracted with a current into two outer products. Schwartz uses the same rearrangement in §27.1, and Dixon's TASI lectures state (3.8) in the same form. Elvang and Huang use a mostly-plus metric, which flips the sign of every contraction over a Lorentz index, and write the right-hand side as \(2\ang{1}{3}\sq{2}{4}\). Translate between books; do not copy formulas across.</p>
+</div>
+
+<div class="box example" id="eg-3-2"><p class="box-title">Example 3.2 <span class="tag">checking (3.10) by hand</span></p>
+<p>Take \(p_1=(1,0,0,1)\) and \(p_2=(1,0,0,-1)\) as in Exercise 3.2, and \(p_3=(1,1,0,0)\) as \(q\) of Example 3.1. (These three are not a momentum-conserving set; (3.10) does not need one.) Compute \(\asb{1}{\sla{p}_3}{2}\) twice.</p>
+<p><b>Directly.</b> Exercise 3.2 gave \(\asb{1}{\gamma^\mu}{2}=(0,-2,2i,0)\). Contract with \(p_{3\mu}=(1,-1,0,0)\): \(\asb{1}{\sla{p}_3}{2}=0\cdot1+(-2)(-1)+0+0=2\).</p>
+<p><b>By (3.10).</b> \(\asb{1}{\sla{p}_3}{2}=\ang{1}{3}\sq{3}{2}\). With \(\lambda_1=(0,\sqrt2)\), \(\lambda_3=\lamt_3=(-1,1)\) and \(\lamt_2=(\sqrt2,0)\): \(\ang{1}{3}=\sqrt2\cdot(-1)-0=-\sqrt2\) and \(\sq{3}{2}=\lamt_{31}\lamt_{22}-\lamt_{32}\lamt_{21}=0-\sqrt2=-\sqrt2\). Product: \(2\). \(\checkmark\)</p>
+<p>The bracket route never wrote down a four-vector. In a real calculation, that is the point.</p>
+</div>
+
+<div class="exercise" id="ex-3-5">
+<p class="box-title">Exercise 3.5 <span class="tag">Fierz drill</span></p>
+<p>Use (3.8) to evaluate, for massless \(p_1,\dots,p_4\): (a) \(\asb{1}{\gamma^\mu}{2}\asb{2}{\gamma_\mu}{1}\); (b) \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{2}\); (c) \(\asb{1}{\gamma^\mu}{2}\,p_{3\mu}\); (d) \(\big(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}\big)\big(\asb{4}{\gamma^\nu}{3}\asb{2}{\gamma_\nu}{1}\big)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(2\ang{1}{2}\sq{1}{2}=-2\ang{1}{2}\sq{2}{1}=-2s_{12}\).</p>
+<p>(b) \(2\ang{1}{3}\sq{2}{2}=0\): two square spinors of the same particle meet.</p>
+<p>(c) \(p_3^\mu=\tfrac12\asb{3}{\gamma^\mu}{3}\), so the contraction is \(\tfrac12\cdot2\ang{1}{3}\sq{3}{2}=\ang{1}{3}\sq{3}{2}=\asb{1}{3}{2}\).</p>
+<p>(d) Contract in pairs: \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\ang{1}{3}\sq{4}{2}\) and \(\asb{4}{\gamma^\nu}{3}\asb{2}{\gamma_\nu}{1}=2\ang{4}{2}\sq{1}{3}\). The product is \(4\,\big(\ang{1}{3}\sq{1}{3}\big)\big(\ang{4}{2}\sq{4}{2}\big)=4(-s_{13})(-s_{24})=4s_{13}s_{24}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-6">
+<p class="box-title">Exercise 3.6 <span class="tag">a null basis</span></p>
+<p>For two massless momenta \(p, q\) with \(p\cdot q\ne0\), show that the four vectors \(p^\mu\), \(q^\mu\), \(\asb{p}{\gamma^\mu}{q}\), \(\asb{q}{\gamma^\mu}{p}\) are all null, and compute every dot product among them. Conclude that they form a basis of complexified Minkowski space.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Use (3.8) with \(k^\mu=\tfrac12\asb{k}{\gamma^\mu}{k}\): \(p\cdot\asb{p}{\gamma}{q}=\ang{p}{p}\sq{q}{p}=0\) and \(q\cdot\asb{p}{\gamma}{q}=\ang{p}{q}\sq{q}{q}=0\), and likewise for \(\asb{q}{\gamma}{p}\). The sandwiches are null by (3.9), and \(p^2=q^2=0\). The only non-zero products are \(p\cdot q=\tfrac12s_{pq}\) and \(\asb{p}{\gamma^\mu}{q}\asb{q}{\gamma_\mu}{p}=-2s_{pq}\). In the order \((p,q,\asb{p}{\gamma}{q},\asb{q}{\gamma}{p})\) the Gram matrix is block off-diagonal, with determinant \(\big(\tfrac12s_{pq}\big)^2(2s_{pq})^2=s_{pq}^4\ne0\), so the four vectors are linearly independent. This basis, two momenta plus two "polarization-like" vectors, reappears in Unit 4: \(\varepsilon_\pm(p;q)\) are the last two, normalised.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-3" data-short="3.3 Schouten">3.3 The Schouten identity</h2>
+
+<p>Spinors live in a two-dimensional space. Any three vectors in two dimensions are linearly dependent, and the Schouten identity writes down that dependence explicitly. It is the identity that makes bracket expressions look "non-unique": two expressions that seem unrelated can be equal because of it, and most of the art in §3.6 is knowing when to use it.</p>
+
+<div class="box derive" id="der-3-3"><p class="box-title">Derivation 3.3 · fill in the blanks <span class="tag">Schouten from two dimensions</span></p>
+<p>Take three angle spinors \(\aket{i},\aket{j},\aket{k}\) and form the combination</p>
+\[
+\aket{v}=\aket{i}\ang{j}{k}+\aket{j}\ang{k}{i}+\aket{k}\ang{i}{j}.
+\]
+<p>Contract it with \(\abra{i}\). Since \(\ang{i}{i}=0\), we get \(\ang{i}{v}=\ang{i}{j}\ang{k}{i}+\ang{i}{k}\ang{i}{j}=\ang{i}{j}\big(\ang{k}{i}+\ang{i}{k}\big)=\) <span class="blank">\(0\)</span>. In the same way \(\ang{j}{v}=\ang{j}{i}\ang{j}{k}+\ang{j}{k}\ang{i}{j}=\) <span class="blank">\(0\)</span>.</p>
+<p>If \(\ang{i}{j}\ne0\), the spinors \(\aket{i},\aket{j}\) are linearly independent and span the two-dimensional space. A spinor whose bracket with both of them vanishes has zero bracket with everything, and the bracket is non-degenerate, so \(\aket{v}=0\). (If \(\ang{i}{j}=0\), the result follows by continuity.) This is the vector form of Schouten:</p>
+\[
+\aket{i}\ang{j}{k}+\aket{j}\ang{k}{i}+\aket{k}\ang{i}{j}=0. \tag{3.11}
+\]
+<p>Contract (3.11) with a fourth spinor \(\abra{l}\) to get \(\ang{l}{i}\ang{j}{k}+\ang{l}{j}\ang{k}{i}+\ang{l}{k}\ang{i}{j}=0\). Relabel \((l,i,j,k)\to(i,j,k,l)\):</p>
+\[
+\ang{i}{j}\ang{k}{l}+\ang{i}{k}\ang{l}{j}+\ang{i}{l}\ang{j}{k}=0, \tag{3.12}
+\]
+<p>and the identical argument in the dotted space gives <span class="blank">\(\sq{i}{j}\sq{k}{l}+\sq{i}{k}\sq{l}{j}+\sq{i}{l}\sq{j}{k}=0\)</span>.</p>
+</div>
+
+<p>A way to remember (3.12): hold the first label \(i\) fixed and cycle the other three, \(jkl\to klj\to ljk\). Another way: \(\epsilon_{\alpha\beta}\epsilon_{\gamma\delta}+\epsilon_{\alpha\gamma}\epsilon_{\delta\beta}+\epsilon_{\alpha\delta}\epsilon_{\beta\gamma}=0\), because a tensor antisymmetric in three indices that each take only two values must vanish. In practice Schouten is used in one of three ways:</p>
+<ol>
+<li><b>Combine two terms into one.</b> \(\ang{1}{2}\ang{3}{4}+\ang{1}{4}\ang{2}{3}=\ang{1}{3}\ang{2}{4}\) (Example 3.3).</li>
+<li><b>Partial fractions.</b> Split a denominator with three brackets into two terms with two each, or the reverse. This is the eikonal identity (3.13) below.</li>
+<li><b>Expand a spinor in a basis.</b> Equation (3.11) divided by \(\ang{j}{k}\) says \(\aket{i}=\big(\ang{i}{k}\aket{j}-\ang{i}{j}\aket{k}\big)/\ang{j}{k}\): any spinor is a combination of two independent reference spinors. This is how BCFW shifts and reference choices are analysed later.</li>
+</ol>
+
+<div class="box example" id="eg-3-3"><p class="box-title">Example 3.3 <span class="tag">cross ratio and eikonal identity</span></p>
+<p><b>Cross ratio.</b> Put \((i,j,k,l)=(1,2,3,4)\) in (3.12): \(\ang{1}{2}\ang{3}{4}+\ang{1}{3}\ang{4}{2}+\ang{1}{4}\ang{2}{3}=0\). Since \(\ang{4}{2}=-\ang{2}{4}\),</p>
+\[
+\ang{1}{2}\ang{3}{4}+\ang{1}{4}\ang{2}{3}=\ang{1}{3}\ang{2}{4}.
+\]
+<p>Dividing by the right-hand side, the two cross ratios \(x=\frac{\ang{1}{2}\ang{3}{4}}{\ang{1}{3}\ang{2}{4}}\) and \(y=\frac{\ang{1}{4}\ang{2}{3}}{\ang{1}{3}\ang{2}{4}}\) satisfy \(x+y=1\). Both are little-group invariant (each label appears once upstairs and once downstairs), so this is a statement about the four directions alone. Nothing about momentum conservation was used: it holds for any four spinors.</p>
+<p><b>Eikonal identity.</b> For any \(a,b,c,x\),</p>
+\[
+\frac{\ang{a}{c}}{\ang{a}{b}\ang{b}{c}}=\frac{\ang{a}{x}}{\ang{a}{b}\ang{b}{x}}+\frac{\ang{x}{c}}{\ang{x}{b}\ang{b}{c}}. \tag{3.13}
+\]
+<p>Proof: multiply by \(\ang{a}{b}\ang{b}{c}\ang{b}{x}\). The claim becomes \(\ang{a}{c}\ang{b}{x}=\ang{a}{x}\ang{b}{c}-\ang{x}{c}\ang{a}{b}\) (the second term picks up a sign from \(\ang{b}{x}/\ang{x}{b}=-1\)). Schouten with \((i,j,k,l)=(a,b,c,x)\) reads \(\ang{a}{b}\ang{c}{x}+\ang{a}{c}\ang{x}{b}+\ang{a}{x}\ang{b}{c}=0\), i.e. \(\ang{a}{c}\ang{b}{x}=\ang{a}{b}\ang{c}{x}+\ang{a}{x}\ang{b}{c}\), which is the claim. \(\checkmark\)</p>
+<p>The left side of (3.13) is the soft factor for a gluon \(b\) emitted between \(a\) and \(c\) (<a href="unit-11.html">Unit 11</a>). The identity says the soft factor can be split through any auxiliary direction \(x\). Note also that both sides have weight \(-2\) in \(b\) and weight \(0\) in \(x\), as they must.</p>
+</div>
+
+<div class="tool" id="tool-3-3"><div class="tool-head"><span>Tool 3.3 · Schouten checker</span><span class="hint-text">try permutations; try the square-bracket version</span></div><div class="tool-body" data-tool="calc" data-n="6" data-kin="complex" data-lhs="&lt;12&gt;&lt;34&gt;+&lt;14&gt;&lt;23&gt;" data-rhs="&lt;13&gt;&lt;24&gt;"></div></div>
+
+<p>Schouten holds for any spinors, so the checker uses complex momenta. Try putting a minus sign in the wrong place, or writing \(\ang{2}{4}\) as \(\ang{4}{2}\): the two sides then disagree, and most real mistakes look exactly like that.</p>
+
+<div class="exercise" id="ex-3-7">
+<p class="box-title">Exercise 3.7 <span class="tag">square-bracket Schouten</span></p>
+<p>(a) Show \(\sket{i}\sq{j}{k}+\sket{j}\sq{k}{i}+\sket{k}\sq{i}{j}=0\) and deduce the square version of (3.12). (b) Using it, simplify \(\sq{1}{2}\sq{3}{4}-\sq{1}{3}\sq{2}{4}\) to a single product.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The argument of Derivation 3.3 works unchanged in the dotted space: the combination has zero bracket with \(\sbra{i}\) and \(\sbra{j}\) because \(\sq{i}{i}=\sq{j}{j}=0\) and the square bracket is antisymmetric, and the square bracket is non-degenerate. Contracting with \(\sbra{l}\) and relabelling gives \(\sq{i}{j}\sq{k}{l}+\sq{i}{k}\sq{l}{j}+\sq{i}{l}\sq{j}{k}=0\).</p>
+<p>(b) With \((i,j,k,l)=(1,2,3,4)\): \(\sq{1}{2}\sq{3}{4}+\sq{1}{3}\sq{4}{2}+\sq{1}{4}\sq{2}{3}=0\). Since \(\sq{1}{3}\sq{4}{2}=-\sq{1}{3}\sq{2}{4}\), the requested combination is \(\sq{1}{2}\sq{3}{4}-\sq{1}{3}\sq{2}{4}=-\sq{1}{4}\sq{2}{3}=\sq{1}{4}\sq{3}{2}\). Check it in Tool 3.3 with LHS <code>[12][34]-[13][24]</code> and RHS <code>[14][32]</code>.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-8">
+<p class="box-title">Exercise 3.8 <span class="tag">cross ratios</span></p>
+<p>Define \(x=\frac{\ang{1}{2}\ang{3}{4}}{\ang{1}{3}\ang{2}{4}}\). Express \(\frac{\ang{1}{4}\ang{2}{3}}{\ang{1}{3}\ang{2}{4}}\) and \(\frac{\ang{1}{2}\ang{3}{4}}{\ang{1}{4}\ang{3}{2}}\) in terms of \(x\). Check one of them numerically.</p>
+<details class="solution"><summary>Solution</summary>
+<p>From Example 3.3, \(\frac{\ang{1}{4}\ang{2}{3}}{\ang{1}{3}\ang{2}{4}}=1-x\). The second ratio is \(\frac{\ang{1}{2}\ang{3}{4}}{\ang{1}{3}\ang{2}{4}}\cdot\frac{\ang{1}{3}\ang{2}{4}}{\ang{1}{4}\ang{3}{2}}=x\cdot\frac{1}{-(1-x)}=\frac{x}{x-1}\). In Tool 3.3: LHS <code>&lt;12&gt;&lt;34&gt;/(&lt;14&gt;&lt;32&gt;)</code>, RHS <code>x/(x-1)</code> with <code>x</code> written out, i.e. <code>(&lt;12&gt;&lt;34&gt;/(&lt;13&gt;&lt;24&gt;))/((&lt;12&gt;&lt;34&gt;/(&lt;13&gt;&lt;24&gt;))-1)</code>. These are the familiar relations among the cross ratios of four points on a sphere: \(\aket{i}\) is a point on the celestial sphere (Unit 2) and \(\ang{i}{j}\) a "difference" of two points.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-9">
+<p class="box-title">Exercise 3.9 <span class="tag">a telescoping sum</span></p>
+<p>For \(n\ge4\) spinors and any auxiliary \(\aket{x}\), let \(g(j)=\frac{\ang{x}{j}}{\ang{1}{x}\ang{1}{j}}\). (a) Show \(g(j+1)-g(j)=\frac{\ang{j}{j+1}}{\ang{1}{j}\ang{1}{j+1}}\). (b) Deduce</p>
+\[
+\sum_{j=2}^{n-2}\frac{\ang{j}{j+1}}{\ang{1}{j}\ang{1}{j+1}}=\frac{\ang{2}{n-1}}{\ang{1}{2}\ang{1}{n-1}}.
+\]
+<p>Sums of this type appear when one adds up soft factors, and in the proof of the photon-decoupling identity (<a href="unit-06.html">Unit 6</a>).</p>
+<details class="hint"><summary>Hint</summary><p>Schouten with \((i,j,k,l)=(1,j,x,j+1)\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Over a common denominator, \(g(j+1)-g(j)=\frac{\ang{x}{j+1}\ang{1}{j}-\ang{x}{j}\ang{1}{j+1}}{\ang{1}{x}\ang{1}{j}\ang{1}{j+1}}\). Schouten with labels \((1,j,x,j+1)\): \(\ang{1}{j}\ang{x}{j+1}+\ang{1}{x}\ang{j+1}{j}+\ang{1}{j+1}\ang{j}{x}=0\). So the numerator is \(\ang{1}{j}\ang{x}{j+1}+\ang{1}{j+1}\ang{j}{x}=-\ang{1}{x}\ang{j+1}{j}=\ang{1}{x}\ang{j}{j+1}\), and \(\ang{1}{x}\) cancels.</p>
+<p>(b) The sum telescopes to \(g(n-1)-g(2)\). The same Schouten step with \(j\to2\) and \(j+1\to n-1\) gives \(g(n-1)-g(2)=\frac{\ang{2}{n-1}}{\ang{1}{2}\ang{1}{n-1}}\). The auxiliary \(x\) drops out, as it must since it is absent from the left side.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-4" data-short="3.4 Momentum conservation">3.4 Momentum conservation in spinor form</h2>
+
+<p>With all momenta incoming, \(\sum_{k=1}^n p_k=0\). In spinor form each momentum is a rank-one matrix, so</p>
+\[
+\sum_{k=1}^n\lambda_{k\alpha}\lamt_{k\dot\alpha}=0\qquad\Longleftrightarrow\qquad\sum_{k=1}^n\aket{k}\sbra{k}=0 .
+\]
+<p>Sandwich this between \(\abra{i}\) and \(\sket{j}\):</p>
+\[
+\sum_{k=1}^n\ang{i}{k}\sq{k}{j}=0\qquad\text{for every } i,j. \tag{3.14}
+\]
+<p>The terms \(k=i\) and \(k=j\) vanish on their own, so (3.14) is a relation among \(n-2\) terms. By (3.10) it can also be read as \(\asb{i}{P}{j}=0\) for \(P=\sum_k p_k\). The practical rule:</p>
+<div class="box theorem" id="thm-3-2"><p class="box-title">Theorem 3.2 <span class="tag">trading momenta</span></p>
+<p>Inside a sandwich, a sum of momenta can be replaced by minus the sum of the complementary momenta, and any momentum next to its own spinor drops out:</p>
+\[
+\asb{a}{K}{b}=-\asb{a}{\bar K}{b},\qquad \bar K=\sum_{k\notin K}p_k,\qquad\text{and}\qquad \asb{a}{a+K}{b}=\asb{a}{K+b}{b}=\asb{a}{K}{b}.
+\]
+<p>Similarly, for invariant masses \(s_{K}=K^2=\bar K^2=s_{\bar K}\).</p>
+</div>
+
+<h3>Four points</h3>
+<p>At four points, (3.14) with \((i,j)=(1,3)\) has two terms: \(\ang{1}{2}\sq{2}{3}+\ang{1}{4}\sq{4}{3}=0\). Doing this for every pair gives a family of relations:</p>
+\[
+\ang{1}{2}\sq{2}{3}=-\ang{1}{4}\sq{4}{3},\qquad \ang{2}{1}\sq{1}{4}=-\ang{2}{3}\sq{3}{4},\qquad\text{i.e.}\qquad \frac{\ang{1}{2}\sq{2}{3}}{\ang{1}{4}\sq{4}{3}}=-1. \tag{3.15}
+\]
+<p>And for the invariants, \((p_1+p_2)^2=(p_3+p_4)^2\) and so on:</p>
+\[
+s_{12}=s_{34}=s,\qquad s_{13}=s_{24}=t,\qquad s_{14}=s_{23}=u,\qquad s+t+u=0. \tag{3.16}
+\]
+<p>The last one: \(s+t+u=2p_1\cdot(p_2+p_3+p_4)=-2p_1^2=0\).</p>
+
+<div class="box note" id="note-3-2"><p class="box-title">Note <span class="tag">Mandelstam conventions in this book</span></p>
+<p>With all momenta incoming, \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\) and \(s+t+u=0\). For the physical process \(1\,2\to3\,4\) the outgoing momenta are \(k_3=-p_3\) and \(k_4=-p_4\), so \(t=(p_1+p_3)^2=(p_1-k_3)^2\), which is Schwartz's \(t\). In the centre-of-mass frame with \(p_1\) along \(+z\) and scattering angle \(\theta\) between \(p_1\) and \(k_3\):</p>
+\[
+t=-\tfrac{s}{2}(1-\cos\theta),\qquad u=-\tfrac{s}{2}(1+\cos\theta).
+\]
+<p>Physical scattering has \(s>0\) and \(t,u\lt 0\). Some references (Dixon, Elvang–Huang) take all momenta outgoing; their \(s_{ij}\) are the same numbers because \((-p_i-p_j)^2=(p_i+p_j)^2\), but their \(t\) is sometimes \(s_{23}\) rather than \(s_{13}\). Check before comparing.</p>
+</div>
+
+<div class="box example" id="eg-3-4"><p class="box-title">Example 3.4 <span class="tag">four-point ratios</span></p>
+<p>Relation (3.15) says \(\ang{1}{2}\sq{2}{3}=-\ang{1}{4}\sq{4}{3}\). For real momenta take absolute values: \(\sqrt{\abs{s_{12}s_{23}}}=\sqrt{\abs{s_{14}s_{43}}}\), i.e. \(\sqrt{\abs{s\,u}}=\sqrt{\abs{u\,s}}\), which is already implied by (3.16). So what (3.15) adds to the Mandelstam relations is a statement about <em>phases</em>. Three ratios that appear constantly in four-point amplitudes:</p>
+<p><b>(a)</b> \(\dfrac{\ang{1}{2}\sq{2}{4}}{\ang{1}{3}\sq{3}{4}}\). Equation (3.14) with \((i,j)=(1,4)\) has exactly these two terms: \(\ang{1}{2}\sq{2}{4}+\ang{1}{3}\sq{3}{4}=0\). The ratio is \(-1\).</p>
+<p><b>(b)</b> \(\dfrac{\ang{1}{2}}{\ang{3}{4}}\). Use \(s_{12}=s_{34}\) in the form \(\ang{1}{2}\sq{2}{1}=\ang{3}{4}\sq{4}{3}\). Dividing, \(\dfrac{\ang{1}{2}}{\ang{3}{4}}=\dfrac{\sq{4}{3}}{\sq{2}{1}}=\dfrac{\sq{3}{4}}{\sq{1}{2}}\). An angle ratio has become a square ratio; this is the engine of "MHV = anti-MHV" in Example 3.9.</p>
+<p><b>(c)</b> \(\dfrac{\ang{1}{2}\sq{2}{3}}{\ang{4}{1}\sq{1}{3}}\). Before manipulating, count little-group weights (§3.7): each \(\ang{i}{\cdot}\) contributes \(+1\) to \(w_i\) and each \(\sq{i}{\cdot}\) contributes \(-1\). The numerator has \((w_1,w_2,w_3,w_4)=(1,0,-1,0)\), the denominator \((0,0,-1,1)\), so the ratio has weights \((1,0,0,-1)\). It cannot be a number; it must be something like \(\ang{1}{x}/\ang{4}{x}\). Now (3.14) with \((i,j)=(4,3)\) gives \(\ang{4}{1}\sq{1}{3}=-\ang{4}{2}\sq{2}{3}\), and \(\sq{2}{3}\) cancels:</p>
+\[
+\frac{\ang{1}{2}\sq{2}{3}}{\ang{4}{1}\sq{1}{3}}=\frac{\ang{1}{2}\sq{2}{3}}{-\ang{4}{2}\sq{2}{3}}=\frac{\ang{1}{2}}{\ang{2}{4}} .
+\]
+<p>The weights \((1,0,0,-1)\) check out. The strategy: use (3.14) to make numerator and denominator share a bracket, then cancel it.</p>
+</div>
+
+<div class="tool" id="tool-3-4"><div class="tool-head"><span>Tool 3.4 · Four-point relations</span><span class="hint-text">four massless momenta; check (3.15), (3.16) and Example 3.4</span></div><div class="tool-body" data-tool="calc" data-n="4" data-lhs="&lt;12&gt;[23]/(&lt;41&gt;[13])" data-rhs="&lt;12&gt;/&lt;24&gt;"></div></div>
+
+<h3>Five and more points</h3>
+<p>At five points (3.14) has three terms, so it no longer gives two-term relations among single brackets. But Theorem 3.2 still shortens sandwiches, because a sum of two momenta is minus the sum of the other three, and two of those may sit next to their own spinors:</p>
+\[
+\asb{1}{2+3}{4}=-\asb{1}{1+4+5}{4}=-\ang{1}{5}\sq{5}{4},\qquad s_{123}=s_{45}=\ang{4}{5}\sq{5}{4}. \tag{3.17}
+\]
+<p>The general pattern: <b>at \(n\) points, a sandwich \(\asb{a}{K}{b}\) can always be written with at most \(n-2\) momenta inside, and when \(K\) or its complement contains only one momentum other than \(a\) and \(b\), it is a single product of brackets</b>. Likewise \(s_K\) is computed from whichever of \(K\), \(\bar K\) has fewer momenta.</p>
+
+<div class="box example" id="eg-3-5"><p class="box-title">Example 3.5 <span class="tag">five-point sandwiches, three ways</span></p>
+<p>Evaluate \(\asb{1}{2+3}{1}\) at five points.</p>
+<p><b>Expand:</b> by (3.10), \(\asb{1}{2+3}{1}=\ang{1}{2}\sq{2}{1}+\ang{1}{3}\sq{3}{1}=s_{12}+s_{13}\).</p>
+<p><b>Complement:</b> \(\asb{1}{2+3}{1}=-\asb{1}{4+5}{1}=-(s_{14}+s_{15})\). Consistent, because \(\sum_{j\ne1}s_{1j}=2p_1\cdot(-p_1)=0\).</p>
+<p><b>Invariants:</b> \(\asb{1}{K}{1}=2p_1\cdot K\) by (3.4), and \(2p_1\cdot(p_2+p_3)=(p_1+p_2+p_3)^2-(p_2+p_3)^2=s_{123}-s_{23}\).</p>
+<p>So \(s_{12}+s_{13}=s_{123}-s_{23}=s_{45}-s_{23}\). Each form is useful in a different situation: the first is shortest, the last exposes the pole in \(s_{45}\).</p>
+<p>A sandwich with distinct ends: \(\asb{1}{2+4}{3}\). The complement of \(\{2,4\}\) is \(\{1,3,5\}\), and \(p_1\), \(p_3\) sit next to their own spinors. So \(\asb{1}{2+4}{3}=-\asb{1}{5}{3}=-\ang{1}{5}\sq{5}{3}\).</p>
+</div>
+
+<div class="exercise" id="ex-3-10">
+<p class="box-title">Exercise 3.10 <span class="tag">four-point ratios</span></p>
+<p>At four points, evaluate (a) \(\dfrac{\ang{1}{2}\sq{2}{3}}{\ang{1}{4}\sq{4}{3}}\); (b) \(\dfrac{\ang{1}{2}\sq{4}{1}}{\ang{2}{3}\sq{3}{4}}\); (c) \(\dfrac{\ang{2}{4}\sq{4}{1}}{\ang{2}{3}\sq{3}{1}}\); (d) \(\dfrac{\ang{1}{2}\sq{2}{3}}{\ang{1}{4}\sq{3}{4}}\). Then check your answers with Tool 3.4.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(-1\), by (3.14) with \((i,j)=(1,3)\).</p>
+<p>(b) (3.14) with \((i,j)=(2,4)\): \(\ang{2}{1}\sq{1}{4}+\ang{2}{3}\sq{3}{4}=0\). The numerator is \(\ang{1}{2}\sq{4}{1}=\ang{2}{1}\sq{1}{4}\) (two sign flips), so the ratio is \(-1\).</p>
+<p>(c) (3.14) with \((i,j)=(2,1)\): \(\ang{2}{3}\sq{3}{1}+\ang{2}{4}\sq{4}{1}=0\), so \(-1\).</p>
+<p>(d) Same as (a) with \(\sq{4}{3}\to\sq{3}{4}=-\sq{4}{3}\) in the denominator: \(+1\). Sign slips of this kind are the most common error in spinor algebra, and the calculator catches them immediately.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-11">
+<p class="box-title">Exercise 3.11 <span class="tag">Mandelstams in the CM frame</span></p>
+<p>(a) Prove \(s_{12}=s_{34}\) and \(s+t+u=0\) at four points. (b) In the CM frame let \(p_1=\tfrac{\sqrt s}{2}(1,0,0,1)\), \(p_2=\tfrac{\sqrt s}{2}(1,0,0,-1)\) and \(k_3=-p_3=\tfrac{\sqrt s}{2}(1,\sin\theta,0,\cos\theta)\). Compute \(t=s_{13}\) and \(u=s_{14}\). (c) Show that for physical scattering \(\abs{\ang{1}{3}}^2=\tfrac{s}{2}(1-\cos\theta)\), so \(\ang{1}{3}\to0\) in the forward direction.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(s_{12}=(p_1+p_2)^2=(-p_3-p_4)^2=s_{34}\). \(s+t+u=2p_1\cdot(p_2+p_3+p_4)=2p_1\cdot(-p_1)=0\).</p>
+<p>(b) \(t=2p_1\cdot p_3=-2p_1\cdot k_3=-2\cdot\tfrac{s}{4}(1-\cos\theta)=-\tfrac{s}{2}(1-\cos\theta)\). Then \(u=-s-t=-\tfrac{s}{2}(1+\cos\theta)\).</p>
+<p>(c) \(\abs{\ang{1}{3}}^2=\abs{s_{13}}=\abs{t}=\tfrac{s}{2}(1-\cos\theta)=s\sin^2(\theta/2)\). In the forward direction \(k_3\parallel p_1\), and the bracket vanishes like \(\sqrt s\,\sin(\theta/2)\): the square-root collinear behaviour of Unit 2.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-12">
+<p class="box-title">Exercise 3.12 <span class="tag">five-point sandwiches</span></p>
+<p>At five points, show (a) \(s_{123}=s_{45}\); (b) \(\asb{1}{2+3}{4}=-\ang{1}{5}\sq{5}{4}\); (c) \(\asb{1}{2+3}{1}=s_{123}-s_{23}\); (d) \(\sq{4}{5}\asb{5}{1+2}{3}=s_{45}\sq{3}{4}\). Check (b) and (d) with Tool 3.1 (it uses five points).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(p_1+p_2+p_3=-(p_4+p_5)\), and squaring removes the sign. \(s_{45}=\ang{4}{5}\sq{5}{4}\) by (3.2).</p>
+<p>(b) \(\asb{1}{2+3}{4}=-\asb{1}{1+4+5}{4}=-\big(\ang{1}{1}\sq{1}{4}+\ang{1}{4}\sq{4}{4}+\ang{1}{5}\sq{5}{4}\big)=-\ang{1}{5}\sq{5}{4}\).</p>
+<p>(c) See Example 3.5: \(\asb{1}{K}{1}=2p_1\cdot K=(p_1+K)^2-K^2\) for \(K=p_2+p_3\).</p>
+<p>(d) \(\asb{5}{1+2}{3}=-\asb{5}{3+4+5}{3}=-\ang{5}{4}\sq{4}{3}\). Then \(\sq{4}{5}\asb{5}{1+2}{3}=-\sq{4}{5}\ang{5}{4}\sq{4}{3}=-s_{45}\sq{4}{3}=s_{45}\sq{3}{4}\), using \(\ang{5}{4}\sq{4}{5}=s_{45}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-13">
+<p class="box-title">Exercise 3.13 <span class="tag">six points and a chain</span></p>
+<p>(a) At six points show \(\asb{1}{2+3}{4}=-\asb{1}{5+6}{4}\) and \(s_{234}=s_{156}\). Why can \(\asb{1}{2+3}{4}\) not be reduced to a single product of brackets here? (b) At four points, simplify \(\sq{1}{2}\ang{2}{4}\sq{4}{3}\) to the form \(s\times\)(one bracket). (c) At five points, write \(\sq{1}{2}\ang{2}{4}\sq{4}{3}\) as a sum of two terms with no \(\ang{2}{4}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(p_2+p_3=-(p_1+p_4+p_5+p_6)\) and \(p_1\), \(p_4\) drop out next to their own spinors. Similarly \(P_{234}=-P_{156}\). Both \(\{2,3\}\) and its reduced complement \(\{5,6\}\) contain two momenta, so either form has two terms: \(\asb{1}{2+3}{4}=\ang{1}{2}\sq{2}{4}+\ang{1}{3}\sq{3}{4}\).</p>
+<p>(b) \(\ang{2}{4}\sq{4}{3}=-\ang{2}{1}\sq{1}{3}\) by (3.14) with \((i,j)=(2,3)\). So \(\sq{1}{2}\ang{2}{4}\sq{4}{3}=-\sq{1}{2}\ang{2}{1}\sq{1}{3}=-s_{12}\sq{1}{3}\), using \(\ang{2}{1}\sq{1}{2}=s_{12}\).</p>
+<p>(c) Now \(\ang{2}{4}\sq{4}{3}=-\ang{2}{1}\sq{1}{3}-\ang{2}{5}\sq{5}{3}\), so \(\sq{1}{2}\ang{2}{4}\sq{4}{3}=-s_{12}\sq{1}{3}-\sq{1}{2}\ang{2}{5}\sq{5}{3}\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-5" data-short="3.5 Traces">3.5 Traces: closed chains of brackets</h2>
+
+<p>A product of brackets in which every label appears once in an angle and once in a square bracket, chained head to tail, like \(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}\), is little-group invariant. It must therefore be a function of the momenta alone. It is a Dirac trace, and computing it shows exactly how much information brackets carry beyond the Mandelstam invariants.</p>
+
+<div class="box derive" id="der-3-4"><p class="box-title">Derivation 3.4 · fill in the blanks <span class="tag">a closed chain is a chiral trace</span></p>
+<p>Use \(\sla{p}=\aket{p}\sbra{p}+\sket{p}\abra{p}\) and chirality (3.5). Acting to the left on \(\abra{1}\), only the term of \(\sla{p}_2\) that starts with an angle ket survives:</p>
+\[
+\abra{1}\sla{p}_2=\ang{1}{2}\sbra{2},\qquad \sbra{2}\sla{p}_3=\sq{2}{3}\abra{3},\qquad \abra{3}\sla{p}_4=\ang{3}{4}\sbra{4}.
+\]
+<p>Therefore \(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}=\abra{1}\sla{p}_2\sla{p}_3\sla{p}_4\sket{1}\). A number of the form \(\abra{1}X\sket{1}\) equals \(\tr\big(X\sket{1}\abra{1}\big)\). The outer product \(\sket{1}\abra{1}\) is the part of \(\sla{p}_1\) that acts on left-handed spinors: \(\sket{1}\abra{1}=\sla{p}_1P_L\) with \(P_L=\tfrac12(1-\gamma_5)\). So the chain is \(\tr(\sla{p}_2\sla{p}_3\sla{p}_4\sla{p}_1P_L)\). Move \(\sla{p}_1P_L=P_R\sla{p}_1\) to the front by cyclicity:</p>
+\[
+\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}=\tr\Big(\tfrac{1+\gamma_5}{2}\,\sla{p}_1\sla{p}_2\sla{p}_3\sla{p}_4\Big)\equiv\tr_+(1234).
+\]
+<p>Now evaluate the trace. The standard four-gamma trace gives \(\tfrac12\tr(\sla{p}_1\sla{p}_2\sla{p}_3\sla{p}_4)=2\big[(p_1\!\cdot p_2)(p_3\!\cdot p_4)-(p_1\!\cdot p_3)(p_2\!\cdot p_4)+(p_1\!\cdot p_4)(p_2\!\cdot p_3)\big]\), and with \(p_i\cdot p_j=\tfrac12s_{ij}\) this is <span class="blank">\(\tfrac12\big(s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23}\big)\)</span>. The \(\gamma_5\) term is proportional to \(\epsilon_{\mu\nu\rho\sigma}p_1^\mu p_2^\nu p_3^\rho p_4^\sigma\), which is a determinant. In our basis \(\tr(\gamma_5\gamma^0\gamma^1\gamma^2\gamma^3)=-4i\), and keeping track of the lowered indices gives \(\tfrac12\tr(\gamma_5\sla{p}_1\sla{p}_2\sla{p}_3\sla{p}_4)=2i\det(p_1,p_2,p_3,p_4)\). Altogether:</p>
+\[
+\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}=\tfrac12\big(s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23}\big)+2i\det(p_1,p_2,p_3,p_4). \tag{3.18}
+\]
+<p>Swapping the roles of angles and squares flips \(\gamma_5\to-\gamma_5\): \(\sq{1}{2}\ang{2}{3}\sq{3}{4}\ang{4}{1}=\tr_-(1234)=\) <span class="blank">\(\tfrac12(s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23})-2i\det(p_1,p_2,p_3,p_4)\)</span>.</p>
+</div>
+
+<div class="box note" id="note-3-3"><p class="box-title">Note <span class="tag">the sign of the Levi-Civita term</span></p>
+<p>Books disagree on \(\epsilon^{0123}=\pm1\) and on \(\gamma_5\) (Schwartz and Peskin–Schroeder use \(\gamma_5=i\gamma^0\gamma^1\gamma^2\gamma^3\), which is \(\mathrm{diag}(-1,+1)\) in the Weyl basis, as here). The determinant form (3.18) avoids \(\epsilon\) entirely: \(\det(p_1,p_2,p_3,p_4)\) is the ordinary \(4\times4\) determinant of the <em>contravariant</em> components \(p_i^\mu\), one momentum per row. If you meet the same formula with "\(-4i\epsilon(1,2,3,4)\)" or "\(+4i\epsilon\)" elsewhere, it is this determinant with that book's sign conventions.</p>
+</div>
+
+<p>Three consequences.</p>
+<ol>
+<li><b>The \(\gamma_5\) piece is a phase.</b> For real momenta \(\det\) is real, so (3.18) has real part \(\tfrac12(s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23})\) and imaginary part \(2\det\). The two chiral traces are complex conjugates, \(\tr_-=\tr_+^*\), and their product is a product of invariants:
+\[
+\tr_+(1234)\,\tr_-(1234)=\ang{1}{2}\sq{2}{1}\,\sq{2}{3}\ang{3}{2}\,\ang{3}{4}\sq{4}{3}\,\sq{4}{1}\ang{1}{4}=s_{12}s_{23}s_{34}s_{41}.
+\]
+So \(\tr_+=\sqrt{s_{12}s_{23}s_{34}s_{41}}\,e^{i\phi}\), and the determinant fixes the phase \(\phi\). Under parity (\(\vec p\to-\vec p\) for every momentum) the determinant changes sign, and \(\tr_+\leftrightarrow\tr_-\). Brackets know about the handedness of the momentum configuration; Mandelstam invariants do not.</li>
+<li><b>Gram determinant.</b> Mandelstams do fix the determinant up to sign. With \(G_{ij}=p_i\cdot p_j\) and \(M\) the matrix of components, \(G=M\,g\,M^T\), so \(\det G=\det(g)\det(M)^2=-\det(p_1,\dots,p_4)^2\). Hence
+\[
+(\tr_+-\tr_-)^2=-16\det(p_1,\dots,p_4)^2=16\det G=\big(s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23}\big)^2-4s_{12}s_{23}s_{34}s_{41}. \tag{3.19}
+\]
+The last form follows from \((\tr_+-\tr_-)^2=(\tr_++\tr_-)^2-4\tr_+\tr_-\). For real momenta \(\det G\le0\).</li>
+<li><b>Four points: no phase at all.</b> If \(p_1+p_2+p_3+p_4=0\) the four rows are linearly dependent, so \(\det=0\) and the chain is a polynomial in Mandelstams (Example 3.6).</li>
+</ol>
+
+<div class="box example" id="eg-3-6"><p class="box-title">Example 3.6 <span class="tag">the four-point trace, two ways</span></p>
+<p><b>Via (3.18).</b> At four points \(\det=0\), and with \(s_{12}=s_{34}=s\), \(s_{13}=s_{24}=t\), \(s_{14}=s_{23}=u\):</p>
+\[
+\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}=\tfrac12\big(s^2-t^2+u^2\big)=\tfrac12\big(s^2+u^2-(s+u)^2\big)=-s\,u .
+\]
+<p><b>Via momentum conservation.</b> Replace \(\ang{1}{2}\sq{2}{3}=-\ang{1}{4}\sq{4}{3}\) by (3.15). Then</p>
+\[
+\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}=-\ang{1}{4}\sq{4}{3}\ang{3}{4}\sq{4}{1}=-\big(\ang{3}{4}\sq{4}{3}\big)\big(\ang{1}{4}\sq{4}{1}\big)=-s_{34}\,s_{14}=-s\,u. \;\checkmark
+\]
+<p>The second route is shorter and is the one to use in practice. The first explains why the answer had to be real: four momenta that sum to zero span only a three-dimensional space and have no handedness.</p>
+</div>
+
+<p>The same reasoning applies to longer chains: \(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{5}\ang{5}{6}\sq{6}{1}=\tr\big(\tfrac{1+\gamma_5}{2}\sla{p}_1\cdots\sla{p}_6\big)\), and any closed chain of even length is a chiral trace. This is the dictionary between the spinor-helicity method and the trace technology of Schwartz chs. 13–14: \(\abs{\text{amplitude}}^2\) summed over helicities produces exactly such traces.</p>
+
+<div class="tool" id="tool-3-5"><div class="tool-head"><span>Tool 3.5 · Traces at five points</span><span class="hint-text">real momenta; compare a chain with its conjugate and with Mandelstams</span></div><div class="tool-body" data-tool="calc" data-n="5" data-kin="real" data-lhs="&lt;12&gt;[23]&lt;34&gt;[41] + &lt;14&gt;[43]&lt;32&gt;[21]" data-rhs="s12 s34 - s13 s24 + s14 s23"></div></div>
+
+<p>At five points the four momenta \(p_1,\dots,p_4\) no longer sum to zero, so the determinant need not vanish. Tool 3.5 shows that the sum \(\tr_++\tr_-\) is real and given by Mandelstams; replace the LHS by <code>im(&lt;12&gt;[23]&lt;34&gt;[41])</code> to see the non-zero imaginary part \(2\det\).</p>
+
+<div class="exercise" id="ex-3-14">
+<p class="box-title">Exercise 3.14 <span class="tag">the projector</span></p>
+<p>Show \(\sla{p}P_L=\sket{p}\abra{p}\) and \(\sla{p}P_R=\aket{p}\sbra{p}\), with \(P_{L,R}=\tfrac12(1\mp\gamma_5)\). Use this to show \(\sq{1}{2}\ang{2}{3}\sq{3}{4}\ang{4}{1}=\tr_-(1234)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(P_L=\mathrm{diag}(1,0)\) in blocks, so \(\sla{p}P_L\) keeps the part of \(\sla{p}=\aket{p}\sbra{p}+\sket{p}\abra{p}\) that acts on upper-block columns. \(\sbra{p}\) is zero there, while \(\abra{p}\) lives there. So \(\sla{p}P_L=\sket{p}\abra{p}\). Similarly \(\sla{p}P_R=\aket{p}\sbra{p}\).</p>
+<p>Then \(\sq{1}{2}\ang{2}{3}\sq{3}{4}\ang{4}{1}=\sbra{1}\sla{p}_2\sla{p}_3\sla{p}_4\aket{1}=\tr\big(\sla{p}_2\sla{p}_3\sla{p}_4\aket{1}\sbra{1}\big)=\tr(\sla{p}_2\sla{p}_3\sla{p}_4\sla{p}_1P_R)=\tr(P_L\sla{p}_1\sla{p}_2\sla{p}_3\sla{p}_4)\), using cyclicity and \(\sla{p}_1P_R=P_L\sla{p}_1\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-15">
+<p class="box-title">Exercise 3.15 <span class="tag">magnitude and phase of a trace</span></p>
+<p>(a) Show \(\tr_+(1234)\,\tr_-(1234)=s_{12}s_{23}s_{34}s_{41}\) for any massless momenta, where \(\tr_-(1234)=\ang{1}{4}\sq{4}{3}\ang{3}{2}\sq{2}{1}\). (b) Check that this \(\tr_-\) is the same as \(\sq{1}{2}\ang{2}{3}\sq{3}{4}\ang{4}{1}\). (c) At four points, use (a) and Example 3.6 to show \(s_{12}s_{23}s_{34}s_{41}=s^2u^2\), and confirm this directly from (3.16).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Regroup the eight brackets into four pairs: \(\big(\ang{1}{2}\sq{2}{1}\big)\big(\sq{2}{3}\ang{3}{2}\big)\big(\ang{3}{4}\sq{4}{3}\big)\big(\sq{4}{1}\ang{1}{4}\big)=s_{12}s_{23}s_{34}s_{14}\), each pair having the form \(\ang{i}{j}\sq{j}{i}\).</p>
+<p>(b) Reverse every bracket: \(\ang{1}{4}=-\ang{4}{1}\), \(\sq{4}{3}=-\sq{3}{4}\), \(\ang{3}{2}=-\ang{2}{3}\), \(\sq{2}{1}=-\sq{1}{2}\). Four signs cancel.</p>
+<p>(c) At four points \(\tr_+=\tr_-=-su\), so the product is \(s^2u^2\). Directly: \(s_{12}s_{34}=s^2\) and \(s_{23}s_{41}=u^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-16">
+<p class="box-title">Exercise 3.16 <span class="tag">five points: the determinant is real physics</span></p>
+<p>At five points with real momenta, show that \(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}+\ang{1}{4}\sq{4}{3}\ang{3}{2}\sq{2}{1}=s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23}\) and \(\mathrm{Im}\big(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}\big)=2\det(p_1,p_2,p_3,p_4)\). Why is \(\det\ne0\) in general now? What happens to it if all five momenta lie in a plane?</p>
+<details class="solution"><summary>Solution</summary>
+<p>By (3.18) and Exercise 3.15(b), the sum is \(\tr_++\tr_-=s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23}\), and the difference is \(\tr_+-\tr_-=4i\det\). For real momenta \(\tr_-=\tr_+^*\), so \(\tr_+-\tr_-=2i\,\mathrm{Im}\,\tr_+\) and \(\mathrm{Im}\,\tr_+=2\det\). At five points \(p_1+\dots+p_4=-p_5\ne0\), so the four rows need not be dependent. If all spatial momenta lie in a plane, every \(p_i\) has a vanishing component along the normal to that plane: one column of the matrix is zero and \(\det=0\). The determinant measures how non-planar the event is.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-6" data-short="3.6 Simplifying">3.6 Simplifying expressions: strategy and gallery</h2>
+
+<p>Simplifying spinor expressions is like simplifying trigonometric ones: the answer is not unique, and the skill is to recognise which identity moves you towards a shorter form. Here is the list to run through.</p>
+
+<div class="box note" id="note-3-4"><p class="box-title">Strategy <span class="tag">what to try, in order</span></p>
+<ol>
+<li><b>Count first.</b> Find the little-group weight in every particle and the mass dimension (§3.7). They tell you what the answer can look like, and catch errors in every step.</li>
+<li><b>Shorten sandwiches.</b> Use momentum conservation to put as few momenta as possible inside \(\asb{a}{K}{b}\) (Theorem 3.2), and drop momenta that sit next to their own spinor.</li>
+<li><b>Make brackets meet their partners.</b> \(\ang{i}{j}\sq{j}{i}=s_{ij}\). If an expression has \(\ang{i}{j}\) but not \(\sq{j}{i}\), multiply numerator and denominator by \(\sq{j}{i}\) ("rationalise"), or use (3.14) to trade a neighbour.</li>
+<li><b>Close chains into traces.</b> A closed chain \(\ang{a}{b}\sq{b}{c}\cdots\sq{z}{a}\) is a trace (§3.5); at four points it is a product of Mandelstams.</li>
+<li><b>Schouten</b> to merge sums of two products into one, or to split a three-bracket denominator (§3.3).</li>
+<li><b>Check numerically</b> at every stage you are unsure of (§3.7).</li>
+</ol>
+</div>
+
+<p>The gallery below works through the classic simplifications. Each one is checked in <code>scripts/verify/unit-03.mjs</code> and appears again in the drill of §3.7.</p>
+
+<div class="box example" id="eg-3-7"><p class="box-title">Example 3.7 <span class="tag">rationalising</span></p>
+<p>The simplest move: \(\dfrac{1}{\ang{1}{2}}=\dfrac{\sq{2}{1}}{\ang{1}{2}\sq{2}{1}}=\dfrac{\sq{2}{1}}{s_{12}}\). It puts the pole in a Lorentz scalar. For real momenta it also shows the size: \(\abs{1/\ang{1}{2}}=1/\sqrt{\abs{s_{12}}}\).</p>
+<p>A ratio of mixed brackets becomes a pure phase. For real momenta with energies of the same sign, \(\sq{1}{2}=-\ang{1}{2}^*\), so</p>
+\[
+\frac{\ang{1}{2}}{\sq{1}{2}}=\frac{\ang{1}{2}^2}{\ang{1}{2}\sq{1}{2}}=-\frac{\ang{1}{2}^2}{s_{12}},\qquad \abs{\frac{\ang{1}{2}}{\sq{1}{2}}}=1 .
+\]
+<p>Such phases appear in every helicity amplitude and cancel in \(\abs{\mathcal M}^2\). Their little-group weights \((w_1,w_2)=(2,2)\) show that they are not Lorentz invariant functions of the momenta alone; they depend on the phase convention of the spinors.</p>
+</div>
+
+<div class="box example" id="eg-3-8"><p class="box-title">Example 3.8 <span class="tag">a product of two sandwiches</span></p>
+<p>For massless \(a,b\) and any \(K\), the product \(\asb{a}{K}{b}\asb{b}{K}{a}\) is little-group invariant, so it must be expressible by dot products. In four-component form, \(\asb{b}{K}{a}=\sba{a}{K}{b}\) by (3.3), and \(\asb{a}{K}{b}\asb{b}{K}{a}=\abra{a}\sla{K}\,\sket{b}\abra{b}\,\sla{K}\sket{a}\). Insert the missing piece of \(\sla{p}_b\): \(\abra{a}\sla{K}\aket{b}=0\) by chirality, so \(\sket{b}\abra{b}\) can be replaced by \(\sla{p}_b\). Then use \(\sla{K}\sla{p}\sla{K}=2(K\cdot p)\sla{K}-K^2\sla{p}\):</p>
+\[
+\asb{a}{K}{b}\asb{b}{K}{a}=2(K\!\cdot\! p_b)\asb{a}{K}{a}-K^2\asb{a}{b}{a}=4(p_a\!\cdot\! K)(p_b\!\cdot\! K)-K^2s_{ab}.
+\]
+<p><b>At five points</b>, with \(a=1\), \(b=4\), \(K=p_2+p_3\): \(4(p_1\cdot K)(p_4\cdot K)=(s_{12}+s_{13})(s_{24}+s_{34})\) and \(K^2=s_{23}\), so</p>
+\[
+\asb{1}{2+3}{4}\asb{4}{2+3}{1}=(s_{12}+s_{13})(s_{24}+s_{34})-s_{23}s_{14}.
+\]
+<p>On the other hand (3.17) gives \(\asb{1}{2+3}{4}=-\ang{1}{5}\sq{5}{4}\) and \(\asb{4}{2+3}{1}=-\ang{4}{5}\sq{5}{1}\), so the product is \(\ang{1}{5}\sq{5}{1}\,\ang{4}{5}\sq{5}{4}=s_{15}s_{45}\). Comparing, we have proved a five-point Mandelstam identity, \((s_{12}+s_{13})(s_{24}+s_{34})-s_{23}s_{14}=s_{15}s_{45}\), that would take some effort to see directly.</p>
+</div>
+
+<div class="box example" id="eg-3-9"><p class="box-title">Example 3.9 <span class="tag">MHV = anti-MHV at four points</span></p>
+<p>The four-gluon amplitude \(A(1^-2^-3^+4^+)\) can be written with angle brackets (Parke–Taylor, <a href="unit-07.html">Unit 7</a>) or with square brackets. We show</p>
+\[
+\frac{\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}=\frac{\sq{3}{4}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}} .
+\]
+<p><b>Count.</b> Left side: weights \((2,2,-2,-2)\), dimension \(0\). Right side: weights \((2,2,-2,-2)\), dimension \(0\). The identity is allowed.</p>
+<p><b>Form the ratio.</b> Left divided by right is \(R=\dfrac{\ang{1}{2}^3\,\sq{1}{2}\sq{2}{3}\sq{4}{1}}{\ang{2}{3}\ang{3}{4}\ang{4}{1}\,\sq{3}{4}^3}\). Pair brackets up using three four-point relations:</p>
+<ul>
+<li>\(s_{12}=s_{34}\) gives \(\ang{1}{2}\sq{1}{2}=\ang{3}{4}\sq{3}{4}\) (both equal \(-s\)). Use it once: \(R=\dfrac{\ang{1}{2}^2\,\sq{2}{3}\sq{4}{1}}{\ang{2}{3}\ang{4}{1}\,\sq{3}{4}^2}\).</li>
+<li>(3.15): \(\ang{1}{2}\sq{2}{3}=-\ang{1}{4}\sq{4}{3}=\ang{1}{4}\sq{3}{4}\).</li>
+<li>(3.14) with \((i,j)=(2,4)\): \(\ang{2}{1}\sq{1}{4}=-\ang{2}{3}\sq{3}{4}\), so \(\ang{1}{2}\sq{4}{1}=-\ang{2}{3}\sq{3}{4}\).</li>
+</ul>
+<p>Then \(\ang{1}{2}^2\sq{2}{3}\sq{4}{1}=\big(\ang{1}{4}\sq{3}{4}\big)\big(-\ang{2}{3}\sq{3}{4}\big)=\ang{4}{1}\ang{2}{3}\sq{3}{4}^2\), which is exactly the denominator. So \(R=1\). \(\checkmark\)</p>
+<p>With the overall factors of the book's conventions, \(A(1^-2^-3^+4^+)=i\,\mathrm{PT}(1,2)=i(-1)^4\,\overline{\mathrm{PT}}(3,4)\): at four points an amplitude with two minus helicities is simultaneously "maximally helicity violating" and its parity conjugate "anti-MHV". From five points on, the two classes are different.</p>
+</div>
+
+<div class="box example" id="eg-3-10"><p class="box-title">Example 3.10 <span class="tag">angle times square</span></p>
+<p>The product of the Parke–Taylor factor and its square-bracket twin collapses to Mandelstams for any \(n\):</p>
+\[
+\mathrm{PT}(1,2)\,\overline{\mathrm{PT}}(1,2)=\frac{\big(\ang{1}{2}\sq{1}{2}\big)^4}{\prod_{i=1}^n\ang{i}{i+1}\sq{i}{i+1}}=\frac{(-s_{12})^4}{\prod_i(-s_{i,i+1})}=(-1)^n\frac{s_{12}^4}{s_{12}s_{23}\cdots s_{n1}} .
+\]
+<p>Each \(\ang{i}{j}\sq{i}{j}=-s_{ij}\) contributes a minus sign, \(n\) of them downstairs. For real momenta, item 6 of Theorem 3.1 gives \(\sq{i}{j}=-\eta_i\eta_j\ang{i}{j}^*\). In \(\overline{\mathrm{PT}}\) every energy sign \(\eta_i\) appears an even number of times, so \(\overline{\mathrm{PT}}(1,2)=(-1)^n\,\mathrm{PT}(1,2)^*\) exactly, and the formula above is \((-1)^n\abs{\mathrm{PT}(1,2)}^2\). Hence \(\abs{\mathrm{PT}(1,2)}^2=s_{12}^4/(s_{12}s_{23}\cdots s_{n1})\): the squared Parke–Taylor factor needs no spinors at all.</p>
+</div>
+
+<div class="exercise" id="ex-3-17">
+<p class="box-title">Exercise 3.17 <span class="tag">another MHV = anti-MHV</span></p>
+<p>Show that at four points \(\dfrac{\ang{1}{3}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}=\dfrac{\sq{2}{4}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}}\), i.e. \(\mathrm{PT}(1,3)=\overline{\mathrm{PT}}(2,4)\). This is \(A(1^-2^+3^-4^+)\) in two forms.</p>
+<details class="hint"><summary>Hint</summary><p>Don't start from scratch: \(\mathrm{PT}(1,3)=\mathrm{PT}(1,2)\cdot\ang{1}{3}^4/\ang{1}{2}^4\), and you know \(\mathrm{PT}(1,2)\) from Example 3.9.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Weights on both sides: \((2,-2,2,-2)\); dimension 0. The two Parke–Taylor factors share their denominators, so \(\mathrm{PT}(1,3)=\mathrm{PT}(1,2)\,\dfrac{\ang{1}{3}^4}{\ang{1}{2}^4}\) and \(\overline{\mathrm{PT}}(2,4)=\overline{\mathrm{PT}}(3,4)\,\dfrac{\sq{2}{4}^4}{\sq{3}{4}^4}\). Example 3.9 gave \(\mathrm{PT}(1,2)=\overline{\mathrm{PT}}(3,4)\), so it remains to show \(\ang{1}{3}^4/\ang{1}{2}^4=\sq{2}{4}^4/\sq{3}{4}^4\). Equation (3.14) with \((i,j)=(1,4)\) gives \(\ang{1}{2}\sq{2}{4}+\ang{1}{3}\sq{3}{4}=0\), so</p>
+\[
+\frac{\ang{1}{3}}{\ang{1}{2}}=-\frac{\sq{2}{4}}{\sq{3}{4}},
+\]
+<p>and the fourth power removes the sign. Check it with Tool 3.4: LHS <code>&lt;13&gt;^4/(&lt;12&gt;&lt;23&gt;&lt;34&gt;&lt;41&gt;)</code>, RHS <code>[24]^4/([12][23][34][41])</code>.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-18">
+<p class="box-title">Exercise 3.18 <span class="tag">the squared four-gluon amplitude</span></p>
+<p>(a) For real momenta, show \(\abs{\mathrm{PT}(1,2)}^2=s^2/u^2\) at four points, directly from \(\abs{\ang{i}{j}}^2=\abs{s_{ij}}\). (b) Show \(\mathrm{PT}(1,2)=-\dfrac{\ang{1}{2}^2\sq{3}{4}^2}{s\,u}\). (c) In the CM frame, how does \(\abs{A(1^-2^-3^+4^+)}^2\) behave as \(\theta\to\pi\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\mathrm{PT}(1,2)=\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\), so \(\abs{\mathrm{PT}}^2=\abs{s_{12}}^3/(\abs{s_{23}}\abs{s_{34}}\abs{s_{41}})=\abs{s}^3/(u^2\abs{s})=s^2/u^2\), using \(s_{23}=s_{14}=u\) and \(s_{34}=s\).</p>
+<p>(b) Multiply \(\mathrm{PT}=\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\) above and below by \(\sq{4}{3}\sq{3}{2}\): the denominator becomes \(\big(\ang{3}{4}\sq{4}{3}\big)\big(\ang{2}{3}\sq{3}{2}\big)\ang{4}{1}=s\,u\,\ang{4}{1}\). So \(\mathrm{PT}=\ang{1}{2}^3\sq{4}{3}\sq{3}{2}/(s\,u\,\ang{4}{1})\). Now \(\ang{1}{2}\sq{3}{2}=-\ang{1}{2}\sq{2}{3}=\ang{1}{4}\sq{4}{3}\) by (3.15), so \(\ang{1}{2}\sq{3}{2}/\ang{4}{1}=-\sq{4}{3}=\sq{3}{4}\), and \(\mathrm{PT}=\ang{1}{2}^2\sq{4}{3}\sq{3}{4}/(s\,u)=-\ang{1}{2}^2\sq{3}{4}^2/(s\,u)\). The magnitude is \(s\cdot s/\abs{su}=\abs{s/u}\), consistent with (a).</p>
+<p>(c) \(u=-\tfrac{s}{2}(1+\cos\theta)\to0\) as \(\theta\to\pi\), so \(\abs{A}^2=s^2/u^2\to\infty\) like \(1/(1+\cos\theta)^2\): the \(u\)-channel pole, where gluon 4 goes along the beam direction of gluon 1. (The full cross section in Unit 7 sums such terms.)</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-19">
+<p class="box-title">Exercise 3.19 <span class="tag">sandwich products</span></p>
+<p>(a) Use Example 3.8 to show that \(\asb{a}{K}{b}\asb{b}{K}{a}=-K^2s_{ab}\) whenever \(K\) is orthogonal to \(p_a\). (b) At four points evaluate \(\asb{1}{2}{3}\asb{3}{2}{1}\) both from Example 3.8 and directly, and check that they agree. (c) At five points, check \((s_{12}+s_{13})(s_{24}+s_{34})-s_{23}s_{14}=s_{15}s_{45}\) with the calculator.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The first term \(4(p_a\cdot K)(p_b\cdot K)\) vanishes.</p>
+<p>(b) Example 3.8 with \(K=p_2\) (so \(K^2=0\)): \(4(p_1\cdot p_2)(p_3\cdot p_2)=s_{12}s_{23}=s\,u\). Directly: \(\asb{1}{2}{3}\asb{3}{2}{1}=\ang{1}{2}\sq{2}{3}\,\ang{3}{2}\sq{2}{1}=\big(\ang{1}{2}\sq{2}{1}\big)\big(\ang{3}{2}\sq{2}{3}\big)=s_{12}s_{23}\). \(\checkmark\)</p>
+<p>(c) In Tool 3.1 put LHS <code>(s12+s13)(s24+s34)-s23 s14</code> and RHS <code>s15 s45</code>. Both sides agree at every random point, but neither side is obviously equal to the other: the spinor route of Example 3.8 is the proof.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-20">
+<p class="box-title">Exercise 3.20 <span class="tag">five-point PT times PT-bar</span></p>
+<p>At five points, write \(\mathrm{PT}(1,2)\,\overline{\mathrm{PT}}(1,2)\) in terms of Mandelstams. Then evaluate \(\mathrm{PT}(1,2)\,\overline{\mathrm{PT}}(3,4)\) at four points.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Example 3.10 with \(n=5\): \(-s_{12}^4/(s_{12}s_{23}s_{34}s_{45}s_{51})=-s_{12}^3/(s_{23}s_{34}s_{45}s_{51})\). At four points \(\overline{\mathrm{PT}}(3,4)=\mathrm{PT}(1,2)\) by Example 3.9, so the product is \(\mathrm{PT}(1,2)^2=\ang{1}{2}^4\sq{3}{4}^4/(s^2u^2)\) by Exercise 3.18(b). It is not a function of Mandelstams alone: it has weights \((4,4,-4,-4)\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-7" data-short="3.7 Checking with numbers">3.7 Checking with numbers</h2>
+
+<p>Two counting rules catch most errors before any numbers are needed, and the calculator catches the rest.</p>
+
+<h3>Little-group weight</h3>
+<p>Under the little-group scaling \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\) of Unit 2, the momentum \(p_i=\aket{i}\sbra{i}\) is unchanged, but a bracket expression \(F\) scales as \(t^{w_i}\) with</p>
+\[
+w_i=\#\{\text{angle brackets containing } i\}-\#\{\text{square brackets containing } i\}, \tag{3.20}
+\]
+<p>counting powers, so a bracket in the denominator counts with the opposite sign. Mandelstams and sandwiches with \(i\) inside (but not at an end) have weight 0 in \(i\). Two sides of an identity must have the same weight in every particle. In Unit 2 we saw that an amplitude with helicities \(h_i\) scales as \(t^{-2h_i}\), so <b>an amplitude must have \(w_i=-2h_i\)</b>: \(+2\) for a negative-helicity gluon, \(-2\) for a positive-helicity one, \(\pm1\) for fermions.</p>
+
+<h3>Mass dimension</h3>
+<p>Every bracket has mass dimension 1 (it is the square root of an \(s_{ij}\)), and \(s_{ij}\) has dimension 2. An \(n\)-point amplitude in four dimensions has mass dimension \(4-n\) (so that the cross section has the right units after the coupling \(g^{n-2}\) is included). \(\mathrm{PT}_n\) has \(4\) brackets upstairs and \(n\) downstairs: dimension \(4-n\). \(\checkmark\)</p>
+
+<div class="box example" id="eg-3-11"><p class="box-title">Example 3.11 <span class="tag">counting is necessary, not sufficient</span></p>
+<p>A student guesses \(A(1^-2^-3^+4^+)\propto\dfrac{\ang{1}{2}^2\sq{3}{4}^2}{s\,t}\). Weights: \(\ang{1}{2}^2\) gives \(w_1=w_2=2\); \(\sq{3}{4}^2\) gives \(w_3=w_4=-2\). Dimension: \(4-4=0\). Both tests pass. But Exercise 3.18 showed \(\mathrm{PT}(1,2)=-\ang{1}{2}^2\sq{3}{4}^2/(s\,u)\), with \(u\), not \(t\). The two guesses differ by \(u/t\), a function with weight 0 and dimension 0, which counting cannot see. Numbers can: Tool 3.4 (four points) or the drill below shows at once that \(\ang{1}{2}^2\sq{3}{4}^2/(st)\) is not \(\pm\mathrm{PT}(1,2)\). Physically the difference matters: the colour-ordered amplitude \(A(1,2,3,4)\) has poles only in the planar channels \(s_{12}\) and \(s_{23}=u\), never in \(t=s_{13}\) (Unit 6).</p>
+</div>
+
+<h3>The drill</h3>
+<p>The drill below gives you an expression to simplify. Type your answer in calculator syntax and press Check. It evaluates your answer and the given expression on several random momentum configurations and reports whether they agree. It also reports the little-group weights of your answer, so you can see when you have dropped a bracket. Work with pencil and paper first; the "show answer" button is there for when you are stuck.</p>
+
+<div class="tool" id="tool-3-6"><div class="tool-head"><span>Tool 3.6 · Simplification drill</span><span class="hint-text">pick a problem, simplify on paper, type your answer, press Check</span></div><div class="tool-body" data-tool="u03-drill"></div></div>
+
+<div class="exercise" id="ex-3-21">
+<p class="box-title">Exercise 3.21 <span class="tag">weights at a glance</span></p>
+<p>Find the little-group weights \((w_1,\dots,w_4)\) of (a) \(\ang{1}{2}\sq{2}{3}\); (b) \(\asb{1}{2+3}{4}\); (c) \(\dfrac{\ang{1}{3}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}\); (d) \(\dfrac{\sq{1}{2}\ang{2}{4}\sq{4}{3}}{s_{12}}\). Which helicity configuration could (c) describe? Is (b) consistent with \(-\ang{1}{5}\sq{5}{4}\) at five points?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\ang{1}{2}\): \(+1\) for 1 and 2; \(\sq{2}{3}\): \(-1\) for 2 and 3. Total \((1,0,-1,0)\).</p>
+<p>(b) Only the ends count: \((1,0,0,-1)\). The momenta inside have weight 0.</p>
+<p>(c) Numerator \((4,0,4,0)\), denominator \((2,2,2,2)\): total \((2,-2,2,-2)\), i.e. \(h=(-,+,-,+)\), the alternating MHV amplitude.</p>
+<p>(d) \(\sq{1}{2}\): \((-1,-1,0,0)\); \(\ang{2}{4}\): \((0,1,0,1)\); \(\sq{4}{3}\): \((0,0,-1,-1)\); \(s_{12}\): 0. Total \((-1,0,-1,0)\), the same as \(-\sq{1}{3}\) (Exercise 3.13(b) gives \(-s_{12}\sq{1}{3}/s_{12}\)). \(\checkmark\)</p>
+<p>Consistency: \(-\ang{1}{5}\sq{5}{4}\) has \(w_1=1\), \(w_4=-1\), \(w_5=1-1=0\), matching (b).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-22">
+<p class="box-title">Exercise 3.22 <span class="tag">dimension and weight bookkeeping</span></p>
+<p>(a) What are the mass dimension and weights of \(\overline{\mathrm{PT}}_n(i,j)\), and which amplitude does \(i(-1)^n\overline{\mathrm{PT}}_n(i,j)\) describe? (b) An \(n\)-gluon amplitude has \(k\) negative-helicity gluons. Show that \(\sum_iw_i=2(2k-n)\). (c) Use (b) to argue that an expression made only of angle brackets, with total degree \(4-n\), can be an amplitude only if \(k=2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Dimension \(4-n\); weights \(-2\) for \(i,j\) (from \(\sq{i}{j}^4\) minus two denominator brackets) and \(+2\) for every other leg. So \(i\) and \(j\) have helicity \(+\) and the rest \(-\): the anti-MHV amplitude.</p>
+<p>(b) \(w_i=-2h_i\), and \(\sum_ih_i=(n-k)-k=n-2k\). So \(\sum_iw_i=-2(n-2k)=2(2k-n)\).</p>
+<p>(c) Every angle bracket contributes \(+1\) to two weights, so a product of angle brackets of total degree \(d\) (upstairs minus downstairs) has \(\sum w_i=2d\). With \(d=4-n\) (the dimension), \(2(4-n)=2(2k-n)\) gives \(k=2\). Only MHV amplitudes can be holomorphic (all angle brackets). This is a first glimpse of why Parke–Taylor has exactly the form it has.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-23">
+<p class="box-title">Exercise 3.23 <span class="tag">a full simplification</span></p>
+<p>At five points, simplify \(\dfrac{\asb{3}{1+2}{5}\,\sq{5}{4}}{\ang{1}{2}\sq{2}{1}}\) to a product of brackets with no Mandelstams. Count weights before and after.</p>
+<details class="hint"><summary>Hint</summary><p>\(\asb{3}{1+2}{5}=-\asb{3}{4}{5}\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Weights before: \(\asb{3}{1+2}{5}\) gives \(w_3=1,w_5=-1\); \(\sq{5}{4}\) gives \(w_4=w_5=-1\); the denominator is \(s_{12}\), weight 0. Total \((0,0,1,-1,-2)\).</p>
+<p>By Theorem 3.2, \(\asb{3}{1+2}{5}=-\asb{3}{3+4+5}{5}=-\ang{3}{4}\sq{4}{5}\). The numerator is \(-\ang{3}{4}\sq{4}{5}\sq{5}{4}=\ang{3}{4}\sq{4}{5}^2\). The denominator is \(s_{12}=s_{345}\), which does not simplify to a single product at five points; but it can be traded for \(\ang{1}{2}\sq{2}{1}\) itself. So the cleanest form is</p>
+\[
+\frac{\asb{3}{1+2}{5}\,\sq{5}{4}}{\ang{1}{2}\sq{2}{1}}=\frac{\ang{3}{4}\sq{4}{5}^2}{\ang{1}{2}\sq{2}{1}} .
+\]
+<p>Weights after: \(\ang{3}{4}\): \(w_3=w_4=1\); \(\sq{4}{5}^2\): \(w_4=w_5=-2\); denominator 0. Total \((0,0,1,-1,-2)\). \(\checkmark\)</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>Brackets are antisymmetric; \(\ang{p}{q}\sq{q}{p}=s_{pq}\); \(\asb{a}{\gamma^\mu}{b}=\sba{b}{\gamma^\mu}{a}\); \(\asb{p}{\gamma^\mu}{p}=2p^\mu\); mixed brackets \(\langle p|q]\) vanish. For real momenta \(\sq{p}{q}=\mp\ang{p}{q}^*\).</li>
+<li><b>Fierz:</b> \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\ang{1}{3}\sq{4}{2}\), from the completeness of \(\sigma^\mu\). Hence \(\asb{1}{\gamma^\mu}{2}\) is null and \(\asb{a}{K}{b}=\sum_k\ang{a}{k}\sq{k}{b}\).</li>
+<li><b>Schouten:</b> \(\ang{i}{j}\ang{k}{l}+\ang{i}{k}\ang{l}{j}+\ang{i}{l}\ang{j}{k}=0\), because spinor space is two-dimensional. It merges terms, makes partial fractions (the eikonal identity), and expands spinors in a basis.</li>
+<li><b>Momentum conservation:</b> \(\sum_k\ang{i}{k}\sq{k}{j}=0\). At four points: \(\ang{1}{2}\sq{2}{3}=-\ang{1}{4}\sq{4}{3}\), \(s_{12}=s_{34}\), \(s+t+u=0\). In general a sandwich keeps whichever of \(K,\bar K\) is shorter.</li>
+<li><b>Traces:</b> \(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}=\tr_+(1234)=\tfrac12(s_{12}s_{34}-s_{13}s_{24}+s_{14}s_{23})+2i\det(p_i)\). The determinant is the part Mandelstams cannot see; it vanishes at four points, where the chain is \(-su\).</li>
+<li><b>Strategy:</b> count weights and dimension, shorten sandwiches, pair \(\ang{i}{j}\) with \(\sq{j}{i}\), close chains, use Schouten, and check numerically. At four points \(\mathrm{PT}(1,2)=\overline{\mathrm{PT}}(3,4)=-\ang{1}{2}^2\sq{3}{4}^2/(su)\).</li>
+<li><b>Counting:</b> \(w_i=\#\langle i\rangle-\#[i]\) must equal \(-2h_i\) for an amplitude, and the mass dimension must be \(4-n\). Necessary but not sufficient.</li>
+</ul>
+
+<h2 id="s3-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2"><p>What is \(\ang{1}{2}\sq{1}{2}\)?</p>
+<ol class="opts"><li>\(s_{12}\)</li><li>\(2s_{12}\)</li><li>\(-s_{12}\)</li><li>\(0\)</li></ol>
+<p class="why">\(\ang{1}{2}\sq{2}{1}=s_{12}\), and \(\sq{1}{2}=-\sq{2}{1}\).</p></div>
+<div class="q" data-answer="1"><p>The Fierz identity gives \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=\)</p>
+<ol class="opts"><li>\(2\ang{1}{3}\sq{2}{4}\)</li><li>\(2\ang{1}{3}\sq{4}{2}\)</li><li>\(2\ang{1}{4}\sq{3}{2}\)</li><li>\(\ang{1}{3}\sq{4}{2}\)</li></ol>
+<p class="why">Angles pair with angles, squares with squares, and the square bracket comes out crossed: \([4\,2]\). (Books with a mostly-plus metric write \(2\ang{1}{3}\sq{2}{4}\).)</p></div>
+<div class="q" data-answer="3"><p>At four points, \(\dfrac{\ang{1}{2}\sq{2}{4}}{\ang{1}{3}\sq{3}{4}}\) equals</p>
+<ol class="opts"><li>\(s/t\)</li><li>\(1\)</li><li>\(\ang{2}{4}/\ang{3}{4}\)</li><li>\(-1\)</li></ol>
+<p class="why">\(\sum_k\ang{1}{k}\sq{k}{4}=0\) has exactly the two terms \(k=2,3\).</p></div>
+<div class="q" data-answer="0"><p>Why is \(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1}\) real for four real momenta that sum to zero?</p>
+<ol class="opts"><li>Its imaginary part is \(2\det(p_1,\dots,p_4)\), which vanishes when the momenta are linearly dependent.</li><li>All brackets are real for real momenta.</li><li>It is a product of two complex conjugate pairs.</li><li>It isn't; it is a pure phase.</li></ol>
+<p class="why">(3.18): the \(\gamma_5\) part of the trace is \(2i\det\), and four momenta summing to zero are linearly dependent.</p></div>
+<div class="q" data-answer="2"><p>An expression has weights \((2,2,-2,-2,-2)\) and mass dimension \(-1\). It could be</p>
+<ol class="opts"><li>\(A(1^+2^+3^-4^-5^-)\)</li><li>a Lorentz-invariant function of the momenta</li><li>\(A(1^-2^-3^+4^+5^+)\)</li><li>\(A(1^-2^-3^+4^+)\)</li></ol>
+<p class="why">\(w_i=-2h_i\): legs 1, 2 have \(h=-1\), legs 3–5 have \(h=+1\); five points means dimension \(4-5=-1\).</p></div>
+<div class="q" data-answer="1"><p>Which identity says \(\ang{1}{2}\ang{3}{4}+\ang{1}{4}\ang{2}{3}=\ang{1}{3}\ang{2}{4}\)?</p>
+<ol class="opts"><li>Momentum conservation</li><li>Schouten</li><li>Fierz</li><li>It needs all three</li></ol>
+<p class="why">Schouten holds for any four spinors; no momentum conservation is needed.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/u03-drill.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

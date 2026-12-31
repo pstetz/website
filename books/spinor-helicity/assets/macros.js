@@ -1,0 +1,33 @@
+/* KaTeX macros shared by every page and by scripts/check.mjs. Each one is listed, with its
+   meaning, in the notation table of reference.html; add new ones there too. */
+window.BOOK_MACROS = {
+  "\\ang": "\\langle #1\\,#2\\rangle",
+  "\\sq": "[#1\\,#2]",
+  "\\aket": "|{#1}\\rangle",
+  "\\sket": "|{#1}]",
+  "\\abra": "\\langle{#1}|",
+  "\\sbra": "[{#1}|",
+  "\\asb": "\\langle{#1}|{#2}|{#3}]",
+  "\\sba": "[{#1}|{#2}|{#3}\\rangle",
+  "\\sla": "\\mathrlap{\\,/}{#1}",
+  "\\lamt": "\\tilde\\lambda",
+  "\\eps": "\\epsilon",
+  "\\Amp": "\\mathcal{A}",
+  "\\M": "\\mathcal{M}",
+  "\\Ord": "\\mathcal{O}",
+  "\\Tr": "\\operatorname{Tr}",
+  "\\tr": "\\operatorname{tr}",
+  "\\id": "\\mathbb{1}",
+  "\\dd": "\\mathrm{d}",
+  "\\SU": "\\mathrm{SU}",
+  "\\SL": "\\mathrm{SL}",
+  "\\SO": "\\mathrm{SO}",
+  "\\U": "\\mathrm{U}",
+  "\\C": "\\mathbb{C}",
+  "\\R": "\\mathbb{R}",
+  "\\Res": "\\operatorname*{Res}",
+  "\\half": "\\tfrac{1}{2}",
+  "\\Tt": "\\tilde{T}",
+  "\\sgn": "\\operatorname{sgn}",
+  "\\abs": "\\left|#1\\right|"
+};

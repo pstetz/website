@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 · Fermions first: QED · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 5 · Part II · Amplitudes from Feynman rules</p>
+<h1>Fermions first: QED</h1>
+<p class="lede">In massless QED a fermion line becomes a chain of angle and square brackets, so each Feynman diagram reduces to a short ratio of brackets. This unit computes \(e^+e^-\to\mu^+\mu^-\), \(f\bar f\to\gamma\gamma\), Compton scattering and amplitudes with many photons, one helicity at a time. Every result is checked against the textbook trace calculation.</p>
+
+<details class="notation" id="notation-5"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(\M(1^{h_1}2^{h_2}\cdots)\)</td><td>QED amplitude with all momenta incoming; \(h_i\) is the helicity of incoming particle \(i\) (§5.1)</td></tr>
+<tr><td>\(e\)</td><td>QED coupling; vertex \(-ie\gamma^\mu\), \(\alpha=e^2/4\pi\) (§5.1)</td></tr>
+<tr><td>\(\aket{p},\ \sket{p},\ \abra{p},\ \sbra{p}\)</td><td>external fermion (kets) and antifermion (bras) of helicity \(-,+,-,+\) (§5.1)</td></tr>
+<tr><td>\(\sla{\eps}_\pm(k;r)\)</td><td>\(\gamma_\mu\eps^\mu_\pm(k;r)\), the slashed polarization of photon \(k\) with reference \(r\) (§5.3)</td></tr>
+<tr><td>\(\theta,\ c\)</td><td>centre-of-mass angle between \(p_1\) and \(p_3^{\rm phys}\); \(c=\cos\theta\) (§5.2)</td></tr>
+<tr><td>\(\M_{LL},\ \M_{LR}\)</td><td>amplitudes in which the outgoing fermion has the same (LL) or opposite (LR) helicity as the incoming one (§5.2, §5.4)</td></tr>
+<tr><td>\(g_L,\ g_R,\ A_f\)</td><td>chiral couplings of a fermion and its asymmetry \((g_L^2-g_R^2)/(g_L^2+g_R^2)\) (§5.2)</td></tr>
+<tr><td>\(A_{\rm FB}\)</td><td>forward–backward asymmetry \((F-B)/(F+B)\) (§5.2)</td></tr>
+<tr><td>\(S_\pm(k)\)</td><td>soft-photon factor for a photon of helicity \(\pm\) (§5.5)</td></tr>
+</table></details>
+
+<p>Units 1–4 built the spinor toolkit. This unit uses it on the simplest gauge theory, QED with massless fermions. There are two reasons to start here rather than with gluons. First, fermion lines are where the bra-ket notation pays off most directly: an external fermion is already a spinor \(\aket{p}\) or \(\sket{p}\), so a Feynman diagram is a matrix product that can be read off as brackets. Second, every QED answer has a standard spin-summed form in Schwartz's chapter 13, which gives us an independent check of all our signs and factors.</p>
+
+<p>The plan is the same for every process: write the diagrams with the usual Feynman rules, put in explicit helicity spinors and polarizations, simplify with Fierz, Schouten and momentum conservation, then square and sum. All formulas in this unit were also evaluated numerically and compared with a brute-force calculation with \(4\times4\) Dirac matrices and explicit Dirac spinors.</p>
+
+<!-- ============================================================ -->
+<h2 id="s5-1" data-short="5.1 Feynman rules">5.1 Massless QED Feynman rules in spinor language</h2>
+
+<p>We use Schwartz's QED rules in Feynman gauge with massless fermions:</p>
+\[
+\text{vertex: } -ie\gamma^\mu,\qquad
+\text{photon propagator: } \frac{-ig_{\mu\nu}}{q^2},\qquad
+\text{fermion propagator: } \frac{i\sla{q}}{q^2},
+\tag{5.1}\]
+<p>where \(q\) is the momentum along the fermion arrow. As everywhere in this book, all external momenta are incoming, \(\sum_ip_i=0\), and helicity labels are the helicities of the incoming particles. A physical outgoing particle with momentum \(k\) and helicity \(h\) is written as an incoming particle with \(p=-k\) and helicity \(-h\). Fermion number crosses too: an outgoing electron is an incoming positron.</p>
+
+<p>The external wavefunctions are the bras and kets of <a href="unit-02.html">Unit 2</a>. A Dirac spinor of definite helicity is a Weyl spinor padded with zeros: \(\aket{p}=u_-(p)=(\lambda_\alpha,0)^T\) and \(\sket{p}=u_+(p)=(0,\lamt^{\dot\alpha})^T\). The barred spinors are \(\abra{p}=\bar u_+(p)\) and \(\sbra{p}=\bar u_-(p)\). For massless particles \(v_\pm=u_\mp\), so the antifermion wavefunctions are the same objects with the helicity labels swapped.</p>
+
+<table class="center">
+<tr><th>incoming particle</th><th>helicity \(-\)</th><th>helicity \(+\)</th></tr>
+<tr><td>fermion (\(u\), a ket)</td><td>\(\aket{p}\)</td><td>\(\sket{p}\)</td></tr>
+<tr><td>antifermion (\(\bar v\), a bra)</td><td>\(\abra{p}\)</td><td>\(\sbra{p}\)</td></tr>
+<tr><td>photon</td><td>\(\eps_-^\mu(p;r)=\dfrac{\asb{p}{\gamma^\mu}{r}}{\sqrt2\,\sq{p}{r}}\)</td><td>\(\eps_+^\mu(p;r)=\dfrac{\asb{r}{\gamma^\mu}{p}}{\sqrt2\,\ang{r}{p}}\)</td></tr>
+</table>
+
+<p>A diagram is then read along each fermion line against the arrow: start with the antifermion bra, then the vertices and propagators, and end with the fermion ket. For example \(\sbra{2}\gamma^\mu\aket{1}\) is the current of an incoming fermion 1 with helicity \(-\) and an incoming antifermion 2 with helicity \(+\).</p>
+
+<p>Crossing costs a phase. An outgoing electron of helicity \(-\) and momentum \(k\) has wavefunction \(\bar u_-(k)=\sbra{k}\). In our language it is an incoming positron with \(p=-k\) and helicity \(+\), with wavefunction \(\sbra{p}=\sbra{-k}=i\sbra{k}\), because \(|{-k}]=i|k]\) (Unit 2). So each crossed fermion multiplies the amplitude by \(i\). Such phases never matter in \(|\M|^2\), and they are one reason why fermion amplitudes in different books differ by phases.</p>
+
+<div class="box theorem" id="thm-5-1"><p class="box-title">Theorem 5.1 <span class="tag">helicity selection on a fermion line</span></p>
+<p>Along a massless fermion line with any number of photon vertices, the two external fermions have opposite all-incoming helicity labels. The line is either \(\sbra{a}\cdots\aket{b}\) or \(\abra{a}\cdots\sket{b}\), and the chains \(\abra{a}\cdots\aket{b}\) and \(\sbra{a}\cdots\sket{b}\) vanish. In physical terms, an electron keeps its helicity when it scatters, and an annihilating \(e^+e^-\) pair has opposite helicities.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>In the Weyl basis \(\gamma^\mu=\begin{pmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{pmatrix}\) is off-diagonal, so it swaps the upper (left-handed) and lower (right-handed) halves of a Dirac spinor. Angle spinors \(\aket{b}\) and \(\abra{a}\) live in the upper half; square spinors \(\sket{b}\) and \(\sbra{a}\) in the lower half. A product of an odd number of gamma matrices therefore takes \(\aket{b}\) into the lower half, where \(\abra{a}\) has no components: \(\abra{a}\gamma^{\mu_1}\cdots\gamma^{\mu_{2k+1}}\aket{b}=0\), and likewise for square brackets.</p>
+<p>A line with \(m\) vertices has \(m\) gamma matrices from the vertices and \(m-1\) propagators, each a \(\sla{q}=q_\mu\gamma^\mu\). That is \(2m-1\) gamma matrices, an odd number. So only the mixed chains survive. A fermion of helicity \(-\) is \(\aket{b}\) and must be closed by a square bra, an antifermion of helicity \(+\). Crossing flips the label of an outgoing fermion, so physically the outgoing electron has the same helicity as the incoming one.</p>
+</div>
+
+<p>This is the statement that the vector coupling conserves chirality, and for massless fermions chirality is helicity. It halves the number of nonzero amplitudes for every fermion line. For \(e^+e^-\to\mu^+\mu^-\), only \(2\times2=4\) of the \(2^4=16\) helicity configurations survive.</p>
+
+<p>Why does \(\asb{a}{\gamma^\mu}{b}\) show up everywhere? A vector current between two massless helicity spinors is a very special four-vector. It is null, \(\asb{a}{\gamma^\mu}{b}\asb{a}{\gamma_\mu}{b}=2\ang{a}{a}\sq{b}{b}=0\) by Fierz, and it is orthogonal to both momenta: \(\asb{a}{\gamma^\mu}{b}p_{a\mu}=\asb{a}{\sla{p}_a}{b}=\ang{a}{a}\sq{a}{b}=0\). Those are exactly the properties of a polarization vector, and indeed \(\eps_\pm\) are such currents up to normalization. A fermion current and a photon are the same kind of object in spinor language. This is why QED amplitudes come out so compact.</p>
+
+<div class="box example" id="eg-5-1"><p class="box-title">Example 5.1 <span class="tag">the annihilation current carries \(J_z=-1\)</span></p>
+<p>Take head-on beams with \(p_1=E(1,0,0,1)\) for the electron and \(p_2=E(1,0,0,-1)\) for the positron. From Unit 2, \(\lambda_1=\sqrt{2E}\,(0,1)^T\), so \(\lambda_1^\alpha=\sqrt{2E}\,(1,0)\). For \(p_2\) we have \(p_{2\,\alpha\dot\alpha}=\mathrm{diag}(2E,0)\), so \(\lamt_2=\sqrt{2E}\,(1,0)^T\) up to a phase and \(\lamt_2^{\dot\alpha}=\sqrt{2E}\,(0,-1)\). The current of \(1^-2^+\) is</p>
+\[
+\sba{2}{\gamma^\mu}{1}=\asb{1}{\gamma^\mu}{2}=\lambda_1^\alpha\sigma^\mu_{\alpha\dot\alpha}\lamt_2^{\dot\alpha}=-2E\,\sigma^\mu_{12}=-2E\,(0,1,-i,0).
+\]
+<p>(The \((1,2)\) entries of \(1,\sigma^1,\sigma^2,\sigma^3\) are \(0,1,-i,0\).) This is proportional to \(\eps^\mu_-=(0,1,-i,0)/\sqrt2\), the polarization of a photon with \(J_z=-1\). That matches the angular momentum of the initial state: the electron has helicity \(-\tfrac12\) along \(+z\), so \(J_z=-\tfrac12\), and the positron has helicity \(+\tfrac12\) along \(-z\), so also \(J_z=-\tfrac12\).</p>
+<p>The virtual photon therefore has \(J=1\) and \(J_z=-1\). It decays into \(\mu^-\mu^+\) along the direction \(\hat n\) at angle \(\theta\). If \(\mu^-\) has helicity \(-\tfrac12\), the pair has \(J_{\hat n}=-1\), and the amplitude is proportional to the rotation matrix element \(d^1_{-1,-1}(\theta)=\tfrac12(1+\cos\theta)\). If \(\mu^-\) has helicity \(+\tfrac12\), then \(J_{\hat n}=+1\) and the factor is \(d^1_{1,-1}(\theta)=\tfrac12(1-\cos\theta)\). So before we compute anything we know that \(|\M|^2\propto(1\pm\cos\theta)^2\). Section 5.2 confirms this.</p>
+</div>
+
+<div class="exercise" id="ex-5-1">
+<p class="box-title">Exercise 5.1 <span class="tag">which chains vanish</span></p>
+<p>Which of these are identically zero for massless spinors: (a) \(\abra{1}\gamma^\mu\aket{2}\); (b) \(\sbra{1}\gamma^\mu\gamma^\nu\aket{2}\); (c) \(\abra{1}\sla{p}_3\aket{2}\); (d) \(\abra{1}\sla{p}_3\sla{p}_4\aket{2}\); (e) \(\sbra{1}\sla{p}_3\sla{p}_4\sla{p}_5\sket{2}\)? Write each nonzero one in terms of brackets.</p>
+<details class="solution"><summary>Solution</summary>
+<p>A chain is nonzero only if it has an odd number of gamma matrices between an angle and a square spinor, or an even number between two of the same type.</p>
+<p>(a) One gamma matrix between two angle spinors: zero. (b) Two gamma matrices between a square and an angle spinor: zero. (c) One slashed momentum between two angle spinors: zero. (d) Two: nonzero. With \(\sla{p}=\aket{p}\sbra{p}+\sket{p}\abra{p}\) we get \(\abra{1}\sla{p}_3\sla{p}_4\aket{2}=\ang{1}{3}\sq{3}{4}\ang{4}{2}\). (e) Three between two square spinors: zero.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5-2" data-short="5.2 ee → μμ">5.2 \(e^+e^-\to\mu^+\mu^-\)</h2>
+
+<p>Label the particles as all incoming: 1 is the electron, 2 the positron, 3 an incoming anti-muon, which is the physical outgoing \(\mu^-\) with \(p_3=-k_3\), and 4 an incoming muon, the physical outgoing \(\mu^+\). We use the book's Mandelstam variables:</p>
+\[
+\begin{gathered}
+s=s_{12},\quad t=s_{13},\quad u=s_{14},\qquad s+t+u=0,\\
+t=-\tfrac{s}{2}(1-\cos\theta),\qquad u=-\tfrac{s}{2}(1+\cos\theta),
+\end{gathered}
+\tag{5.2}\]
+<p>where \(\theta\) is the centre-of-mass angle between \(p_1\) and the outgoing \(\mu^-\) momentum \(p_3^{\rm phys}=-p_3\). Since \(p_3=-p_3^{\rm phys}\), \(t=(p_1-p_3^{\rm phys})^2\) as in Schwartz.</p>
+
+<figure class="fig" id="fig-5-1">
+<div data-tool="feyn" data-spec='{"w":190,"h":150,"n":{"p1":[22,22],"p2":[22,118],"a":[66,70],"b":[124,70],"p3":[168,22],"p4":[168,118]},"e":[["p1","a","f"],["a","p2","f"],["a","b","p","",1],["b","p3","f"],["p4","b","f"]],"dot":["a","b"],"t":[["1  e^-",14,14],["2  e^+",14,136],["3  \u03bc^-",176,14],["4  \u03bc^+",176,136]]}'></div>
+<figcaption><b>Figure 5.1</b> The one diagram for \(e^+e^-\to\mu^+\mu^-\). The labels are the physical particles. In the all-incoming language, 3 is an incoming \(\mu^+\) of momentum \(p_3=-k_3\) and opposite helicity.</figcaption>
+</figure>
+
+<p>The Feynman rules give \(i\M=\big[\bar v(2)(-ie\gamma^\mu)u(1)\big]\frac{-ig_{\mu\nu}}{s}\big[\bar v(3)(-ie\gamma^\nu)u(4)\big]\), with the all-incoming wavefunctions of the table. The factors of \(i\) combine to \(i\M=ie^2(\cdots)/s\). For electron helicity \(-\), positron \(+\), particle 3 \(+\) and particle 4 \(-\):</p>
+\[
+\M(1^-2^+3^+4^-)=\frac{e^2}{s}\,\sba{2}{\gamma^\mu}{1}\,\sba{3}{\gamma_\mu}{4}
+=\frac{e^2}{s}\,\asb{1}{\gamma^\mu}{2}\,\asb{4}{\gamma_\mu}{3}
+=\frac{2e^2\ang{1}{4}\sq{3}{2}}{s}.
+\tag{5.3}\]
+<p>We first turned the two currents around, \(\sba{b}{\gamma^\mu}{a}=\asb{a}{\gamma^\mu}{b}\), and then used the Fierz identity \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\ang{1}{3}\sq{4}{2}\) with the labels \(1,2,4,3\). The physical process is \(e^-_Le^+_R\to\mu^-_L\mu^+_R\): particle 3 has all-incoming helicity \(+\), so the outgoing \(\mu^-\) has helicity \(-\).</p>
+
+<div class="box derive" id="der-5-1"><p class="box-title">Derivation 5.1 · fill in the blanks <span class="tag">from currents to a Parke–Taylor-like form</span></p>
+<p>The form (5.3) contains \(s\), which hides the little-group weights. Rewrite it with momentum conservation, \(\sum_k\ang{4}{k}\sq{k}{2}=0\). At four points this has two terms:</p>
+\[
+\ang{4}{1}\sq{1}{2}+\ang{4}{3}\sq{3}{2}=0\quad\Longrightarrow\quad \sq{3}{2}=\ \textstyle{-\frac{\ang{4}{1}\sq{1}{2}}{\ang{4}{3}}}\ = \frac{\ang{1}{4}\sq{1}{2}}{\ang{4}{3}}.
+\]
+<p>Write \(s=\ang{1}{2}\sq{2}{1}=\) <span class="blank">\(-\ang{1}{2}\sq{1}{2}\)</span>. Then</p>
+\[
+\M(1^-2^+3^+4^-)=\frac{2e^2\ang{1}{4}}{-\ang{1}{2}\sq{1}{2}}\cdot\frac{\ang{1}{4}\sq{1}{2}}{\ang{4}{3}}
+=\ \frac{2e^2\ang{1}{4}^2}{\ang{1}{2}\ang{3}{4}}.
+\]
+<p>The square brackets cancel, and the answer has the little-group weights we expect: under \(\aket{1}\to t\aket{1}\) it scales as <span class="blank">\(t^{1}\)</span>, which is \(t^{-2h_1}\) for \(h_1=-\tfrac12\). The same steps with \(3\leftrightarrow4\) give the other helicity of the muons:</p>
+\[
+\M(1^-2^+3^-4^+)=\frac{2e^2\ang{1}{3}\sq{4}{2}}{s}=-\frac{2e^2\ang{1}{3}^2}{\ang{1}{2}\ang{3}{4}}.
+\]
+<p>For magnitudes we need \(|\ang{i}{j}|^2=|\sq{i}{j}|^2=|s_{ij}|\) for real momenta. Then \(|\M(1^-2^+3^+4^-)|^2=4e^4|\ang{1}{4}|^4/(|s_{12}||s_{34}|)=4e^4u^2/s^2\), which in terms of the angle is <span class="blank">\(e^4(1+\cos\theta)^2\)</span>.</p>
+</div>
+
+<p>Flipping all helicities (parity) gives the other two nonzero amplitudes. In total:</p>
+\[
+\begin{aligned}
+\M(1^-2^+3^+4^-)&=\frac{2e^2\ang{1}{4}\sq{3}{2}}{s}=\frac{2e^2\ang{1}{4}^2}{\ang{1}{2}\ang{3}{4}},\\[6pt]
+\M(1^-2^+3^-4^+)&=\frac{2e^2\ang{1}{3}\sq{4}{2}}{s}=-\frac{2e^2\ang{1}{3}^2}{\ang{1}{2}\ang{3}{4}},\\[6pt]
+\M(1^+2^-3^+4^-)&=\frac{2e^2\ang{2}{4}\sq{3}{1}}{s}=-\frac{2e^2\sq{1}{3}^2}{\sq{1}{2}\sq{3}{4}},\\[6pt]
+\M(1^+2^-3^-4^+)&=\frac{2e^2\ang{2}{3}\sq{4}{1}}{s}=\frac{2e^2\sq{1}{4}^2}{\sq{1}{2}\sq{3}{4}}.
+\end{aligned}
+\tag{5.4}\]
+<p>The other twelve configurations vanish by Theorem 5.1. Squaring with \(|\ang{1}{4}|^2=|u|\), \(|\ang{1}{3}|^2=|t|\) and (5.2):</p>
+\[
+\begin{aligned}
+|\M_{LL}|^2=|\M_{RR}|^2&=\frac{4e^4u^2}{s^2}=e^4(1+\cos\theta)^2,\\[6pt]
+|\M_{LR}|^2=|\M_{RL}|^2&=\frac{4e^4t^2}{s^2}=e^4(1-\cos\theta)^2.
+\end{aligned}
+\tag{5.5}\]
+<p>Here LL means \(e^-_L\to\mu^-_L\), and LR means \(e^-_L\to\mu^-_R\). This is exactly the angular dependence predicted by Example 5.1. Averaging over the four initial spin states and summing over the final ones:</p>
+\[
+\frac14\sum_{\rm spins}|\M|^2=\frac14\cdot2\Big[\frac{4e^4u^2}{s^2}+\frac{4e^4t^2}{s^2}\Big]
+=\frac{2e^4(t^2+u^2)}{s^2}=e^4(1+\cos^2\theta).
+\tag{5.6}\]
+<p>Schwartz gets the same result in chapter 13 by the Casimir trick. He writes \(\frac14\sum|\M|^2=\frac{e^4}{4s^2}\tr[\sla{p}_2\gamma^\mu\sla{p}_1\gamma^\nu]\tr[\sla{p}_3\gamma_\mu\sla{p}_4\gamma_\nu]\) and evaluates the traces to get \(8e^4[(p_1\cdot p_3)(p_2\cdot p_4)+(p_1\cdot p_4)(p_2\cdot p_3)]/s^2\). That is (5.6) again, but the helicity route also tells us how the \(1+\cos^2\theta\) is made: from two incoherent pieces \((1+\cos\theta)^2\) and \((1-\cos\theta)^2\) that never interfere.</p>
+
+<p>With \(\dd\sigma/\dd\Omega=\frac{1}{64\pi^2s}\cdot\frac14\sum|\M|^2\) for massless \(2\to2\) scattering in the centre-of-mass frame,</p>
+\[
+\frac{\dd\sigma}{\dd\Omega}=\frac{\alpha^2}{4s}(1+\cos^2\theta),\qquad \sigma=\frac{4\pi\alpha^2}{3s}.
+\tag{5.7}\]
+
+<div class="box example" id="eg-5-2"><p class="box-title">Example 5.2 <span class="tag">the amplitude at one explicit point</span></p>
+<p>Take \(E=1\) per beam and \(\theta=60^\circ\) in the \(xz\)-plane. The physical momenta are \(p_1=(1,0,0,1)\), \(p_2=(1,0,0,-1)\), \(k_3=(1,\tfrac{\sqrt3}{2},0,\tfrac12)\) for the \(\mu^-\) and \(k_4=(1,-\tfrac{\sqrt3}{2},0,-\tfrac12)\). The all-incoming momenta are \(p_3=-k_3\) and \(p_4=-k_4\), so \(\sum_ip_i=0\) and \(s=4\).</p>
+<p>Spinors from Unit 2, \(\lambda=\sqrt{2E}\,(-\sin\tfrac\theta2e^{-i\phi},\cos\tfrac\theta2)\), with the extra factor \(i\) for the negative-energy particles 3 and 4 (and \(\lamt=\lambda^*\) before that factor):</p>
+\[
+\begin{gathered}
+\lambda_1=\lamt_1=\begin{pmatrix}0\\ \sqrt2\end{pmatrix},\quad
+\lambda_2=\lamt_2=\begin{pmatrix}-\sqrt2\\ 0\end{pmatrix},\\
+\lambda_3=\lamt_3=i\begin{pmatrix}-1/\sqrt2\\ \sqrt{3/2}\end{pmatrix},\quad
+\lambda_4=\lamt_4=i\begin{pmatrix}\sqrt{3/2}\\ 1/\sqrt2\end{pmatrix}.
+\end{gathered}
+\]
+<p>(Particle 2 has \(\theta=\pi\), and particle 4 has angles \((\pi-\theta,\pi)\).) With \(\ang{p}{q}=\lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2}\) and \(\sq{p}{q}=\lamt_{p1}\lamt_{q2}-\lamt_{p2}\lamt_{q1}\):</p>
+\[
+\ang{1}{4}=\sqrt2\cdot i\sqrt{3/2}-0=i\sqrt3,\qquad
+\sq{3}{2}=\big(-\tfrac{i}{\sqrt2}\big)\cdot0-i\sqrt{3/2}\,\big(-\sqrt2\big)=i\sqrt3 .
+\]
+<p>So \(\M(1^-2^+3^+4^-)=2e^2(i\sqrt3)(i\sqrt3)/4=-\tfrac32e^2\), and \(|\M|^2=\tfrac94e^4=e^4(1+\cos60^\circ)^2\), as (5.5) says. Exercise 5.4 does the other helicity at the same point.</p>
+</div>
+
+<div class="tool" id="tool-5-1"><div class="tool-head"><span>Tool 5.1 · Helicity amplitudes, one by one</span><span class="hint-text">pick a process and an angle; the curves are the distinct nonzero |M|²</span></div><div class="tool-body" data-tool="u05-helicity" data-process="ee" data-theta="60"></div></div>
+
+<p>Tool 5.1 evaluates all 16 bracket formulas at a centre-of-mass point and lists them with the physical helicities. Only four entries are nonzero. On the right, the two distinct curves \((1\pm\cos\theta)^2\) add up to the dashed spin average \(1+\cos^2\theta\). The dots are the average of the tabulated amplitudes, so they test the whole table at once.</p>
+
+<div class="tool" id="tool-5-2"><div class="tool-head"><span>Tool 5.2 · Two forms of the same amplitude</span><span class="hint-text">real four-point momenta; compare the current form with the angle-bracket form</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="2&lt;14&gt;[32]/s12" data-rhs="2&lt;14&gt;^2/(&lt;12&gt;&lt;34&gt;)"></div></div>
+
+<p>Use Tool 5.2 to check the other lines of (5.4), and that \(|2\ang{1}{4}\sq{3}{2}/s_{12}|^2=4s_{14}^2/s_{12}^2\). In the calculator, type <code>abs(2&lt;14&gt;[32]/s12)^2</code> and <code>4*s14^2/s12^2</code>.</p>
+
+<h3>Chiral couplings and the forward–backward asymmetry</h3>
+<p>Nothing in (5.4) used the fact that the photon couples to left- and right-handed fermions equally. Suppose instead a vector boson couples to a left-handed fermion with strength \(g_L\) and to a right-handed one with \(g_R\), like the \(Z\). Because helicity is conserved along each line, every amplitude in (5.4) involves one chirality per line. It simply picks up the product of the corresponding couplings, \(g^e_Lg^\mu_L\) for LL, \(g^e_Lg^\mu_R\) for LR, and so on, times a common propagator. On the \(Z\) pole, where the \(Z\) dominates,</p>
+\[
+\frac{\dd\sigma}{\dd\cos\theta}\propto\big[(g^e_Lg^\mu_L)^2+(g^e_Rg^\mu_R)^2\big](1+\cos\theta)^2+\big[(g^e_Lg^\mu_R)^2+(g^e_Rg^\mu_L)^2\big](1-\cos\theta)^2 .
+\]
+<p>Forward (\(\cos\theta>0\)) minus backward events: \(\int_0^1(1+c)^2\dd c=\tfrac73\) and \(\int_{-1}^0(1+c)^2\dd c=\tfrac13\), so \((1+c)^2\) contributes \(+2\) to \(F-B\) and \(\tfrac83\) to \(F+B\), and \((1-c)^2\) contributes \(-2\) and \(\tfrac83\). The coupling factors then factorise:</p>
+\[
+A_{\rm FB}=\frac{F-B}{F+B}=\frac34\,A_eA_\mu,\qquad A_f=\frac{(g^f_L)^2-(g^f_R)^2}{(g^f_L)^2+(g^f_R)^2}.
+\tag{5.8}\]
+<p>For charged leptons \(g_L\propto-\tfrac12+\sin^2\theta_W\) and \(g_R\propto\sin^2\theta_W\). With \(\sin^2\theta_W=0.2312\), \(A_\ell=0.1496\) and \(A_{\rm FB}=0.0168\). The asymmetry is small because \(|g_L|\) and \(|g_R|\) are nearly equal, which is why the LEP measurement of \(A_{\rm FB}\) is such a sensitive probe of \(\sin^2\theta_W\). Below the \(Z\) pole, \(\gamma\)–\(Z\) interference gives a much larger asymmetry; it adds amplitudes of the same helicity before squaring, which (5.4) makes easy.</p>
+
+<div class="exercise" id="ex-5-2">
+<p class="box-title">Exercise 5.2 <span class="tag">the total cross section</span></p>
+<p>Integrate (5.7) over the sphere to get \(\sigma=4\pi\alpha^2/(3s)\). Evaluate it in nanobarns at \(\sqrt s=10\) GeV, with \(\alpha=1/137.036\) and \(1\ \mathrm{GeV}^{-2}=0.3894\ \mathrm{mb}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\int\dd\Omega(1+\cos^2\theta)=2\pi\int_{-1}^1(1+c^2)\dd c=2\pi\cdot\tfrac83=\tfrac{16\pi}{3}\), so \(\sigma=\frac{\alpha^2}{4s}\cdot\frac{16\pi}{3}=\frac{4\pi\alpha^2}{3s}\). With \(s=100\ \mathrm{GeV}^2\): \(\sigma=4\pi(5.325\times10^{-5})/300=2.231\times10^{-6}\ \mathrm{GeV}^{-2}\). Multiply by \(0.3894\times10^{6}\) nb GeV²: \(\sigma=0.8685\) nb. (The usual rule of thumb is \(\sigma\approx 86.85\ \mathrm{nb}/(s/\mathrm{GeV}^2)\).)</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-3">
+<p class="box-title">Exercise 5.3 <span class="tag">parity partners</span></p>
+<p>Derive the second line of (5.4) from the first by complex conjugation, for real momenta. Use \(\sq{i}{j}=\mp\ang{i}{j}^*\) (minus if \(i,j\) have the same sign of energy, plus otherwise) and assume all wavefunctions are conjugated together. Why can the result differ from the parity-flipped amplitude by at most a phase?</p>
+<details class="hint"><summary>Hint</summary><p>Count how many brackets in each formula connect a positive-energy particle (1, 2) with a negative-energy one (3, 4).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Take \(\M(1^-2^+3^+4^-)=2e^2\ang{1}{4}^2/(\ang{1}{2}\ang{3}{4})\). Complex conjugation turns angle brackets into square brackets: \(\ang{1}{4}^*=+\sq{1}{4}\) (opposite energies), \(\ang{1}{2}^*=-\sq{1}{2}\), \(\ang{3}{4}^*=-\sq{3}{4}\) (same energies). So \(\M^*=2e^2\sq{1}{4}^2/(\sq{1}{2}\sq{3}{4})\), which is the formula for \(\M(1^+2^-3^-4^+)\) in (5.4). Likewise \(\M(1^-2^+3^-4^+)^*=-2e^2\sq{1}{3}^2/(\sq{1}{2}\sq{3}{4})=\M(1^+2^-3^+4^-)\).</p>
+<p>Conjugation swaps \(\aket{p}\leftrightarrow\pm\sket{p}\), which is what parity does to the external states. QED is parity invariant, so the flipped amplitude must equal the conjugate up to the phases of the external wavefunctions. Those phases are conventions and drop out of \(|\M|^2\), which is why \(|\M_{LL}|=|\M_{RR}|\) and \(|\M_{LR}|=|\M_{RL}|\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-4">
+<p class="box-title">Exercise 5.4 <span class="tag">the other helicity at the explicit point</span></p>
+<p>At the point of Example 5.2, compute \(\ang{1}{3}\), \(\sq{4}{2}\), \(\ang{1}{2}\) and \(\ang{3}{4}\). Evaluate \(\M(1^-2^+3^-4^+)\) in both forms of (5.4) and check \(|\M|^2=e^4(1-\cos\theta)^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\ang{1}{3}=\lambda_{12}\lambda_{31}-\lambda_{11}\lambda_{32}=\sqrt2\cdot(-i/\sqrt2)=-i\). \(\sq{4}{2}=\lamt_{41}\lamt_{22}-\lamt_{42}\lamt_{21}=0-(i/\sqrt2)(-\sqrt2)=i\). \(\ang{1}{2}=\sqrt2\cdot(-\sqrt2)-0=-2\). \(\ang{3}{4}=\lambda_{32}\lambda_{41}-\lambda_{31}\lambda_{42}=(i\sqrt{3/2})(i\sqrt{3/2})-(-i/\sqrt2)(i/\sqrt2)=-\tfrac32-\tfrac12=-2\).</p>
+<p>First form: \(2e^2\ang{1}{3}\sq{4}{2}/s=2e^2(-i)(i)/4=\tfrac12e^2\). Second form: \(-2e^2\ang{1}{3}^2/(\ang{1}{2}\ang{3}{4})=-2e^2(-1)/4=\tfrac12e^2\). They agree, and \(|\M|^2=\tfrac14e^4=e^4(1-\tfrac12)^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-5">
+<p class="box-title">Exercise 5.5 <span class="tag">LL against LR</span></p>
+<p>At \(\theta=60^\circ\), what is the ratio of the rate for \(e^-_Le^+_R\to\mu^-_L\mu^+_R\) to that for \(e^-_Le^+_R\to\mu^-_R\mu^+_L\)? At which angle are they equal? Check with Tool 5.1.</p>
+<details class="solution"><summary>Solution</summary>
+<p>The ratio is \((1+c)^2/(1-c)^2=(3/2)^2/(1/2)^2=9\). They are equal at \(c=0\), \(\theta=90^\circ\). Tool 5.1 at 60° shows \(|\M|^2/e^4=2.25\) and \(0.25\) for the two.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-6">
+<p class="box-title">Exercise 5.6 <span class="tag">polarized beams</span></p>
+<p>Suppose only \(e^-_Le^+_R\) collisions occur and the muon helicities are not measured. Find \(\dd\sigma/\dd\cos\theta\) up to normalization and the forward–backward asymmetry. Compare with the unpolarized \(A_{\rm FB}\) in pure QED.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Summing the two final helicities, \(\dd\sigma/\dd c\propto(1+c)^2+(1-c)^2=2(1+c^2)\), the same as unpolarized. So \(A_{\rm FB}=0\), as in unpolarized QED. Measuring the muon helicity as well, so selecting \(\mu^-_L\), gives \((1+c)^2\) alone, with \(F-B=2\) and \(F+B=8/3\): \(A_{\rm FB}=\tfrac34\). That is (5.8) with \(A_e=A_\mu=1\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-7">
+<p class="box-title">Exercise 5.7 <span class="tag">the Z-pole asymmetry</span></p>
+<p>Using \(g_L=-\tfrac12+\sin^2\theta_W\) and \(g_R=\sin^2\theta_W\) for charged leptons (a common factor does not matter), compute \(A_\ell\) and \(A_{\rm FB}\) for \(\sin^2\theta_W=0.2312\). By how much does \(A_{\rm FB}\) change if \(\sin^2\theta_W\) increases by \(0.001\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(g_L=-0.2688\), \(g_R=0.2312\), \(g_L^2=0.07225\), \(g_R^2=0.05345\). So \(A_\ell=0.01880/0.12571=0.1496\) and \(A_{\rm FB}=\tfrac34(0.1496)^2=0.0168\). With \(\sin^2\theta_W=0.2322\): \(g_L^2=0.07172\), \(g_R^2=0.05392\), \(A_\ell=0.1417\), \(A_{\rm FB}=0.0151\). A shift of \(0.001\) in \(\sin^2\theta_W\) lowers \(A_{\rm FB}\) by about 10%. That is why it is such a precise measurement of the weak mixing angle.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5-3" data-short="5.3 ff̄ → γγ">5.3 Pair annihilation into two photons</h2>
+
+<p>Now let the fermion line emit the photons. With all momenta incoming, particle 1 is the fermion, 2 the antifermion and 3, 4 the photons. For \(e^+e^-\to\gamma\gamma\), 3 and 4 are outgoing photons with their helicities flipped. There are two diagrams, which differ in the order in which the photons attach to the line.</p>
+
+<figure class="fig" id="fig-5-2">
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"a":[80,40],"b":[80,100],"p2":[22,124],"p3":[140,16],"p4":[140,124]},"e":[["p1","a","f"],["a","b","f"],["b","p2","f"],["a","p3","p"],["b","p4","p"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["3",150,16],["4",150,134],["(A)  1/s_{13}",80,150]]}'></div>
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"a":[80,40],"b":[80,100],"p2":[22,124],"p3":[140,124],"p4":[140,16]},"e":[["p1","a","f"],["a","b","f"],["b","p2","f"],["a","p4","p"],["b","p3","p"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["4",150,16],["3",150,134],["(B)  1/s_{14}",80,150]]}'></div>
+<figcaption><b>Figure 5.2</b> The two diagrams for \(f\bar f\gamma\gamma\) with all momenta incoming. In (A) photon 3 attaches next to the fermion 1, and the propagator carries \(p_1+p_3\). In (B) photon 4 does.</figcaption>
+</figure>
+
+<p>Reading the line from the antifermion bra to the fermion ket:</p>
+\[
+\begin{gathered}
+i\M=\sbra{2}(-ie\sla{\eps}_4)\frac{i(\sla{p}_1+\sla{p}_3)}{s_{13}}(-ie\sla{\eps}_3)\aket{1}+(3\leftrightarrow4)
+\quad\Longrightarrow\\
+\M=-e^2\Big[\frac{\sbra{2}\sla{\eps}_4(\sla{p}_1+\sla{p}_3)\sla{\eps}_3\aket{1}}{s_{13}}+\frac{\sbra{2}\sla{\eps}_3(\sla{p}_1+\sla{p}_4)\sla{\eps}_4\aket{1}}{s_{14}}\Big],
+\end{gathered}
+\tag{5.9}\]
+<p>written here for helicities \(1^-2^+\). The other choice \(1^+2^-\) replaces \(\sbra{2}\cdots\aket{1}\) by \(\abra{2}\cdots\sket{1}\). To evaluate this we need \(\sla{\eps}\) as a matrix in bra-ket form.</p>
+
+<div class="box derive" id="der-5-2"><p class="box-title">Derivation 5.2 · fill in the blanks <span class="tag">slashed polarization vectors</span></p>
+<p>We want the \(4\times4\) matrix \(X=\gamma_\mu\asb{r}{\gamma^\mu}{p}\). Sandwich it between external spinors and use the Fierz identity \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\ang{1}{3}\sq{4}{2}\):</p>
+\[
+\abra{a}X\sket{b}=\asb{a}{\gamma_\mu}{b}\asb{r}{\gamma^\mu}{p}=2\ang{a}{r}\sq{p}{b}.
+\]
+<p>The matrix \(\aket{r}\sbra{p}\) gives exactly \(\ang{a}{r}\sq{p}{b}\) between \(\abra{a}\) and \(\sket{b}\), so \(X\) contains \(2\aket{r}\sbra{p}\). Between \(\sbra{b}\) and \(\aket{a}\) we use \(\sba{b}{\gamma_\mu}{a}=\asb{a}{\gamma_\mu}{b}\) and antisymmetry of both brackets: \(\sbra{b}X\aket{a}=2\ang{a}{r}\sq{p}{b}=2\sq{b}{p}\ang{r}{a}\), so \(X\) also contains <span class="blank">\(2\sket{p}\abra{r}\)</span>. The other two blocks vanish because \(X\) is a single gamma matrix. So</p>
+\[
+\gamma_\mu\asb{r}{\gamma^\mu}{p}=2\big(\sket{p}\abra{r}+\aket{r}\sbra{p}\big).
+\]
+<p>Dividing by \(\sqrt2\ang{r}{p}\), and doing the same for \(\eps_-\):</p>
+\[
+\sla{\eps}_+(p;r)=\frac{\sqrt2\big(\sket{p}\abra{r}+\aket{r}\sbra{p}\big)}{\ang{r}{p}},\qquad
+\sla{\eps}_-(p;r)=\frac{\sqrt2\big(\aket{p}\sbra{r}+\sket{r}\abra{p}\big)}{\sq{p}{r}}.
+\tag{5.10}\]
+<p>Two consequences decide which diagrams survive. If the reference of a \(+\) photon is the fermion \(1\), then \(\sla{\eps}_+(k;1)\aket{1}=\) <span class="blank">\(0\)</span>, because \(\ang{1}{1}=0\) and \(\sbra{k}\) annihilates \(\aket{1}\). If the reference of a \(-\) photon is \(2\), then \(\sbra{2}\sla{\eps}_-(k;2)=0\), because \(\sq{2}{2}=0\) and \(\sbra{2}\) annihilates \(\aket{k}\).</p>
+</div>
+
+<div class="box example" id="eg-5-3"><p class="box-title">Example 5.3 <span class="tag">one reference choice, one diagram</span></p>
+<p>Compute \(\M(1^-2^+3^-4^+)\). Choose \(r_3=p_2\) and \(r_4=p_1\). In diagram (B), \(\sla{\eps}_4\) stands next to \(\aket{1}\) and \(\sla{\eps}_3\) next to \(\sbra{2}\), so it vanishes twice over. Only (A) is left:</p>
+\[
+\sbra{2}\sla{\eps}_+(4;1)=\frac{\sqrt2\,\sq{2}{4}\abra{1}}{\ang{1}{4}},\qquad
+\sla{\eps}_-(3;2)\aket{1}=\frac{\sqrt2\,\sket{2}\ang{3}{1}}{\sq{3}{2}},\qquad
+\asb{1}{\sla{p}_1+\sla{p}_3}{2}=\ang{1}{3}\sq{3}{2}.
+\]
+<p>The middle uses \(\abra{1}\sla{p}_1=\ang{1}{1}\sbra{1}=0\). Multiplying,</p>
+\[
+\M=-\frac{e^2}{s_{13}}\cdot\frac{2\sq{2}{4}\ang{1}{3}\sq{3}{2}\ang{3}{1}}{\ang{1}{4}\sq{3}{2}}
+=-\frac{2e^2\sq{2}{4}\ang{1}{3}\ang{3}{1}}{\ang{1}{4}\ang{1}{3}\sq{3}{1}}
+=\frac{2e^2\sq{2}{4}\ang{1}{3}}{\ang{1}{4}\sq{3}{1}},
+\]
+<p>where \(s_{13}=\ang{1}{3}\sq{3}{1}\). To remove the square brackets, use momentum conservation twice: \(\sq{2}{3}\ang{3}{1}+\sq{2}{4}\ang{4}{1}=0\) and \(\ang{4}{1}\sq{1}{3}+\ang{4}{2}\sq{2}{3}=0\). Together they give \(\sq{2}{4}/\sq{3}{1}=-\ang{3}{1}/\ang{4}{2}\). Hence</p>
+\[
+\M(1^-2^+3^-4^+)=-\frac{2e^2\ang{1}{3}^2}{\ang{1}{4}\ang{2}{4}},\qquad
+\M(1^-2^+3^+4^-)=-\frac{2e^2\ang{1}{4}^2}{\ang{1}{3}\ang{2}{3}},
+\tag{5.11}\]
+<p>the second by \(3\leftrightarrow4\). Their parity partners are \(\M(1^+2^-3^+4^-)=-2e^2\sq{1}{3}^2/(\sq{1}{4}\sq{2}{4})\) and \(3\leftrightarrow4\). With a different reference choice both diagrams contribute and each depends on \(r_3,r_4\), but their sum does not. The numerical check in the verification script confirms this for random references.</p>
+</div>
+
+<p>What about equal photon helicities? For \(1^-2^+3^+4^+\) choose \(r_3=r_4=p_1\). Then \(\sla{\eps}_+(k;1)\aket{1}=0\) kills both diagrams, because in each one some \(\sla{\eps}_+\) stands next to \(\aket{1}\). For \(3^-4^-\) choose \(r_3=r_4=p_2\) and use \(\sbra{2}\sla{\eps}_-=0\). So exactly 4 of the 16 configurations are nonzero: the two of (5.11) and their parity partners. In physical terms, \(e^-_Le^+_R\) annihilate into two photons of opposite helicity, with total \(|J_z|=1\) along the beam, just like the current in Example 5.1.</p>
+
+<p>Squaring (5.11) with \(|\ang{1}{3}|^2=|t|\), \(|\ang{1}{4}|^2=|u|\) and \(|\ang{2}{4}|^2=|s_{24}|=|t|\) gives \(|\M(1^-2^+3^-4^+)|^2=4e^4t^2/(|u||t|)=4e^4t/u\), and the other is \(4e^4u/t\). Both \(t\) and \(u\) are negative, so these are positive. The spin average is</p>
+\[
+\frac14\sum_{\rm spins}|\M|^2=2e^4\Big(\frac{u}{t}+\frac{t}{u}\Big)=\frac{4e^4(1+\cos^2\theta)}{\sin^2\theta}.
+\tag{5.12}\]
+<p>This is the massless limit of the textbook result for \(e^+e^-\to\gamma\gamma\) (Schwartz ch. 13 computes it with traces and \(\sum\eps\eps^*\to-g\)). Our verification script checks (5.12) both ways: with explicit helicity vectors and with the trace and \(-g_{\mu\nu}\) replacement. The \(1/\sin^2\theta\) growth in the forward and backward directions comes from the \(t\)- and \(u\)-channel poles. A fermion mass cuts it off at angles of order \(m/E\).</p>
+
+<div class="tool" id="tool-5-3"><div class="tool-head"><span>Tool 5.3 · The two photon amplitudes</span><span class="hint-text">LHS: the Example 5.3 intermediate form; RHS: (5.11)</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="2[24]&lt;13&gt;/(&lt;14&gt;[31])" data-rhs="-2&lt;13&gt;^2/(&lt;14&gt;&lt;24&gt;)"></div></div>
+
+<div class="exercise" id="ex-5-8">
+<p class="box-title">Exercise 5.8 <span class="tag">the Ward identity on a fermion line</span></p>
+<p>Replace \(\eps_4\to p_4\) in (5.9) and show that the sum of the two diagrams vanishes. Use only \(\sbra{2}\sla{p}_2=0\), \(\sla{p}_1\aket{1}=0\), \(\sla{p}_4=-(\sla{p}_1+\sla{p}_2+\sla{p}_3)\) and \(\sla{q}\sla{q}=q^2\). Why does each diagram separately fail to vanish?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Diagram (A): \(\sbra{2}\sla{p}_4=-\sbra{2}(\sla{p}_1+\sla{p}_3)\), so the numerator becomes \(-\sbra{2}(\sla{p}_1+\sla{p}_3)^2\sla{\eps}_3\aket{1}=-s_{13}\sbra{2}\sla{\eps}_3\aket{1}\). Dividing by \(s_{13}\) gives \(-\sbra{2}\sla{\eps}_3\aket{1}\).</p>
+<p>Diagram (B): \((\sla{p}_1+\sla{p}_4)\sla{p}_4\aket{1}=(\sla{p}_1+\sla{p}_4)(\sla{p}_1+\sla{p}_4)\aket{1}-(\sla{p}_1+\sla{p}_4)\sla{p}_1\aket{1}=s_{14}\aket{1}\). So (B) gives \(+\sbra{2}\sla{\eps}_3\aket{1}\), and the sum vanishes.</p>
+<p>Each diagram alone is \(\mp\sbra{2}\sla{\eps}_3\aket{1}\), which is not zero. Only the sum is gauge invariant. That is why individual diagrams depend on the reference vectors, which shift \(\eps\) by a multiple of \(p\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-9">
+<p class="box-title">Exercise 5.9 <span class="tag">the other photon helicity, from scratch</span></p>
+<p>Compute \(\M(1^-2^+3^+4^-)\) with \(r_3=p_1\) and \(r_4=p_2\): which diagram survives? Show that you get \(2e^2\sq{2}{3}\ang{1}{4}/(\ang{1}{3}\sq{4}{1})\), and check (5.11) numerically with Tool 5.3.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Now \(\sla{\eps}_+(3;1)\aket{1}=0\) kills (A), where \(\sla{\eps}_3\) is next to \(\aket{1}\), and \(\sbra{2}\sla{\eps}_-(4;2)=0\) also kills (A). In (B): \(\sbra{2}\sla{\eps}_+(3;1)=\sqrt2\sq{2}{3}\abra{1}/\ang{1}{3}\), \(\sla{\eps}_-(4;2)\aket{1}=\sqrt2\sket{2}\ang{4}{1}/\sq{4}{2}\), and \(\asb{1}{\sla{p}_1+\sla{p}_4}{2}=\ang{1}{4}\sq{4}{2}\). So</p>
+\[
+\M=-\frac{e^2}{\ang{1}{4}\sq{4}{1}}\cdot\frac{2\sq{2}{3}\ang{1}{4}\ang{4}{1}}{\ang{1}{3}}=\frac{2e^2\sq{2}{3}\ang{1}{4}}{\ang{1}{3}\sq{4}{1}}.
+\]
+<p>This is Example 5.3 with \(3\leftrightarrow4\), so the same momentum-conservation steps give \(-2e^2\ang{1}{4}^2/(\ang{1}{3}\ang{2}{3})\). In the calculator, enter <code>2[23]&lt;14&gt;/(&lt;13&gt;[41])</code> and <code>-2&lt;14&gt;^2/(&lt;13&gt;&lt;23&gt;)</code>.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-10">
+<p class="box-title">Exercise 5.10 <span class="tag">numbers at 90°</span></p>
+<p>Evaluate (5.12) at \(\theta=90^\circ\) and at \(\theta=30^\circ\). Then check the value at \(90^\circ\) with Tool 5.1 (process \(f\bar f\to\gamma\gamma\)): which entries of the table are nonzero and what are they?</p>
+<details class="solution"><summary>Solution</summary>
+<p>At \(90^\circ\): \(t=u=-s/2\), so \(2e^4(1+1)=4e^4\), and \(4e^4(1+0)/1=4e^4\) agrees. At \(30^\circ\): \(4e^4(1+\tfrac34)/\tfrac14=28e^4\), seven times larger. At \(90^\circ\) each of the four nonzero amplitudes has \(|\M|^2=4e^4t/u=4e^4\), and \(\tfrac14\cdot4\cdot4e^4=4e^4\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5-4" data-short="5.4 Compton">5.4 Massless Compton scattering</h2>
+
+<p>Compton scattering \(e^-\gamma\to e^-\gamma\) uses the same amplitude as pair annihilation, with the legs crossed. Physically, 1 is the incoming electron, 2 the incoming photon, 3 the outgoing electron and 4 the outgoing photon. With all momenta incoming, 3 becomes an incoming positron of momentum \(p_3=-k_3\). The fermion line now runs from 1 to 3, and 2, 4 are the photons. The Mandelstams are as always \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\), and \(\theta\) is the angle between the incoming and outgoing electrons in the centre-of-mass frame, so \(u=-\tfrac s2(1+\cos\theta)\). Schwartz's ch. 27 problems ask for this kind of helicity calculation. Doing it once by hand is worthwhile.</p>
+
+<figure class="fig" id="fig-5-3">
+<div data-tool="feyn" data-spec='{"w":200,"h":150,"n":{"p1":[16,32],"p2":[16,118],"a":[70,75],"b":[130,75],"p3":[184,32],"p4":[184,118]},"e":[["p1","a","f"],["a","b","f"],["b","p3","f"],["p2","a","p"],["b","p4","p"]],"dot":["a","b"],"t":[["1  e^-",14,24],["2  \u03b3",14,136],["3  e^-",184,24],["4  \u03b3",184,136],["s‑channel",100,146]]}'></div>
+<div data-tool="feyn" data-spec='{"w":160,"h":150,"n":{"p1":[22,16],"a":[80,40],"b":[80,100],"p3":[22,124],"p4":[140,16],"p2":[140,124]},"e":[["p1","a","f"],["a","b","f"],["b","p3","f"],["a","p4","p"],["p2","b","p"]],"dot":["a","b"],"t":[["1  e^-",14,12],["3  e^-",14,138],["4  \u03b3",150,12],["2  \u03b3",150,138],["u‑channel",80,146]]}'></div>
+<figcaption><b>Figure 5.3</b> Compton scattering. In the \(s\)-channel diagram the electron absorbs photon 2 first. In the \(u\)-channel diagram it emits photon 4 first, and the propagator carries \(p_1+p_4\).</figcaption>
+</figure>
+
+<div class="box example" id="eg-5-4"><p class="box-title">Example 5.4 <span class="tag">Compton by relabelling</span></p>
+<p>Formula (5.11) holds for any fermion 1, antifermion 2 and photons 3, 4, whatever the signs of the energies. In words: for a fermion line \((a^-,b^+)\) and photons \(j^-\), \(k^+\),</p>
+\[
+\M(a^-,b^+;j^-,k^+)=-\frac{2e^2\ang{a}{j}^2}{\ang{a}{k}\ang{b}{k}}.
+\]
+<p>For Compton the line is \((1,3)\) and the photons are 2 and 4. Setting \(a=1,\ b=3\) gives</p>
+\[
+\M(1^-2^-3^+4^+)=-\frac{2e^2\ang{1}{2}^2}{\ang{1}{4}\ang{3}{4}},\qquad
+\M(1^-2^+3^+4^-)=-\frac{2e^2\ang{1}{4}^2}{\ang{1}{2}\ang{3}{2}}.
+\tag{5.13}\]
+<p>Translate to physical helicities. Particle 3 has incoming helicity \(+\), so the outgoing electron has helicity \(-\), and the outgoing photon in the first amplitude has helicity \(-\). So the first is \(e^-_L\gamma_L\to e^-_L\gamma_L\), which we call \(\M_{LL}\): photon helicity unchanged. The second is \(e^-_L\gamma_R\to e^-_L\gamma_R\), called \(\M_{LR}\). Electron helicity is conserved, as Theorem 5.1 says. Photon helicity is also conserved: the two amplitudes in which the photon flips its helicity vanish.</p>
+<p>Now the magnitudes, with \(|\ang{1}{2}|^2=s\), \(|\ang{3}{4}|^2=s_{34}=s\), \(|\ang{1}{4}|^2=|\ang{3}{2}|^2=|u|\):</p>
+\[
+\begin{aligned}
+|\M_{LL}|^2&=\frac{4e^4s^2}{|u|\,s}=-\frac{4e^4s}{u}=\frac{8e^4}{1+\cos\theta},\\[6pt]
+|\M_{LR}|^2&=\frac{4e^4u^2}{s\,|u|}=-\frac{4e^4u}{s}=2e^4(1+\cos\theta).
+\end{aligned}
+\tag{5.14}\]
+</div>
+
+<p>Averaging over the two initial electron and two initial photon helicities, and adding the parity partners:</p>
+\[
+\frac14\sum_{\rm spins}|\M|^2=-2e^4\Big(\frac{u}{s}+\frac{s}{u}\Big)=e^4\Big[(1+\cos\theta)+\frac{4}{1+\cos\theta}\Big].
+\tag{5.15}\]
+<p>This is the massless limit of the Klein–Nishina formula. In terms of the physical momenta, \(2e^4\big(\frac{p\cdot k'}{p\cdot k}+\frac{p\cdot k}{p\cdot k'}\big)\), where \(p\) is the incoming electron and \(k,k'\) the incoming and outgoing photons. That is the \(m\to0\) form of the trace result in Schwartz ch. 13. It is also (5.12) with \(s\leftrightarrow t\) and an overall minus sign, which is how crossing one fermion acts on a spin-summed \(|\M|^2\) (Exercise 5.13).</p>
+
+<div class="box physics" id="phys-5-1"><p class="box-title">Physics <span class="tag">what happens in the backward direction</span></p>
+<p>Put the incoming electron along \(+z\) and the photon along \(-z\). In \(\M_{LR}\) the electron has \(J_z=-\tfrac12\) and the photon, helicity \(+1\) moving along \(-z\), has \(J_z=-1\): total \(J_z=-\tfrac32\). For exact backward scattering (\(\theta=\pi\)) the outgoing electron moves along \(-z\) with helicity \(-\tfrac12\), so \(J_z=+\tfrac12\). The photon moves along \(+z\) with helicity \(+1\), so \(J_z=+1\): total \(+\tfrac32\). Angular momentum about the axis cannot change from \(-\tfrac32\) to \(+\tfrac32\), so \(\M_{LR}\) must vanish there. Indeed \(|\M_{LR}|^2=2e^4(1+\cos\theta)\to0\).</p>
+<p>\(\M_{LL}\) behaves the opposite way: \(|\M_{LL}|=2e^2/\cos(\theta/2)\) blows up backward. The pole is the \(u\)-channel propagator \(1/(p_1+p_4)^2\): backward electron scattering means the outgoing photon flies along the incoming electron, and a massless electron can emit a collinear photon with no cost. The same counting shows that \(J_z\) changes by one unit for \(\M_{LL}\) at \(\theta=\pi\). The bracket \(\ang{1}{4}\) in the denominator carries the azimuthal phase \(e^{\pm i\phi}\) needed for that, and it vanishes there, which is how a singular amplitude gets around the angular-momentum argument. A mass \(m\) regulates the pole when \(1+\cos\theta\sim m^2/s\).</p>
+</div>
+
+<p>The \(1/(1+\cos\theta)\) makes the massless total cross section diverge logarithmically. With \(\dd\sigma/\dd\cos\theta=\frac{1}{32\pi s}\cdot\frac14\sum|\M|^2\) and the cutoff \(1+\cos\theta\ge2m^2/s\),</p>
+\[
+\sigma\approx\frac{e^4}{32\pi s}\Big[2+4\ln\frac{s}{m^2}\Big]=\frac{2\pi\alpha^2}{s}\Big(\ln\frac{s}{m^2}+\frac12\Big),
+\tag{5.16}\]
+<p>which is the known high-energy limit of the full massive Klein–Nishina cross section. The log is the collinear singularity of the \(u\)-channel. The helicity amplitudes show that it comes entirely from \(\M_{LL}\).</p>
+
+<div class="tool" id="tool-5-4"><div class="tool-head"><span>Tool 5.4 · Compton, helicity by helicity</span><span class="hint-text">move θ towards 180° and watch which curve survives</span></div><div class="tool-body" data-tool="u05-helicity" data-process="co" data-theta="120"></div></div>
+
+<div class="exercise" id="ex-5-11">
+<p class="box-title">Exercise 5.11 <span class="tag">Compton at 90°</span></p>
+<p>At \(\theta=90^\circ\), evaluate \(|\M_{LL}|^2\), \(|\M_{LR}|^2\) and the spin average (5.15). What fraction of the unpolarized rate has the photon helicity equal to the electron helicity in the initial state?</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(\cos\theta=0\): \(|\M_{LL}|^2=8e^4\) and \(|\M_{LR}|^2=2e^4\). The average is \(\tfrac14\cdot2(8+2)e^4=5e^4\), and (5.15) gives \(e^4(1+4)=5e^4\). The configurations \(e_L\gamma_L\) and \(e_R\gamma_R\) contribute \(16e^4\) out of \(20e^4\), that is 80%.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-12">
+<p class="box-title">Exercise 5.12 <span class="tag">the Compton log in numbers</span></p>
+<p>Integrate (5.15) from \(1+\cos\theta=2m^2/s\) to \(\cos\theta=1\) and derive (5.16). Evaluate it for \(\sqrt s=10\) GeV and \(m=m_e=0.511\) MeV, in nb.</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(x=1+\cos\theta\) from \(2m^2/s\) to 2: \(\int x\,\dd x\approx2\) and \(\int4\,\dd x/x=4\ln(s/m^2)\). Multiply by \(e^4/(32\pi s)=16\pi^2\alpha^2/(32\pi s)=\pi\alpha^2/(2s)\): \(\sigma=\frac{\pi\alpha^2}{2s}(2+4\ln\frac{s}{m^2})=\frac{2\pi\alpha^2}{s}(\ln\frac{s}{m^2}+\tfrac12)\).</p>
+<p>Numbers: \(s/m^2=100/(0.511\times10^{-3})^2=3.83\times10^{8}\), \(\ln=19.76\). \(2\pi\alpha^2/s=3.346\times10^{-6}\ \mathrm{GeV}^{-2}\). So \(\sigma=3.346\times10^{-6}\times20.26=6.78\times10^{-5}\ \mathrm{GeV}^{-2}=26.4\) nb. That is thirty times \(\sigma(e^+e^-\to\mu^+\mu^-)\) at the same energy, almost all from the backward peak.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-13">
+<p class="box-title">Exercise 5.13 <span class="tag">crossing the spin sum</span></p>
+<p>Show that (5.15) follows from (5.12) by exchanging \(s\leftrightarrow t\), and explain why that is the right crossing. Why is a factor \(-1\) not needed, even though a fermion was crossed?</p>
+<details class="solution"><summary>Solution</summary>
+<p>In \(f\bar f\gamma\gamma\) the fermion line was \((1,2)\) and the photons \((3,4)\). In Compton the line is \((1,3)\) and the photons are \((2,4)\). The relabelling \(2\leftrightarrow3\) swaps \(s_{12}\leftrightarrow s_{13}\), that is \(s\leftrightarrow t\), and leaves \(u=s_{14}\). Then \(2e^4(u/t+t/u)\to2e^4(u/s+s/u)\). Crossing a single fermion flips the overall sign of \(\sum|\M|^2\): the spin sum \(\sum u\bar u=\sla{p}\) becomes \(\sum v\bar v=\sla{p}\) with \(p\to-p\). So the crossed result is \(-2e^4(u/s+s/u)\), which is positive because \(u\lt0\lt s\). That sign is the minus in (5.15). Our helicity calculation never needed this rule, because the amplitudes (5.13) were simply evaluated with \(p_3\) of negative energy.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5-5" data-short="5.5 More photons">5.5 More photons: orderings, the eikonal identity and soft photons</h2>
+
+<p>Now attach \(n-2\) photons, labelled \(3,\dots,n\), to the line \((1,2)\). Each Feynman diagram corresponds to one order in which the photons attach along the line, so there are \((n-2)!\) diagrams. The photons are identical and the QED vertex carries no label, so the amplitude is symmetric in the photons. With references \(r=p_1\) for every \(+\) photon, every diagram with a \(+\) photon next to \(\aket{1}\) vanishes. With \(r=p_2\) for every \(-\) photon, every diagram with a \(-\) photon next to \(\sbra{2}\) vanishes. So for \(1^-2^+\), if all photons have the same helicity, every diagram vanishes. The first nonzero amplitudes have exactly one photon of the minority helicity, just like the MHV amplitudes of gluons in Part III.</p>
+
+<div class="box theorem" id="thm-5-2"><p class="box-title">Result 5.2 <span class="tag">MHV amplitudes with photons</span></p>
+<p>Let \(c=(-\sqrt2e)^{n-2}\). For a fermion line \((1,2)\), one photon \(j\) of helicity \(-\) and all other photons \(+\):</p>
+\[
+\begin{aligned}
+\M(1^-,2^+;j^-,\text{rest}^+)&=-c\,\ang{1}{j}^3\ang{2}{j}\,\frac{\ang{1}{2}^{n-4}}{\prod_{k=3}^n\ang{1}{k}\ang{k}{2}},\\[12pt]
+\M(1^+,2^-;j^-,\text{rest}^+)&=+c\,\ang{2}{j}^3\ang{1}{j}\,\frac{\ang{1}{2}^{n-4}}{\prod_{k=3}^n\ang{1}{k}\ang{k}{2}}.
+\end{aligned}
+\tag{5.17}\]
+<p>The amplitudes with one \(+\) photon and the rest \(-\) are the same with angle brackets replaced by square brackets, times \((-1)^n\) and \(-(-1)^n\) respectively. All other configurations with at most one photon of minority helicity vanish.</p>
+</div>
+
+<p>For \(n=4\) the first formula is \(-2e^2\ang{1}{3}^3\ang{2}{3}/(\ang{1}{3}\ang{3}{2}\ang{1}{4}\ang{4}{2})=-2e^2\ang{1}{3}^2/(\ang{1}{4}\ang{2}{4})\), which is (5.11). For \(n=5,6\) the verification script checks (5.17) and its conjugate against the sum of all \((n-2)!\) Feynman diagrams, computed with explicit Dirac spinors. We do not prove (5.17) diagrammatically here. Two cleaner proofs appear later in the book. One is <a href="unit-06.html">Unit 6</a>'s photon decoupling, which writes a photon amplitude as a sum over orderings of quark–gluon amplitudes, combined with the quark MHV formula of <a href="unit-08.html">Unit 8</a>. The other is recursion (Part III). The first is easy to see already. Written as a sum over orderings, (5.17) becomes</p>
+\[
+\M(1^-,2^+;j^-,\text{rest}^+)=(-\sqrt2e)^{n-2}\sum_{\sigma\in S_{n-2}}\frac{\ang{1}{j}^3\ang{2}{j}}{\ang{1}{\sigma_3}\ang{\sigma_3}{\sigma_4}\cdots\ang{\sigma_n}{2}\ang{2}{1}},
+\tag{5.18}\]
+<p>where \(\sigma\) runs over the orderings of the photons. Each term looks like a Parke–Taylor factor for the cyclic order \((1,\sigma,2)\). That is exactly the form of a colour-ordered quark–gluon amplitude, and summing over all orderings is what turns a gluon into a photon. Unit 6 makes this precise. The step from (5.18) to (5.17) is a purely algebraic identity.</p>
+
+<div class="box theorem" id="thm-5-3"><p class="box-title">Theorem 5.3 <span class="tag">the eikonal identity</span></p>
+<p>For any spinors \(a,b,k_1,\dots,k_m\),</p>
+\[
+\sum_{\sigma\in S_m}\frac{1}{\ang{a}{\sigma_1}\ang{\sigma_1}{\sigma_2}\cdots\ang{\sigma_{m-1}}{\sigma_m}\ang{\sigma_m}{b}}=\frac{\ang{a}{b}^{m-1}}{\prod_{i=1}^m\ang{a}{k_i}\ang{k_i}{b}}.
+\tag{5.19}\]
+</div>
+
+<div class="box derive" id="der-5-3"><p class="box-title">Derivation 5.3 · fill in the blanks <span class="tag">the eikonal identity</span></p>
+<p>For \(m=1\) there is nothing to prove. For \(m=2\), put the two orderings over a common denominator:</p>
+\[
+\frac{1}{\ang{a}{1}\ang{1}{2}\ang{2}{b}}+\frac{1}{\ang{a}{2}\ang{2}{1}\ang{1}{b}}
+=\frac{\ang{a}{2}\ang{1}{b}-\ang{a}{1}\ang{2}{b}}{\ang{1}{2}\,\ang{a}{1}\ang{1}{b}\ang{a}{2}\ang{2}{b}}.
+\]
+<p>By Schouten, \(\ang{a}{1}\ang{2}{b}+\ang{a}{2}\ang{b}{1}+\ang{a}{b}\ang{1}{2}=0\), so the numerator is \(\ang{a}{2}\ang{1}{b}-\ang{a}{1}\ang{2}{b}=\) <span class="blank">\(\ang{a}{b}\ang{1}{2}\)</span>. The \(\ang{1}{2}\) cancels and we get \(\ang{a}{b}/(\ang{a}{1}\ang{1}{b}\ang{a}{2}\ang{2}{b})\), which is (5.19) for \(m=2\).</p>
+<p>For general \(m\), induct on the position of \(k_m\). Fix the order of \(k_1,\dots,k_{m-1}\) and sum over the \(m\) slots for \(k_m\). If \(k_m\) sits between neighbours \(x\) and \(y\), the chain contains \(1/(\ang{x}{k_m}\ang{k_m}{y})\) instead of \(1/\ang{x}{y}\). The ratio is the "eikonal factor"</p>
+\[
+\frac{\ang{x}{y}}{\ang{x}{k_m}\ang{k_m}{y}}=\frac{\ang{\xi}{x}}{\ang{\xi}{k_m}\ang{k_m}{x}}\cdot(-1)\ +\ \frac{\ang{\xi}{y}}{\ang{\xi}{k_m}\ang{k_m}{y}}\qquad(\text{any }\xi),
+\]
+<p>which is Schouten again. The sum over the slots therefore telescopes. Choosing \(\xi=a\), only the term at \(y=b\) survives, giving the factor <span class="blank">\(\dfrac{\ang{a}{b}}{\ang{a}{k_m}\ang{k_m}{b}}\)</span> times the identity for \(m-1\).</p>
+</div>
+
+<p>Apply (5.19) with \(a=1\), \(b=2\) and \(m=n-2\) to (5.18). The sum gives \(\ang{1}{2}^{n-3}/\prod\ang{1}{k}\ang{k}{2}\), and \(\ang{1}{2}^{n-3}/\ang{2}{1}=-\ang{1}{2}^{n-4}\), which is (5.17).</p>
+
+<div class="tool" id="tool-5-5"><div class="tool-head"><span>Tool 5.5 · Eikonal identity</span><span class="hint-text">complex momenta; try adding a third photon (six orderings)</span></div><div class="tool-body" data-tool="calc" data-n="5" data-kin="complex" data-lhs="1/(&lt;13&gt;&lt;34&gt;&lt;42&gt;) + 1/(&lt;14&gt;&lt;43&gt;&lt;32&gt;)" data-rhs="&lt;12&gt;/(&lt;13&gt;&lt;32&gt;&lt;14&gt;&lt;42&gt;)"></div></div>
+
+<div class="box example" id="eg-5-5"><p class="box-title">Example 5.5 <span class="tag">the soft-photon factor</span></p>
+<p>Let photon \(k\) become soft in (5.17), \(k\to\omega\hat k\) with \(\omega\to0\), with helicity \(+\). The \(n+1\)-point amplitude differs from the \(n\)-point one by one more factor \(-\sqrt2e\) in \(c\), one more \(\ang{1}{2}\), and the new factor \(1/(\ang{1}{k}\ang{k}{2})\) in the product:</p>
+\[
+\begin{gathered}
+\M_{n+1}(\dots,k^+)\ \to\ S_+(k)\,\M_n(\dots),\\
+S_+(k)=\frac{\sqrt2\,e\,\ang{1}{2}}{\ang{1}{k}\ang{2}{k}},\qquad
+S_-(k)=-\frac{\sqrt2\,e\,\sq{1}{2}}{\sq{1}{k}\sq{2}{k}}.
+\end{gathered}
+\tag{5.20}\]
+<p>For the MHV family this relation is exact. In general it holds at leading order as \(\omega\to0\), and the verification script checks it on a 5-point amplitude computed from Feynman diagrams. Since \(\aket{k}\propto\sqrt\omega\), \(S_\pm\sim1/\omega\).</p>
+<p>The soft factor is Weinberg's eikonal factor in spinor form. A soft photon attaches to an external line with momentum \(p\) through the propagator \(1/(2p\cdot k)\) and the vertex \(\eps\cdot p\), which gives</p>
+\[
+S=e\Big(\frac{p_1\cdot\eps}{p_1\cdot k}-\frac{p_2\cdot\eps}{p_2\cdot k}\Big),
+\]
+<p>with opposite signs for the opposite charges of fermion and antifermion. Exercise 5.15 shows that with \(\eps_+(k;r)\) this equals \(S_+\) for any \(r\). The reference dependence cancels between the two terms, because \(\sum Q=0\).</p>
+</div>
+
+<p>With three photons, \(e^+e^-\to\gamma\gamma\gamma\), all nonzero amplitudes are of the form (5.17): of the \(2^5=32\) helicity configurations, 12 survive. The spin sum can be written compactly in terms of the dot products \(p_i\cdot k_j\) of beams and photons:</p>
+\[
+\frac14\sum|\M|^2=e^6\,s\,\frac{\sum_{j=1}^3(p_1\cdot k_j)(p_2\cdot k_j)\big[(p_1\cdot k_j)^2+(p_2\cdot k_j)^2\big]}{\prod_{j=1}^3(p_1\cdot k_j)(p_2\cdot k_j)},
+\tag{5.21}\]
+<p>where \(k_j\) are the physical outgoing photon momenta. This is the classic formula for three-photon annihilation of massless electrons. Our script checks it against the 6 Feynman diagrams with explicit helicity vectors. Each photon pole \(1/(p_i\cdot k_j)\) is the eikonal factor of (5.20).</p>
+
+<div class="exercise" id="ex-5-14">
+<p class="box-title">Exercise 5.14 <span class="tag">eikonal identity, three photons</span></p>
+<p>Write out (5.19) for \(m=3\) (six orderings) and check it numerically with Tool 5.5, using labels 3, 4, 5 for the \(k_i\). Then show that the left-hand side has no pole at \(\ang{3}{4}=0\) and explain why that had to be so.</p>
+<details class="solution"><summary>Solution</summary>
+<p>LHS: <code>1/(&lt;13&gt;&lt;34&gt;&lt;45&gt;&lt;52&gt;)</code> plus the five other orderings of 3, 4, 5. RHS: <code>&lt;12&gt;^2/(&lt;13&gt;&lt;32&gt;&lt;14&gt;&lt;42&gt;&lt;15&gt;&lt;52&gt;)</code>. They agree on complex momenta, as they must since the identity uses only Schouten.</p>
+<p>A pole at \(\ang{3}{4}=0\) appears in the four orderings where 3 and 4 are adjacent. They come in pairs \(\cdots3\,4\cdots\) and \(\cdots4\,3\cdots\) with the same neighbours, and \(\ang{3}{4}=-\ang{4}{3}\). The residues are equal and opposite at \(\ang{3}{4}=0\), when \(\aket{3}\propto\aket{4}\). So they cancel. Physically the photons do not interact with each other, so there can be no singularity when two photons become collinear. In a colour-ordered gluon amplitude that pole is physical.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-15">
+<p class="box-title">Exercise 5.15 <span class="tag">soft factor from the eikonal form</span></p>
+<p>Using \(\eps_+(k;r)\cdot p_j=\ang{r}{j}\sq{j}{k}/(\sqrt2\ang{r}{k})\) and \(p\cdot k=\tfrac12\ang{p}{k}\sq{k}{p}\), evaluate \(e[(p_1\cdot\eps_+)/(p_1\cdot k)-(p_2\cdot\eps_+)/(p_2\cdot k)]\) with \(r=p_2\), and show that it equals \(S_+\) in (5.20). Then argue that the result cannot depend on \(r\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(r=p_2\) the second term vanishes because \(\ang{2}{2}=0\). The first term is</p>
+\[
+e\,\frac{\ang{2}{1}\sq{1}{k}}{\sqrt2\ang{2}{k}}\cdot\frac{2}{\ang{1}{k}\sq{k}{1}}=-\frac{\sqrt2\,e\ang{2}{1}}{\ang{2}{k}\ang{1}{k}}=\frac{\sqrt2\,e\ang{1}{2}}{\ang{1}{k}\ang{2}{k}}=S_+.
+\]
+<p>Changing \(r\) shifts \(\eps_+\to\eps_++\beta k\) (the gauge shift of Unit 4), which changes the bracket by \(e\beta[(p_1\cdot k)/(p_1\cdot k)-(p_2\cdot k)/(p_2\cdot k)]=0\). The cancellation needs the charges to add up to zero, which is charge conservation.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-16">
+<p class="box-title">Exercise 5.16 <span class="tag">counting the three-photon amplitudes</span></p>
+<p>For \(f\bar f\gamma\gamma\gamma\), list which of the 32 helicity configurations are nonzero and check the count of 12. Use (5.17) to write \(\M(1^-2^+3^-4^+5^+)\) explicitly.</p>
+<details class="solution"><summary>Solution</summary>
+<p>The fermion line needs opposite labels: 2 choices out of 4, leaving \(2\times8=16\). Of the 8 photon assignments, \(+++\) and \(---\) vanish, and the other 6 have exactly one photon of minority helicity. So \(2\times6=12\) are nonzero. From (5.17) with \(n=5\), \(c=(-\sqrt2e)^3=-2\sqrt2e^3\):</p>
+\[
+\M(1^-2^+3^-4^+5^+)=2\sqrt2\,e^3\,\frac{\ang{1}{3}^3\ang{2}{3}\ang{1}{2}}{\ang{1}{3}\ang{3}{2}\ang{1}{4}\ang{4}{2}\ang{1}{5}\ang{5}{2}}=-\frac{2\sqrt2\,e^3\ang{1}{3}^2\ang{1}{2}}{\ang{1}{4}\ang{4}{2}\ang{1}{5}\ang{5}{2}}.
+\]
+</details>
+</div>
+
+<div class="exercise" id="ex-5-17">
+<p class="box-title">Exercise 5.17 <span class="tag">the Mercedes configuration</span></p>
+<p>Beams of energy \(E\) along \(\pm z\) annihilate into three photons of energy \(2E/3\) each, in the \(xy\)-plane at \(120^\circ\) to each other. Evaluate (5.21) in terms of \(s\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Each photon is perpendicular to the beams, so \(p_1\cdot k_j=p_2\cdot k_j=E\cdot\tfrac{2E}{3}=\tfrac23E^2\equiv q\). Numerator: \(3\cdot q^2\cdot2q^2=6q^4\). Denominator: \(q^6\). So \(\frac14\sum|\M|^2=e^6s\cdot6/q^2=e^6s\cdot\frac{6\cdot9}{4E^4}\). With \(s=4E^2\), \(E^4=s^2/16\): \(e^6s\cdot\frac{54\cdot16}{4s^2}=\frac{216\,e^6}{s}\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5-6" data-short="5.6 Massive fermions">5.6 Massive fermions: a pointer</h2>
+
+<p>Everything above used massless fermions, for which chirality and helicity coincide and Theorem 5.1 holds exactly. With a mass the Dirac equation mixes the two halves of the spinor, and helicity-flip amplitudes appear with a relative size of order \(m/\sqrt s\). For \(e^+e^-\to\mu^+\mu^-\) with massive muons, the exact spin sum is</p>
+\[
+\frac14\sum|\M|^2=e^4\Big[(1+\cos^2\theta)+\frac{4m_\mu^2}{s}\sin^2\theta\Big],
+\tag{5.22}\]
+<p>with \(\theta\) the angle in the centre-of-mass frame. The verification script computes this with massive Dirac spinors in the helicity basis. It shows that the new term comes entirely from final states in which \(\mu^-\) and \(\mu^+\) have the same helicity. The pair then has zero angular momentum along its axis, and the overlap with the \(J_z=\pm1\) photon is \(d^1_{0,\pm1}(\theta)\propto\sin\theta\).</p>
+
+<p>Spinor helicity can be extended to massive particles. The older way decomposes a massive momentum into two null vectors, \(p=p^\flat+\frac{m^2}{2p\cdot q}q\), and uses spinors of \(p^\flat\) with a fixed reference \(q\). The modern way uses little-group-covariant massive spinors \(\lambda^I_\alpha\) carrying an \(\SU(2)\) index (Arkani-Hamed, Huang and Huang). Both are beyond this book. For the rest of the book all particles are massless.</p>
+
+<div class="exercise" id="ex-5-18">
+<p class="box-title">Exercise 5.18 <span class="tag">how big is the mass correction?</span></p>
+<p>Using (5.22), find the fraction of \(\frac14\sum|\M|^2\) due to the helicity-flip term at \(\sqrt s=1\) GeV and \(\theta=90^\circ\), with \(m_\mu=0.10566\) GeV. Do the same at \(\sqrt s=10\) GeV.</p>
+<details class="solution"><summary>Solution</summary>
+<p>At 1 GeV: \(4m^2/s=4(0.10566)^2=0.04466\). At \(90^\circ\) the fraction is \(0.04466/(1+0.04466)=0.0427\), about 4%. At 10 GeV, \(4m^2/s=4.47\times10^{-4}\), and the fraction is about \(0.04\%\). The massless helicity amplitudes are excellent well above threshold.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-5-19">
+<p class="box-title">Exercise 5.19 <span class="tag">angular momentum of the flip term</span></p>
+<p>Use Example 5.1 to explain why the helicity-flip term has the angular dependence \(\sin^2\theta\). Why must it vanish as \(m\to0\) even though the angular argument does not forbid it?</p>
+<details class="solution"><summary>Solution</summary>
+<p>The virtual photon has \(J=1\) and \(J_z=\pm1\) along the beam (Example 5.1, which uses only the massless electrons). A \(\mu^-\mu^+\) pair with equal helicities \(h\) moving along \(\pm\hat n\) has \(J_{\hat n}=h-h=0\). The amplitude is proportional to \(d^1_{0,\pm1}(\theta)=\mp\sin\theta/\sqrt2\), which gives \(\sin^2\theta\). Angular momentum allows this state, but the vector coupling to massless muons conserves chirality. With a massless muon, equal helicities of \(\mu^-\) and \(\mu^+\) mean opposite chiralities on the same line, which Theorem 5.1 forbids. The mass breaks chirality conservation, so the amplitude is proportional to \(m_\mu/\sqrt s\) and the rate to \(4m_\mu^2/s\).</p>
+</details>
+</div>
+
+<div class="box note" id="note-5-1"><p class="box-title">Note <span class="tag">conventions in other references</span></p>
+<p><b>All-incoming vs all-outgoing.</b> We, like Schwartz ch. 27, take all momenta incoming and label each particle by its incoming helicity. Dixon's lectures and Elvang–Huang take all momenta outgoing. Their formulas look the same as ours, but their "\(-\)" is our "\(+\)" for the same physical particle. For example, our \(\M(1^-2^+3^+4^-)\) describes \(e^-_Le^+_R\to\mu^-_L\mu^+_R\). In all-outgoing labels the same process is \(\M(1^+2^-3^-4^+)\): the incoming particles are flipped there, the outgoing ones here. Always translate to physical helicities before comparing, as we did in Examples 5.1 and 5.4.</p>
+<p><b>Phases.</b> The overall phase of a fermion amplitude depends on the phase conventions of the spinors, on whether crossed fermions are written as \(\aket{-p}\) or \(i\aket{p}\), and on the sign of \(e\) in the vertex. Different references often differ by such phases. They never affect \(|\M|^2\), and interference only between amplitudes computed in the same conventions. The verification script checks every amplitude in this unit against explicit Dirac spinors up to exactly these phases, and every \(|\M|^2\) exactly.</p>
+<p><b>Fierz.</b> With our mostly-minus metric \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\ang{1}{3}\sq{4}{2}\). With the mostly-plus metric of Elvang–Huang the same identity reads \(2\ang{1}{3}\sq{2}{4}\) (their square brackets differ in sign).</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>External fermions are bras and kets: a fermion of helicity \(\mp\) is \(\aket{p}\) or \(\sket{p}\), an antifermion of helicity \(\mp\) is \(\abra{p}\) or \(\sbra{p}\). Crossing a fermion costs a phase \(i\).</li>
+<li>A massless fermion line is \(\sbra{a}\cdots\aket{b}\) or \(\abra{a}\cdots\sket{b}\): helicity is conserved along it (Theorem 5.1). This leaves only 4 of the 16 amplitudes of \(e^+e^-\to\mu^+\mu^-\).</li>
+<li>Fierz collapses the two currents: \(\M(1^-2^+3^+4^-)=2e^2\ang{1}{4}\sq{3}{2}/s=2e^2\ang{1}{4}^2/(\ang{1}{2}\ang{3}{4})\). The helicity rates \(e^4(1\pm\cos\theta)^2\) add up to \(e^4(1+\cos^2\theta)\), with chiral couplings giving \(A_{\rm FB}=\tfrac34A_eA_\mu\).</li>
+<li>The slashed polarizations \(\sla{\eps}_\pm\) of (5.10) make a good reference choice kill whole diagrams. In \(f\bar f\to\gamma\gamma\) one diagram is left, and \(\M(1^-2^+3^-4^+)=-2e^2\ang{1}{3}^2/(\ang{1}{4}\ang{2}{4})\).</li>
+<li>Compton scattering is the same amplitude crossed. Its massless Klein–Nishina form \(-2e^4(u/s+s/u)\) comes from \(|\M_{LL}|^2=8e^4/(1+\cos\theta)\), which has the backward collinear pole, and \(|\M_{LR}|^2=2e^4(1+\cos\theta)\).</li>
+<li>With more photons the amplitude is a sum over orderings of Parke–Taylor-like chains. The eikonal identity collapses it to the MHV formula (5.17), whose soft limit is Weinberg's factor \(S_+=\sqrt2e\ang{1}{2}/(\ang{1}{k}\ang{2}{k})\).</li>
+<li>Every amplitude here was checked against explicit 4-component Dirac spinors and every \(|\M|^2\) against the textbook trace. Masses add helicity-flip terms of relative size \(m^2/s\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s5-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1"><p>How many of the 16 all-incoming helicity configurations of \(e^+e^-\to\mu^+\mu^-\) give a nonzero tree amplitude for massless fermions?</p>
+<ol class="opts"><li>2</li><li>4</li><li>8</li><li>16</li></ol>
+<p class="why">Each fermion line must be \(\sbra{a}\cdots\aket{b}\) or \(\abra{a}\cdots\sket{b}\): two choices per line, \(2\times2=4\).</p></div>
+<div class="q" data-answer="2"><p>For \(e^-_Le^+_R\to\mu^-_L\mu^+_R\), with \(\theta\) the angle between \(e^-\) and \(\mu^-\), the rate is proportional to</p>
+<ol class="opts"><li>\(1+\cos^2\theta\)</li><li>\((1-\cos\theta)^2\)</li><li>\((1+\cos\theta)^2\)</li><li>\(\sin^2\theta\)</li></ol>
+<p class="why">\(|\M|^2=4e^4u^2/s^2\) with \(u=-\tfrac s2(1+\cos\theta)\). The \(J_z=-1\) state goes forward: \(d^1_{-1,-1}=\tfrac12(1+\cos\theta)\).</p></div>
+<div class="q" data-answer="0"><p>In \(f\bar f\to\gamma\gamma\) with fermion \(1^-\), you choose reference \(r=p_1\) for a \(+\) photon. Which diagrams vanish?</p>
+<ol class="opts"><li>Those in which that photon attaches next to \(\aket{1}\)</li><li>Those in which it attaches next to \(\sbra{2}\)</li><li>All of them</li><li>None; references only change the total by a phase</li></ol>
+<p class="why">\(\sla{\eps}_+(k;1)=\sqrt2(\sket{k}\abra{1}+\aket{1}\sbra{k})/\ang{1}{k}\). Acting on \(\aket{1}\), the first term gives \(\ang{1}{1}=0\), and in the second a square bra meets an angle ket, which gives zero.</p></div>
+<div class="q" data-answer="3"><p>In massless Compton scattering, which helicity amplitude dominates backward electron scattering?</p>
+<ol class="opts"><li>\(\M_{LR}\), because angular momentum favours it</li><li>Neither: both vanish at \(\theta=\pi\)</li><li>Both equally</li><li>\(\M_{LL}\), through the \(u\)-channel collinear pole</li></ol>
+<p class="why">\(|\M_{LL}|^2=8e^4/(1+\cos\theta)\) has the pole; \(|\M_{LR}|^2=2e^4(1+\cos\theta)\) vanishes as angular momentum requires.</p></div>
+<div class="q" data-answer="1"><p>Why is there no pole at \(\ang{3}{4}=0\) in a QED amplitude with photons 3 and 4, even though individual terms of (5.18) have one?</p>
+<ol class="opts"><li>Because photons are massless</li><li>Because the orderings \(\cdots34\cdots\) and \(\cdots43\cdots\) cancel each other's residue</li><li>Because the references can be chosen to remove it</li><li>Because \(\ang{3}{4}\) is never zero for real momenta</li></ol>
+<p class="why">Photons do not interact, so there is no collinear singularity between them. Colour-ordered gluon amplitudes keep this pole.</p></div>
+<div class="q" data-answer="2"><p>As the photon energy \(\omega\to0\), the soft factor \(S_+(k)=\sqrt2e\ang{1}{2}/(\ang{1}{k}\ang{2}{k})\) scales as</p>
+<ol class="opts"><li>\(\omega^0\)</li><li>\(\omega^{-1/2}\)</li><li>\(\omega^{-1}\)</li><li>\(\omega^{-2}\)</li></ol>
+<p class="why">Each \(\aket{k}\propto\sqrt\omega\), and there are two in the denominator.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/feyn.js"></script>
+<script src="assets/tools/u05-helicity.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

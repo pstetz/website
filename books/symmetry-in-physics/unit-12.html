@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 12 · Symplectic groups · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 12 · Part IV · The wider map</p>
+<h1>Symplectic groups</h1>
+<p class="lede">Rotations preserve lengths. The symmetries of classical mechanics preserve something less familiar: an oriented area in phase space. The matrices that do this form the symplectic groups. They explain why phase-space volume is conserved, when a chain of lenses or the magnets of an accelerator focus stably, why no optics can make a beam brighter, and how LIGO beats the noise of the vacuum with squeezed light. Their compact cousin \(\Sp(n)\) is the group behind Kramers degeneracy.</p>
+
+<details class="notation" id="notation-12">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(q_i,\ p_i\)</td><td>canonical coordinates and momenta, \(i = 1,\dots,n\); \(n\) is the number of degrees of freedom</td></tr>
+<tr><td>\(\xi\)</td><td>the phase-space vector \((q_1,\dots,q_n,p_1,\dots,p_n)^T\in\R^{2n}\)</td></tr>
+<tr><td>\(\nabla H\)</td><td>the column of partial derivatives \(\partial H/\partial\xi_a\)</td></tr>
+<tr><td>\(\Omega\)</td><td>the standard symplectic matrix \(\begin{pmatrix}0&amp;\id_n\\-\id_n&amp;0\end{pmatrix}\), equation (12.2)</td></tr>
+<tr><td>\(\{f,g\}\)</td><td>the Poisson bracket \((\nabla f)^T\Omega\,\nabla g\)</td></tr>
+<tr><td>\(\omega(\xi,\eta)\)</td><td>the symplectic form \(\xi^T\Omega\,\eta\): a signed sum of areas</td></tr>
+<tr><td>\(\Sp(2n,\R)\)</td><td>the real symplectic group, \(\{M: M^T\Omega M = \Omega\}\)</td></tr>
+<tr><td>\(\mathfrak{sp}(2n,\R)\)</td><td>its Lie algebra: the Hamiltonian matrices \(A = \Omega S\) with \(S = S^T\)</td></tr>
+<tr><td>\(\operatorname{Pf}A\)</td><td>the Pfaffian of an antisymmetric matrix (§12.2)</td></tr>
+<tr><td>\(\mu\)</td><td>the phase advance: rotation angle per period of a stable map, \(\cos\mu = \tfrac12\Tr M\)</td></tr>
+<tr><td>\(T(d),\ L(f)\)</td><td>ray-transfer matrices of a drift of length \(d\) and a thin lens of focal length \(f\)</td></tr>
+<tr><td>\(\alpha,\beta,\gamma\)</td><td>Twiss parameters of a periodic lattice, \(\beta\gamma-\alpha^2 = 1\) (§12.5 only)</td></tr>
+<tr><td>\(\Sigma,\ \varepsilon\)</td><td>a beam's second-moment matrix and its emittance \(\varepsilon = \sqrt{\det\Sigma}\)</td></tr>
+<tr><td>\(\hat X,\ \hat P\)</td><td>quadratures of a light mode, \(\hat X = (\hat a+\hat a^\dagger)/\sqrt2\), \(\hat P = (\hat a-\hat a^\dagger)/(i\sqrt2)\)</td></tr>
+<tr><td>\(V\)</td><td>covariance matrix \(V_{ab} = \tfrac12\langle\hat\xi_a\hat\xi_b+\hat\xi_b\hat\xi_a\rangle-\langle\hat\xi_a\rangle\langle\hat\xi_b\rangle\)</td></tr>
+<tr><td>\(S(r),\ r\)</td><td>the squeeze operator and the squeeze parameter</td></tr>
+<tr><td>\(\nu_k\)</td><td>symplectic eigenvalues of a covariance matrix (Williamson)</td></tr>
+<tr><td>\(\mathbb H\)</td><td>the quaternions \(a+bi+cj+dk\)</td></tr>
+<tr><td>\(\Sp(n) = \mathrm{USp}(2n)\)</td><td>the compact symplectic group: \(2n\times2n\) unitary matrices with \(U^T\Omega U = \Omega\)</td></tr>
+<tr><td>\(K,\ \Theta\)</td><td>complex conjugation, and the antiunitary time-reversal operator</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s12-1" data-short="12.1 Phase space">12.1 Phase space and Hamilton's equations</h2>
+
+<p>So far our symmetries acted on quantum states and preserved their inner products, so they were unitary. Classical mechanics has a geometry of its own. The state of a system with \(n\) degrees of freedom is a point of <dfn>phase space</dfn>, the \(2n\) numbers \(q_1,\dots,q_n,p_1,\dots,p_n\), and it moves by Hamilton's equations \(\dot q_i = \partial H/\partial p_i\), \(\dot p_i = -\partial H/\partial q_i\). Stacking the coordinates into one column \(\xi = (q_1,\dots,q_n,p_1,\dots,p_n)^T\), the \(2n\) equations become one:</p>
+\[ \dot\xi = \Omega\,\nabla H, \tag{12.1}\]
+\[ \Omega = \begin{pmatrix}0&amp;\id_n\\-\id_n&amp;0\end{pmatrix},\qquad \Omega^T = -\Omega = \Omega^{-1},\qquad \Omega^2 = -\id,\qquad \det\Omega = 1. \tag{12.2}\]
+<p>The minus sign in \(\Omega\) is the whole story of this unit. Had Hamilton's equations read \(\dot\xi = \nabla H\), motion would run downhill in \(H\). Instead \(\Omega\) turns the gradient by a right angle, so the motion runs <em>along</em> the level sets of \(H\), and energy is conserved: \(\dot H = (\nabla H)^T\Omega\nabla H = 0\) because \(\Omega\) is antisymmetric.</p>
+
+<p>The same calculation for any function \(f(\xi)\) gives \(\dot f = (\nabla f)^T\dot\xi = (\nabla f)^T\Omega\,\nabla H\). This combination has a name.</p>
+
+<div class="box definition" id="def-poisson">
+<p class="box-title">Definition 12.1 <span class="tag">Poisson bracket, symplectic form</span></p>
+<p>The <dfn>Poisson bracket</dfn> of two functions on phase space is</p>
+\[ \{f,g\} = \sum_{i=1}^n\Big(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i}-\frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\Big) = (\nabla f)^T\,\Omega\,\nabla g, \tag{12.3}\]
+<p>so that \(\dot f = \{f,H\}\) and, for the coordinates themselves, \(\{\xi_a,\xi_b\} = \Omega_{ab}\), that is \(\{q_i,p_j\} = \delta_{ij}\). The <dfn>symplectic form</dfn> is the bilinear form \(\omega(\xi,\eta) = \xi^T\Omega\,\eta = \sum_i(q_i\,\eta_{p_i}-p_i\,\eta_{q_i})\) on pairs of phase-space vectors.</p>
+</div>
+
+<p>For one degree of freedom, \(\omega(\xi,\eta) = q_\xi p_\eta - p_\xi q_\eta\) is the signed area of the parallelogram spanned by \(\xi\) and \(\eta\). For \(n\) degrees of freedom it is the sum of the signed areas of the parallelogram's shadows on the \(n\) planes \((q_i,p_i)\). It is antisymmetric, \(\omega(\eta,\xi) = -\omega(\xi,\eta)\), so \(\omega(\xi,\xi) = 0\): it measures area, not length. The bracket is antisymmetric, bilinear, obeys the Leibniz rule \(\{f,gh\} = \{f,g\}h+g\{f,h\}\) and the Jacobi identity, so the functions on phase space form a Lie algebra under \(\{\,,\}\) (<a href="unit-03.html#s3-5">§3.5</a>). A quantity is conserved exactly when \(\{f,H\} = 0\), the classical twin of \([\hat Q,\hat H] = 0\). Dirac's rule of quantisation makes the twinning literal: with \(\hbar = 1\),</p>
+\[ [\hat A,\hat B] = i\,\widehat{\{A,B\}}\qquad\text{(for linear and quadratic } A, B\text{ exactly; in general to leading order in }\hbar). \tag{12.4}\]
+<p>So \(\{q,p\} = 1\) becomes \([\hat q,\hat p] = i\).</p>
+
+<div class="box note" id="u12-three-forms">
+<p class="box-title">Three kinds of invariant form</p>
+<p>The orthogonal group \(\Or(m)\) preserves a symmetric form \(\xi^T\eta\); the unitary group \(\U(m)\) preserves a Hermitian form \(\xi^\dagger\eta\); the symplectic group, defined in §12.2, preserves an antisymmetric form \(\xi^T\Omega\,\eta\). These are the three infinite families of "classical groups". In the classification of <a href="unit-13.html#s13-4">§13.4</a> they become the series \(B_n, D_n\) (orthogonal), \(A_n\) (unitary) and \(C_n\) (symplectic).</p>
+</div>
+
+<div class="exercise" id="ex-12-1">
+<p class="box-title">Exercise 12.1 <span class="tag">the matrix \(\Omega\)</span></p>
+<p>Check that (12.1) reproduces Hamilton's equations, and prove the four properties (12.2) for every \(n\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\nabla H = (\partial H/\partial q,\ \partial H/\partial p)^T\) in blocks, and \(\Omega\nabla H = (\partial H/\partial p,\ -\partial H/\partial q)^T\), which is Hamilton's pair. Transposing swaps and transposes the off-diagonal blocks: \(\Omega^T = \begin{pmatrix}0&amp;-\id\\\id&amp;0\end{pmatrix} = -\Omega\). Block multiplication gives \(\Omega^2 = \begin{pmatrix}-\id&amp;0\\0&amp;-\id\end{pmatrix}\), so \(\Omega^{-1} = -\Omega = \Omega^T\). For the determinant, move each of the last \(n\) columns past the first \(n\): that is \(n^2\) column swaps, with sign \((-1)^{n^2} = (-1)^n\), and leaves \(\diag(\id_n,-\id_n)\) with determinant \((-1)^n\). So \(\det\Omega = (-1)^n(-1)^n = 1\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-2">
+<p class="box-title">Exercise 12.2 <span class="tag">angular momentum, classically</span></p>
+<p>With \(L_x = yp_z-zp_y\) and \(L_y = zp_x-xp_z\), compute \(\{L_x,L_y\}\) from (12.3). What does Dirac's rule (12.4) turn your answer into?</p>
+<details class="hint"><summary>Hint</summary><p>Only variables that occur in both functions contribute. Here those are \(z\) (in \(L_x\) and \(L_y\)) and its partner \(p_z\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(L_x\) depends on \(y, z, p_y, p_z\) and \(L_y\) on \(x, z, p_x, p_z\). The \((x,p_x)\) and \((y,p_y)\) terms vanish, because each needs a derivative of \(L_x\) by \(x\) or \(p_x\), or of \(L_y\) by \(y\) or \(p_y\). The \((z,p_z)\) term is \(\frac{\partial L_x}{\partial z}\frac{\partial L_y}{\partial p_z}-\frac{\partial L_x}{\partial p_z}\frac{\partial L_y}{\partial z} = (-p_y)(-x)-(y)(p_x) = xp_y-yp_x = L_z\). So \(\{L_x,L_y\} = L_z\), and (12.4) gives \([\hat L_x,\hat L_y] = i\hat L_z\), the algebra of <a href="unit-03.html#s3-4">§3.4</a>, now read off from classical mechanics.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-2" data-short="12.2 The group Sp(2n, ℝ)">12.2 Linear canonical maps form \(\Sp(2n,\R)\)</h2>
+
+<p>Which changes of variables \(\xi' = M\xi\), with \(M\) a real invertible \(2n\times2n\) matrix, keep Hamilton's equations in the form (12.1)? Write the Hamiltonian in the new variables, \(H'(\xi') = H(M^{-1}\xi')\). By the chain rule \(\nabla H = M^T\nabla' H'\), where \(\nabla'\) differentiates by \(\xi'\). Then</p>
+\[ \dot\xi' = M\dot\xi = M\Omega\nabla H = M\Omega M^T\,\nabla'H'. \]
+<p>This is \(\Omega\nabla'H'\) for every Hamiltonian exactly when \(M\Omega M^T = \Omega\). Inverting both sides and using \(\Omega^{-1} = -\Omega\) turns this into \(M^{-T}\Omega M^{-1} = \Omega\), that is \(\Omega = M^T\Omega M\).</p>
+
+<div class="box definition" id="def-sp">
+<p class="box-title">Definition 12.2 <span class="tag">the real symplectic group</span></p>
+<p>A real \(2n\times 2n\) matrix \(M\) is <dfn>symplectic</dfn> if</p>
+\[ M^T\Omega M = \Omega, \tag{12.5}\]
+<p>equivalently \(\omega(M\xi,M\eta) = \omega(\xi,\eta)\) for all \(\xi,\eta\). The symplectic matrices form the <dfn>real symplectic group</dfn> \(\Sp(2n,\R)\). Linear maps of phase space with this property are the <dfn>linear canonical transformations</dfn>.</p>
+</div>
+
+<p>It is a group (<a href="unit-01.html#def-group">Definition 1.2</a>): if \(M_1, M_2\) are symplectic, \((M_1M_2)^T\Omega M_1M_2 = M_2^T(M_1^T\Omega M_1)M_2 = M_2^T\Omega M_2 = \Omega\), and multiplying (12.5) on the left by \(\Omega^{-1}M^{-T}\) gives the inverse in closed form,</p>
+\[ M^{-1} = \Omega^{-1}M^T\Omega = -\Omega M^T\Omega. \tag{12.6}\]
+<p>Inverting a symplectic matrix costs nothing but a transpose and some sign flips, just as \(R^{-1} = R^T\) for a rotation. The conditions (12.5) are polynomial in the entries, so \(\Sp(2n,\R)\) is a matrix Lie group (<a href="unit-03.html#s3-1">§3.1</a>), and it is not compact: \(\diag(\lambda,1/\lambda)\) is symplectic for every \(\lambda&gt;0\).</p>
+
+<p>Canonical changes of variables matter because time evolution is one.</p>
+
+<div class="box theorem" id="thm-flow-symplectic">
+<p class="box-title">Theorem 12.1 <span class="tag">Hamiltonian flows are symplectic</span></p>
+<p>Let \(\xi(t)\) solve (12.1) for any smooth \(H\), linear or not, and let \(M(t) = \partial\xi(t)/\partial\xi(0)\) be the Jacobian matrix of the flow. Then \(M(t)\in\Sp(2n,\R)\) for all \(t\). For a quadratic Hamiltonian \(H = \tfrac12\xi^TS\xi\) the flow is linear, \(\xi(t) = M(t)\xi(0)\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Differentiate \(\dot\xi = \Omega\nabla H(\xi)\) with respect to the initial point: \(\dot M = \Omega\,S(t)\,M\), where \(S(t)\) is the matrix of second derivatives of \(H\) at \(\xi(t)\), which is symmetric. Then, with \(\Omega^T\Omega = \id\) and \(\Omega^2 = -\id\),</p>
+\[ \tfrac{d}{dt}\big(M^T\Omega M\big) = M^TS\,\Omega^T\Omega M + M^T\Omega\,\Omega SM = M^TSM - M^TSM = 0. \]
+<p>At \(t = 0\), \(M = \id\), so \(M^T\Omega M = \Omega\) for all \(t\). For quadratic \(H\), \(\nabla H = S\xi\) and \(\dot\xi = \Omega S\xi\) is linear, with solution \(\xi(t) = e^{t\Omega S}\xi(0)\). \(\square\)</p>
+</div>
+
+<p>In quantum mechanics time evolution is unitary; in classical mechanics it is symplectic. That is why the group of this unit is the natural symmetry group of classical dynamics. Two families of examples are immediate. A <dfn>point transformation</dfn> \(q' = Aq\), with \(A\in\GL(n,\R)\), must move the momenta by \(p' = A^{-T}p\), so \(M = \diag(A, A^{-T})\) (Exercise 12.5). If \(A\) is a rotation, \(A^{-T} = A\): rotating space rotates positions and momenta alike. And a free particle, \(H = p^2/2m\), is carried by the shear \(q' = q+tp/m\), \(p' = p\): the matrix of <a href="unit-02.html#ex-2-8">Exercise 2.8</a>, which we found cannot be made unitary. Non-compact groups are full of such representations.</p>
+
+<h3>Determinant and eigenvalues</h3>
+<p>Taking determinants in (12.5) gives \((\det M)^2 = 1\). In fact \(\det M = +1\), and the cleanest proof uses a polynomial that only antisymmetric matrices have. The <dfn>Pfaffian</dfn> of an antisymmetric \(2n\times2n\) matrix \(A\) is</p>
+\[ \operatorname{Pf}A = \frac{1}{2^n\,n!}\sum_{\sigma\in S_{2n}}\sgn(\sigma)\,A_{\sigma(1)\sigma(2)}A_{\sigma(3)\sigma(4)}\cdots A_{\sigma(2n-1)\sigma(2n)}, \tag{12.7}\]
+<p>where \(\sgn\) is the sign of a permutation (<a href="unit-01.html#def-sign">§1.6</a>). For \(n = 1\) it is \(A_{12}\).</p>
+
+<div class="box theorem" id="thm-det-one">
+<p class="box-title">Theorem 12.2 <span class="tag">symplectic matrices have determinant 1</span></p>
+<p>For every \(2n\times2n\) matrix \(B\) and antisymmetric \(A\), \(\operatorname{Pf}(B^TAB) = \det B\,\operatorname{Pf}A\). Since \(\operatorname{Pf}\Omega = (-1)^{n(n-1)/2}\neq0\), every \(M\in\Sp(2n,\R)\) has \(\det M = 1\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Write \((B^TAB)_{ij} = \sum_{k,l}B_{ki}A_{kl}B_{lj}\) and put this into (12.7). Collect the summed indices into one list \(m = (m_1,\dots,m_{2n})\), so that each term is \(A_{m_1m_2}\cdots A_{m_{2n-1}m_{2n}}\) times \(\sum_\sigma\sgn(\sigma)\,B_{m_1\sigma(1)}\cdots B_{m_{2n}\sigma(2n)}\). That inner sum is the determinant of the matrix whose rows are rows \(m_1,\dots,m_{2n}\) of \(B\): it is \(\det B\) times the sign of the permutation \(m\) if the \(m_j\) are all different, and zero otherwise. What remains is \(\det B\) times \(\frac{1}{2^nn!}\sum_m\sgn(m)A_{m_1m_2}\cdots\), which is (12.7) for \(A\). Applying this to \(\Omega = M^T\Omega M\) gives \(\operatorname{Pf}\Omega = \det M\operatorname{Pf}\Omega\), and \(\operatorname{Pf}\Omega\neq0\) (Exercise 12.4). \(\square\)</p>
+</div>
+
+<p>Now the eigenvalues. Rewrite (12.5) as \(M^T = \Omega M^{-1}\Omega^{-1}\): the transpose of \(M\) is similar to its inverse. \(M\) and \(M^T\) have the same eigenvalues, so if \(\lambda\) is an eigenvalue so is \(1/\lambda\); and since \(M\) is real, so is \(\lambda^*\). Eigenvalues of a symplectic matrix therefore come in sets</p>
+\[ \{\lambda,\ \lambda^*,\ 1/\lambda,\ 1/\lambda^*\}, \tag{12.8}\]
+<p>which shrink to pairs \(e^{\pm i\mu}\) on the unit circle or \(\lambda, 1/\lambda\) on the real axis (Figure 12.1). The rest of the spectrum pairs off with product 1, so \(\det M = 1\) forces the eigenvalue \(-1\), and then \(+1\), to occur an even number of times. The pairing has a physical meaning: <b>a Hamiltonian system has no attractors</b>. If one eigenvalue lies inside the unit circle (a contracting direction), its partner lies outside. The iterates \(M^N\) stay bounded only if every eigenvalue lies on the unit circle (and \(M\) is diagonalisable), and a stable system can lose stability only when two eigenvalues on the circle collide and leave it together.</p>
+
+<figure class="fig" id="fig-12-1">
+<svg viewBox="0 0 640 196" width="640" height="196" role="img" aria-label="Eigenvalues of symplectic matrices in the complex plane: elliptic, hyperbolic, parabolic and a complex quartet">
+<g>
+<line class="u12-axis" x1="6" y1="84" x2="154" y2="84"></line><line class="u12-axis" x1="80" y1="14" x2="80" y2="154"></line>
+<circle class="u12-unit" cx="80" cy="84" r="34"></circle>
+<text class="svg-ink3" x="116" y="97" font-size="10">1</text>
+<path class="u12-thin" d="M94 84 A14 14 0 0 0 89 73.3"></path><text class="svg-ink2 serif" x="97" y="78" font-size="11">μ</text>
+<circle cx="101.9" cy="58" r="4.5" style="fill: var(--c2)"></circle>
+<circle cx="101.9" cy="110" r="4.5" style="fill: var(--c2)"></circle>
+<text class="svg-ink" x="80" y="176" font-size="12.5" text-anchor="middle">elliptic</text>
+<text class="svg-ink3" x="80" y="191" font-size="11.5" text-anchor="middle">|Tr M| &lt; 2</text>
+</g>
+<g>
+<line class="u12-axis" x1="166" y1="84" x2="314" y2="84"></line><line class="u12-axis" x1="240" y1="14" x2="240" y2="154"></line>
+<circle class="u12-unit" cx="240" cy="84" r="34"></circle>
+<text class="svg-ink3" x="276" y="97" font-size="10">1</text>
+<circle cx="308" cy="84" r="4.5" style="fill: var(--c1)"></circle>
+<circle cx="257" cy="84" r="4.5" style="fill: var(--c1)"></circle>
+<text class="svg-ink2" x="308" y="74" font-size="11" text-anchor="middle">2</text><text class="svg-ink2" x="257" y="74" font-size="11" text-anchor="middle">½</text>
+<text class="svg-ink" x="240" y="176" font-size="12.5" text-anchor="middle">hyperbolic</text>
+<text class="svg-ink3" x="240" y="191" font-size="11.5" text-anchor="middle">Tr M &gt; 2</text>
+</g>
+<g>
+<line class="u12-axis" x1="326" y1="84" x2="474" y2="84"></line><line class="u12-axis" x1="400" y1="14" x2="400" y2="154"></line>
+<circle class="u12-unit" cx="400" cy="84" r="34"></circle>
+<text class="svg-ink3" x="436" y="97" font-size="10">1</text>
+<circle cx="434" cy="84" r="4.5" style="fill: var(--c3)"></circle>
+<circle cx="434" cy="84" r="8" class="u12-ring" style="stroke: var(--c3)"></circle><text class="svg-ink2" x="444" y="75" font-size="11">×2</text>
+<text class="svg-ink" x="400" y="176" font-size="12.5" text-anchor="middle">parabolic</text>
+<text class="svg-ink3" x="400" y="191" font-size="11.5" text-anchor="middle">Tr M = 2</text>
+</g>
+<g>
+<line class="u12-axis" x1="486" y1="84" x2="634" y2="84"></line><line class="u12-axis" x1="560" y1="14" x2="560" y2="154"></line>
+<circle class="u12-unit" cx="560" cy="84" r="34"></circle>
+<text class="svg-ink3" x="596" y="97" font-size="10">1</text>
+<circle cx="601.7" cy="49" r="4.5" style="fill: var(--c5)"></circle>
+<circle cx="601.7" cy="119" r="4.5" style="fill: var(--c5)"></circle>
+<circle cx="576.3" cy="70.3" r="4.5" style="fill: var(--c5)"></circle>
+<circle cx="576.3" cy="97.7" r="4.5" style="fill: var(--c5)"></circle>
+<text class="svg-ink" x="560" y="176" font-size="12.5" text-anchor="middle">quartet (n = 2)</text>
+<text class="svg-ink3" x="560" y="191" font-size="11.5" text-anchor="middle">λ, 1/λ, λ*, 1/λ*</text>
+</g>
+</svg>
+<figcaption><b>Figure 12.1</b> Eigenvalues of symplectic matrices in the complex plane, with the unit circle dashed. For \(n = 1\) there are three cases, decided by \(\Tr M\): an elliptic pair \(e^{\pm i\mu}\) (here \(\mu = 50^\circ\)), a hyperbolic pair \(\lambda, 1/\lambda\) (here 2 and \(\tfrac12\)), and the parabolic double root at 1 that separates them. For \(n = 2\) a new possibility appears: a quartet \(\lambda,\lambda^*,1/\lambda,1/\lambda^*\) off both the circle and the axis (here \(\lambda = 1.6\,e^{i40^\circ}\)).</figcaption>
+</figure>
+
+<p>For one degree of freedom everything is explicit. A \(2\times2\) matrix satisfies \(M^T\Omega M = (\det M)\,\Omega\) (Exercise 12.3), so</p>
+\[ \Sp(2,\R) = \SL(2,\R), \tag{12.9}\]
+<p>and the eigenvalues solve \(\lambda^2-(\Tr M)\lambda+1 = 0\). If \(|\Tr M|\lt 2\) they are \(e^{\pm i\mu}\) with \(\cos\mu = \tfrac12\Tr M\): the map is <dfn>elliptic</dfn>, a rotation in disguise, and every orbit of the iterated map \(\xi\mapsto M\xi\) stays on an ellipse. If \(|\Tr M|&gt;2\) they are real, \(\lambda\) and \(1/\lambda\) with \(|\lambda|&gt;1\): the map is <dfn>hyperbolic</dfn>, and almost every orbit grows like \(|\lambda|^N\). The border \(|\Tr M| = 2\) is <dfn>parabolic</dfn>. So <b>stability is read off from one number</b>:</p>
+\[ \text{a period map } M\in\SL(2,\R)\text{ is stable}\iff |\Tr M|\lt 2. \tag{12.10}\]
+<p>The tool below lets you apply such maps to a cloud of points and watch the area, the trace and the eigenvalues.</p>
+
+<div class="tool" id="tool-12-1">
+<div class="tool-head"><span>Tool 12.1 · Linear and nonlinear maps of the phase plane</span><span class="hint-text">pick a map, step it; drag the cloud to move it</span></div>
+<div class="tool-body" data-tool="u12-phase"></div>
+</div>
+
+<div class="exercise" id="ex-12-3">
+<p class="box-title">Exercise 12.3 <span class="tag">\(\Sp(2,\R) = \SL(2,\R)\)</span></p>
+<p>For \(M = \begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\), compute \(M^T\Omega M\) with \(\Omega = \begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\) and deduce (12.9). Why does this fail for \(n\ge2\)? Compare the dimensions of \(\SL(2n,\R)\) and \(\Sp(2n,\R)\) (the latter is found in §12.4).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\Omega M = \begin{pmatrix}c&amp;d\\-a&amp;-b\end{pmatrix}\) and \(M^T\Omega M = \begin{pmatrix}a&amp;c\\b&amp;d\end{pmatrix}\begin{pmatrix}c&amp;d\\-a&amp;-b\end{pmatrix} = \begin{pmatrix}0&amp;ad-bc\\-(ad-bc)&amp;0\end{pmatrix} = (\det M)\,\Omega\). So \(M^T\Omega M = \Omega\iff\det M = 1\). In two dimensions there is only one plane, and preserving its area is the same as preserving volume. For \(n\ge2\) symplectic means preserving the area of every 2-dimensional parallelogram (summed over the \(n\) planes), which is much stronger: \(\dim\SL(2n,\R) = 4n^2-1\) while \(\dim\Sp(2n,\R) = n(2n+1)\), i.e. 15 against 10 for \(n = 2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-4">
+<p class="box-title">Exercise 12.4 <span class="tag">two Pfaffians</span></p>
+<p>(a) Show from (12.7) that for a \(4\times4\) antisymmetric matrix \(\operatorname{Pf}A = A_{12}A_{34}-A_{13}A_{24}+A_{14}A_{23}\). (b) Hence find \(\operatorname{Pf}\Omega\) for \(n = 2\), where the order of coordinates is \((q_1,q_2,p_1,p_2)\).</p>
+<details class="hint"><summary>Hint</summary><p>A term of (12.7) only depends on how \(\sigma\) splits \(\{1,2,3,4\}\) into two ordered pairs. Count how many of the \(24\) permutations give each unordered splitting, and check that they all contribute the same sign times the same product.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Each term is \(\sgn(\sigma)A_{\sigma(1)\sigma(2)}A_{\sigma(3)\sigma(4)}\). Swapping the two entries of a pair changes \(\sgn\sigma\) and the sign of that \(A\) factor, and swapping the two pairs is an even permutation that leaves the product unchanged. So the \(2^2\cdot2! = 8\) permutations giving the same splitting contribute equally, and the \(\frac18\) leaves one term per splitting: \(\{12|34\}\) with \(\sigma = \id\), sign \(+\); \(\{13|24\}\) with \(\sigma = (2\,3)\), sign \(-\); \(\{14|23\}\) with \(\sigma = (2\,4\,3)\), sign \(+\). (b) For \(\Omega\), the only nonzero entries above the diagonal are \(\Omega_{13} = \Omega_{24} = 1\) (\(q_i\) pairs with \(p_i\)). So \(\operatorname{Pf}\Omega = -\Omega_{13}\Omega_{24} = -1\), in agreement with \((-1)^{n(n-1)/2}\) for \(n = 2\). For \(n = 1\), \(\operatorname{Pf}\Omega = \Omega_{12} = 1\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-5">
+<p class="box-title">Exercise 12.5 <span class="tag">point transformations</span></p>
+<p>Show that \(M = \diag(A, A^{-T})\) satisfies (12.5) for every invertible \(n\times n\) matrix \(A\), and that \(\diag(A,A)\) does only when \(A\) is orthogonal. Then check \(\{q_i',p_j'\} = \delta_{ij}\) directly for \(q' = Aq\), \(p' = A^{-T}p\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(M^T\Omega M = \begin{pmatrix}A^T&amp;0\\0&amp;A^{-1}\end{pmatrix}\begin{pmatrix}0&amp;A^{-T}\\-A&amp;0\end{pmatrix} = \begin{pmatrix}0&amp;A^TA^{-T}\\-A^{-1}A&amp;0\end{pmatrix} = \Omega\). For \(\diag(A,A)\) the same calculation gives off-diagonal blocks \(\pm A^TA\), equal to \(\pm\id\) only if \(A^TA = \id\). Directly: \(\{q'_i,p'_j\} = \sum_k\frac{\partial q'_i}{\partial q_k}\frac{\partial p'_j}{\partial p_k} = \sum_k A_{ik}(A^{-T})_{jk} = (AA^{-1})_{ij} = \delta_{ij}\). Momenta transform "inversely" to coordinates; that is why a gradient \(\partial/\partial q\) and a momentum behave alike.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-6">
+<p class="box-title">Exercise 12.6 <span class="tag">iterating a stable map</span></p>
+<p>Let \(M\in\SL(2,\R)\) with \(|\Tr M|\lt2\) and \(\cos\mu = \tfrac12\Tr M\), \(\sin\mu&gt;0\). (a) Use the Cayley–Hamilton theorem \(M^2-(\Tr M)M+\id = 0\) to show that \(J = (M-\cos\mu\,\id)/\sin\mu\) satisfies \(J^2 = -\id\). (b) Deduce \(M^N = \cos(N\mu)\,\id+\sin(N\mu)\,J\). (c) What happens to this formula as \(\Tr M\to2\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\sin^2\!\mu\,J^2 = M^2-2\cos\mu\,M+\cos^2\!\mu\,\id = (M^2-\Tr M\,M+\id)-\id+\cos^2\!\mu\,\id = -\sin^2\!\mu\,\id\). (b) \(M = \cos\mu\,\id+\sin\mu\,J\), and \(\id\) and \(J\) multiply exactly like \(1\) and \(i\). So \(M^N\) follows de Moivre's formula: \(M^N = \cos N\mu\,\id+\sin N\mu\,J\). Every entry stays bounded, and \(\mu\) is the rotation angle per step in suitable coordinates. (c) As \(\Tr M\to2\), \(\sin\mu\to0\) and \(J\) blows up like \((M-\id)/\mu\): a parabolic map such as the shear \(\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\) is not a rotation at all, and its powers \(\begin{pmatrix}1&amp;N\\0&amp;1\end{pmatrix}\) grow linearly.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-7">
+<p class="box-title">Exercise 12.7 <span class="tag">friction is not canonical</span></p>
+<p>The damped oscillator \(\dot q = p\), \(\dot p = -q-2\gamma p\) is linear, \(\dot\xi = A\xi\). Find \(\Tr A\) and show that \(\det e^{tA} = e^{-2\gamma t}\). Why can no choice of Hamiltonian reproduce it? Which eigenvalue pairing of (12.8) does it violate?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(A = \begin{pmatrix}0&amp;1\\-1&amp;-2\gamma\end{pmatrix}\), \(\Tr A = -2\gamma\), and \(\det e^{tA} = e^{t\Tr A} = e^{-2\gamma t}\lt1\) (<a href="unit-03.html#s3-6">§3.6</a>). By Theorem 12.2 a Hamiltonian flow has determinant 1, so no Hamiltonian in these variables works. The eigenvalues of \(e^{tA}\) are \(e^{t\lambda_\pm}\) with \(\lambda_\pm = -\gamma\pm i\sqrt{1-\gamma^2}\) (for \(\gamma\lt1\)): both have modulus \(e^{-\gamma t}\lt1\), so they lie inside the circle without partners outside. The origin is an attractor, which a symplectic map cannot have.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-3" data-short="12.3 Liouville's theorem">12.3 Liouville's theorem</h2>
+
+<p>Follow not one trajectory but a whole cloud of them: a gas of identical systems, a beam of particles, a bundle of light rays. Since the Jacobian of the flow is symplectic (Theorem 12.1) and symplectic matrices have determinant 1 (Theorem 12.2), every small cell of the cloud keeps its volume, and so does the whole cloud.</p>
+
+<div class="box theorem" id="thm-liouville">
+<p class="box-title">Theorem 12.3 <span class="tag">Liouville</span></p>
+<p>A Hamiltonian flow preserves phase-space volume: for any region \(D\), \(\operatorname{vol}\xi_t(D) = \operatorname{vol}D\). Equivalently, the velocity field \(\Omega\nabla H\) has zero divergence, and a phase-space density \(\rho(\xi,t)\) carried by the flow obeys the <dfn>Liouville equation</dfn></p>
+\[ \frac{\partial\rho}{\partial t} = -\{\rho,H\} = \{H,\rho\}, \tag{12.11}\]
+<p>that is, \(\rho\) is constant along each trajectory.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>\(\operatorname{vol}\xi_t(D) = \int_D|\det M(t)|\,d^{2n}\xi = \operatorname{vol}D\) by the change-of-variables formula and \(\det M = 1\). For the divergence, \(\sum_a\partial_a(\Omega\nabla H)_a = \sum_{a,b}\Omega_{ab}\,\partial_a\partial_bH = 0\), an antisymmetric matrix summed against a symmetric one. A conserved density with a divergence-free velocity obeys \(0 = \partial_t\rho+\nabla\cdot(\rho\dot\xi) = \partial_t\rho+(\nabla\rho)^T\dot\xi = \partial_t\rho+\{\rho,H\}\). \(\square\)</p>
+</div>
+
+<p>Liouville's theorem is the foundation of statistical mechanics: the uniform density on an energy shell is stationary, which is why the microcanonical ensemble makes sense. Figure 12.2 shows what it does <em>not</em> say. A disc of pendulum states is stretched and sheared, because states nearer the separatrix take longer to swing, and it winds into a long filament. Its shape is soon unrecognisable, but its area never changes.</p>
+
+<figure class="fig" id="fig-12-2">
+<svg viewBox="0 0 560 318" width="560" height="318" role="img" aria-label="Pendulum phase portrait with a disc of initial conditions carried by the flow">
+<rect x="40" y="20" width="480" height="260" class="u12-frame"></rect>
+<line class="u12-axis" x1="40" y1="150" x2="520" y2="150"></line><line class="u12-axis" x1="280" y1="20" x2="280" y2="280"></line>
+<path class="u12-level" d="M230.8 150 L231.7 144.6 L234.5 138.6 L239 133.4 L245.6 128.4 L253 124.7 L261.6 121.8 L270.6 120.1 L280 119.5 L289.4 120.1 L298.4 121.8 L307 124.7 L314.4 128.4 L321 133.4 L325.5 138.6 L328.3 144.6 L329.2 150 L328.3 155.4 L325.5 161.4 L321 166.6 L314.4 171.6 L307 175.3 L298.4 178.2 L289.4 179.9 L280 180.5 L270.6 179.9 L261.6 178.2 L253 175.3 L245.6 171.6 L239 166.6 L234.5 161.4 L231.7 155.4 L230.8 150Z"></path>
+<path class="u12-level" d="M195.7 150 L197.1 141.3 L199.2 136.3 L202 131.7 L205.5 127.3 L209.7 123.1 L215.3 118.6 L221 114.9 L233.6 108.5 L248.4 103.5 L263.8 100.5 L280 99.5 L296.2 100.5 L311.6 103.5 L326.4 108.5 L339 114.9 L344.7 118.6 L350.3 123.1 L354.5 127.3 L358 131.7 L360.8 136.3 L362.9 141.3 L364.3 150 L362.9 158.7 L360.8 163.7 L358 168.3 L354.5 172.7 L350.3 176.9 L344.7 181.4 L339 185.1 L326.4 191.5 L311.6 196.5 L296.2 199.5 L280 200.5 L263.8 199.5 L248.4 196.5 L233.6 191.5 L221 185.1 L215.3 181.4 L209.7 176.9 L205.5 172.7 L202 168.3 L199.2 163.7 L197.1 158.7 L195.7 150Z"></path>
+<path class="u12-level" d="M160 150 L161 142.2 L163 136.5 L166 130.9 L170 125.4 L175 119.9 L182 113.7 L190 107.9 L198 103 L207 98.3 L217 93.9 L227 90.3 L237 87.4 L247 85.1 L258 83.3 L269 82.3 L280 81.9 L291 82.3 L302 83.3 L313 85.1 L323 87.4 L333 90.3 L343 93.9 L353 98.3 L362 103 L370 107.9 L378 113.7 L385 119.9 L390 125.4 L394 130.9 L397 136.5 L399 142.2 L400 150 L399 157.8 L397 163.5 L394 169.1 L390 174.6 L385 180.1 L378 186.3 L370 192.1 L362 197 L353 201.7 L343 206.1 L333 209.7 L323 212.6 L313 214.9 L302 216.7 L291 217.7 L280 218.1 L269 217.7 L258 216.7 L247 214.9 L237 212.6 L227 209.7 L217 206.1 L207 201.7 L198 197 L190 192.1 L182 186.3 L175 180.1 L170 174.6 L166 169.1 L163 163.5 L161 157.8 L160 150Z"></path>
+<path class="u12-level" d="M120 150 L121.3 141.6 L124 135.4 L128 129.2 L134.7 121.6 L142.7 114.3 L152 107.2 L164 99.4 L176 92.7 L188 86.9 L201.3 81.4 L214.7 76.8 L228 73 L240 70.4 L253.3 68.3 L266.7 67 L280 66.6 L293.3 67 L306.7 68.3 L320 70.4 L332 73 L345.3 76.8 L358.7 81.4 L372 86.9 L384 92.7 L396 99.4 L408 107.2 L417.3 114.3 L425.3 121.6 L432 129.2 L436 135.4 L438.7 141.6 L440 150 L438.7 158.4 L436 164.6 L432 170.8 L425.3 178.4 L417.3 185.7 L408 192.8 L396 200.6 L384 207.3 L372 213.1 L358.7 218.6 L345.3 223.2 L332 227 L320 229.6 L306.7 231.7 L293.3 233 L280 233.4 L266.7 233 L253.3 231.7 L240 229.6 L228 227 L214.7 223.2 L201.3 218.6 L188 213.1 L176 207.3 L164 200.6 L152 192.8 L142.7 185.7 L134.7 178.4 L128 170.8 L124 164.6 L121.3 158.4 L120 150Z"></path>
+<path class="u12-sep" d="M40 150 L84.7 122.2 L117.3 103.3 L147.3 87.8 L174.7 75.7 L202 66 L215.3 62.2 L228.7 59.1 L242 56.7 L254.7 55 L267.3 54 L280 53.7 L292.7 54 L305.3 55 L318 56.7 L331.3 59.1 L344.7 62.2 L358 66 L385.3 75.7 L412.7 87.8 L442.7 103.3 L475.3 122.2 L520 150"></path>
+<path class="u12-sep" d="M40 150 L84.7 177.8 L117.3 196.7 L147.3 212.2 L174.7 224.3 L202 234 L215.3 237.8 L228.7 240.9 L242 243.3 L254.7 245 L267.3 246 L280 246.3 L292.7 246 L305.3 245 L318 243.3 L331.3 240.9 L344.7 237.8 L358 234 L385.3 224.3 L412.7 212.2 L442.7 196.7 L475.3 177.8 L520 150"></path>
+<path class="u12-level" d="M40 93 L50.7 92.6 L62 91.4 L74 89.2 L86.7 86.1 L110 78.9 L174 56.6 L193.3 50.8 L211.3 46.2 L228.7 42.7 L246 40.2 L263.3 38.6 L280 38.1 L296.7 38.6 L314 40.2 L331.3 42.7 L348.7 46.2 L366.7 50.8 L386 56.6 L450 78.9 L473.3 86.1 L486 89.2 L498 91.4 L509.3 92.6 L520 93"></path>
+<path class="u12-level" d="M40 207 L50.7 207.4 L62 208.6 L74 210.8 L86.7 213.9 L110 221.1 L174 243.4 L193.3 249.2 L211.3 253.8 L228.7 257.3 L246 259.8 L263.3 261.4 L280 261.9 L296.7 261.4 L314 259.8 L331.3 257.3 L348.7 253.8 L366.7 249.2 L386 243.4 L450 221.1 L473.3 213.9 L486 210.8 L498 208.6 L509.3 207.4 L520 207"></path>
+<path class="u12-level" d="M40 66.6 L52.7 66.2 L65.3 65.1 L78.7 63.2 L92.7 60.5 L117.3 54.4 L182 36.4 L200 32.1 L217.3 28.5 L233.3 25.9 L249.3 24.1 L264.7 23 L280 22.6 L295.3 23 L310.7 24.1 L326.7 25.9 L342.7 28.5 L360 32.1 L378 36.4 L442.7 54.4 L467.3 60.5 L481.3 63.2 L494.7 65.1 L507.3 66.2 L520 66.6"></path>
+<path class="u12-level" d="M40 233.4 L52.7 233.8 L65.3 234.9 L78.7 236.8 L92.7 239.5 L117.3 245.6 L182 263.6 L200 267.9 L217.3 271.5 L233.3 274.1 L249.3 275.9 L264.7 277 L280 277.4 L295.3 277 L310.7 275.9 L326.7 274.1 L342.7 271.5 L360 267.9 L378 263.6 L442.7 245.6 L467.3 239.5 L481.3 236.8 L494.7 234.9 L507.3 233.8 L520 233.4"></path>
+<path class="u12-blob" d="M310.6 101.9 L309.9 97.9 L308.2 94.5 L305.3 91 L301.6 88.2 L297.2 85.9 L291.7 84.1 L285.7 82.9 L280 82.6 L274.3 82.9 L268.3 84.1 L263.2 85.8 L258.4 88.2 L254.5 91.3 L251.8 94.5 L250.1 97.9 L249.4 101.9 L250.1 105.8 L251.8 109.2 L254.5 112.4 L258.4 115.5 L263.2 117.9 L268.3 119.6 L273.8 120.7 L280 121.1 L286.2 120.7 L291.7 119.6 L296.8 117.9 L301.6 115.5 L305.3 112.7 L308.2 109.2 L309.9 105.8 L310.6 101.9Z" style="fill: var(--c2); stroke: var(--c2)"></path>
+<path class="u12-blob" d="M321.9 194.8 L330.8 195.5 L341.2 195.2 L351.7 193.7 L361.5 191.2 L371.1 187.8 L379 183.7 L383.5 179.9 L384.3 178.2 L384.4 176.4 L383.5 175 L381.8 173.6 L376.1 171.1 L366.7 168.7 L355.3 167 L344.5 166.2 L334.6 166.3 L325.5 167.2 L317.6 168.9 L310.9 171.5 L305.7 174.9 L302.7 178.9 L302.1 181 L302.2 182.9 L304 186.7 L308 190.2 L314.3 193 L321.9 194.8Z" style="fill: var(--c4); stroke: var(--c4)"></path>
+<path class="u12-blob" d="M244.2 103.3 L232.8 103.3 L221.7 104.7 L210.5 107.1 L199.1 110.7 L187.5 115.5 L177.6 121.1 L170.7 126.6 L169.1 128.8 L168.8 130.5 L169.5 131.3 L170.8 131.7 L176.1 131.8 L207.2 128.2 L248.2 125.9 L256.6 124.7 L262.9 123.1 L267.7 120.7 L270.5 117.7 L270.9 114.4 L269 111.2 L265.2 108.4 L259.4 105.9 L252.5 104.2 L244.2 103.3Z" style="fill: var(--c5); stroke: var(--c5)"></path>
+<path class="u12-blob" d="M334.2 110.5 L329.1 106 L323.9 102.5 L316.5 98.5 L309.4 95.5 L300.1 92.4 L291.8 90.4 L274.2 88.1 L265.3 87.8 L255 88.1 L236.2 90.5 L226.9 92.5 L217.1 95.4 L207.7 98.9 L203.4 101.3 L205.4 101.3 L229.6 96.6 L247.3 95.2 L256.6 95.4 L265.7 96.2 L274.4 97.8 L282.4 99.9 L288.8 102.3 L295.2 105.4 L300.6 108.7 L305.1 112.3 L309.2 116.4 L312.6 121 L319.8 134.4 L322 137.6 L325.1 140.3 L329.1 141.5 L333.4 140.9 L337.7 138.4 L341 134.4 L342.6 130 L342.6 125.3 L341.4 120.6 L338.6 115.6 L334.2 110.5Z" style="fill: var(--c1); stroke: var(--c1)"></path>
+<text class="svg-ink3" x="40" y="295" font-size="11" text-anchor="middle">−π</text>
+<text class="svg-ink3" x="160" y="295" font-size="11" text-anchor="middle">−π/2</text>
+<text class="svg-ink3" x="280" y="295" font-size="11" text-anchor="middle">0</text>
+<text class="svg-ink3" x="400" y="295" font-size="11" text-anchor="middle">π/2</text>
+<text class="svg-ink3" x="520" y="295" font-size="11" text-anchor="middle">π</text>
+<text class="svg-ink3" x="34" y="250.3" font-size="11" text-anchor="end">−2</text>
+<text class="svg-ink3" x="34" y="202.1" font-size="11" text-anchor="end">−1</text>
+<text class="svg-ink3" x="34" y="105.9" font-size="11" text-anchor="end">1</text>
+<text class="svg-ink3" x="34" y="57.7" font-size="11" text-anchor="end">2</text>
+<text class="svg-ink2 serif" x="528" y="154" font-size="14">q</text><text class="svg-ink2 serif" x="286" y="33" font-size="14">p</text>
+<text class="svg-ink3" x="516" y="310" font-size="11" text-anchor="end">dashed: separatrix E = 1</text>
+<rect x="40" y="302" width="10" height="10" style="fill: var(--c2)"></rect><text class="svg-ink2" x="54" y="311" font-size="11">t = 0</text>
+<rect x="102" y="302" width="10" height="10" style="fill: var(--c4)"></rect><text class="svg-ink2" x="116" y="311" font-size="11">t = 2.5</text>
+<rect x="164" y="302" width="10" height="10" style="fill: var(--c5)"></rect><text class="svg-ink2" x="178" y="311" font-size="11">t = 6</text>
+<rect x="226" y="302" width="10" height="10" style="fill: var(--c1)"></rect><text class="svg-ink2" x="240" y="311" font-size="11">t = 14</text>
+</svg>
+<figcaption><b>Figure 12.2</b> Phase portrait of the pendulum \(H = \tfrac12p^2-\cos q\) (grey: energy levels; dashed: the separatrix \(H = 1\) between swinging and spinning). A disc of initial states of radius \(0.4\) centred at \((0,1)\) is carried by the exact flow, computed by fourth-order Runge–Kutta, and shown at four times. The disc shears into a filament, yet the enclosed area stays \(0.5027 = \pi(0.4)^2\) to four figures at every time shown.</figcaption>
+</figure>
+
+<p>For \(n\ge2\) volume is not the only thing preserved. Take two small displacements \(\delta\xi,\delta\eta\) at a point. The flow carries them to \(M\delta\xi, M\delta\eta\), and by (12.5) \(\omega(M\delta\xi,M\delta\eta) = \omega(\delta\xi,\delta\eta)\): the sum of the areas of the shadows of every small parallelogram on the \(n\) planes \((q_i,p_i)\) is preserved. Tiling a two-dimensional surface \(\Sigma\) by such parallelograms and using Stokes' theorem on each plane gives the <dfn>Poincaré integral invariant</dfn></p>
+\[ \sum_{i=1}^n\iint_{\Sigma}dq_i\,dp_i = \oint_{\partial\Sigma}\sum_{i=1}^n p_i\,dq_i = \text{const}, \tag{12.12}\]
+<p>for every closed loop \(\partial\Sigma\) carried by the flow. Similar sums of \(2k\)-dimensional shadows are invariant for each \(k = 1,\dots,n\); Liouville's theorem is the case \(k = n\). For one degree of freedom (12.12) <em>is</em> Liouville's theorem; for more it is much stronger. A striking consequence is Gromov's <dfn>non-squeezing theorem</dfn> (Invent. Math. 82, 307, 1985): no canonical transformation, linear or not, can map a ball of radius \(r\) in \(\R^{2n}\) into the cylinder \(q_1^2+p_1^2\lt R^2\) with \(R\lt r\), even though the cylinder has infinite volume. You cannot squeeze a cloud of states thin in one conjugate pair \((q_1,p_1)\) by making it fat in the others. Its quantum shadow is the uncertainty principle of §12.6.</p>
+
+<div class="box physics" id="phys-brightness">
+<p class="box-title">Physics · Brightness, beam cooling and symplectic integrators</p>
+<p><b>Optics.</b> A light ray is a point \((x,y,p_x,p_y)\), with \(p\) the transverse components of \(n\hat k\) (§12.5). Liouville's theorem says that no arrangement of lenses and mirrors can raise the density of rays in this four-dimensional space. Its integral is the <em>étendue</em>, and the density is the radiance, or brightness. That is why no lens can focus sunlight to a spot hotter than the Sun's surface, and why a lamp cannot be made as bright as a laser by any optics.</p>
+<p><b>Beams.</b> In an accelerator, magnets and radio-frequency cavities act on each particle through a Hamiltonian, so they cannot shrink the phase-space volume of a beam. Making a dense antiproton beam needed a force that is not a fixed Hamiltonian: <em>stochastic cooling</em>, in which a pickup measures the beam's fluctuations and a kicker downstream corrects them. It made the CERN proton–antiproton collider possible, and with it the discovery of the W and Z bosons; van der Meer shared the 1984 Nobel Prize with Rubbia for it.</p>
+<p><b>Computation.</b> A numerical integrator that is not symplectic changes the area of phase space at every step and makes the energy drift. Symplectic integrators, such as the leapfrog (Verlet) scheme of Exercise 12.11, are exact canonical maps of a nearby Hamiltonian, so their energy error stays bounded for exponentially long times. Wisdom and Holman's symplectic map (Astron. J. 102, 1528, 1991) made billion-year integrations of the Solar System possible.</p>
+</div>
+
+<div class="exercise" id="ex-12-8">
+<p class="box-title">Exercise 12.8 <span class="tag">the oscillator's action</span></p>
+<p>For \(H = p^2/2m+\tfrac12m\omega^2q^2\), find the area \(\oint p\,dq\) enclosed by the orbit of energy \(E\). The old quantum theory of Bohr and Sommerfeld required \(\oint p\,dq = 2\pi(N+\tfrac12)\) (with \(\hbar = 1\)). Which energies does that give? Why is the enclosed area, rather than some other property of the orbit, the natural thing to quantise?</p>
+<details class="solution"><summary>Solution</summary>
+<p>The orbit is the ellipse \(p^2/(2mE)+q^2/(2E/m\omega^2) = 1\), with semi-axes \(\sqrt{2mE}\) and \(\sqrt{2E/m\omega^2}\). Its area is \(\pi\sqrt{2mE}\sqrt{2E/m\omega^2} = 2\pi E/\omega\). Setting this to \(2\pi(N+\tfrac12)\) gives \(E = \omega(N+\tfrac12)\), the exact quantum levels. The area enclosed by a loop of states is invariant under every canonical transformation by (12.12), so it does not depend on the coordinates chosen, as a physical rule must not. Each quantum state occupies an area \(2\pi\hbar\) of phase space.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-9">
+<p class="box-title">Exercise 12.9 <span class="tag">volume is not enough</span></p>
+<p>For \(n = 2\) with coordinates \((q_1,q_2,p_1,p_2)\), consider \(M = \diag(2,\tfrac12,1,1)\). Show that \(M\) preserves volume but is not symplectic, by finding a loop whose \(\oint\sum p_i\,dq_i\) changes. Is \(\diag(2,\tfrac12,\tfrac12,2)\) symplectic?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\det M = 2\cdot\tfrac12 = 1\). A small square of side \(s\) in the \((q_1,p_1)\) plane has \(\oint p_1dq_1 = \pm s^2\); after \(M\) it is a \(2s\times s\) rectangle with twice the area, so (12.12) fails, and indeed \(M^T\Omega M = \begin{pmatrix}0&amp;D\\-D&amp;0\end{pmatrix}\) with \(D = \diag(2,\tfrac12)\neq\id\). The second matrix is \(\diag(A,A^{-T})\) with \(A = \diag(2,\tfrac12)\), a point transformation, so it is symplectic: it stretches \(q_1\) but shrinks \(p_1\) to match.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-10">
+<p class="box-title">Exercise 12.10 <span class="tag">Liouville from the divergence</span></p>
+<p>Show directly that the flow of a time-independent linear system \(\dot\xi = A\xi\) preserves volume if and only if \(\Tr A = 0\), and that Hamiltonian \(A\) (those of the form \(\Omega S\) with \(S = S^T\), §12.4) always have \(\Tr A = 0\). Is every traceless \(A\) Hamiltonian?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\det e^{tA} = e^{t\Tr A}\), which is 1 for all \(t\) iff \(\Tr A = 0\). For \(A = \Omega S\), \(\Tr(\Omega S) = \Tr\big((\Omega S)^T\big) = \Tr(S^T\Omega^T) = -\Tr(S\Omega) = -\Tr(\Omega S)\), so \(\Tr A = 0\). The converse fails for \(n\ge2\): traceless matrices form a space of dimension \(4n^2-1\), Hamiltonian ones only \(n(2n+1)\). The generator of \(\diag(2,\tfrac12,1,1)\) from Exercise 12.9, \(\diag(\ln2,-\ln2,0,0)\), is traceless but not Hamiltonian.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-11">
+<p class="box-title">Exercise 12.11 <span class="tag">Euler against leapfrog</span></p>
+<p>For the oscillator \(\dot q = p\), \(\dot p = -q\), one step of the explicit Euler method is \(q' = q+hp\), \(p' = p-hq\). The symplectic Euler method updates the momentum first and then uses it: \(p' = p-hq\), \(q' = q+hp'\). Write both as matrices. Find their determinants, and the trace and stability condition of the second. By how much does Euler with \(h = 0.1\) inflate an area after 100 steps? Compare with Tool 12.1.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Euler: \(\begin{pmatrix}1&amp;h\\-h&amp;1\end{pmatrix}\), determinant \(1+h^2\). After 100 steps with \(h = 0.1\) areas grow by \(1.01^{100}\approx2.70\), and the orbit spirals outwards: energy is not conserved. Symplectic Euler is a kick \(\begin{pmatrix}1&amp;0\\-h&amp;1\end{pmatrix}\) followed by a drift \(\begin{pmatrix}1&amp;h\\0&amp;1\end{pmatrix}\): the product \(\begin{pmatrix}1-h^2&amp;h\\-h&amp;1\end{pmatrix}\) has determinant 1 and trace \(2-h^2\). By (12.10) it is stable for \(0\lt h\lt2\), with \(\cos\mu = 1-h^2/2\), close to the exact rotation angle \(h\) for small \(h\). Its orbits are slightly tilted ellipses, not circles, but they close: the error does not accumulate.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-4" data-short="12.4 Quadratic Hamiltonians">12.4 The Lie algebra: quadratic Hamiltonians</h2>
+
+<p>As for every matrix Lie group (<a href="unit-03.html#s3-2">§3.2</a>), the Lie algebra consists of the matrices \(A\) for which \(e^{tA}\) lies in the group for all \(t\). Differentiating \((e^{tA})^T\Omega\,e^{tA} = \Omega\) at \(t = 0\) gives \(A^T\Omega+\Omega A = 0\), and conversely this condition makes \(\tfrac{d}{dt}\big((e^{tA})^T\Omega e^{tA}\big) = (e^{tA})^T(A^T\Omega+\Omega A)e^{tA}\) vanish. The condition says that \(\Omega A\) is symmetric, so writing \(S = -\Omega A\) (that is, \(A = \Omega S\)):</p>
+
+<div class="box definition" id="def-hamiltonian-matrix">
+<p class="box-title">Definition 12.3 <span class="tag">Hamiltonian matrices</span></p>
+<p>The Lie algebra \(\mathfrak{sp}(2n,\R)\) consists of the <dfn>Hamiltonian matrices</dfn></p>
+\[ A = \Omega S,\qquad S = S^T, \tag{12.13}\]
+<p>and \(A\) is exactly the matrix of the linear flow \(\dot\xi = A\xi\) generated by the quadratic Hamiltonian \(H_S = \tfrac12\xi^TS\xi\). Its dimension is the number of independent entries of a symmetric \(2n\times2n\) matrix:</p>
+\[ \dim\Sp(2n,\R) = \frac{2n(2n+1)}{2} = n(2n+1). \tag{12.14}\]
+</div>
+
+<p>So the Lie algebra of the symplectic group <em>is</em> the space of quadratic Hamiltonians, and its exponential map is "run the quadratic Hamiltonian for unit time". For \(n = 1, 2, 3, 4\) the dimensions are \(3, 10, 21, 36\). A note on conventions: for unitary groups we wrote \(U = e^{-i\theta T}\) with \(T\) Hermitian. Here the real matrices \(A\), with \(M = e^{tA}\), are the mathematicians' convention, which is the natural one for a real group. The physicist's "Hermitian generator" is the quadratic Hamiltonian \(H_S\) itself, and in quantum mechanics (§12.6) it becomes a Hermitian operator \(\hat H_S\) with \(e^{-it\hat H_S}\) acting on \(\hat\xi\) by exactly \(e^{tA}\).</p>
+
+<p>The Lie bracket also matches. If \(f_A = \tfrac12\xi^TS_A\xi\) is the quadratic Hamiltonian of \(A = \Omega S_A\), then (Exercise 12.13)</p>
+\[ \{f_A,f_B\} = f_{[A,B]}. \tag{12.15}\]
+<p>Poisson brackets of quadratic Hamiltonians are commutators of Hamiltonian matrices. For one degree of freedom the four simplest Hamiltonians give the moves of Tool 12.1:</p>
+<table class="center">
+<tbody><tr><th>\(H\)</th><th>\(A = \Omega S\)</th><th>\(e^{tA}\)</th><th>motion</th></tr>
+<tr><td>\(\tfrac12(q^2+p^2)\)</td><td>\(\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\)</td><td>\(\begin{pmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{pmatrix}\)</td><td>rotation (oscillator)</td></tr>
+<tr><td>\(qp\)</td><td>\(\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}\)</td><td>\(\begin{pmatrix}e^t&amp;0\\0&amp;e^{-t}\end{pmatrix}\)</td><td>squeeze</td></tr>
+<tr><td>\(\tfrac12p^2\)</td><td>\(\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\)</td><td>\(\begin{pmatrix}1&amp;t\\0&amp;1\end{pmatrix}\)</td><td>drift (free motion)</td></tr>
+<tr><td>\(\tfrac12q^2\)</td><td>\(\begin{pmatrix}0&amp;0\\-1&amp;0\end{pmatrix}\)</td><td>\(\begin{pmatrix}1&amp;0\\-t&amp;1\end{pmatrix}\)</td><td>kick (thin lens)</td></tr>
+</tbody></table>
+
+<h3>\(\mathfrak{sp}(2,\R)\cong\mathfrak{sl}(2,\R)\cong\mathfrak{so}(2,1)\)</h3>
+<p>Take the basis</p>
+\[ K_0 = \tfrac14(q^2+p^2),\qquad K_1 = \tfrac12qp,\qquad K_2 = \tfrac14(q^2-p^2). \tag{12.16}\]
+<p>Their brackets (Exercise 12.14) are</p>
+\[ \{K_0,K_1\} = K_2,\qquad \{K_1,K_2\} = -K_0,\qquad \{K_2,K_0\} = K_1. \tag{12.17}\]
+<p>Compare angular momentum, \(\{L_x,L_y\} = L_z\) and cyclically, with every sign positive. One sign has flipped. That is the Lie algebra of \(\SO(2,1)\), the Lorentz group of two space dimensions and one time: \(K_0\) generates a rotation and \(K_1, K_2\) generate boosts. At the group level, \(\SL(2,\R)\) acts on traceless real matrices \(X = \begin{pmatrix}a&amp;b\\c&amp;-a\end{pmatrix}\) by \(X\mapsto MXM^{-1}\). This preserves \(-\det X = a^2+bc = a^2+\big(\tfrac{b+c}{2}\big)^2-\big(\tfrac{b-c}{2}\big)^2\), a quadratic form of signature \((2,1)\), so it gives a homomorphism \(\SL(2,\R)\to\SO(2,1)\) with kernel \(\pm\id\): the same construction as \(\SU(2)\to\SO(3)\) in <a href="unit-04.html#s4-3">§4.3</a>, with one sign changed. The pattern continues: \(\mathfrak{sp}(4,\R)\cong\mathfrak{so}(3,2)\), both of dimension 10, the symmetry algebra of anti-de Sitter space in 3+1 dimensions.</p>
+
+<p>The rotation \(K_0\) is special: it is the only direction in the algebra that generates a compact subgroup. In general the largest compact subgroup of \(\Sp(2n,\R)\) is the set of symplectic matrices that are also orthogonal, the canonical maps that preserve the isotropic oscillator \(H = \tfrac12\sum_i(q_i^2+p_i^2)\). These are exactly the matrices \(\begin{pmatrix}X&amp;-Y\\Y&amp;X\end{pmatrix}\) with \(X+iY\in\U(n)\) (Exercise 12.15):</p>
+\[ \Sp(2n,\R)\cap\Or(2n) = \U(n). \tag{12.18}\]
+<p>For \(n = 3\) this is the classical shadow of the \(\U(3)\) symmetry of the three-dimensional oscillator in <a href="unit-11.html#s11-1">§11.1</a>: the complex combinations \(q_k+ip_k\) are the classical \(a_k\).</p>
+
+<div class="exercise" id="ex-12-12">
+<p class="box-title">Exercise 12.12 <span class="tag">Hamiltonian matrices for \(n = 1\)</span></p>
+<p>Write \(S = \begin{pmatrix}a&amp;b\\b&amp;c\end{pmatrix}\). Compute \(A = \Omega S\) and show that every traceless real \(2\times2\) matrix arises, so \(\mathfrak{sp}(2,\R) = \mathfrak{sl}(2,\R)\). Then exponentiate the four rows of the table above.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\Omega S = \begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\begin{pmatrix}a&amp;b\\b&amp;c\end{pmatrix} = \begin{pmatrix}b&amp;c\\-a&amp;-b\end{pmatrix}\): any traceless matrix \(\begin{pmatrix}x&amp;y\\z&amp;-x\end{pmatrix}\) comes from \(b = x\), \(c = y\), \(a = -z\). For the table: \(\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}^2 = -\id\), so its exponential is \(\cos t\,\id+\sin t\,\Omega\) (as in Exercise 12.6). \(\diag(1,-1)\) exponentiates entry by entry. The last two square to zero, so \(e^{tA} = \id+tA\). Each answer can be checked against Hamilton's equations: for \(H = qp\), \(\dot q = q\) and \(\dot p = -p\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-13">
+<p class="box-title">Exercise 12.13 <span class="tag">brackets are commutators</span></p>
+<p>Prove (12.15). Then use it, or (12.3) directly, to find \(\{\tfrac12p^2,\tfrac12q^2\}\). What does the answer say about a drift followed by a kick, compared with a kick followed by a drift?</p>
+<details class="hint"><summary>Hint</summary><p>\(\nabla f_A = S_A\xi\). Only the symmetric part of a matrix \(Q\) contributes to \(\xi^TQ\xi\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(\{f_A,f_B\} = (S_A\xi)^T\Omega S_B\xi = \xi^TS_A\Omega S_B\xi\). The transpose of \(S_A\Omega S_B\) is \(S_B\Omega^TS_A = -S_B\Omega S_A\), so its symmetric part is \(\tfrac12(S_A\Omega S_B-S_B\Omega S_A)\) and \(\{f_A,f_B\} = \tfrac12\xi^T(S_A\Omega S_B-S_B\Omega S_A)\xi\). On the other side, \([A,B] = \Omega S_A\Omega S_B-\Omega S_B\Omega S_A = \Omega(S_A\Omega S_B-S_B\Omega S_A)\), so \(S_{[A,B]}\) is the same symmetric matrix, and \(f_{[A,B]} = \{f_A,f_B\}\). For the example, (12.3) gives \(\{\tfrac12p^2,\tfrac12q^2\} = 0\cdot0-p\cdot q = -qp\), a squeeze generator. Drifts and kicks do not commute: to second order, "drift then kick" and "kick then drift" differ by a small squeeze. This is why the order of elements in a lens system or an integrator matters.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-14">
+<p class="box-title">Exercise 12.14 <span class="tag">the \(\mathfrak{so}(2,1)\) brackets</span></p>
+<p>Verify (12.17), and show that the classical Casimir \(K_0^2-K_1^2-K_2^2\) vanishes identically. (Its quantum value, \(-\tfrac3{16}\), appears in §12.6.)</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(\{f,g\} = f_qg_p-f_pg_q\): \(\{K_0,K_1\} = \tfrac q2\cdot\tfrac q2-\tfrac p2\cdot\tfrac p2 = \tfrac14(q^2-p^2) = K_2\). \(\{K_1,K_2\} = \tfrac p2\cdot(-\tfrac p2)-\tfrac q2\cdot\tfrac q2 = -\tfrac14(q^2+p^2) = -K_0\). \(\{K_2,K_0\} = \tfrac q2\cdot\tfrac p2-(-\tfrac p2)\cdot\tfrac q2 = \tfrac12qp = K_1\). For the Casimir, \(K_0^2-K_2^2 = \tfrac1{16}\big[(q^2+p^2)^2-(q^2-p^2)^2\big] = \tfrac14q^2p^2 = K_1^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-15">
+<p class="box-title">Exercise 12.15 <span class="tag">the oscillator's \(\U(n)\)</span></p>
+<p>(a) Show that a matrix that is both symplectic and orthogonal commutes with \(\Omega\), and that the real matrices commuting with \(\Omega\) are those of the form \(\begin{pmatrix}X&amp;-Y\\Y&amp;X\end{pmatrix}\). (b) Identify \(\R^{2n}\) with \(\C^n\) by \(z = q+ip\)… almost: show that \(\begin{pmatrix}X&amp;-Y\\Y&amp;X\end{pmatrix}\) acting on \((q,p)\) is multiplication of \(z = q+ip\) by \(X+iY\), and that orthogonality is unitarity of \(X+iY\). Conclude (12.18).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(M^T = M^{-1}\) and (12.6) give \(M^{-1} = \Omega^{-1}M^{-1}\Omega\), i.e. \(\Omega M^{-1} = M^{-1}\Omega\), so \(M\) commutes with \(\Omega\). Writing \(M = \begin{pmatrix}P&amp;Q\\R&amp;T\end{pmatrix}\), \(M\Omega = \begin{pmatrix}-Q&amp;P\\-T&amp;R\end{pmatrix}\) and \(\Omega M = \begin{pmatrix}R&amp;T\\-P&amp;-Q\end{pmatrix}\); equality forces \(T = P\) and \(R = -Q\), which is the stated form with \(X = P\), \(Y = R\). (b) \((X+iY)(q+ip) = (Xq-Yp)+i(Yq+Xp)\), which is the block matrix acting on \((q,p)\). The real dot product of \((q,p)\) with itself is \(|z|^2\), so the map is orthogonal iff \(X+iY\) preserves \(|z|^2\), i.e. is unitary. Conversely such a matrix commutes with \(\Omega\) (which is multiplication by \(-i\)) and is orthogonal, hence symplectic: \(M^T\Omega M = M^{-1}\Omega M = \Omega\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-5" data-short="12.5 Optics and accelerators">12.5 Optics and accelerators</h2>
+
+<p>The cleanest laboratory for \(\Sp(2,\R)\) is a light ray travelling close to the axis of an optical system. Let \(x\) be its distance from the axis and \(p = n\sin\theta\) its "momentum", the transverse component of \(n\hat k\), where \(n\) is the refractive index and \(\theta\) the angle between the ray and the axis; for paraxial rays \(p\approx n\theta\approx n\,dx/ds\). The distance \(s\) along the axis plays the role of time. Snell's law at a flat interface says exactly that \(p\) is continuous, and both \(x\) and \(p\) change linearly through simple elements. In air (\(n = 1\)) the two building blocks are</p>
+\[ T(d) = \begin{pmatrix}1&amp;d\\0&amp;1\end{pmatrix}\ \ \text{(drift of length } d\text{)},\qquad L(f) = \begin{pmatrix}1&amp;0\\-1/f&amp;1\end{pmatrix}\ \ \text{(thin lens, focal length } f\text{)}. \tag{12.19}\]
+<p>These are the drift and the kick of the table in §12.4. Both have determinant 1, so the ray-transfer matrix of any paraxial system, which opticians call its <dfn>ABCD matrix</dfn>, lies in \(\SL(2,\R) = \Sp(2,\R)\). That is not a coincidence of these two elements: ray optics is Hamiltonian mechanics, with \(H = -\sqrt{n^2-p^2}\), and Theorem 12.1 applies.</p>
+
+<p>Two lessons follow at once. First, an imaging system with magnification \(m\) has \(M = \begin{pmatrix}m&amp;0\\C&amp;1/m\end{pmatrix}\): magnifying positions demagnifies angles by the same factor (Exercise 12.16). The product of the size of an image and the angular spread of its rays (the <dfn>Lagrange invariant</dfn>) is fixed, the one-dimensional form of Liouville. Second, a <em>periodic</em> system, such as a train of identical lenses, an accelerator ring or the round trip in a laser cavity, applies the same \(M\) again and again, and by (12.10) it confines rays if and only if \(|\Tr M|\lt2\).</p>
+
+<h3>Strong focusing</h3>
+<p>A particle accelerator steers beams with magnets. A quadrupole magnet acts on a charged particle as a thin lens, but Maxwell's equations (\(\nabla^2\phi = 0\) for the magnetic potential) force it to focus in one transverse plane and defocus in the other by the same amount. Can a lattice of such lenses confine a beam in both planes? Take a <dfn>FODO cell</dfn>: a focusing lens, a drift \(L\), a defocusing lens, a drift \(L\). Its matrix in the horizontal plane is</p>
+\[ M_{\text{FODO}} = L(f)\,T(L)\,L(-f)\,T(L),\qquad \Tr M_{\text{FODO}} = 2-\frac{L^2}{f^2}, \tag{12.20}\]
+<p>and in the vertical plane \(f\to-f\), which leaves the trace unchanged. By (12.10) the lattice is stable in both planes whenever \(L\lt2f\), with phase advance per cell \(\sin(\mu/2) = L/2f\) (Exercise 12.17). Alternating focusing and defocusing lenses focus overall. This <em>strong focusing</em> principle, found by Christofilos and independently by Courant, Livingston and Snyder (Phys. Rev. 88, 1190, 1952), let synchrotrons shrink the gaps of their magnets, and with them the magnets themselves, by an order of magnitude; every large accelerator since has been built on it. Tool 12.1 has a FODO preset: raise \(L/f\) past 2 and the cloud flies apart.</p>
+
+<p>For a stable period map write, as in Exercise 12.6, \(M = \cos\mu\,\id+\sin\mu\,J\) with \(J^2 = -\id\) and \(\Tr J = 0\). Accelerator physicists name the entries of \(J\):</p>
+\[ J = \begin{pmatrix}\alpha&amp;\beta\\-\gamma&amp;-\alpha\end{pmatrix},\qquad \beta\gamma-\alpha^2 = 1, \tag{12.21}\]
+<p>the <dfn>Twiss parameters</dfn> (the condition is \(\det J = 1\), which is \(J^2 = -\id\) for a traceless \(2\times2\) matrix). Put \(G = -\Omega J = \begin{pmatrix}\gamma&amp;\alpha\\\alpha&amp;\beta\end{pmatrix}\). Since \(M\) is a polynomial in \(J\) it commutes with \(J\), and \(M^T\Omega = \Omega M^{-1}\) by (12.5), so</p>
+\[ M^TGM = -M^T\Omega JM = -\Omega M^{-1}JM = -\Omega J = G. \]
+<p>Hence the <dfn>Courant–Snyder invariant</dfn> \(\gamma x^2+2\alpha xp+\beta p^2\) is the same on every turn: each particle hops around an ellipse of area \(\pi\) times this invariant (because \(\det G = 1\)), and the largest such ellipse in the beam sets its size. The spread of a whole beam is described by its second moments \(\Sigma = \langle\xi\xi^T\rangle\) (positions measured from the beam centre). Under \(\xi\mapsto M\xi\) they change as \(\Sigma\mapsto M\Sigma M^T\), so</p>
+\[ \varepsilon = \sqrt{\det\Sigma} \tag{12.22}\]
+<p>is invariant: the <dfn>emittance</dfn>, the rms phase-space area divided by \(\pi\). No magnet can reduce it. When a beam is accelerated, its slopes \(dx/ds = p_x/p\) shrink as the longitudinal momentum \(p\) grows, and the quantity conserved is the <em>normalised</em> emittance \(\varepsilon_N = (p/mc)\,\varepsilon\). A matched beam has \(\Sigma = \varepsilon\,G^{-1} = \varepsilon\begin{pmatrix}\beta&amp;-\alpha\\-\alpha&amp;\gamma\end{pmatrix}\), and its rms width is \(\sqrt{\varepsilon\beta}\).</p>
+
+<p>The same algebra decides whether a laser can lase. Two mirrors with radii of curvature \(R_1,R_2\) a distance \(L\) apart act on a ray like lenses of focal length \(R_i/2\). With \(g_i = 1-L/R_i\), the round trip has \(\tfrac12\Tr M = 2g_1g_2-1\) (Exercise 12.18), so the resonator traps light when \(0\lt g_1g_2\lt1\) (Kogelnik and Li, Appl. Opt. 5, 1550, 1966). Figure 12.3 shows the region.</p>
+
+<figure class="fig" id="fig-12-3">
+<svg viewBox="0 0 330 316" width="330" height="316" role="img" aria-label="Stability diagram of a two-mirror resonator in the g1 g2 plane">
+<path class="u12-stable" d="M150 150 L150 30 L180 30 L180 30 L181.5 35.8 L183.1 41.1 L184.6 45.9 L186.1 50.3 L187.6 54.3 L189.2 58.1 L190.7 61.5 L192.2 64.7 L193.7 67.7 L195.3 70.4 L196.8 73 L198.3 75.5 L199.8 77.8 L201.4 79.9 L202.9 81.9 L204.4 83.8 L205.9 85.6 L207.5 87.3 L209 89 L210.5 90.5 L212 92 L213.6 93.4 L215.1 94.7 L216.6 96 L218.1 97.2 L219.7 98.3 L221.2 99.4 L222.7 100.5 L224.2 101.5 L225.8 102.5 L227.3 103.4 L228.8 104.3 L230.3 105.2 L231.9 106 L233.4 106.8 L234.9 107.6 L236.4 108.4 L238 109.1 L239.5 109.8 L241 110.4 L242.5 111.1 L244.1 111.7 L245.6 112.3 L247.1 112.9 L248.6 113.5 L250.2 114.1 L251.7 114.6 L253.2 115.1 L254.7 115.6 L256.3 116.1 L257.8 116.6 L259.3 117.1 L260.8 117.5 L262.4 118 L263.9 118.4 L265.4 118.8 L266.9 119.2 L268.5 119.6 L270 120 L270 150Z"></path>
+<path class="u12-hyp" d="M180 30 L181.5 35.8 L183.1 41.1 L184.6 45.9 L186.1 50.3 L187.6 54.3 L189.2 58.1 L190.7 61.5 L192.2 64.7 L193.7 67.7 L195.3 70.4 L196.8 73 L198.3 75.5 L199.8 77.8 L201.4 79.9 L202.9 81.9 L204.4 83.8 L205.9 85.6 L207.5 87.3 L209 89 L210.5 90.5 L212 92 L213.6 93.4 L215.1 94.7 L216.6 96 L218.1 97.2 L219.7 98.3 L221.2 99.4 L222.7 100.5 L224.2 101.5 L225.8 102.5 L227.3 103.4 L228.8 104.3 L230.3 105.2 L231.9 106 L233.4 106.8 L234.9 107.6 L236.4 108.4 L238 109.1 L239.5 109.8 L241 110.4 L242.5 111.1 L244.1 111.7 L245.6 112.3 L247.1 112.9 L248.6 113.5 L250.2 114.1 L251.7 114.6 L253.2 115.1 L254.7 115.6 L256.3 116.1 L257.8 116.6 L259.3 117.1 L260.8 117.5 L262.4 118 L263.9 118.4 L265.4 118.8 L266.9 119.2 L268.5 119.6 L270 120"></path>
+<path class="u12-stable" d="M150 150 L150 270 L120 270 L120 270 L118.5 264.2 L116.9 258.9 L115.4 254.1 L113.9 249.7 L112.4 245.7 L110.8 241.9 L109.3 238.5 L107.8 235.3 L106.3 232.3 L104.7 229.6 L103.2 227 L101.7 224.5 L100.2 222.2 L98.6 220.1 L97.1 218.1 L95.6 216.2 L94.1 214.4 L92.5 212.7 L91 211 L89.5 209.5 L88 208 L86.4 206.6 L84.9 205.3 L83.4 204 L81.9 202.8 L80.3 201.7 L78.8 200.6 L77.3 199.5 L75.8 198.5 L74.2 197.5 L72.7 196.6 L71.2 195.7 L69.7 194.8 L68.1 194 L66.6 193.2 L65.1 192.4 L63.6 191.6 L62 190.9 L60.5 190.2 L59 189.6 L57.5 188.9 L55.9 188.3 L54.4 187.7 L52.9 187.1 L51.4 186.5 L49.8 185.9 L48.3 185.4 L46.8 184.9 L45.3 184.4 L43.7 183.9 L42.2 183.4 L40.7 182.9 L39.2 182.5 L37.6 182 L36.1 181.6 L34.6 181.2 L33.1 180.8 L31.5 180.4 L30 180 L30 150Z"></path>
+<path class="u12-hyp" d="M120 270 L118.5 264.2 L116.9 258.9 L115.4 254.1 L113.9 249.7 L112.4 245.7 L110.8 241.9 L109.3 238.5 L107.8 235.3 L106.3 232.3 L104.7 229.6 L103.2 227 L101.7 224.5 L100.2 222.2 L98.6 220.1 L97.1 218.1 L95.6 216.2 L94.1 214.4 L92.5 212.7 L91 211 L89.5 209.5 L88 208 L86.4 206.6 L84.9 205.3 L83.4 204 L81.9 202.8 L80.3 201.7 L78.8 200.6 L77.3 199.5 L75.8 198.5 L74.2 197.5 L72.7 196.6 L71.2 195.7 L69.7 194.8 L68.1 194 L66.6 193.2 L65.1 192.4 L63.6 191.6 L62 190.9 L60.5 190.2 L59 189.6 L57.5 188.9 L55.9 188.3 L54.4 187.7 L52.9 187.1 L51.4 186.5 L49.8 185.9 L48.3 185.4 L46.8 184.9 L45.3 184.4 L43.7 183.9 L42.2 183.4 L40.7 182.9 L39.2 182.5 L37.6 182 L36.1 181.6 L34.6 181.2 L33.1 180.8 L31.5 180.4 L30 180"></path>
+<line class="u12-axis" x1="30" y1="150" x2="278" y2="150"></line>
+<line class="u12-axis" x1="150" y1="22" x2="150" y2="270"></line>
+<line class="u12-axis" x1="30" y1="147" x2="30" y2="153"></line><text class="svg-ink3" x="30" y="165" font-size="10.5" text-anchor="middle">−2</text>
+<line class="u12-axis" x1="147" y1="270" x2="153" y2="270"></line><text class="svg-ink3" x="144" y="274" font-size="10.5" text-anchor="end">−2</text>
+<line class="u12-axis" x1="90" y1="147" x2="90" y2="153"></line><text class="svg-ink3" x="90" y="165" font-size="10.5" text-anchor="middle">−1</text>
+<line class="u12-axis" x1="147" y1="210" x2="153" y2="210"></line><text class="svg-ink3" x="144" y="214" font-size="10.5" text-anchor="end">−1</text>
+<line class="u12-axis" x1="210" y1="147" x2="210" y2="153"></line><text class="svg-ink3" x="210" y="165" font-size="10.5" text-anchor="middle">1</text>
+<line class="u12-axis" x1="147" y1="90" x2="153" y2="90"></line><text class="svg-ink3" x="144" y="94" font-size="10.5" text-anchor="end">1</text>
+<line class="u12-axis" x1="270" y1="147" x2="270" y2="153"></line><text class="svg-ink3" x="270" y="165" font-size="10.5" text-anchor="middle">2</text>
+<line class="u12-axis" x1="147" y1="30" x2="153" y2="30"></line><text class="svg-ink3" x="144" y="34" font-size="10.5" text-anchor="end">2</text>
+<text class="svg-ink2 serif" x="282" y="154" font-size="14">g<tspan font-size="10" dy="3">1</tspan></text><text class="svg-ink2 serif" x="156" y="24" font-size="14">g<tspan font-size="10" dy="3">2</tspan></text>
+<circle cx="210" cy="90" r="4" style="fill: var(--c1)"></circle><text class="svg-ink" x="217" y="84" font-size="11.5" text-anchor="start">planar</text>
+<circle cx="150" cy="150" r="4" style="fill: var(--c1)"></circle><text class="svg-ink" x="157" y="165" font-size="11.5" text-anchor="start">confocal</text>
+<circle cx="90" cy="210" r="4" style="fill: var(--c1)"></circle><text class="svg-ink" x="83" y="224" font-size="11.5" text-anchor="end">concentric</text>
+<circle cx="210" cy="150" r="4" style="fill: var(--c1)"></circle><text class="svg-ink" x="216" y="142" font-size="11.5" text-anchor="start">hemispherical</text>
+<circle cx="186" cy="114" r="4" style="fill: var(--c1)"></circle><text class="svg-ink" x="178" y="128" font-size="11.5" text-anchor="end">stable</text>
+<text class="svg-ink3" x="231" y="69" font-size="11" text-anchor="middle">g₁g₂ = 1</text>
+<text class="svg-ink3" x="66" y="78" font-size="11.5" text-anchor="middle">unstable</text>
+<text class="svg-ink3" x="234" y="222" font-size="11.5" text-anchor="middle">unstable</text>
+</svg>
+<figcaption><b>Figure 12.3</b> Stability diagram of a two-mirror optical resonator, \(g_i = 1-L/R_i\). The shaded region \(0\lt g_1g_2\lt1\) is where \(|\Tr M|\lt2\) for the round-trip matrix, bounded by the axes and the hyperbola \(g_1g_2 = 1\). The textbook designs (planar mirrors \((1,1)\), confocal \((0,0)\), concentric \((-1,-1)\), hemispherical \((1,0)\)) all sit on the edge, where \(\Tr M = \pm2\) and the map is parabolic; practical lasers are built slightly inside, such as the point \((0.6, 0.6)\).</figcaption>
+</figure>
+
+<div class="exercise" id="ex-12-16">
+<p class="box-title">Exercise 12.16 <span class="tag">the lens equation</span></p>
+<p>Compute \(M = T(d_2)L(f)T(d_1)\): object at distance \(d_1\) in front of a thin lens, screen at \(d_2\) behind it. A sharp image needs \(x_{\text{out}}\) to be independent of the angle of the ray, i.e. \(M_{12} = 0\). Derive the lens equation, and show that the magnification is \(m = -d_2/d_1\) and the angular magnification \(1/m\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(L(f)T(d_1) = \begin{pmatrix}1&amp;d_1\\-1/f&amp;1-d_1/f\end{pmatrix}\), and then \(M = \begin{pmatrix}1-d_2/f&amp;d_1+d_2-d_1d_2/f\\-1/f&amp;1-d_1/f\end{pmatrix}\). Setting \(M_{12} = 0\) and dividing by \(d_1d_2\) gives \(\frac1{d_1}+\frac1{d_2} = \frac1f\). Then \(m = M_{11} = 1-\frac{d_2}f = 1-d_2\big(\frac1{d_1}+\frac1{d_2}\big) = -\frac{d_2}{d_1}\), and \(\det M = 1\) with \(M_{12} = 0\) forces \(M_{22} = 1/m\): a real image twice as large has rays half as steep.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-17">
+<p class="box-title">Exercise 12.17 <span class="tag">the FODO cell</span></p>
+<p>Multiply out (12.20) and verify its trace. Show that the vertical-plane matrix \(L(-f)T(L)L(f)T(L)\) has the same trace, and derive \(\sin(\mu/2) = L/2f\). The arcs of the Large Hadron Collider are made of FODO cells 106.9 m long (so \(L = 53.45\) m) with \(\mu\approx90^\circ\). What focal length does that need?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(L(-f)T(L) = \begin{pmatrix}1&amp;L\\1/f&amp;1+L/f\end{pmatrix}\), \(T(L)\) times that is \(\begin{pmatrix}1+L/f&amp;L(2+L/f)\\1/f&amp;1+L/f\end{pmatrix}\), and multiplying by \(L(f)\) on the left gives</p>
+\[ M_{\text{FODO}} = \begin{pmatrix}1+\frac Lf&amp;L\big(2+\frac Lf\big)\\-\frac L{f^2}&amp;1-\frac Lf-\frac{L^2}{f^2}\end{pmatrix},\qquad \Tr M = 2-\frac{L^2}{f^2}. \]
+<p>Replacing \(f\) by \(-f\) changes only odd powers of \(1/f\), and the trace has none. With \(\cos\mu = \tfrac12\Tr M = 1-\frac{L^2}{2f^2}\) and \(\cos\mu = 1-2\sin^2(\mu/2)\), \(\sin(\mu/2) = L/2f\); stability needs this below 1, i.e. \(L\lt2f\). For \(\mu = 90^\circ\), \(f = L/(2\sin45^\circ) = 53.45/\sqrt2\approx37.8\) m.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-18">
+<p class="box-title">Exercise 12.18 <span class="tag">when does a laser cavity trap light?</span></p>
+<p>Unfold the cavity into a periodic lens train: the round trip is \(M = L(R_1/2)\,T(L)\,L(R_2/2)\,T(L)\). Show that \(\tfrac12\Tr M = 2g_1g_2-1\), and hence that the cavity is stable iff \(0\lt g_1g_2\lt1\). Is a cavity of two flat mirrors stable?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Write \(a = 2/R_1\), \(b = 2/R_2\). \(L(R_2/2)T(L) = \begin{pmatrix}1&amp;L\\-b&amp;1-bL\end{pmatrix}\) and \(L(R_1/2)T(L) = \begin{pmatrix}1&amp;L\\-a&amp;1-aL\end{pmatrix}\). With \(X\) the first and \(Y\) the second, \(\Tr(XY) = \sum_{ij}X_{ij}Y_{ji} = 1\cdot1+L(-b)+(-a)L+(1-aL)(1-bL) = 2-2aL-2bL+abL^2\). With \(aL = 2(1-g_1)\) and \(bL = 2(1-g_2)\): \(\Tr M = 2-4(1-g_1)-4(1-g_2)+4(1-g_1)(1-g_2) = 4g_1g_2-2\). So \(|\Tr M|\lt2\iff-1\lt2g_1g_2-1\lt1\iff0\lt g_1g_2\lt1\). Two flat mirrors have \(g_1 = g_2 = 1\), \(\Tr M = 2\): parabolic, marginal; any slight tilt or curvature error lets rays walk out, which is why real lasers use at least one curved mirror.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-19">
+<p class="box-title">Exercise 12.19 <span class="tag">how thin is an LHC beam?</span></p>
+<p>The LHC design has normalised emittance \(\varepsilon_N = 3.75\ \mu\mathrm m\) for 7 TeV protons (\(mc^2 = 0.938\) GeV), and at the collision points the lattice squeezes the beta function to \(\beta^* = 0.55\) m. Estimate the rms beam size \(\sigma^* = \sqrt{\varepsilon\beta^*}\) there.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(p/mc\approx E/mc^2 = 7000/0.938272\approx7461\), so \(\varepsilon = 3.75\times10^{-6}/7461\approx5.03\times10^{-10}\) m \(= 0.50\) nm. Then \(\sigma^* = \sqrt{5.03\times10^{-10}\times0.55}\ \mathrm m\approx1.66\times10^{-5}\) m \(\approx17\ \mu\)m, a fifth of the width of a hair. The magnets cannot shrink \(\varepsilon\) (Liouville); they can only trade width for angular spread, making \(\beta\) small at the collision point and large elsewhere.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-6" data-short="12.6 Squeezed light">12.6 Quantum phase space and squeezed light</h2>
+
+<p>In quantum mechanics \(q\) and \(p\) become operators, and the Poisson brackets \(\{\xi_a,\xi_b\} = \Omega_{ab}\) become the <dfn>canonical commutation relations</dfn></p>
+\[ [\hat\xi_a,\hat\xi_b] = i\,\Omega_{ab}. \tag{12.23}\]
+<p>A linear change \(\hat\xi' = M\hat\xi\) gives \([\hat\xi'_a,\hat\xi'_b] = i(M\Omega M^T)_{ab}\), so it preserves (12.23) exactly when \(M\) is symplectic: the same group, for the same reason. The <dfn>Stone–von Neumann theorem</dfn> says that all irreducible representations of (12.23) by well-behaved operators are unitarily equivalent. Since \(M\hat\xi\) is another such representation, there is a unitary \(U(M)\) with</p>
+\[ U(M)^\dagger\,\hat\xi\,U(M) = M\hat\xi, \tag{12.24}\]
+<p>unique up to a phase. It is generated by the quantised quadratic Hamiltonians: for \(\hat H_S = \tfrac12\hat\xi^TS\hat\xi\), the operator \(e^{-it\hat H_S}\) implements \(M = e^{t\Omega S}\), because Heisenberg's equation \(\dot{\hat\xi} = i[\hat H_S,\hat\xi] = \Omega S\hat\xi\) is Hamilton's equation (12.1) for operators.</p>
+
+<p>The phase cannot always be chosen consistently, and the reason is one we have met. The oscillator Hamiltonian \(\hat H = \tfrac12(\hat q^2+\hat p^2) = \hat n+\tfrac12\) rotates phase space, and after time \(2\pi\) the classical map is the identity. But</p>
+\[ e^{-2\pi i(\hat n+\frac12)} = e^{-i\pi}\,e^{-2\pi i\hat n} = -\id. \tag{12.25}\]
+<p>A full turn of phase space is represented by \(-1\), exactly like a \(2\pi\) rotation of a spinor (<a href="unit-04.html#s4-4">§4.4</a>). The operators \(U(M)\) form a true representation not of \(\Sp(2n,\R)\) but of its double cover, the <dfn>metaplectic group</dfn> \(\mathrm{Mp}(2n,\R)\) (Shale, 1962; Weil, 1964). On the oscillator states the quantum generators \(\hat K_0 = \tfrac14(\hat q^2+\hat p^2) = \tfrac12(\hat n+\tfrac12)\), \(\hat K_1 = \tfrac14(\hat q\hat p+\hat p\hat q)\), \(\hat K_2 = \tfrac14(\hat q^2-\hat p^2)\) obey \([\hat K_a,\hat K_b] = i\{K_a,K_b\}\) with the brackets (12.17), and the representation splits in two: even and odd \(n\), with \(\hat K_0\) starting at \(\tfrac14\) and \(\tfrac34\). Both pieces are infinite-dimensional, as unitary irreps of a non-compact simple group must be (apart from the trivial one).</p>
+
+<h3>Squeezing</h3>
+<p>For a single mode of light the two conjugate variables are the <dfn>quadratures</dfn> \(\hat X = (\hat a+\hat a^\dagger)/\sqrt2\) and \(\hat P = (\hat a-\hat a^\dagger)/(i\sqrt2)\), the amplitudes of the \(\cos\omega t\) and \(\sin\omega t\) parts of the electric field, with \([\hat X,\hat P] = i\). In the vacuum both fluctuate with \(\Delta X = \Delta P = 1/\sqrt2\). Applying the squeeze row of the table in §12.4 to light gives the <dfn>squeeze operator</dfn></p>
+\[ S(r) = \exp\!\big[\tfrac r2(\hat a^2-\hat a^{\dagger2})\big],\qquad S^\dagger\hat XS = e^{-r}\hat X,\qquad S^\dagger\hat PS = e^{r}\hat P, \tag{12.26}\]
+<p>generated by \(\hat a^2-\hat a^{\dagger2} = i(\hat X\hat P+\hat P\hat X)\), the quantised \(2iqp\). The <dfn>squeezed vacuum</dfn> \(S(r)\lvert0\rangle\) has \(\Delta X = e^{-r}/\sqrt2\) and \(\Delta P = e^{r}/\sqrt2\): less noise than the vacuum in one quadrature, paid for in the other. Experimenters quote the noise reduction in decibels, \(10\log_{10}e^{2r}\approx8.69\,r\) dB.</p>
+
+<p>For any state, the <dfn>covariance matrix</dfn> \(V_{ab} = \tfrac12\langle\hat\xi_a\hat\xi_b+\hat\xi_b\hat\xi_a\rangle-\langle\hat\xi_a\rangle\langle\hat\xi_b\rangle\) transforms under (12.24) as \(V\mapsto MVM^T\), just like the beam matrix \(\Sigma\) of §12.5. The vacuum has \(V = \tfrac12\id\), the squeezed vacuum \(V = \tfrac12\diag(e^{-2r},e^{2r})\), and a thermal state with mean photon number \(\bar n\) has \(V = (\bar n+\tfrac12)\id\). The uncertainty principle, in its strongest (Robertson–Schrödinger) form, is the matrix inequality</p>
+\[ V+\tfrac i2\,\Omega\ \ge\ 0, \tag{12.27}\]
+<p>meaning that the Hermitian matrix on the left has no negative eigenvalues. For one mode it is equivalent to \(\det V\ge\tfrac14\), which is \(\Delta X\,\Delta P\ge\tfrac12\) when \(V\) is diagonal, and which symplectic maps cannot change. For \(n\) modes, <dfn>Williamson's theorem</dfn> says that every positive \(V\) can be brought by a symplectic \(M\) to \(\diag(\nu_1,\dots,\nu_n,\nu_1,\dots,\nu_n)\). The <dfn>symplectic eigenvalues</dfn> \(\nu_k\), the moduli of the eigenvalues of \(i\Omega V\), are the invariants of a state under all linear optics, and (12.27) says simply \(\nu_k\ge\tfrac12\). Pure Gaussian states have every \(\nu_k = \tfrac12\): each is the vacuum transformed by some element of the metaplectic group. Figure 12.4 shows the ellipses \(\xi^TV^{-1}\xi = 1\) whose half-widths are the standard deviations.</p>
+
+<figure class="fig" id="fig-12-4">
+<svg viewBox="0 0 640 200" width="640" height="200" role="img" aria-label="Uncertainty ellipses of the vacuum, a coherent state, a squeezed vacuum and a thermal state">
+<line class="u12-axis" x1="10" y1="82" x2="150" y2="82"></line><line class="u12-axis" x1="80" y1="14" x2="80" y2="150"></line>
+<text class="svg-ink3 serif" x="146" y="77" font-size="12" text-anchor="end">X</text><text class="svg-ink3 serif" x="85" y="24" font-size="12">P</text>
+<path class="u12-ell" d="M101.2 82 L101.2 80.6 L101 79.2 L100.8 77.9 L100.5 76.5 L100.1 75.2 L99.6 73.9 L99 72.6 L98.4 71.4 L97.6 70.2 L96.8 69.1 L95.9 68 L95 67 L94 66.1 L92.9 65.2 L91.8 64.4 L90.6 63.6 L89.4 63 L88.1 62.4 L86.8 61.9 L85.5 61.5 L84.1 61.2 L82.8 61 L81.4 60.8 L80 60.8 L78.6 60.8 L77.2 61 L75.9 61.2 L74.5 61.5 L73.2 61.9 L71.9 62.4 L70.6 63 L69.4 63.6 L68.2 64.4 L67.1 65.2 L66 66.1 L65 67 L64.1 68 L63.2 69.1 L62.4 70.2 L61.6 71.4 L61 72.6 L60.4 73.9 L59.9 75.2 L59.5 76.5 L59.2 77.9 L59 79.2 L58.8 80.6 L58.8 82 L58.8 83.4 L59 84.8 L59.2 86.1 L59.5 87.5 L59.9 88.8 L60.4 90.1 L61 91.4 L61.6 92.6 L62.4 93.8 L63.2 94.9 L64.1 96 L65 97 L66 97.9 L67.1 98.8 L68.2 99.6 L69.4 100.4 L70.6 101 L71.9 101.6 L73.2 102.1 L74.5 102.5 L75.9 102.8 L77.2 103 L78.6 103.2 L80 103.2 L81.4 103.2 L82.8 103 L84.1 102.8 L85.5 102.5 L86.8 102.1 L88.1 101.6 L89.4 101 L90.6 100.4 L91.8 99.6 L92.9 98.8 L94 97.9 L95 97 L95.9 96 L96.8 94.9 L97.6 93.8 L98.4 92.6 L99 91.4 L99.6 90.1 L100.1 88.8 L100.5 87.5 L100.8 86.1 L101 84.8 L101.2 83.4 L101.2 82Z" style="fill: var(--c2); stroke: var(--c2)"></path>
+<text class="svg-ink" x="80" y="180" font-size="12.5" text-anchor="middle">vacuum</text>
+<text class="svg-ink3" x="80" y="195" font-size="11.5" text-anchor="middle">det V = 1/4</text>
+<line class="u12-axis" x1="170" y1="82" x2="310" y2="82"></line><line class="u12-axis" x1="240" y1="14" x2="240" y2="150"></line>
+<text class="svg-ink3 serif" x="306" y="77" font-size="12" text-anchor="end">X</text><text class="svg-ink3 serif" x="245" y="24" font-size="12">P</text>
+<path class="u12-ell" d="M294.2 61 L294.2 59.6 L294 58.2 L293.8 56.9 L293.5 55.5 L293.1 54.2 L292.6 52.9 L292 51.6 L291.4 50.4 L290.6 49.2 L289.8 48.1 L288.9 47 L288 46 L287 45.1 L285.9 44.2 L284.8 43.4 L283.6 42.6 L282.4 42 L281.1 41.4 L279.8 40.9 L278.5 40.5 L277.1 40.2 L275.8 40 L274.4 39.8 L273 39.8 L271.6 39.8 L270.2 40 L268.9 40.2 L267.5 40.5 L266.2 40.9 L264.9 41.4 L263.6 42 L262.4 42.6 L261.2 43.4 L260.1 44.2 L259 45.1 L258 46 L257.1 47 L256.2 48.1 L255.4 49.2 L254.6 50.4 L254 51.6 L253.4 52.9 L252.9 54.2 L252.5 55.5 L252.2 56.9 L252 58.2 L251.8 59.6 L251.8 61 L251.8 62.4 L252 63.8 L252.2 65.1 L252.5 66.5 L252.9 67.8 L253.4 69.1 L254 70.4 L254.6 71.6 L255.4 72.8 L256.2 73.9 L257.1 75 L258 76 L259 76.9 L260.1 77.8 L261.2 78.6 L262.4 79.4 L263.6 80 L264.9 80.6 L266.2 81.1 L267.5 81.5 L268.9 81.8 L270.2 82 L271.6 82.2 L273 82.2 L274.4 82.2 L275.8 82 L277.1 81.8 L278.5 81.5 L279.8 81.1 L281.1 80.6 L282.4 80 L283.6 79.4 L284.8 78.6 L285.9 77.8 L287 76.9 L288 76 L288.9 75 L289.8 73.9 L290.6 72.8 L291.4 71.6 L292 70.4 L292.6 69.1 L293.1 67.8 L293.5 66.5 L293.8 65.1 L294 63.8 L294.2 62.4 L294.2 61Z" style="fill: var(--c4); stroke: var(--c4)"></path>
+<path class="u12-vac" d="M294.2 61 L294.2 59.6 L294 58.2 L293.8 56.9 L293.5 55.5 L293.1 54.2 L292.6 52.9 L292 51.6 L291.4 50.4 L290.6 49.2 L289.8 48.1 L288.9 47 L288 46 L287 45.1 L285.9 44.2 L284.8 43.4 L283.6 42.6 L282.4 42 L281.1 41.4 L279.8 40.9 L278.5 40.5 L277.1 40.2 L275.8 40 L274.4 39.8 L273 39.8 L271.6 39.8 L270.2 40 L268.9 40.2 L267.5 40.5 L266.2 40.9 L264.9 41.4 L263.6 42 L262.4 42.6 L261.2 43.4 L260.1 44.2 L259 45.1 L258 46 L257.1 47 L256.2 48.1 L255.4 49.2 L254.6 50.4 L254 51.6 L253.4 52.9 L252.9 54.2 L252.5 55.5 L252.2 56.9 L252 58.2 L251.8 59.6 L251.8 61 L251.8 62.4 L252 63.8 L252.2 65.1 L252.5 66.5 L252.9 67.8 L253.4 69.1 L254 70.4 L254.6 71.6 L255.4 72.8 L256.2 73.9 L257.1 75 L258 76 L259 76.9 L260.1 77.8 L261.2 78.6 L262.4 79.4 L263.6 80 L264.9 80.6 L266.2 81.1 L267.5 81.5 L268.9 81.8 L270.2 82 L271.6 82.2 L273 82.2 L274.4 82.2 L275.8 82 L277.1 81.8 L278.5 81.5 L279.8 81.1 L281.1 80.6 L282.4 80 L283.6 79.4 L284.8 78.6 L285.9 77.8 L287 76.9 L288 76 L288.9 75 L289.8 73.9 L290.6 72.8 L291.4 71.6 L292 70.4 L292.6 69.1 L293.1 67.8 L293.5 66.5 L293.8 65.1 L294 63.8 L294.2 62.4 L294.2 61Z"></path>
+<line class="u12-arrow" x1="240" y1="82" x2="273" y2="61"></line><circle cx="273" cy="61" r="2" class="svg-ink"></circle><text class="svg-ink2" x="277" y="36" font-size="11.5">⟨ξ⟩</text>
+<text class="svg-ink" x="240" y="180" font-size="12.5" text-anchor="middle">coherent</text>
+<text class="svg-ink3" x="240" y="195" font-size="11.5" text-anchor="middle">det V = 1/4</text>
+<line class="u12-axis" x1="330" y1="82" x2="470" y2="82"></line><line class="u12-axis" x1="400" y1="14" x2="400" y2="150"></line>
+<text class="svg-ink3 serif" x="466" y="77" font-size="12" text-anchor="end">X</text><text class="svg-ink3 serif" x="405" y="24" font-size="12">P</text>
+<path class="u12-ell" d="M389.9 87.8 L388.7 85.6 L387.5 83.4 L386.3 81.2 L385.3 79 L384.2 76.8 L383.3 74.6 L382.4 72.4 L381.6 70.3 L380.9 68.2 L380.2 66.2 L379.7 64.3 L379.2 62.4 L378.8 60.7 L378.5 59 L378.3 57.4 L378.2 55.9 L378.2 54.6 L378.3 53.3 L378.5 52.2 L378.7 51.2 L379.1 50.3 L379.5 49.6 L380.1 49 L380.7 48.5 L381.4 48.2 L382.2 48.1 L383 48 L383.9 48.2 L384.9 48.4 L386 48.8 L387.1 49.4 L388.3 50.1 L389.5 50.9 L390.8 51.9 L392.1 53 L393.5 54.2 L394.8 55.6 L396.2 57 L397.6 58.6 L399.1 60.2 L400.5 62 L401.9 63.8 L403.3 65.7 L404.7 67.7 L406.1 69.8 L407.5 71.9 L408.8 74 L410.1 76.2 L411.3 78.4 L412.5 80.6 L413.7 82.8 L414.7 85 L415.8 87.2 L416.7 89.4 L417.6 91.6 L418.4 93.7 L419.1 95.8 L419.8 97.8 L420.3 99.7 L420.8 101.6 L421.2 103.3 L421.5 105 L421.7 106.6 L421.8 108.1 L421.8 109.4 L421.7 110.7 L421.5 111.8 L421.3 112.8 L420.9 113.7 L420.5 114.4 L419.9 115 L419.3 115.5 L418.6 115.8 L417.8 115.9 L417 116 L416.1 115.8 L415.1 115.6 L414 115.2 L412.9 114.6 L411.7 113.9 L410.5 113.1 L409.2 112.1 L407.9 111 L406.5 109.8 L405.2 108.4 L403.8 107 L402.4 105.4 L400.9 103.8 L399.5 102 L398.1 100.2 L396.7 98.3 L395.3 96.3 L393.9 94.2 L392.5 92.1 L391.2 90 L389.9 87.8Z" style="fill: var(--c5); stroke: var(--c5)"></path>
+<path class="u12-vac" d="M421.2 82 L421.2 80.6 L421 79.2 L420.8 77.9 L420.5 76.5 L420.1 75.2 L419.6 73.9 L419 72.6 L418.4 71.4 L417.6 70.2 L416.8 69.1 L415.9 68 L415 67 L414 66.1 L412.9 65.2 L411.8 64.4 L410.6 63.6 L409.4 63 L408.1 62.4 L406.8 61.9 L405.5 61.5 L404.1 61.2 L402.8 61 L401.4 60.8 L400 60.8 L398.6 60.8 L397.2 61 L395.9 61.2 L394.5 61.5 L393.2 61.9 L391.9 62.4 L390.6 63 L389.4 63.6 L388.2 64.4 L387.1 65.2 L386 66.1 L385 67 L384.1 68 L383.2 69.1 L382.4 70.2 L381.6 71.4 L381 72.6 L380.4 73.9 L379.9 75.2 L379.5 76.5 L379.2 77.9 L379 79.2 L378.8 80.6 L378.8 82 L378.8 83.4 L379 84.8 L379.2 86.1 L379.5 87.5 L379.9 88.8 L380.4 90.1 L381 91.4 L381.6 92.6 L382.4 93.8 L383.2 94.9 L384.1 96 L385 97 L386 97.9 L387.1 98.8 L388.2 99.6 L389.4 100.4 L390.6 101 L391.9 101.6 L393.2 102.1 L394.5 102.5 L395.9 102.8 L397.2 103 L398.6 103.2 L400 103.2 L401.4 103.2 L402.8 103 L404.1 102.8 L405.5 102.5 L406.8 102.1 L408.1 101.6 L409.4 101 L410.6 100.4 L411.8 99.6 L412.9 98.8 L414 97.9 L415 97 L415.9 96 L416.8 94.9 L417.6 93.8 L418.4 92.6 L419 91.4 L419.6 90.1 L420.1 88.8 L420.5 87.5 L420.8 86.1 L421 84.8 L421.2 83.4 L421.2 82Z"></path>
+<text class="svg-ink" x="400" y="180" font-size="12.5" text-anchor="middle">squeezed, r = 0.6</text>
+<text class="svg-ink3" x="400" y="195" font-size="11.5" text-anchor="middle">det V = 1/4</text>
+<line class="u12-axis" x1="490" y1="82" x2="630" y2="82"></line><line class="u12-axis" x1="560" y1="14" x2="560" y2="150"></line>
+<text class="svg-ink3 serif" x="626" y="77" font-size="12" text-anchor="end">X</text><text class="svg-ink3 serif" x="565" y="24" font-size="12">P</text>
+<path class="u12-ell" d="M596.7 82 L596.7 79.6 L596.4 77.2 L596 74.8 L595.5 72.5 L594.8 70.2 L593.9 67.9 L593 65.7 L591.8 63.6 L590.6 61.6 L589.1 59.6 L587.6 57.8 L586 56 L584.2 54.4 L582.4 52.9 L580.4 51.4 L578.4 50.2 L576.3 49 L574.1 48.1 L571.8 47.2 L569.5 46.5 L567.2 46 L564.8 45.6 L562.4 45.3 L560 45.3 L557.6 45.3 L555.2 45.6 L552.8 46 L550.5 46.5 L548.2 47.2 L545.9 48.1 L543.7 49 L541.6 50.2 L539.6 51.4 L537.6 52.9 L535.8 54.4 L534 56 L532.4 57.8 L530.9 59.6 L529.4 61.6 L528.2 63.6 L527 65.7 L526.1 67.9 L525.2 70.2 L524.5 72.5 L524 74.8 L523.6 77.2 L523.3 79.6 L523.3 82 L523.3 84.4 L523.6 86.8 L524 89.2 L524.5 91.5 L525.2 93.8 L526.1 96.1 L527 98.3 L528.2 100.4 L529.4 102.4 L530.9 104.4 L532.4 106.2 L534 108 L535.8 109.6 L537.6 111.1 L539.6 112.6 L541.6 113.8 L543.7 115 L545.9 115.9 L548.2 116.8 L550.5 117.5 L552.8 118 L555.2 118.4 L557.6 118.7 L560 118.7 L562.4 118.7 L564.8 118.4 L567.2 118 L569.5 117.5 L571.8 116.8 L574.1 115.9 L576.3 115 L578.4 113.8 L580.4 112.6 L582.4 111.1 L584.2 109.6 L586 108 L587.6 106.2 L589.1 104.4 L590.6 102.4 L591.8 100.4 L593 98.3 L593.9 96.1 L594.8 93.8 L595.5 91.5 L596 89.2 L596.4 86.8 L596.7 84.4 L596.7 82Z" style="fill: var(--c1); stroke: var(--c1)"></path>
+<path class="u12-vac" d="M581.2 82 L581.2 80.6 L581 79.2 L580.8 77.9 L580.5 76.5 L580.1 75.2 L579.6 73.9 L579 72.6 L578.4 71.4 L577.6 70.2 L576.8 69.1 L575.9 68 L575 67 L574 66.1 L572.9 65.2 L571.8 64.4 L570.6 63.6 L569.4 63 L568.1 62.4 L566.8 61.9 L565.5 61.5 L564.1 61.2 L562.8 61 L561.4 60.8 L560 60.8 L558.6 60.8 L557.2 61 L555.9 61.2 L554.5 61.5 L553.2 61.9 L551.9 62.4 L550.6 63 L549.4 63.6 L548.2 64.4 L547.1 65.2 L546 66.1 L545 67 L544.1 68 L543.2 69.1 L542.4 70.2 L541.6 71.4 L541 72.6 L540.4 73.9 L539.9 75.2 L539.5 76.5 L539.2 77.9 L539 79.2 L538.8 80.6 L538.8 82 L538.8 83.4 L539 84.8 L539.2 86.1 L539.5 87.5 L539.9 88.8 L540.4 90.1 L541 91.4 L541.6 92.6 L542.4 93.8 L543.2 94.9 L544.1 96 L545 97 L546 97.9 L547.1 98.8 L548.2 99.6 L549.4 100.4 L550.6 101 L551.9 101.6 L553.2 102.1 L554.5 102.5 L555.9 102.8 L557.2 103 L558.6 103.2 L560 103.2 L561.4 103.2 L562.8 103 L564.1 102.8 L565.5 102.5 L566.8 102.1 L568.1 101.6 L569.4 101 L570.6 100.4 L571.8 99.6 L572.9 98.8 L574 97.9 L575 97 L575.9 96 L576.8 94.9 L577.6 93.8 L578.4 92.6 L579 91.4 L579.6 90.1 L580.1 88.8 L580.5 87.5 L580.8 86.1 L581 84.8 L581.2 83.4 L581.2 82Z"></path>
+<text class="svg-ink" x="560" y="180" font-size="12.5" text-anchor="middle">thermal, ⟨n⟩ = 1</text>
+<text class="svg-ink3" x="560" y="195" font-size="11.5" text-anchor="middle">det V = 9/4</text>
+</svg>
+<figcaption><b>Figure 12.4</b> Uncertainty ellipses \(\xi^TV^{-1}\xi = 1\) in the \((X,P)\) plane, all to the same scale, with the vacuum circle (radius \(1/\sqrt2\)) dashed for comparison. A coherent state is the vacuum displaced. A squeezed vacuum (\(r = 0.6\), axis turned by \(30^\circ\)) has half-widths \(e^{\mp r}/\sqrt2 = 0.39\) and \(1.29\) but the same area. A thermal state with \(\bar n = 1\) is a larger circle, whose symplectic eigenvalue \(\nu = \bar n+\tfrac12 = \tfrac32\) no symplectic map can change.</figcaption>
+</figure>
+
+<p>Squeezing is fragile. A beam splitter that transmits a fraction \(\eta\) of the light replaces the lost part by vacuum, \(V\mapsto\eta V+(1-\eta)\tfrac12\id\), which is not symplectic, and pulls every ellipse towards the vacuum circle. Tool 12.2 shows this.</p>
+
+<div class="tool" id="tool-12-2">
+<div class="tool-head"><span>Tool 12.2 · Squeezing a mode of light</span><span class="hint-text">move the sliders; drag the ellipse to displace it</span></div>
+<div class="tool-body" data-tool="u12-squeeze"></div>
+</div>
+
+<div class="box physics" id="phys-ligo">
+<p class="box-title">Physics · LIGO's squeezed vacuum</p>
+<p>A gravitational-wave detector measures the phase of laser light returning from its 4 km arms. At high frequencies its sensitivity is limited by shot noise, and Caves showed (Phys. Rev. D 23, 1693, 1981) that this noise is the vacuum fluctuation that enters through the interferometer's unused output port. Inject a squeezed vacuum there, with its narrow quadrature aligned with the signal, and the noise drops. GEO600 has run this way since 2010 (Nature Phys. 7, 962, 2011). In the O3 run both LIGO detectors injected squeezed light, improving their sensitivity above 50 Hz by up to 3 dB and raising the expected detection rate by 40% (Hanford) and 50% (Livingston) (Tse et al., Phys. Rev. Lett. 123, 231107, 2019); Virgo reached 3.2 dB (Phys. Rev. Lett. 123, 231108, 2019), from about 10 dB of squeezing injected, the rest lost on the way.</p>
+<p>The anti-squeezed quadrature does not disappear: it shakes the mirrors with extra radiation pressure, which dominates at low frequency. The cure is another element of \(\Sp(2,\R)\). Reflecting the squeezed light off a 300-metre <em>filter cavity</em> rotates the ellipse by an angle that depends on frequency, so that each frequency receives the quadrature it needs. With it, the LIGO detectors began their fourth observing run (O4) with quantum noise reduced from tens of hertz to several kilohertz: 4.0 dB (Hanford) and 5.8 dB (Livingston) near 1 kHz, and a 15–18% longer range (Ganapathy et al., Phys. Rev. X 13, 041021, 2023). The record in the laboratory is 15 dB (Vahlbruch et al., Phys. Rev. Lett. 117, 110801, 2016).</p>
+</div>
+
+<div class="exercise" id="ex-12-20">
+<p class="box-title">Exercise 12.20 <span class="tag">the squeeze operator</span></p>
+<p>(a) Show that \(\hat a^2-\hat a^{\dagger2} = i(\hat X\hat P+\hat P\hat X)\). (b) Let \(\hat X(r) = S(r)^\dagger\hat XS(r)\). Show \(d\hat X/dr = -\hat X\), and similarly for \(\hat P\), to prove (12.26). (c) How large is \(r\) for 10 dB of squeezing, and what is then \(\Delta X\)?</p>
+<details class="hint"><summary>Hint</summary><p>Write \(S(r) = e^{rG}\) with \(G = \tfrac12(\hat a^2-\hat a^{\dagger2})\) anti-Hermitian, so \(d\hat X/dr = S^\dagger[\hat X,G]S\). Use \([\hat X,\hat X\hat P+\hat P\hat X] = 2i\hat X\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\hat a = (\hat X+i\hat P)/\sqrt2\), so \(\hat a^2 = \tfrac12(\hat X^2-\hat P^2+i(\hat X\hat P+\hat P\hat X))\) and \(\hat a^{\dagger2}\) is the same with \(-i\); the difference is \(i(\hat X\hat P+\hat P\hat X)\). (b) \(G = \tfrac i2(\hat X\hat P+\hat P\hat X)\). With \([\hat X,\hat X\hat P+\hat P\hat X] = \hat X[\hat X,\hat P]+[\hat X,\hat P]\hat X = 2i\hat X\), \([\hat X,G] = \tfrac i2\cdot2i\hat X = -\hat X\), so \(d\hat X/dr = -\hat X(r)\) and \(\hat X(r) = e^{-r}\hat X\). Likewise \([\hat P,\hat X\hat P+\hat P\hat X] = -2i\hat P\) gives \(\hat P(r) = e^{r}\hat P\). (c) \(8.69\,r = 10\) gives \(r\approx1.15\), and \(\Delta X = e^{-1.15}/\sqrt2\approx0.22\), with \(\Delta P\approx2.2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-21">
+<p class="box-title">Exercise 12.21 <span class="tag">the metaplectic Casimir</span></p>
+<p>Write \(\hat K_\pm = \hat K_1\pm i\hat K_2\). Show that \(\hat K_+ = \tfrac i2\hat a^{\dagger2}\) and \(\hat K_- = -\tfrac i2\hat a^2\), so \(\hat K_\pm\) are ladders that change \(n\) by \(\pm2\). Then compute the Casimir \(\hat K_0^2-\hat K_1^2-\hat K_2^2\) and compare with its classical value 0 (Exercise 12.14).</p>
+<details class="solution"><summary>Solution</summary>
+<p>From Exercise 12.20(a), \(\hat X\hat P+\hat P\hat X = -i(\hat a^2-\hat a^{\dagger2})\), so \(\hat K_1 = -\tfrac i4(\hat a^2-\hat a^{\dagger2})\); and \(\hat X^2-\hat P^2 = \hat a^2+\hat a^{\dagger2}\), so \(\hat K_2 = \tfrac14(\hat a^2+\hat a^{\dagger2})\). Adding, \(\hat K_+ = \tfrac i2\hat a^{\dagger2}\) and \(\hat K_- = -\tfrac i2\hat a^2\). Then \(\hat K_1^2+\hat K_2^2 = \tfrac12(\hat K_+\hat K_-+\hat K_-\hat K_+) = \tfrac18(\hat a^{\dagger2}\hat a^2+\hat a^2\hat a^{\dagger2}) = \tfrac18\big(\hat n(\hat n-1)+(\hat n+1)(\hat n+2)\big) = \tfrac14(\hat n^2+\hat n+1)\). With \(\hat K_0^2 = \tfrac14(\hat n+\tfrac12)^2 = \tfrac14(\hat n^2+\hat n+\tfrac14)\), the Casimir is \(\tfrac14(\tfrac14-1) = -\tfrac3{16}\) on every state. In the notation \(k(k-1)\) used for \(\mathfrak{su}(1,1)\), with \(k\) the lowest eigenvalue of \(\hat K_0\), both \(k = \tfrac14\) and \(k = \tfrac34\) give \(-\tfrac3{16}\). The difference from the classical 0 is an ordering effect of order \(\hbar^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-22">
+<p class="box-title">Exercise 12.22 <span class="tag">loss</span></p>
+<p>(a) Show that \(V\mapsto\eta V+\tfrac12(1-\eta)\id\) never violates \(\det V\ge\tfrac14\) for a one-mode \(V\) that satisfies it. (b) A 15 dB squeezed vacuum loses 30% of its light (\(\eta = 0.7\)). How many dB of squeezing survive, and how much anti-squeezing is there? (c) Virgo injected about 10 dB and detected 3.2 dB. What overall efficiency \(\eta\) does that imply?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Diagonalise \(V\) by a rotation, which commutes with the map: \(V = \diag(v_1,v_2)\) with \(v_1v_2\ge\tfrac14\). Then the new determinant is \((\eta v_1+\tfrac{1-\eta}2)(\eta v_2+\tfrac{1-\eta}2) = \eta^2v_1v_2+\eta\tfrac{1-\eta}2(v_1+v_2)+\tfrac{(1-\eta)^2}4\). Since \(v_1+v_2\ge2\sqrt{v_1v_2}\ge1\), this is at least \(\tfrac{\eta^2}4+\tfrac{\eta(1-\eta)}2+\tfrac{(1-\eta)^2}4 = \tfrac14\). (b) In units of the vacuum noise, 15 dB is \(10^{-1.5} = 0.0316\). After loss, \(0.7\times0.0316+0.3 = 0.322\), which is \(4.9\) dB: the vacuum leaking in dominates. The anti-squeezed quadrature goes from \(10^{1.5} = 31.6\) to \(0.7\times31.6+0.3 = 22.4\), about 13.5 dB. (c) \(\eta\times0.1+(1-\eta) = 10^{-0.32} = 0.479\) gives \(\eta = 0.521/0.9\approx0.58\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-7" data-short="12.7 Compact Sp(n)">12.7 The compact symplectic group Sp(n)</h2>
+
+<p>\(\Sp(2n,\R)\) is not compact: the squeeze \(\diag(e^t,e^{-t})\) runs off to infinity. In §12.4 we met its algebra as \(\mathfrak{so}(2,1)\), a non-compact cousin of \(\mathfrak{so}(3)\) with one sign flipped. The symplectic algebras have a compact cousin too, with the same dimension and the same complexification. It is the third infinite family of compact groups, alongside \(\SU(n)\) and \(\SO(n)\) (<a href="unit-03.html#s3-6">§3.6</a>), the \(C_n\) series of <a href="unit-13.html#s13-4">§13.4</a>, and it governs time reversal for particles of half-integer spin.</p>
+
+<div class="box definition" id="def-compact-sp">
+<p class="box-title">Definition 12.4 <span class="tag">the compact symplectic group</span></p>
+<p>The <dfn>compact symplectic group</dfn> is the group of complex \(2n\times2n\) matrices that are both unitary and symplectic,</p>
+\[ \Sp(n) = \{\,U\in\U(2n):\ U^T\Omega U = \Omega\,\} = \Sp(2n,\C)\cap\U(2n). \tag{12.28}\]
+<p>It is also written \(\mathrm{USp}(2n)\), and many books call it \(\Sp(2n)\): both \(\Sp(n)\) and \(\Sp(2n)\) are in common use for the same group. We write \(\Sp(n)\), and always write the real group as \(\Sp(2n,\R)\) in full.</p>
+</div>
+
+<p>It is compact because it is a closed subgroup of \(\U(2n)\). For \(n = 1\) the identity \(U^T\Omega U = (\det U)\,\Omega\) of Exercise 12.3 holds for complex matrices too, so \(\Sp(1)\) is the set of unitary \(2\times2\) matrices with determinant 1:</p>
+\[ \Sp(1) = \SU(2), \tag{12.29}\]
+<p>the unit quaternions of <a href="unit-04.html#s4-1">§4.1</a>. The quaternions are the key to every \(n\). For unitary \(U\) we have \((U^T)^{-1} = U^*\), so (12.28) reads \(\Omega U = U^*\Omega\), and its complex conjugate is</p>
+\[ U\,\Omega = \Omega\,U^*\quad\Longleftrightarrow\quad U(\Omega K) = (\Omega K)\,U, \tag{12.30}\]
+<p>where \(K\) is complex conjugation of the components of a vector. So \(\Sp(n)\) is the set of unitary matrices that commute with the antilinear map \(\Omega K\), and \((\Omega K)^2 = \Omega\Omega^* = \Omega^2 = -\id\). An antilinear map that squares to \(-1\) behaves exactly like the quaternion unit \(j\): it anticommutes with multiplication by \(i\), and \(k = ij\) completes the set. With it, \(\C^{2n}\) becomes \(\mathbb H^n\), a vector space over the quaternions, and \(\Sp(n)\) is the group of quaternion-linear maps that preserve lengths. The three number systems give three families: \(\Or(n)\), \(\U(n)\) and \(\Sp(n)\) are the isometries of \(\R^n\), \(\C^n\) and \(\mathbb H^n\).</p>
+
+<p>Write \(U = e^{-i\theta T}\) with \(T\) Hermitian. To first order (12.28) becomes \(T^T\Omega+\Omega T = 0\), and the solutions (Exercise 12.24) are</p>
+\[ T = \begin{pmatrix}a&amp;b\\b^*&amp;-a^*\end{pmatrix},\qquad a = a^\dagger,\quad b = b^T, \tag{12.31}\]
+<p>with \(n^2\) real parameters in the Hermitian \(a\) and \(n(n+1)\) in the complex symmetric \(b\). The total is \(n(2n+1)\), exactly the dimension (12.14) of \(\Sp(2n,\R)\): 3, 10, 21, 36 for \(n = 1,2,3,4\). The two smallest cases are groups we know: \(\Sp(1)\cong\SU(2)\), and \(\Sp(2)\cong\mathrm{Spin}(5)\), the double cover of \(\SO(5)\) (\(C_2 = B_2\) in §13.4). The condition on \(T\) also says that \(\Omega T\) is symmetric, just as \(S = -\Omega A\) is symmetric for a Hamiltonian matrix. So the adjoint representation of \(\Sp(n)\) is the symmetric square of the defining one, of dimension \(\tfrac12\,2n(2n+1)\), whereas the adjoint of \(\SO(m)\) is the antisymmetric square. For \(\Sp(1) = \SU(2)\) this is the familiar statement that two spins ½ coupled symmetrically give spin 1, the adjoint.</p>
+
+<h3>Pseudoreal representations</h3>
+<p>Equation (12.30) says \(U^* = \Omega^{-1}U\Omega\): the defining representation of \(\Sp(n)\) is equivalent to its complex conjugate, through the antisymmetric matrix \(\Omega\). This distinction sorts all irreps of compact groups into three kinds.</p>
+
+<div class="box definition" id="def-pseudoreal">
+<p class="box-title">Definition 12.5 <span class="tag">real, complex and pseudoreal irreps</span></p>
+<p>Let \(D\) be a unitary irrep. If \(D^*\) is not equivalent to \(D\), the irrep is <dfn>complex</dfn>. If it is, there is a unitary \(C\) with \(D(g)^* = C^{-1}D(g)\,C\) for all \(g\); Schur's lemma fixes \(C\) up to a phase and forces \(C^T = \pm C\). The irrep is <dfn>real</dfn> if \(C^T = +C\), and then a change of basis makes every \(D(g)\) a real matrix. It is <dfn>pseudoreal</dfn> (or quaternionic) if \(C^T = -C\), and then no basis makes it real.</p>
+</div>
+
+<p>The spin-½ irrep of \(\SU(2)\) is pseudoreal: \(U^* = \sigma_yU\sigma_y\) for every \(U\in\SU(2)\), and \(\sigma_y\) is antisymmetric. The equivalence is an invariant <em>antisymmetric</em> form, \(u^T\Omega v\), whose physical face is the spin singlet \((\uparrow\downarrow-\downarrow\uparrow)/\sqrt2\). The vector irrep of \(\SO(3)\) is real, and the \(\mathbf 3\) of \(\SU(3)\) is complex, since \(\mathbf 3\not\cong\bar{\mathbf 3}\) (<a href="unit-08.html#s8-7">§8.7</a>). A pseudoreal irrep of dimension \(2n\) of any compact group preserves a symplectic form as well as the inner product, so its matrices lie in \(\Sp(n)\); a real one lies in \(\Or(m)\). The kinds can be told apart by the Frobenius–Schur average of \(\chi(g^2)\) over the group, which is \(+1\), \(0\) or \(-1\). For the spin-\(j\) irrep of \(\SU(2)\) it is \((-1)^{2j}\): integer spins are real and half-integer spins are pseudoreal.</p>
+
+<h3>Time reversal and Kramers degeneracy</h3>
+<p>Time reversal leaves positions alone and reverses momenta and spins. To keep \([\hat x,\hat p] = i\) it must also reverse \(i\), so it is <dfn>antiunitary</dfn> (Wigner): \(\Theta = CK\) with \(C\) unitary, and</p>
+\[ \langle\Theta a|\Theta b\rangle = \langle b|a\rangle. \tag{12.32}\]
+<p>For one spin ½ the requirement \(\Theta\vec\sigma\Theta^{-1} = -\vec\sigma\) gives \(\Theta = -i\sigma_yK\), up to a phase. Then</p>
+\[ \Theta^2 = (-i\sigma_y)(-i\sigma_y)^* = (-i\sigma_y)^2 = -\id, \tag{12.33}\]
+<p>and for \(N\) spins ½, \(\Theta^2 = (-1)^N\). Definition 12.5 explains the sign. Time reversal commutes with rotations, so \(C\) must satisfy \(C\,D(g)^*\,C^{-1} = D(g)\): it is the matrix of Definition 12.5. Since \(C^* = (C^T)^{-1} = \pm C^{-1}\), \(\Theta^2 = CKCK = CC^* = \pm\id\). Integer spins, being real, have \(\Theta^2 = +1\); half-integer spins, being pseudoreal, have \(\Theta^2 = -1\), whatever the phase convention.</p>
+
+<div class="box theorem" id="thm-kramers">
+<p class="box-title">Theorem 12.4 <span class="tag">Kramers degeneracy</span></p>
+<p>If a Hamiltonian commutes with an antiunitary \(\Theta\) with \(\Theta^2 = -1\), every energy level has even degeneracy. In particular, without a magnetic field every level of a system with an odd number of electrons is at least doubly degenerate, however low its spatial symmetry.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>If \(H\ket a = E\ket a\), then \(H\Theta\ket a = \Theta H\ket a = E\,\Theta\ket a\), since \(E\) is real. By (12.32) with \(b = \Theta a\), \(\langle\Theta a|\Theta\Theta a\rangle = \langle\Theta a|a\rangle\); but the left side is \(\langle\Theta a|{-a}\rangle = -\langle\Theta a|a\rangle\). So \(\langle\Theta a|a\rangle = 0\), and \(\Theta\ket a\) is a second state of energy \(E\), orthogonal to the first. Any further state of the level orthogonal to both is paired with its own partner in the same way, orthogonal to the first two (Exercise 12.25), so the states pair off. (Kramers, 1930.) \(\square\)</p>
+</div>
+
+<p>On a level of dimension \(2n\), \(\Theta\) is an antilinear map with \(\Theta^2 = -1\), so a suitable orthonormal basis turns it into \(\Omega K\). The unitary operators on the level that commute with time reversal then form, by (12.30), the group \(\Sp(n)\). The quaternions of Hamilton thus describe electrons in any crystal without a magnetic field.</p>
+
+<div class="box physics" id="phys-kramers">
+<p class="box-title">Physics · Kramers pairs at work</p>
+<p><b>Paramagnetic ions.</b> A crystal field of any symmetry splits the levels of an ion with an odd number of electrons, such as \(\mathrm{Ti^{3+}}\) (<a href="unit-05.html#s5-7">§5.7</a>) or \(\mathrm{Ce^{3+}}\), only into doublets, which a magnetic field then splits. Such Kramers doublets are the workhorses of electron spin resonance, and salts like cerium magnesium nitrate stay paramagnetic down to millikelvin temperatures, where they serve as magnetic thermometers.</p>
+<p><b>Edges that cannot reflect.</b> In a quantum spin Hall insulator (predicted by Kane and Mele, Phys. Rev. Lett. 95, 226801, 2005, and for HgTe quantum wells by Bernevig, Hughes and Zhang, Science 314, 1757, 2006) the edge carries a Kramers pair: one state moving left with spin up, its time reverse moving right with spin down. No perturbation \(V\) that respects time reversal can scatter one into the other, because \(\langle\Theta a|V|a\rangle = 0\) (Exercise 12.25). König et al. (Science 318, 766, 2007) measured an edge conductance close to the value \(2e^2/h\) that this predicts.</p>
+<p><b>The threefold way.</b> Dyson (J. Math. Phys. 3, 1199, 1962) showed that a complex quantum system whose Hamiltonian is "random", apart from its symmetries, falls into one of three classes: no time reversal (unitary symmetry), \(\Theta^2 = +1\) (orthogonal) or \(\Theta^2 = -1\) (symplectic). These are \(\C\), \(\R\) and \(\mathbb H\) once more. The probability of finding two levels a small distance \(s\) apart vanishes as \(s^2\), \(s\) and \(s^4\) respectively, and the spectra of nuclei, chaotic billiards and disordered metals show the predicted repulsion.</p>
+</div>
+
+<div class="exercise" id="ex-12-23">
+<p class="box-title">Exercise 12.23 <span class="tag">\(\Sp(1)\) and the quaternions</span></p>
+<p>(a) Show that \(\mathbf i = -i\sigma_x\), \(\mathbf j = -i\sigma_y\), \(\mathbf k = -i\sigma_z\) obey Hamilton's rules \(\mathbf i^2 = \mathbf j^2 = \mathbf k^2 = \mathbf{ijk} = -1\). (b) Show that \(q = a_0+a_1\mathbf i+a_2\mathbf j+a_3\mathbf k\) maps to \(a_0\id-i\vec a\cdot\vec\sigma\), with determinant \(a_0^2+|\vec a|^2\), so unit quaternions are \(\SU(2) = \Sp(1)\). (c) Check that (12.31) for \(n = 1\) is spanned by \(\sigma_x,\sigma_y,\sigma_z\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \((-i\sigma_x)^2 = -\sigma_x^2 = -\id\), and likewise for the others. \(\mathbf{ij} = (-i)^2\sigma_x\sigma_y = -i\sigma_z = \mathbf k\), so \(\mathbf{ijk} = \mathbf k^2 = -1\). (b) The map is \(q\mapsto a_0\id-i(a_1\sigma_x+a_2\sigma_y+a_3\sigma_z) = \begin{pmatrix}a_0-ia_3&amp;-ia_1-a_2\\-ia_1+a_2&amp;a_0+ia_3\end{pmatrix}\), whose determinant is \(a_0^2+a_3^2+a_1^2+a_2^2\). It respects products by (a), and these are exactly the matrices of \(\SU(2)\) when \(|q| = 1\). (c) For \(n = 1\), \(a\) is a real number and \(b\) a complex number: \(T = \begin{pmatrix}a&amp;b\\b^*&amp;-a\end{pmatrix} = a\,\sigma_z+(\operatorname{Re}b)\,\sigma_x-(\operatorname{Im}b)\,\sigma_y\), all traceless Hermitian \(2\times2\) matrices.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-24">
+<p class="box-title">Exercise 12.24 <span class="tag">the Lie algebra of \(\Sp(n)\)</span></p>
+<p>Derive (12.31): write \(T\) in \(n\times n\) blocks, impose \(T^T\Omega+\Omega T = 0\) and \(T = T^\dagger\), and count real parameters. Show that \(\Omega T\) is then symmetric.</p>
+<details class="hint"><summary>Hint</summary><p>For Hermitian \(T\), \(T^T = T^*\). Compare \(\Omega T\) and \(-T^*\Omega\) block by block.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>With \(T = \begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}\): \(\Omega T = \begin{pmatrix}c&amp;d\\-a&amp;-b\end{pmatrix}\) and \(-T^*\Omega = \begin{pmatrix}b^*&amp;-a^*\\d^*&amp;-c^*\end{pmatrix}\). Equating gives \(c = b^*\) and \(d = -a^*\) (the other two blocks repeat these). Hermiticity of \(T\) then needs \(a^\dagger = a\) and \(c = b^\dagger\), i.e. \(b^* = b^\dagger\), which says \(b = b^T\). A Hermitian \(n\times n\) matrix has \(n^2\) real parameters and a complex symmetric one has \(2\cdot\tfrac12n(n+1)\), so the total is \(2n^2+n = n(2n+1)\). Finally \((\Omega T)^T = T^T\Omega^T = -T^T\Omega = \Omega T\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-12-25">
+<p class="box-title">Exercise 12.25 <span class="tag">Kramers pairs</span></p>
+<p>(a) Show that \(\Theta = -i\sigma_yK\) reverses \(\vec\sigma\), and that for two spins ½, \(\Theta = (-i\sigma_y\otimes-i\sigma_y)K\) has \(\Theta^2 = +1\). (b) Complete the proof of Theorem 12.4: if \(\ket c\) is orthogonal to \(\ket a\) and \(\Theta\ket a\), so is \(\Theta\ket c\). (c) Let \(V\) be Hermitian with \(\Theta V = V\Theta\), and \(\Theta^2 = -1\). Show that \(\langle\Theta a|V|a\rangle = 0\) for every \(\ket a\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\Theta\sigma\Theta^{-1} = \sigma_y\sigma^*\sigma_y\). With \(\sigma_x^* = \sigma_x\), \(\sigma_y^* = -\sigma_y\), \(\sigma_z^* = \sigma_z\) and \(\sigma_y\sigma_x\sigma_y = -\sigma_x\), \(\sigma_y\sigma_z\sigma_y = -\sigma_z\), \(\sigma_y(-\sigma_y)\sigma_y = -\sigma_y\), every component is reversed. For two spins \(\Theta^2 = (-i\sigma_y)^2\otimes(-i\sigma_y)^2 = (-\id)\otimes(-\id) = +\id\): an even number of spins ½ gives no Kramers degeneracy. (b) By (12.32), \(\langle\Theta c|\Theta a\rangle = \langle a|c\rangle = 0\), and \(\langle\Theta c|a\rangle = -\langle\Theta c|\Theta\Theta a\rangle = -\langle\Theta a|c\rangle = 0\). (c) Apply (12.32) with \(x = V\ket a\) and \(y = \Theta\ket a\): \(\langle\Theta a|Va\rangle = \langle\Theta Va|\Theta\Theta a\rangle = -\langle V\Theta a|a\rangle = -\langle\Theta a|Va\rangle\), using \(\Theta V = V\Theta\) and \(V = V^\dagger\). So it vanishes. For a quantum spin Hall edge this is the amplitude to scatter a right-mover into its left-moving partner.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s12-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>Hamilton's equations are \(\dot\xi = \Omega\nabla H\) with the antisymmetric \(\Omega\), and the <b>Poisson bracket</b> is \(\{f,g\} = (\nabla f)^T\Omega\nabla g\). Hamiltonian flows preserve the <b>symplectic form</b> \(\xi^T\Omega\eta\), a signed sum of areas.</li>
+<li>Linear canonical maps form \(\Sp(2n,\R) = \{M: M^T\Omega M = \Omega\}\). The Pfaffian gives \(\det M = 1\); eigenvalues come in quartets \(\lambda,1/\lambda,\lambda^*,1/\lambda^*\). \(\Sp(2,\R) = \SL(2,\R)\), and a periodic one-dimensional map is <b>stable iff \(|\Tr M|\lt2\)</b>.</li>
+<li><b>Liouville's theorem</b>: phase-space volume, and every Poincaré invariant, is conserved. No Hamiltonian device can brighten a beam; symplectic integrators keep energy errors bounded; Gromov's non-squeezing theorem goes further.</li>
+<li>The Lie algebra \(\mathfrak{sp}(2n,\R)\) is the Hamiltonian matrices \(A = \Omega S\), i.e. the <b>quadratic Hamiltonians</b>, of dimension \(n(2n+1)\); Poisson brackets of quadratics reproduce commutators. \(\mathfrak{sp}(2,\R)\cong\mathfrak{sl}(2,\R)\cong\mathfrak{so}(2,1)\), and \(\Sp(2n,\R)\cap\Or(2n) = \U(n)\).</li>
+<li>Paraxial optics and accelerator lattices are \(\Sp(2,\R)\) in action: ABCD matrices, the lens equation, <b>strong focusing</b> by FODO cells (stable for \(L\lt2f\)), the Courant–Snyder invariant, conserved <b>emittance</b>, and the stability region \(0\lt g_1g_2\lt1\) of laser resonators.</li>
+<li>Quantum mechanically \(\Sp(2n,\R)\) preserves \([\hat\xi_a,\hat\xi_b] = i\Omega_{ab}\) and acts through the <b>metaplectic</b> double cover (a full turn of the oscillator gives \(-1\)). Covariance matrices move as \(V\mapsto MVM^T\), the uncertainty principle is \(V+\tfrac i2\Omega\ge0\), i.e. symplectic eigenvalues \(\nu_k\ge\tfrac12\), and the <b>squeeze operator</b> trades noise between quadratures, as in LIGO and Virgo.</li>
+<li>The compact group \(\Sp(n) = \mathrm{USp}(2n)\) (also written \(\Sp(2n)\)) is the unitary group of \(\mathbb H^n\), of dimension \(n(2n+1)\), with \(\Sp(1) = \SU(2)\) and \(\Sp(2)\cong\mathrm{Spin}(5)\). Its defining irrep is <b>pseudoreal</b>, like every half-integer spin. That is why \(\Theta^2 = -1\) for an odd number of electrons, giving <b>Kramers degeneracy</b>.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s12-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2">
+<p>1. Which real matrix is a linear canonical transformation of the \((q,p)\) plane?</p>
+<ol class="opts"><li>\(\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}\)</li><li>\(\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\)</li><li>\(\begin{pmatrix}2&amp;3\\1&amp;2\end{pmatrix}\)</li><li>\(\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\)</li></ol>
+<p class="why">For \(2\times2\) matrices \(M^T\Omega M = (\det M)\,\Omega\), so the condition is \(\det M = 1\): \(4-3 = 1\). The others have determinants 4, \(-1\) (it swaps \(q\) and \(p\) without the sign, reversing orientation) and 0.</p>
+</div>
+<div class="q" data-answer="0">
+<p>2. One period of a lattice has \(\Tr M = 2.5\). What happens to a particle after many periods?</p>
+<ol class="opts"><li>It runs away: the eigenvalues are \(2\) and \(\tfrac12\), and the component along the first doubles every period.</li><li>It is stable, because \(\det M = 1\) conserves area.</li><li>It rotates with phase advance \(\cos\mu = 1.25\).</li><li>It spirals into the origin.</li></ol>
+<p class="why">\(\lambda+1/\lambda = 2.5\) gives \(\lambda = 2, \tfrac12\): the map is hyperbolic. Area is conserved, but an area-preserving map can still stretch without bound. No real \(\mu\) has \(\cos\mu = 1.25\), and a symplectic map cannot contract both directions.</p>
+</div>
+<div class="q" data-answer="3">
+<p>3. A squeezed vacuum loses half its light (\(\eta = \tfrac12\)) on the way to the detector. Which statement is right?</p>
+<ol class="opts"><li>Loss is a beam splitter, so it is symplectic and the squeezing survives.</li><li>The squeezed quadrature's variance halves again.</li><li>The state now violates \(\det V\ge\tfrac14\).</li><li>Vacuum noise leaks in: the squeezed variance becomes \(\tfrac12 V+\tfrac14\), which can never fall below half the vacuum value.</li></ol>
+<p class="why">\(V\mapsto\eta V+(1-\eta)\tfrac12\id\) is not symplectic on the mode itself. With \(\eta = \tfrac12\) even infinite squeezing (\(V_{XX}\to0\)) leaves \(\tfrac14\), half of the vacuum's \(\tfrac12\): at most 3 dB. Exercise 12.22 shows the uncertainty bound is never violated.</p>
+</div>
+<div class="q" data-answer="1">
+<p>4. The oscillator Hamiltonian \(\hat n+\tfrac12\) evolved for time \(2\pi\) returns every phase-space point to itself, yet \(e^{-2\pi i(\hat n+\frac12)} = -\id\). What does this show?</p>
+<ol class="opts"><li>That the classical and quantum oscillators have different periods.</li><li>That the unitaries implementing \(\Sp(2,\R)\) form a representation of its double cover, the metaplectic group, not of \(\Sp(2,\R)\) itself.</li><li>That the zero-point energy \(\tfrac12\) is unphysical.</li><li>That the Stone–von Neumann theorem fails for the oscillator.</li></ol>
+<p class="why">The phase \(-1\) cannot be removed consistently for all elements, just as the spinor's \(2\pi\) sign cannot be removed for \(\SU(2)\to\SO(3)\). Overall phases do not affect expectation values, so the two periods agree physically; Stone–von Neumann is what guarantees the unitaries exist.</p>
+</div>
+<div class="q" data-answer="2">
+<p>5. An ion with 55 electrons sits at a site with no symmetry at all, and there is no magnetic field. What can be said about its energy levels?</p>
+<ol class="opts"><li>Nothing: with no spatial symmetry every level is non-degenerate.</li><li>They are at least threefold degenerate.</li><li>Every level is at least doubly degenerate.</li><li>The degeneracies are the dimensions of the irreps of the site's point group.</li></ol>
+<p class="why">Kramers' theorem needs only time reversal. With an odd number of electrons \(\Theta^2 = -1\), so \(\ket a\) and \(\Theta\ket a\) are orthogonal states of the same energy. Only a magnetic field, which breaks time reversal, can split the pair.</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

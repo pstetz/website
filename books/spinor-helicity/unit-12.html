@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 12 · Gravity, supersymmetry and beyond · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 12 · Part III · Amplitudes without diagrams</p>
+<h1>Gravity, supersymmetry and beyond</h1>
+<p class="lede">Gravitons have no colour, their coupling has dimensions, and their Feynman rules run to pages. Yet their tree amplitudes are sums of products of gluon amplitudes. This last unit shows how that works and checks it numerically. It then shows how supersymmetry ties gluons, gluinos and quarks into one object, sketches how loop amplitudes are built from trees, and points to where the subject has gone since.</p>
+
+<details class="notation" id="notation-12"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(\varepsilon_\pm^{\mu\nu}(p)\)</td><td>graviton polarization tensor \(\eps_\pm^\mu\eps_\pm^\nu\), helicity \(\pm2\) (Definition 12.1)</td></tr>
+<tr><td>\(\kappa\)</td><td>gravitational coupling, \(\kappa^2=32\pi G\); mass dimension \(-1\)</td></tr>
+<tr><td>\(\M_n,\ \bar{\M}_n\)</td><td>graviton amplitude and its stripped form, \(\M_n=i(\kappa/2)^{n-2}\bar{\M}_n\) (12.1)</td></tr>
+<tr><td>\(\bar{\Amp}_n\)</td><td>stripped colour-ordered gluon amplitude, \(\Amp_n=i\bar{\Amp}_n\); e.g. \(\bar{\Amp}_4(1^-2^-3^+4^+)=\ang{1}{2}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\)</td></tr>
+<tr><td>graviton \(1^-\), \(2^+\)</td><td>in this unit a graviton label \(\pm\) means helicity \(\pm2\)</td></tr>
+<tr><td>KLT</td><td>Kawai–Lewellen–Tye relations: gravity = sum of (gauge theory)\(^2\) (12.2), (12.3)</td></tr>
+<tr><td>\(s,\ t,\ u\)</td><td>at four points, \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\), with \(s+t+u=0\)</td></tr>
+<tr><td>\(n_s,\ n_t,\ n_u\)</td><td>kinematic numerators of the double copy (12.6)</td></tr>
+<tr><td>\(\eta_i^A\)</td><td>Grassmann variable of leg \(i\), \(A=1,\dots,4\) an \(\SU(4)\) index (Definition 12.2)</td></tr>
+<tr><td>\(Q^{\alpha A},\ \delta^8(Q)\)</td><td>supercharge \(\sum_i\lambda_i^\alpha\eta_i^A\) and its Grassmann delta function (12.7)</td></tr>
+<tr><td>\(\mathbb{A}_n\)</td><td>the \(\mathcal N=4\) superamplitude, a polynomial in the \(\eta\)'s (12.7)</td></tr>
+<tr><td>N\(^k\)MHV</td><td>helicity sector with \(k+2\) negative helicities; MHV is \(k=0\)</td></tr>
+<tr><td>\(\ell,\ \ell_a,\ \ell_b\)</td><td>loop momentum; the two cut momenta of a two-particle cut (§12.4)</td></tr>
+<tr><td>\(I_4,\ I_3,\ I_2,\ R\)</td><td>box, triangle and bubble integrals and the rational part (12.9)</td></tr>
+<tr><td>\(x_i\)</td><td>dual coordinates, \(p_i=x_i-x_{i+1}\) (§12.5)</td></tr>
+<tr><td>\(\sigma_i\)</td><td>CHY punctures on the Riemann sphere (§12.5)</td></tr>
+</table></details>
+
+<p>Three facts from earlier units carry this one.</p>
+<ul>
+<li><b>Little-group scaling</b> (<a href="unit-09.html#s9-1">Unit 9</a>). Under \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\), an amplitude scales as \(t^{-2h_i}\). This rule fixed every three-point amplitude, and it works the same way for spin 2.</li>
+<li><b>Parke–Taylor</b> (<a href="unit-08.html">Unit 8</a>). \(\Amp_n(\dots i^-\dots j^-\dots)=i\ang{i}{j}^4/(\ang{1}{2}\cdots\ang{n}{1})\). In this unit we mostly use the <em>stripped</em> amplitude \(\bar{\Amp}_n=\Amp_n/i\), because squaring \(i\) produces signs that obscure the structure.</li>
+<li><b>BCFW</b> (<a href="unit-11.html#s11-4">Unit 11</a>). A good shift plus Cauchy's theorem rebuilds an amplitude from on-shell pieces, glued with \(i/P^2\).</li>
+</ul>
+
+<h2 id="s12-1" data-short="12.1 Three gravitons">12.1 Three gravitons</h2>
+
+<p>The graviton is the quantum of the metric perturbation \(g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}\). Expanding the Einstein–Hilbert action \(\frac{2}{\kappa^2}\int\sqrt{-g}\,R\) in \(h\) gives vertices with any number of gravitons, and even the cubic one has dozens of terms. Feynman-diagram calculations of graviton scattering are famously heavy. Spinor helicity avoids all of this, because the on-shell three-point amplitude is fixed by symmetry alone, exactly as it was for gluons in Unit 9.</p>
+
+<div class="box definition" id="def-12-1"><p class="box-title">Definition 12.1 <span class="tag">graviton polarizations</span></p>
+<p>A massless spin-2 particle of momentum \(p\) and helicity \(\pm2\) has polarization tensor</p>
+\[
+\varepsilon_\pm^{\mu\nu}(p)=\eps_\pm^\mu(p;r)\,\eps_\pm^\nu(p;r),
+\]
+<p>the product of two gluon polarization vectors of the same helicity and the same reference spinor \(r\) (Unit 4). It is symmetric, traceless (\(\eps_\pm\cdot\eps_\pm=0\)) and transverse (\(p_\mu\varepsilon^{\mu\nu}_\pm=0\)). Since \(\eps_+\) has little-group weight \(t^{-2}\), \(\varepsilon_+^{\mu\nu}\) has weight \(t^{-4}=t^{-2h}\) with \(h=+2\).</p>
+</div>
+
+<p>Changing the reference spinor shifts \(\eps^\mu\to\eps^\mu+\beta p^\mu\), so \(\varepsilon^{\mu\nu}\to\varepsilon^{\mu\nu}+\beta(p^\mu\eps^\nu+\eps^\mu p^\nu)+\beta^2p^\mu p^\nu\). In position space, that is a linearized coordinate change \(h_{\mu\nu}\to h_{\mu\nu}+\partial_\mu\xi_\nu+\partial_\nu\xi_\mu\). Gauge invariance of graviton amplitudes is general covariance. Exercise 12.2 checks this.</p>
+
+<p>Now the three-point amplitude. Unit 9 showed that for three massless particles, \(\M_3\) is a monomial in angle brackets or in square brackets, with exponents fixed by the helicities. The following derivation repeats that argument for gravitons.</p>
+
+<div class="box derive" id="der-12-1"><p class="box-title">Derivation 12.1 · fill in the blanks <span class="tag">the three-graviton amplitude</span></p>
+<p>Take helicities \((-2,-2,+2)\) and the angle-bracket ansatz \(\ang{1}{2}^{d_3}\ang{2}{3}^{d_1}\ang{3}{1}^{d_2}\). Leg 1 appears in \(\ang{1}{2}\) and \(\ang{3}{1}\), so its weight is \(t^{d_3+d_2}\). It must be \(t^{-2h_1}=t^{4}\), so \(d_3+d_2=\) <span class="blank">\(4\)</span>. Leg 2 gives \(d_3+d_1=4\), and leg 3 gives \(d_1+d_2=\) <span class="blank">\(-4\)</span>. Adding the first two and subtracting the third gives \(2d_3=12\), so</p>
+<p>\(d_3=\) <span class="blank">\(6\)</span> and \(d_1=d_2=\) <span class="blank">\(-2\)</span>.</p>
+<p>The bracket expression \(\ang{1}{2}^6/(\ang{2}{3}^2\ang{3}{1}^2)\) has mass dimension \(6-2-2=\) <span class="blank">\(2\)</span>. A three-point amplitude in four dimensions has mass dimension \(4-n=1\), so the coupling in front has dimension <span class="blank">\(-1\)</span>. That is \(\kappa\propto\sqrt G\). Under \(1\leftrightarrow2\), each bracket flips sign, and the net sign is \((-1)^{6-2-2}=\) <span class="blank">\(+1\)</span>. So the amplitude is symmetric, as it must be for identical bosons <em>without</em> a colour factor. Finally, comparing with the gluon \(\bar{\Amp}_3(1^-2^-3^+)=\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\), the graviton expression is <span class="blank">\(\bar{\Amp}_3^{\,2}\)</span>.</p>
+</div>
+
+<p>The square-bracket ansatz for the same helicities would have dimension \(-2\), so it would need a coupling of dimension 3 and would blow up as momenta go to zero. It is excluded, exactly as in Unit 9. With the normalization we adopt (note below), the result is</p>
+\[
+\begin{aligned}
+\bar{\M}_3(1^-2^-3^+)&=\frac{\ang{1}{2}^6}{\ang{2}{3}^2\ang{3}{1}^2}=\Big[\bar{\Amp}_3(1^-2^-3^+)\Big]^2,\\
+\bar{\M}_3(1^+2^+3^-)&=\frac{\sq{1}{2}^6}{\sq{2}{3}^2\sq{3}{1}^2}=\Big[\bar{\Amp}_3(1^+2^+3^-)\Big]^2,
+\end{aligned}
+\tag{12.1}\]
+<p>with \(\M_n=i(\kappa/2)^{n-2}\bar{\M}_n\). So \(\M_3(1^-2^-3^+)=i\frac{\kappa}{2}\ang{1}{2}^6/(\ang{2}{3}^2\ang{3}{1}^2)\). This fixes the constant left open in (9.11) of Unit 9, which wrote the same bracket expression as \(-[\Amp_3]^2\) using the unstripped gluon amplitude. The first form in (12.1) lives on kinematics with all square brackets zero, the second on kinematics with all angle brackets zero. Both are fully Bose symmetric, as the numerical checks confirm for all six relabellings.</p>
+
+<div class="box note" id="note-12-1"><p class="box-title">Convention <span class="tag">normalizing graviton amplitudes</span></p>
+<p>We did not derive the factor \(i\kappa/2\) from the Einstein–Hilbert action. It is the normalization used in Bern's review of gravity as a double copy (gr-qc/0206071), with \(\kappa^2=32\pi G\). Some references define \(\kappa^2=16\pi G\) or \(8\pi G\), and then the factors of 2 move around. Once \(\M_3\) is fixed, factorization fixes every higher-point amplitude, including all relative signs: the KLT formulas below are consistent with BCFW recursion with exactly this normalization (§12.2). The overall sign of \(\kappa\) is unphysical (it is the field redefinition \(h\to-h\)), and it flips the sign of amplitudes with an odd number of gravitons. References differ on it.</p>
+</div>
+
+<div class="box example" id="eg-12-1"><p class="box-title">Example 12.1 <span class="tag">which three-graviton amplitudes exist?</span></p>
+<p>For helicities \((h_1,h_2,h_3)\), Unit 9's rule says the angle-bracket form has mass dimension \(-(h_1+h_2+h_3)\) and the square-bracket form has \(+(h_1+h_2+h_3)\). Only the form with non-negative dimension is allowed.</p>
+<ul>
+<li>\((-2,-2,+2)\): angle form, dimension 2, coupling dimension \(-1\). This is Einstein gravity. The parity image \((+2,+2,-2)\) is the square form.</li>
+<li>\((+2,+2,+2)\): square form \(\sq{1}{2}^2\sq{2}{3}^2\sq{3}{1}^2\), dimension 6, coupling dimension \(1-6=-5\). This comes from the operator \(R^3\) (three Riemann tensors), not from Einstein–Hilbert. Its parity image \(\ang{1}{2}^2\ang{2}{3}^2\ang{3}{1}^2\) has helicities \((-2,-2,-2)\).</li>
+<li>Einstein gravity therefore never produces \(\M_3(+++)\). Like the gluon \(F^3\) amplitude of Unit 9, it is the leading higher-derivative correction. Goroff and Sagnotti (1986) showed that pure gravity at two loops has an ultraviolet divergence proportional to exactly this \(R^3\) operator. That is one sharp way to say that Einstein gravity is non-renormalizable.</li>
+</ul>
+<p>Mixed spins work the same way. For a graviton and two particles of helicities \(h\) and \(-h\), the allowed form has dimension 2 and the coupling has dimension \(-1\), whatever \(h\) is. Weinberg's soft theorem then forces that coupling to be the same \(\kappa\) for every species. This is the equivalence principle in on-shell form, and §12.6 returns to it.</p>
+</div>
+
+<div class="exercise" id="ex-12-1"><p class="box-title">Exercise 12.1 <span class="tag">computation</span></p>
+<p>(a) Check directly that \(\ang{1}{2}^6/(\ang{2}{3}^2\ang{3}{1}^2)\) scales as \(t^4,t^4,t^{-4}\) when you rescale legs 1, 2 and 3 in turn. (b) Do the same for the \(R^3\) amplitude \(\sq{1}{2}^2\sq{2}{3}^2\sq{3}{1}^2\), and identify the helicities. (c) With \(\kappa^2=32\pi G\) and \(G=1/M_{\rm Pl}^2\) in natural units, what is the mass dimension of \(\kappa\)? Is that consistent with Derivation 12.1?</p>
+<details class="hint"><summary>Hint</summary><p>Under \(\aket{i}\to t\aket{i}\), every angle bracket containing \(i\) gets one factor of \(t\). Under the same rescaling \(\sket{i}\to t^{-1}\sket{i}\), so every square bracket containing \(i\) gets \(t^{-1}\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) Leg 1 appears in \(\ang{1}{2}^6\) (giving \(t^6\)) and \(\ang{3}{1}^{-2}\) (giving \(t^{-2}\)), for a total of \(t^4=t^{-2(-2)}\). Leg 2 is the same by symmetry. Leg 3 appears only in the denominator, as \(\ang{2}{3}^{-2}\ang{3}{1}^{-2}\), giving \(t^{-4}=t^{-2(+2)}\). So the helicities are \((-2,-2,+2)\). (b) Each leg appears in two square brackets, each squared, so each leg scales as \((t^{-1})^4=t^{-4}\). Every helicity is \(+2\). (c) \(G\) has dimension \(-2\), so \(\kappa\) has dimension \(-1\). The bracket expression of Derivation 12.1 has dimension 2, and \(\M_3\) must have dimension 1, so the coupling must have dimension \(-1\). The two counts agree.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-2"><p class="box-title">Exercise 12.2 <span class="tag">computation</span></p>
+<p>(a) Using \(\eps_+^\mu(p;r)=\asb{r}{\gamma^\mu}{p}/(\sqrt2\ang{r}{p})\), show that \(\varepsilon_+^{\mu\nu}\) is traceless and transverse. (b) Show that changing the reference spinor, \(\eps_+\to\eps_++\beta p\), changes \(\varepsilon_+^{\mu\nu}\) by a term of the form \(p^\mu\xi^\nu+\xi^\mu p^\nu\), and find \(\xi\).</p>
+<details class="hint"><summary>Hint</summary><p>For (a), use \(\eps_+\cdot\eps_+=0\) and \(p\cdot\eps_+=0\), which you showed in Unit 4. For (b), expand \((\eps+\beta p)^\mu(\eps+\beta p)^\nu\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) The trace is \(\eta_{\mu\nu}\eps_+^\mu\eps_+^\nu=\eps_+\cdot\eps_+\propto\asb{r}{\gamma^\mu}{p}\asb{r}{\gamma_\mu}{p}=2\ang{r}{r}\sq{p}{p}=0\), by the Fierz identity. Transversality is \(p_\mu\varepsilon_+^{\mu\nu}=(p\cdot\eps_+)\eps_+^\nu\), and \(p\cdot\eps_+\propto\asb{r}{p}{p}=\ang{r}{p}\sq{p}{p}=0\). The verification script checks both numerically. (b) \((\eps+\beta p)^\mu(\eps+\beta p)^\nu=\eps^\mu\eps^\nu+\beta(p^\mu\eps^\nu+\eps^\mu p^\nu)+\beta^2p^\mu p^\nu\). The change is \(p^\mu\xi^\nu+\xi^\mu p^\nu\) with \(\xi=\beta\eps+\tfrac12\beta^2p\). For a plane wave \(h_{\mu\nu}=\varepsilon_{\mu\nu}e^{-ip\cdot x}\), this is \(\partial_\mu\xi_\nu+\partial_\nu\xi_\mu\) with \(\xi_\mu(x)\propto\xi_\mu e^{-ip\cdot x}\): a linearized diffeomorphism. So reference-independence of graviton amplitudes is the statement that they are invariant under coordinate changes.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-3"><p class="box-title">Exercise 12.3 <span class="tag">concept</span></p>
+<p>Why do we take two polarization vectors of the <em>same</em> helicity? What helicity does \(\eps_+^\mu\eps_-^\nu\) carry, and which particles would it describe?</p>
+<details class="hint"><summary>Hint</summary><p>Under a rotation by \(\theta\) about \(\vec p\), \(\eps_\pm\to e^{\pm i\theta}\eps_\pm\).</p></details>
+<details class="solution"><summary>Solution</summary><p>The product \(\eps_\pm^\mu\eps_\pm^\nu\) picks up \(e^{\pm2i\theta}\), which is helicity \(\pm2\). The mixed product \(\eps_+^\mu\eps_-^\nu\) picks up \(e^{i\theta}e^{-i\theta}=1\), which is helicity 0. Its symmetric part has a non-zero trace, \(\eps_+\cdot\eps_-=-1\), and describes a scalar, the dilaton. Its antisymmetric part describes a two-form field (the "axion" or Kalb–Ramond field). These are exactly the extra massless states of closed string theory. In the double copy (§12.2), "gauge theory ⊗ gauge theory" gives graviton + dilaton + axion. Pure graviton amplitudes come from pairing equal helicities, and the other states decouple from them at tree level.</p></details>
+</div>
+
+<h2 id="s12-2" data-short="12.2 KLT and double copy">12.2 Gravity as gauge theory squared</h2>
+
+<p>Equation (12.1) says the three-graviton amplitude is the square of the three-gluon one. For more legs the naive guess \(\bar{\M}_n=\bar{\Amp}_n^{\,2}\) cannot be right. \(\bar{\Amp}_n\) depends on a colour ordering and has poles only in adjacent channels, while a graviton amplitude has no ordering and must have poles in every channel. In 1986 Kawai, Lewellen and Tye found the correct statement in string theory: a closed-string tree amplitude is a sum of products of two open-string tree amplitudes with different orderings, weighted by phases. In the field-theory limit the phases become polynomials in the \(s_{ij}\).</p>
+
+<div class="box theorem" id="thm-12-1"><p class="box-title">Theorem 12.1 <span class="tag">KLT relations at four and five points</span></p>
+<p>With graviton helicity \(\pm2\) on leg \(i\) matched by gluon helicity \(\pm1\) on leg \(i\) in <em>both</em> factors,</p>
+\[
+\bar{\M}_4(1,2,3,4)=s_{12}\,\bar{\Amp}_4(1,2,3,4)\,\bar{\Amp}_4(1,2,4,3),
+\tag{12.2}\]
+\[
+\begin{aligned}
+\bar{\M}_5(1,2,3,4,5)={}&s_{12}s_{34}\,\bar{\Amp}_5(1,2,3,4,5)\,\bar{\Amp}_5(2,1,4,3,5)\\
+&+s_{13}s_{24}\,\bar{\Amp}_5(1,3,2,4,5)\,\bar{\Amp}_5(3,1,4,2,5).
+\end{aligned}
+\tag{12.3}\]
+<p>Both right-hand sides are symmetric under all \(n!\) relabellings of the legs. They have the little-group weight \(t^{-4h_i}\) of helicity \(\pm2\) in every leg, and mass dimension 2. With \(\M_n=i(\kappa/2)^{n-2}\bar{\M}_n\), they agree with the graviton amplitudes obtained by BCFW recursion from (12.1).</p>
+</div>
+
+<p>None of this is manifest. Take (12.2) with helicities \(1^-2^-3^+4^+\). The factor \(\bar{\Amp}_4(1234)\) has poles in \(s_{12}=s\) and \(s_{23}=u\), and \(\bar{\Amp}_4(1243)\) has poles in \(s_{12}=s\) and \(s_{24}=t\). Their product has a double pole in \(s\), which the explicit \(s_{12}\) reduces to a simple pole. The result has single poles in all three channels, as a theory of identical colourless particles must. The symmetry under swapping \(1\leftrightarrow2\) or \(3\leftrightarrow4\) is easy to see: either swap exchanges the two factors. The symmetry under \(2\leftrightarrow3\) is not visible at all, because it needs an identity among gluon amplitudes (Exercise 12.5). At five points, neither term of (12.3) is symmetric by itself.</p>
+
+<p>The verification script evaluates (12.2) and (12.3) at random complex momenta, for every helicity assignment it uses and all 24 or 120 relabellings, and finds agreement to machine precision. Changing the relative sign of the two terms in (12.3) destroys the symmetry. The next tool lets you see this.</p>
+
+<div class="tool" id="tool-12-1"><div class="tool-head"><span>Tool 12.1 · KLT under every relabelling</span><span class="hint-text">pick five gravitons, then tick "break it"</span></div><div class="tool-body" data-tool="u12-klt"></div></div>
+
+<p>Each dot is one relabelling of the legs, with the helicities carried along, evaluated at the same momenta. If the formula describes identical bosons, every relabelling must give the same number. The filled dots (the sum) do sit on one spot, while the open circles (each KLT term separately) scatter. With "break it" ticked, the sum scatters too.</p>
+
+<div class="box note" id="note-12-2"><p class="box-title">Convention <span class="tag">KLT in other references</span></p>
+<p>Written with unstripped amplitudes, (12.2) is \(\M_4=-i(\kappa/2)^2s_{12}\Amp_4(1234)\Amp_4(1243)\). This is the form in Bern's Living Review, where couplings are stripped from both sides. The five-point relation there has the opposite overall sign to ours, which amounts to the unobservable \(\kappa\to-\kappa\) of Note 12.1. Elvang and Huang use stripped amplitudes and all-outgoing momenta, so their four-point KLT has no \(i\) at all. Many papers write general-\(n\) KLT with a "momentum kernel" \(S[\alpha|\beta]\), which reduces to the factors \(s_{12}\) and \(s_{12}s_{34}\) here. The relative sign of the two five-point terms is not a convention: Tool 12.1 shows that only \(+\) gives a symmetric answer.</p>
+</div>
+
+<h3>The four-graviton amplitude in closed form</h3>
+
+<div class="box derive" id="der-12-2"><p class="box-title">Derivation 12.2 · fill in the blanks <span class="tag">from KLT to a single fraction</span></p>
+<p>Start from \(\bar{\Amp}_4(1^-2^-3^+4^+)=\ang{1}{2}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\) and multiply the numerator and denominator by \(\sq{3}{4}^2\). In the denominator, use \(\ang{3}{4}\sq{3}{4}=\) <span class="blank">\(-s\)</span>. Momentum conservation, \(\asb{2}{1+3}{4}=0\), gives \(\ang{2}{3}\sq{3}{4}=\) <span class="blank">\(\ang{1}{2}\sq{1}{4}\)</span>. Then \(\ang{4}{1}\sq{1}{4}=\) <span class="blank">\(u\)</span>. Putting it together,</p>
+<p>\(\bar{\Amp}_4(1^-2^-3^+4^+)=\) <span class="blank">\(-\dfrac{\ang{1}{2}^2\sq{3}{4}^2}{s\,u}\)</span>.</p>
+<p>The second ordering is related by the BCJ relation (12.5) below, \(u\,\bar{\Amp}_4(1234)=t\,\bar{\Amp}_4(1243)\), so \(\bar{\Amp}_4(1243)=\) <span class="blank">\((u/t)\,\bar{\Amp}_4(1234)\)</span>. Then (12.2) gives \(\bar{\M}_4=s\,(u/t)\,\bar{\Amp}_4(1234)^2\), and the factors of \(s\) and \(u\) almost all cancel:</p>
+</div>
+
+\[
+\bar{\M}_4(1^-2^-3^+4^+)=\frac{\ang{1}{2}^4\sq{3}{4}^4}{s\,t\,u}=\frac{\ang{1}{2}^7\sq{1}{2}}{\ang{1}{3}\ang{1}{4}\ang{2}{3}\ang{2}{4}\ang{3}{4}^2}.
+\tag{12.4}\]
+
+<p>The first form makes the symmetry under \(1\leftrightarrow2\) and \(3\leftrightarrow4\) obvious (\(stu\) is fully symmetric), along with the three simple poles. The second form, with a single square bracket, is the kind of expression that generalizes to all \(n\). Berends, Giele and Kuijf (1988) found such a formula for every MHV graviton amplitude, and Hodges (2012) rewrote it as a determinant. Exercise 12.6 converts one form into the other. The same steps give \(\bar{\M}_4(1^-2^+3^-4^+)=\ang{1}{3}^4\sq{2}{4}^4/(stu)\). As for gluons, \(\bar{\M}_n(+\cdots+)\) and \(\bar{\M}_n(-+\cdots+)\) vanish: in (12.2) and (12.3), each term contains a gluon factor that vanishes.</p>
+
+<div class="tool" id="tool-12-2"><div class="tool-head"><span>Tool 12.2 · KLT against the closed form</span><span class="hint-text">left: s₁₂ Ā(1234) Ā(1243); right: (12.4)</span></div><div class="tool-body" data-tool="calc" data-n="4" data-lhs="s12*PT(1,2)*&lt;12&gt;^4/(&lt;12&gt;&lt;24&gt;&lt;43&gt;&lt;31&gt;)" data-rhs="&lt;12&gt;^4[34]^4/(s12*s13*s14)"></div></div>
+
+<div class="box example" id="eg-12-2"><p class="box-title">Example 12.2 <span class="tag">unpolarized graviton–graviton scattering</span></p>
+<p>Which helicity configurations survive? By (12.4) and the vanishing of \(++++\) and \(-+++\), only those with two of each helicity: \(--++\) and \(++--\) give \(\abs{\bar{\M}}^2=s^8/(stu)^2\). Here we used \(\abs{\ang{i}{j}}^2=\abs{\sq{i}{j}}^2=\abs{s_{ij}}\) for real momenta. The configurations \(-+-+\) and \(+-+-\) give \(t^8/(stu)^2\), and \(-++-\) and \(+--+\) give \(u^8/(stu)^2\). So</p>
+\[
+\begin{gathered}
+\sum_{\rm hel}\abs{\bar{\M}_4}^2=\frac{2\,(s^8+t^8+u^8)}{(stu)^2},\\ \sum_{\rm hel}\abs{\M_4}^2=\Big(\frac{\kappa}{2}\Big)^4\frac{2\,(s^8+t^8+u^8)}{(stu)^2}=(8\pi G)^2\,\frac{2\,(s^8+t^8+u^8)}{(stu)^2}.
+\end{gathered}
+\]
+<p>Take incoming \(p_1=(1,0,0,1)\) and \(p_2=(1,0,0,-1)\), and outgoing gravitons along \(\pm\hat x\): in our all-incoming convention, \(p_3=-(1,1,0,0)\) and \(p_4=-(1,-1,0,0)\). Then \(s=4\) and \(t=u=-2\), so \((stu)^2=256\). The six terms give \(2(256+1+1)=516\), and the \(--++\) term alone gives \(256\). The verification script builds these momenta and sums all 16 helicity configurations to get 516.</p>
+<p>In the forward limit \(t\to0\), \(u\to-s\), the sum approaches \(4s^4/t^2\). Compare photon exchange between charged particles, for example \(e^-\mu^-\to e^-\mu^-\), where \(\abs{\M}^2\propto e^4s^2/t^2\) at small \(t\). Graviton exchange gives the same Coulomb-like \(1/t^2\), but the coupling is effectively \(G\,s\) rather than \(e^2\): gravity couples to energy.</p>
+</div>
+
+<h3>BCFW for gravity</h3>
+
+<p>Gravity amplitudes can also be built by BCFW recursion. The recursion is (11.8) with three changes. The \(\M\)'s replace the \(\Amp\)'s. The sum runs over <em>all</em> subsets \(I\) of legs containing \(i\) but not \(j\), not just over arcs, because there is no colour ordering. The internal helicity sum runs over \(\pm2\). The propagator is still \(i/P_I^2\). The phase convention for \(\aket{{-}\hat P}\) matters even less than for gluons. For a three-point \(\bar{\M}_L\), which is the square of a gluon amplitude, the factor \(i^N\) of Unit 11 is squared to \(+1\).</p>
+
+<p>The surprise is the large-\(z\) behaviour. Each graviton vertex carries two powers of momentum, so a naive count of Feynman diagrams suggests that \(\M(z)\) grows with \(z\). In fact, for the shifts with \((h_i,h_j)=(-,+),(-,-),(+,+)\), \(\M(z)\) falls as \(1/z^2\), faster than the \(1/z\) of gluons. Only the \((+,-)\) shift is bad, and there \(\M(z)\sim z^6\), the square of the gluon \(z^3\). The verification script measures these powers at four and five points and checks that the recursion with \(i/P^2\) reproduces (12.2) and (12.3) for several shifts. This behaviour was proved by Benincasa, Boucher-Veronneau and Cachazo, and by Arkani-Hamed and Kaplan (0801.2385). The cancellations behind it are one of several hints that gravity is simpler than its Lagrangian.</p>
+
+<h3>BCJ relations and the double copy</h3>
+
+<p>Exercise 12.4 shows that the two orderings in (12.2) are proportional:</p>
+\[
+s_{14}\,\bar{\Amp}_4(1,2,3,4)=s_{13}\,\bar{\Amp}_4(1,2,4,3),\qquad\text{i.e.}\qquad u\,\bar{\Amp}_4(1234)=t\,\bar{\Amp}_4(1243).
+\tag{12.5}\]
+<p>This is the simplest <b>BCJ relation</b> (Bern, Carrasco and Johansson, 2008). It holds for every helicity assignment and goes beyond the Kleiss–Kuijf relations of Unit 6. It cuts the number of independent colour-ordered amplitudes from \((n-2)!\) to \((n-3)!\), so to one at four points.</p>
+
+<div class="tool" id="tool-12-3"><div class="tool-head"><span>Tool 12.3 · The four-point BCJ relation</span><span class="hint-text">replace s13 by s12 on the right to see it fail</span></div><div class="tool-body" data-tool="calc" data-n="4" data-lhs="s14*PT(1,2)" data-rhs="s13*&lt;12&gt;^4/(&lt;12&gt;&lt;24&gt;&lt;43&gt;&lt;31&gt;)"></div></div>
+
+<p>BCJ explained (12.5) by a duality between colour and kinematics. Write the full four-gluon amplitude as a sum over the three cubic graphs, \(\propto c_s n_s/s+c_tn_t/t+c_un_u/u\). The colour factors are products of two \(f^{abc}\)'s, and with suitable signs they obey the Jacobi identity \(c_s+c_t+c_u=0\). Matching to colour-ordered amplitudes, with our sign choices for the \(n\)'s, gives</p>
+\[
+\begin{gathered}
+\bar{\Amp}(1234)=\frac{n_s}{s}-\frac{n_u}{u},\qquad \bar{\Amp}(1243)=\frac{n_t}{t}-\frac{n_s}{s},\qquad \bar{\Amp}(1324)=\frac{n_u}{u}-\frac{n_t}{t},\\
+\bar{\M}_4=-\Big(\frac{n_s^2}{s}+\frac{n_t^2}{t}+\frac{n_u^2}{u}\Big).
+\end{gathered}
+\tag{12.6}\]
+<p>The first three equations do not fix the numerators. Contact terms can be moved between graphs, a "generalized gauge freedom". The BCJ claim is that the numerators can be chosen to obey the same identity as the colour factors, \(n_s+n_t+n_u=0\). At four points this is possible for any \(n_s\): take \(n_u=u(n_s/s-\bar{\Amp}(1234))\) and \(n_t=t(\bar{\Amp}(1243)+n_s/s)\). Then \(n_s+n_t+n_u=0\) is exactly (12.5). The <b>double copy</b> then says that replacing each colour factor by a second copy of its numerator, \(c_i\to n_i\), gives gravity. That is the last equation in (12.6). It does not depend on \(n_s\), and with \(n_s=0\) it reduces to KLT (Exercise 12.10). The script checks all of (12.6) for several values of \(n_s\).</p>
+
+<div class="box physics" id="phys-12-1"><p class="box-title">Physics <span class="tag">why should gravity be gauge theory squared?</span></p>
+<p>In string theory the answer is geometric. A closed string is a pair of left- and right-moving open strings, and the closed-string worldsheet integral factorizes into two open-string ones, which is where KLT came from. In field theory there is no complete explanation yet, but the double copy has become a working tool. Numerators that obey colour–kinematics duality at loop level give supergravity integrands for free. This is how four-graviton amplitudes in \(\mathcal N=8\) supergravity were computed through five loops, to probe how its ultraviolet behaviour compares with gauge theory. Since 2019 the same ideas, with the gravitational amplitudes of §12.5, have produced post-Minkowskian corrections to the dynamics of binary black holes for gravitational-wave astronomy.</p>
+</div>
+
+<div class="exercise" id="ex-12-4"><p class="box-title">Exercise 12.4 <span class="tag">computation</span></p>
+<p>Prove the BCJ relation (12.5) for \(1^-2^-3^+4^+\) directly from Parke–Taylor. Then check it with Tool 12.3.</p>
+<details class="hint"><summary>Hint</summary><p>The ratio \(\bar{\Amp}(1243)/\bar{\Amp}(1234)\) is a ratio of angle brackets. Write \(u/t=\ang{1}{4}\sq{4}{1}/(\ang{1}{3}\sq{3}{1})\) and reduce the claim to a momentum-conservation identity.</p></details>
+<details class="solution"><summary>Solution</summary><p>The numerators \(\ang{1}{2}^4\) cancel in the ratio, so \(\dfrac{\bar{\Amp}(1243)}{\bar{\Amp}(1234)}=\dfrac{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}{\ang{1}{2}\ang{2}{4}\ang{4}{3}\ang{3}{1}}=-\dfrac{\ang{2}{3}\ang{4}{1}}{\ang{2}{4}\ang{3}{1}}\). We need this to equal \(u/t=\ang{1}{4}\sq{4}{1}/(\ang{1}{3}\sq{3}{1})\). Cross-multiplying and using \(\ang{3}{1}=-\ang{1}{3}\) and \(\ang{4}{1}=-\ang{1}{4}\), the claim becomes \(\ang{2}{3}\sq{3}{1}=-\ang{2}{4}\sq{4}{1}\), that is, \(\ang{2}{3}\sq{3}{1}+\ang{2}{4}\sq{4}{1}=\asb{2}{3+4}{1}=0\). This is true, because \(\asb{2}{3+4}{1}=-\asb{2}{1+2}{1}=-\ang{2}{1}\sq{1}{1}-\ang{2}{2}\sq{2}{1}=0\). The script also checks (12.5) for \(-+-+\) and \(-++-\).</p></details>
+</div>
+
+<div class="exercise" id="ex-12-5"><p class="box-title">Exercise 12.5 <span class="tag">computation</span></p>
+<p>(a) Show that (12.2) is symmetric under \(1\leftrightarrow2\), using the reflection identity \(\bar{\Amp}(1234)=\bar{\Amp}(4321)\). (b) Show that under \(2\leftrightarrow3\) the right side of (12.2) becomes \(s_{13}\bar{\Amp}(1324)\bar{\Amp}(1342)\). (c) Relabel (12.5) to prove \(s_{12}\bar{\Amp}(1234)=s_{13}\bar{\Amp}(1324)\), and conclude that (12.2) is symmetric under \(2\leftrightarrow3\) too.</p>
+<details class="hint"><summary>Hint</summary><p>For (c), apply \(2\leftrightarrow4\) to (12.5), then use cyclicity and reflection to bring each ordering to a standard form.</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) Under \(1\leftrightarrow2\), \(s_{12}\) is unchanged. \(\bar{\Amp}(2134)=\bar{\Amp}(4312)=\bar{\Amp}(1243)\) by reflection, then cyclicity, and likewise \(\bar{\Amp}(2143)=\bar{\Amp}(3412)=\bar{\Amp}(1234)\). The two factors swap, so the product is unchanged. (b) Replace 2 by 3 and 3 by 2: \(s_{13}\bar{\Amp}(1324)\bar{\Amp}(1342)\). (c) Applying \(2\leftrightarrow4\) to (12.5) gives \(s_{12}\bar{\Amp}(1432)=s_{13}\bar{\Amp}(1423)\). By reflection and cyclicity, \(\bar{\Amp}(1432)=\bar{\Amp}(2341)=\bar{\Amp}(1234)\) and \(\bar{\Amp}(1423)=\bar{\Amp}(3241)=\bar{\Amp}(1324)\). So \(s_{12}\bar{\Amp}(1234)=s_{13}\bar{\Amp}(1324)\). Also \(\bar{\Amp}(1342)=\bar{\Amp}(2431)=\bar{\Amp}(1243)\). Hence \(s_{13}\bar{\Amp}(1324)\bar{\Amp}(1342)=s_{12}\bar{\Amp}(1234)\bar{\Amp}(1243)\). The swaps \(1\leftrightarrow2\), \(3\leftrightarrow4\) and \((12)\leftrightarrow(34)\) generate the 8 symmetries visible by inspection. Adding \(2\leftrightarrow3\), which needs BCJ, generates all 24. Note that BCJ was used for a helicity assignment other than \(--++\) (the labels carry their helicities), which is why it matters that (12.5) holds for all helicities.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-6"><p class="box-title">Exercise 12.6 <span class="tag">computation</span></p>
+<p>Show that the two forms in (12.4) are equal. Check your answer with Tool 12.2: put the second form on the right.</p>
+<details class="hint"><summary>Hint</summary><p>You need \(\ang{3}{4}\sq{3}{4}=-s\), \(\ang{1}{2}\sq{1}{2}=-s\), \(t=\ang{1}{3}\sq{3}{1}\), \(u=\ang{1}{4}\sq{4}{1}\), and two momentum-conservation identities: \(\ang{1}{2}\sq{3}{1}=\ang{2}{4}\sq{3}{4}\) and \(\ang{1}{2}\sq{4}{1}=-\ang{2}{3}\sq{3}{4}\).</p></details>
+<details class="solution"><summary>Solution</summary><p>Write \(\sq{3}{4}^4=s^4/\ang{3}{4}^4\), so the first form is \(\ang{1}{2}^4s^3/(\ang{3}{4}^4tu)\). In the second form \(\ang{1}{2}^7\sq{1}{2}=-s\ang{1}{2}^6\). The two forms are equal if and only if \(s^2\ang{1}{3}\ang{1}{4}\ang{2}{3}\ang{2}{4}=-\ang{1}{2}^2\ang{3}{4}^2\,tu\). Insert \(tu=\ang{1}{3}\sq{3}{1}\ang{1}{4}\sq{4}{1}\) and cancel \(\ang{1}{3}\ang{1}{4}\). What remains is \(s^2\ang{2}{3}\ang{2}{4}=-\ang{3}{4}^2\,\ang{1}{2}^2\sq{3}{1}\sq{4}{1}\). By the two identities in the hint, \(\ang{1}{2}^2\sq{3}{1}\sq{4}{1}=-\ang{2}{4}\ang{2}{3}\sq{3}{4}^2\). The right side is then \(\ang{2}{3}\ang{2}{4}(\ang{3}{4}\sq{3}{4})^2=\ang{2}{3}\ang{2}{4}s^2\), as required. Both identities follow from \(\sum_k\ang{a}{k}\sq{k}{b}=0\). The script checks them and (12.4).</p></details>
+</div>
+
+<div class="exercise" id="ex-12-7"><p class="box-title">Exercise 12.7 <span class="tag">tool</span></p>
+<p>In Tool 12.1: (a) Choose \(--++\). How many distinct values do the 24 relabellings give? (b) Choose \(--+++\). What does the spread of the first KLT term tell you? (c) Tick "break it" at four and at five points. Explain the four-point result from (12.4).</p>
+<details class="hint"><summary>Hint</summary><p>At four points the toggle replaces \(s_{12}\) by \(s_{13}\). What does that do to (12.4)?</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) One: all filled dots coincide, and the spread is at the \(10^{-14}\) level. (b) Each term of (12.3) separately takes many different values under relabelling, with a spread of order one. Only their sum is Bose symmetric, so neither term is a graviton amplitude on its own. (c) At five points the relative minus sign gives a scattered cloud: the sum is no longer symmetric. At four points the toggle computes \(s_{13}\bar{\Amp}(1234)\bar{\Amp}(1243)=(t/s)\bar{\M}_4\). The factor \(t/s\) changes under relabellings that permute \(s,t,u\), so the 24 values split into several distinct ones. Symmetry fixes the prefactor completely.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-8"><p class="box-title">Exercise 12.8 <span class="tag">computation</span></p>
+<p>(a) Show that \(s_{12}\bar{\Amp}_4\bar{\Amp}_4\) and each term of (12.3) have mass dimension 2. (b) Show that the general-\(n\) KLT form, \((n-3)\) powers of \(s_{ij}\) times two \(n\)-point gluon amplitudes, always has dimension 2. (c) What dimension must \(\M_n\) have in four dimensions, and what does that imply for the dimension of \(\kappa\)?</p>
+<details class="hint"><summary>Hint</summary><p>\(\bar{\Amp}_n\) has mass dimension \(4-n\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) At four points: \(2+0+0=2\). At five points: \(2+2+(-1)+(-1)=2\). (b) \(2(n-3)+2(4-n)=2\). (c) Every \(n\)-point amplitude has dimension \(4-n\). Since \(\M_n=i(\kappa/2)^{n-2}\bar{\M}_n\), we need \((n-2)[\kappa]+2=4-n\), so \([\kappa]=-1\) for every \(n\), the same as from three points. The script checks the dimension at four and five points by rescaling every spinor by \(c\): \(\bar{\M}\) scales as \(c^4\), i.e. dimension 2.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-9"><p class="box-title">Exercise 12.9 <span class="tag">computation</span></p>
+<p>Consider gravity BCFW for \(\M_5(1^-2^-3^+4^+5^+)\) with the \([1,2\rangle\) shift. (a) List the subsets \(I\) that appear and compare with the number of channels for the colour-ordered \(\Amp_5(12345)\) under the same shift. (b) Show that for a three-point \(\bar{\M}_L\), the phase from \(\aket{{-}\hat P}=i\aket{\hat P}\) and \(\sket{{-}\hat P}=i\sket{\hat P}\) is \(+1\). (c) Which shift of this amplitude should you avoid?</p>
+<details class="hint"><summary>Hint</summary><p>For (b), look at how many times \(-\hat P\) appears in \(\ang{1}{2}^6/(\ang{2}{3}^2\ang{3}{1}^2)\), counting powers.</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) \(I\) contains 1 but not 2, with at least two legs on each side: \(\{1,3\},\{1,4\},\{1,5\},\{1,3,4\},\{1,3,5\},\{1,4,5\}\). That is six subsets, each with a sum over the internal helicity. The colour-ordered amplitude has only the two arcs \(\{5,1\}\) and \(\{4,5,1\}\). (b) If \(-\hat P\) is leg 3, it appears in the denominator four times, giving \(i^{-4}=1\). If it is leg 1 or 2, it appears \(6-2=4\) times net, giving \(i^4=1\). The parity image works the same way. Equivalently, \(\bar{\M}_3=\bar{\Amp}_3^{\,2}\) and the gluon phase \(\pm1\) is squared. (c) A shift \([i,j\rangle\) with \(h_i=+\) and \(h_j=-\), such as \([3,1\rangle\). There \(\M(z)\sim z^6\) and the boundary term does not vanish.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-10"><p class="box-title">Exercise 12.10 <span class="tag">computation</span></p>
+<p>(a) With \(n_u=u(n_s/s-\bar{\Amp}(1234))\) and \(n_t=t(\bar{\Amp}(1243)+n_s/s)\), show that \(n_s+n_t+n_u=0\) is equivalent to (12.5). (b) Show that \(-(n_s^2/s+n_t^2/t+n_u^2/u)\) does not depend on \(n_s\) once \(n_s+n_t+n_u=0\). (c) Set \(n_s=0\) and show that the result equals the KLT form (12.2).</p>
+<details class="hint"><summary>Hint</summary><p>For (b), differentiate with respect to \(n_s\), using \(\partial n_t/\partial n_s=t/s\) and \(\partial n_u/\partial n_s=u/s\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) \(n_s+n_t+n_u=n_s(1+t/s+u/s)+t\bar{\Amp}(1243)-u\bar{\Amp}(1234)\). The first term vanishes because \(s+t+u=0\), so the sum is zero if and only if \(u\bar{\Amp}(1234)=t\bar{\Amp}(1243)\). (b) The derivative is \(-(2n_s/s+2n_t\,t/(ts)+2n_u\,u/(us))=-(2/s)(n_s+n_t+n_u)=0\). The double copy is blind to the generalized gauge freedom <em>because</em> the numerators obey the Jacobi-like identity. (c) With \(n_s=0\): \(n_u=-u\bar{\Amp}(1234)\) and \(n_t=t\bar{\Amp}(1243)\). So \(-(n_t^2/t+n_u^2/u)=-(t\bar{\Amp}(1243)^2+u\bar{\Amp}(1234)^2)\). Use (12.5) to write \(\bar{\Amp}(1243)=(u/t)\bar{\Amp}(1234)\): this becomes \(-u\bar{\Amp}(1234)^2(u+t)/t=(su/t)\bar{\Amp}(1234)^2\). KLT gives \(s\bar{\Amp}(1234)\bar{\Amp}(1243)=s(u/t)\bar{\Amp}(1234)^2\). They agree.</p></details>
+</div>
+
+<h2 id="s12-3" data-short="12.3 Supersymmetry">12.3 Supersymmetry: one object for many amplitudes</h2>
+
+<p>Several earlier results looked like accidents. \(\Amp(+\cdots+)\) and \(\Amp(-+\cdots+)\) vanish. The quark-line MHV amplitudes of Unit 8 look like Parke–Taylor with \(\ang{1}{j}^4\) replaced by \(\ang{1}{j}^3\ang{2}{j}\). Supersymmetry explains both, and it applies to QCD even though QCD is not supersymmetric.</p>
+
+<p>The argument is simple. A tree amplitude with only external gluons contains no loops, so no other particle can run through it. It is therefore the same in pure Yang–Mills, in QCD, and in any supersymmetric Yang–Mills theory. The same holds for colour-ordered amplitudes with one quark line, where the quark can be replaced by a gluino. The colour-ordered Feynman rules of an adjoint fermion and a fundamental one are the same, and only the colour factors differ. So any identity that supersymmetry implies for these trees holds in QCD as well.</p>
+
+<div class="box theorem" id="thm-12-2"><p class="box-title">Theorem 12.2 <span class="tag">supersymmetric Ward identities</span></p>
+<p>In a theory with unbroken supersymmetry, for all \(n\ge4\) and to all orders in perturbation theory,</p>
+\[
+\Amp_n(1^+2^+\cdots n^+)=0,\qquad \Amp_n(1^-2^+3^+\cdots n^+)=0
+\]
+<p>for gluons, together with the corresponding amplitudes for the other states of the multiplet. MHV amplitudes involving gluinos or scalars are fixed multiples of the gluon MHV amplitude. At tree level all of this holds in QCD, for gluons and for one quark line.</p>
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p>(A sketch. For the details, see Dixon's TASI lectures or ch. 4 of Elvang–Huang.) The supercharge annihilates the vacuum, so \(\langle0|[Q,\Phi_1\cdots\Phi_n]|0\rangle=0\) for any string of creation operators, and the commutator acts on each \(\Phi_i\) in turn. Contract \(Q\) with an arbitrary spinor \(\xi\). On a one-particle state of momentum \(k\), \(Q\) turns a gluon into a gluino of the same momentum and helicity shifted by \(\tfrac12\), and vice versa. The coefficient is \(\ang{\xi}{k}\) or \(\sq{\xi}{k}\), depending on the helicity. Now start from the string \(\Lambda^+(1)\,g^+(2)\cdots g^+(n)\). The term where \(Q\) acts on the gluino is proportional to \(\ang{\xi}{1}\Amp(g^+g^+\cdots g^+)\). Every other term contains two positive-helicity gluinos, which vanish by helicity conservation along a massless fermion line. Since \(\xi\) is arbitrary, \(\Amp(+\cdots+)=0\). For \(\Lambda^+(1)\,g^-(2)\,g^+(3)\cdots\), choose \(\xi=\lambda_2\) to kill the term where \(Q\) acts on \(g^-\). What remains gives \(\Amp(+-+\cdots+)=0\). With two negative helicities, the same game gives linear relations among MHV amplitudes with zero or two gluinos, whose solution is the ratio found in Example 12.3. The argument uses only the symmetry, so it holds at every loop order in a supersymmetric theory. In QCD it fails beyond tree level, and indeed \(\Amp(+\cdots+)\) is non-zero there at one loop: a finite rational function of the brackets.</p>
+</div>
+
+<p>Writing out Ward identities state by state is tedious. In \(\mathcal N=4\) super-Yang–Mills, the maximally supersymmetric theory, all the states fit into one multiplet, and all the MHV amplitudes fit into a single formula.</p>
+
+<div class="box definition" id="def-12-2"><p class="box-title">Definition 12.2 <span class="tag">the \(\mathcal N=4\) on-shell superfield</span></p>
+<p>Give each leg four Grassmann variables \(\eta_i^A\), \(A=1,\dots,4\), with \(\eta_i^A\eta_j^B=-\eta_j^B\eta_i^A\). The sixteen massless states of momentum \(p_i\) are packaged as</p>
+\[
+\Phi_i=g^+ +\eta^A\Lambda_A^{+} +\tfrac{1}{2!}\eta^A\eta^BS_{AB}+\tfrac{1}{3!}\eta^A\eta^B\eta^C\epsilon_{ABCD}\Lambda^{D-}+\eta^1\eta^2\eta^3\eta^4g^- .
+\]
+<p>A component with \(k\) powers of \(\eta_i\) has helicity \(h=1-k/2\): one gluon \(g^+\) \((k=0)\), four gluinos \(\Lambda^+\) \((k=1)\), six real scalars \((k=2)\), four gluinos \(\Lambda^-\) \((k=3)\) and one gluon \(g^-\) \((k=4)\). We abbreviate \(\eta_i^1\eta_i^2\eta_i^3\) as \(\eta_i^{123}\), \(\eta_i^1\eta_i^2\eta_i^3\eta_i^4\) as \(\eta_i^{1234}\), and so on: upper labels list \(\SU(4)\) indices, never powers. A superamplitude \(\mathbb A_n(\Phi_1,\dots,\Phi_n)\) is a polynomial in the \(\eta\)'s. The coefficient of a given monomial is the amplitude for the corresponding states.</p>
+</div>
+
+<div class="box theorem" id="thm-12-3"><p class="box-title">Theorem 12.3 <span class="tag">the MHV superamplitude (Nair, 1988)</span></p>
+<p>With \(Q^{\alpha A}=\sum_i\lambda_i^\alpha\eta_i^A\),</p>
+\[
+\mathbb A_n^{\rm MHV}=\frac{i\,\delta^8(Q)}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}},\qquad \delta^8(Q)=\prod_{A=1}^{4}\ \sum_{i&lt;j}\ang{i}{j}\,\eta_i^A\eta_j^A .
+\tag{12.7}\]
+<p>The coefficient of \(\eta_i^{1234}\eta_j^{1234}\) is the Parke–Taylor amplitude with \(g^-\) on legs \(i\) and \(j\). The other degree-8 coefficients are the MHV amplitudes with gluinos and scalars.</p>
+</div>
+
+<p>Why a delta function? The supercharge acts on the superamplitude by multiplication with \(Q^{\alpha A}\), and \(Q\) times \(\delta^8(Q)\) vanishes because every \(\eta\) squares to zero. So (12.7) solves all the Ward identities at once, just as \(\delta^4(P)\) enforces momentum conservation. The factor \(\ang{1}{2}\cdots\ang{n}{1}\) then carries the weight \(t^{-2}\) per leg that a superfield with \(\eta\)-independent component \(g^+\) needs.</p>
+
+<div class="box derive" id="der-12-3"><p class="box-title">Derivation 12.3 · fill in the blanks <span class="tag">extracting components</span></p>
+<p>Take one value of \(A\). The factor \(\sum_{i&lt;j}\ang{i}{j}\eta_i^A\eta_j^A\) is quadratic, and the coefficient of \(\eta_1^A\eta_3^A\) in it is <span class="blank">\(\ang{1}{3}\)</span>. To get \(\eta_1^{1234}\eta_2^{1234}\), each of the four factors must contribute \(\ang{1}{2}\eta_1^A\eta_2^A\). The product is \(\ang{1}{2}^4(\eta_1^1\eta_2^1)(\eta_1^2\eta_2^2)(\eta_1^3\eta_2^3)(\eta_1^4\eta_2^4)\). Reordering into \(\eta_1^1\eta_1^2\eta_1^3\eta_1^4\eta_2^1\eta_2^2\eta_2^3\eta_2^4\) takes <span class="blank">\(6\)</span> transpositions, so the sign is \(+\). The coefficient is <span class="blank">\(\ang{1}{2}^4\)</span>, and dividing by \(\ang{1}{2}\cdots\ang{n}{1}\) gives Parke–Taylor.</p>
+<p>Now take \(\eta_1^{123}\,\eta_2^{4}\,\eta_3^{1234}\). For \(A=1,2,3\) the factor must give <span class="blank">\(\ang{1}{3}\eta_1^A\eta_3^A\)</span>, and for \(A=4\) it must give <span class="blank">\(\ang{2}{3}\eta_2^4\eta_3^4\)</span>. Again the reordering is even, so the coefficient is <span class="blank">\(\ang{1}{3}^3\ang{2}{3}\)</span>. Leg 1 has three \(\eta\)'s, so it is a gluino of helicity <span class="blank">\(-\tfrac12\)</span>, and leg 2 is a gluino of helicity <span class="blank">\(+\tfrac12\)</span>.</p>
+</div>
+
+<div class="box example" id="eg-12-3"><p class="box-title">Example 12.3 <span class="tag">five-point components</span></p>
+<p>At five points, with legs 4 and 5 always \(g^+\) (no \(\eta\)'s), the verification script extracts these coefficients from \(\delta^8(Q)\), multiplied out as an explicit Grassmann polynomial:</p>
+<table>
+<tr><th>\(\eta\) monomial</th><th>states</th><th>amplitude \(\times\,\ang{1}{2}\cdots\ang{5}{1}/i\)</th></tr>
+<tr><td>\(\eta_1^{1234}\,\eta_3^{1234}\)</td><td>\(g^-\,g^+\,g^-\,g^+g^+\)</td><td>\(\ang{1}{3}^4\)</td></tr>
+<tr><td>\(\eta_1^{123}\,\eta_2^{4}\,\eta_3^{1234}\)</td><td>\(\Lambda^{-}\,\Lambda^{+}\,g^-\,g^+g^+\)</td><td>\(\ang{1}{3}^3\ang{2}{3}\)</td></tr>
+<tr><td>\(\eta_1^{12}\,\eta_2^{34}\,\eta_3^{1234}\)</td><td>\(S\,S\,g^-\,g^+g^+\)</td><td>\(\ang{1}{3}^2\ang{2}{3}^2\)</td></tr>
+<tr><td>\(\eta_1^{1234}\,\eta_2^{12}\,\eta_3^{12}\)</td><td>violates \(\SU(4)\)</td><td>\(0\)</td></tr>
+</table>
+<p>The last row vanishes because every index \(A\) must appear exactly twice: indices 1 and 2 appear three times and 3, 4 once. This is \(\SU(4)\) R-symmetry. The gluino row is the supersymmetric Ward identity in action:</p>
+\[
+\frac{\Amp(1_\Lambda^{-}\,2_\Lambda^{+}\,3^-4^+5^+)}{\Amp(1^-\,2^+\,3^-4^+5^+)}=\frac{\ang{1}{3}^3\ang{2}{3}}{\ang{1}{3}^4}=\frac{\ang{2}{3}}{\ang{1}{3}} .
+\]
+<p>The little-group weights come out right automatically: the gluino component scales as \(t^{-2h}\) with \(h=(-\tfrac12,+\tfrac12,-1,+1,+1)\), which the script checks leg by leg.</p>
+</div>
+
+<div class="box note" id="note-12-3"><p class="box-title">Convention <span class="tag">signs of fermion components</span></p>
+<p>The <em>sign</em> of a component with fermions depends on three choices. One is how Grassmann monomials are ordered: we use particle-major order, with \(A\) ascending within each particle. Another is the signs in the superfield expansion: we use none beyond those shown, whereas Elvang and Huang include some. The third is the order of the external fermions in the amplitude. Different books therefore differ by signs in fermionic components, never in their absolute values. Gluon components such as \(\eta_i^{1234}\eta_j^{1234}\) carry an even number of transpositions and are the same in every convention. Some references use the conjugate variables \(\bar\eta\), in which the anti-MHV amplitudes are simple instead.</p>
+</div>
+
+<h3>Quarks are gluinos</h3>
+
+<p>Now return to QCD. By Feynman diagrams with one quark line (summed numerically for \(n=3,\dots,6\) in the verification script), we find</p>
+\[
+\begin{aligned}
+\Amp(1_{\bar q}^-\,2_q^+\,3^+\cdots j^-\cdots n^+)&=\frac{-i\,\ang{1}{j}^3\ang{2}{j}}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}},\\
+\Amp(1_{\bar q}^+\,2_q^-\,3^+\cdots j^-\cdots n^+)&=\frac{+i\,\ang{2}{j}^3\ang{1}{j}}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}},
+\end{aligned}
+\tag{12.8}\]
+<p>where the quark labels \(\pm\) mean helicity \(\pm\tfrac12\). With all gluons positive, the amplitude vanishes, exactly as Theorem 12.2 requires. Comparing with Example 12.3, (12.8) is the gluino component of (12.7) up to an overall sign, which is a fermion-sign convention (Note 12.3). The script checks that \(\abs{\Amp_{\rm quark}}=\abs{\Amp_{\rm gluino}}\). <a href="unit-08.html">Unit 8</a> uses these quark-line amplitudes to build the QCD \(2\to2\) cross sections. Supersymmetry is the reason they are so close to Parke–Taylor.</p>
+
+<div class="tool" id="tool-12-4"><div class="tool-head"><span>Tool 12.4 · A quark-line amplitude squared</span><span class="hint-text">real momenta: |A(1q̄⁻2q⁺3⁻4⁺)|² vs t³/(s²u)</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="abs(&lt;13&gt;^3&lt;23&gt;/(&lt;12&gt;&lt;23&gt;&lt;34&gt;&lt;41&gt;))^2" data-rhs="s13^3/(s12^2*s14)"></div></div>
+
+<div class="exercise" id="ex-12-11"><p class="box-title">Exercise 12.11 <span class="tag">computation</span></p>
+<p>(a) Show that \(\tfrac12\sum_{i,j}\ang{i}{j}\eta_i^A\eta_j^A=\sum_{i&lt;j}\ang{i}{j}\eta_i^A\eta_j^A\). (b) The supercharge \(Q^{\alpha A}=\sum_i\lambda_i^\alpha\eta_i^A\) should not change under the little group. How must \(\eta_i\) transform when \(\lambda_i\to t\lambda_i\)? (c) Show that \(\mathbb A_n^{\rm MHV}\) scales as \(t^{-2}\) in every leg. Deduce that the coefficient of a monomial containing \(k\) of the \(\eta_i\)'s scales as \(t^{k-2}\) in leg \(i\), i.e. helicity \(1-k/2\). (d) Check (c) on the gluino component \(\ang{1}{3}^3\ang{2}{3}/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\) for legs 1, 2 and 3.</p>
+<details class="hint"><summary>Hint</summary><p>Both \(\ang{i}{j}\) and \(\eta_i\eta_j\) are antisymmetric under \(i\leftrightarrow j\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) The \(i=j\) terms vanish (\(\ang{i}{i}=0\), \(\eta_i^2=0\)). The terms \((i,j)\) and \((j,i)\) are equal, because both factors change sign, so the half-sum over ordered pairs equals the sum over \(i&lt;j\). (b) \(\eta_i\to t^{-1}\eta_i\), so \(\lambda_i\eta_i\) is unchanged. (c) \(\delta^8(Q)\) is built from \(Q\), so it is invariant. The denominator contains \(\lambda_i\) twice, in \(\ang{i-1}{i}\) and \(\ang{i}{i+1}\), giving \(t^{-2}\). A term \(c\) times \(k\) of the \(\eta_i\)'s is invariant up to this \(t^{-2}\) only if \(c\to t^{k-2}c\), and \(t^{k-2}=t^{-2h}\) with \(h=1-k/2\). (d) Leg 1: \(\ang{1}{3}^3\) gives \(t^3\), the denominator \(\ang{1}{2}\ang{5}{1}\) gives \(t^{-2}\), so the total is \(t^{1}=t^{-2(-1/2)}\). Leg 2: \(\ang{2}{3}\) gives \(t\), the denominator gives \(t^{-2}\), so the total is \(t^{-1}=t^{-2(+1/2)}\). Leg 3: \(t^4\cdot t^{-2}=t^2=t^{-2(-1)}\). All three match the table.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-12"><p class="box-title">Exercise 12.12 <span class="tag">computation</span></p>
+<p>Take \(n=6\). (a) Which amplitude is the coefficient of \(\eta_2^{1234}\eta_5^{1234}\) in (12.7)? Write it out. (b) Why does \(\Amp(1^-2^-3^-4^+5^+6^+)\) not appear in (12.7)? (c) The full superamplitude is a sum of pieces of \(\eta\)-degree \(8,12,16,\dots\). Which is the highest possible degree at \(n\) points, and how many sectors are there at \(n=6\)?</p>
+<details class="hint"><summary>Hint</summary><p>Each \(g^-\) costs four \(\eta\)'s. The superamplitude in which every leg is \(g^-\) except two is the parity conjugate of MHV.</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) \(\Amp(1^+2^-3^+4^+5^-6^+)=i\ang{2}{5}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{6}\ang{6}{1})\). The script checks this coefficient. (b) Three gluons \(g^-\) need degree 12, but \(\delta^8(Q)\) has degree exactly 8. That amplitude belongs to the NMHV superamplitude, of degree 12, whose gluon component Unit 11 computed by BCFW. (c) Degree \(4(k+2)\) for N\(^k\)MHV. The largest \(k\) is \(n-4\) (anti-MHV, two \(g^+\)), giving degree \(4n-8\). At \(n=6\) there are three sectors: MHV (8), NMHV (12) and anti-MHV (16).</p></details>
+</div>
+
+<div class="exercise" id="ex-12-13"><p class="box-title">Exercise 12.13 <span class="tag">computation</span></p>
+<p>Use (12.8) at four points with real momenta. (a) Show that \(\abs{\Amp(1_{\bar q}^-2_q^+3^-4^+)}^2=t^3/(s^2u)\) and \(\abs{\Amp(1_{\bar q}^-2_q^+3^+4^-)}^2=tu/s^2\). (b) Add them, and check (a) with Tool 12.4. (c) Why are both positive in the physical region?</p>
+<details class="hint"><summary>Hint</summary><p>For real momenta \(\abs{\ang{i}{j}}^2=\abs{s_{ij}}\). At four points \(s_{23}=u\), \(s_{24}=t\), \(s_{34}=s\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) \(\abs{\ang{1}{3}^3\ang{2}{3}}^2/\abs{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}^2=\abs{t}^3\abs{u}/(s\,\abs{u}\,s\,\abs{u})=\abs{t}^3/(s^2\abs{u})=t^3/(s^2u)\), since \(t,u&lt;0\). For the second, the numerator is \(\abs{\ang{1}{4}}^6\abs{\ang{2}{4}}^2=\abs{u}^3\abs{t}\), so the result is \(\abs{u}^3\abs{t}/(s^2u^2)=tu/s^2\). (b) \(t^3/(s^2u)+tu/s^2=t(t^2+u^2)/(s^2u)\). (c) In the physical region \(s>0\) and \(t,u&lt;0\), so \(t^3/u>0\) and \(tu>0\). The script checks both values with quark amplitudes computed from Feynman diagrams.</p></details>
+</div>
+
+<h2 id="s12-4" data-short="12.4 Loops in one page">12.4 Loops in one page</h2>
+
+<p>Everything so far was tree level. Tree amplitudes are rational functions of the spinors. One-loop amplitudes are not: they contain logarithms and dilogarithms, with branch cuts whenever an invariant crosses a threshold. In four dimensions, a theorem of Passarino–Veltman type says that any one-loop amplitude of massless particles can be written as</p>
+\[
+\Amp_n^{\text{1-loop}}=\sum_i d_i\,I_4^{(i)}+\sum_i c_i\,I_3^{(i)}+\sum_i b_i\,I_2^{(i)}+R .
+\tag{12.9}\]
+<p>The \(I_4\), \(I_3\) and \(I_2\) are scalar box, triangle and bubble integrals. They are known once and for all, and they carry all the logarithms. The coefficients \(d_i,c_i,b_i\) and the rational part \(R\) are rational functions of the spinors. The task is to find them, and spinor helicity is how.</p>
+
+<p>The tool is <b>unitarity</b>. Cutting two propagators means replacing \(i/\ell^2\) by an on-shell condition. That computes the discontinuity of the amplitude in one channel, and the discontinuity is a product of two on-shell tree amplitudes, summed over the states that can cross the cut. Bern, Dixon, Dunbar and Kosower (1994) turned this into a method: compute the cuts from trees, and match them to (12.9). Britto, Cachazo and Feng (2004) then cut four propagators at once. This freezes the loop momentum at two (complex) solutions, and the box coefficient is simply the product of four tree amplitudes, averaged over the two solutions. Ossola, Papadopoulos and Pittau (2006) organized the same idea at the integrand level. Programs built on these methods, such as BlackHat and NJet, computed the next-to-leading-order QCD corrections to LHC processes with many jets, which Feynman diagrams had made impractical.</p>
+
+<p>Spinor helicity is essential here for three reasons. The cut loop momenta are null but generally complex, which is exactly where spinor variables work best. The trees on the cut are compact helicity formulas rather than thousands of diagrams. And the three-point amplitudes at the corners of a quadruple cut are either MHV or anti-MHV, so many cuts vanish by the three-point rules of Unit 9, exactly as many BCFW channels did in Unit 11.</p>
+
+<div class="box example" id="eg-12-4"><p class="box-title">Example 12.4 <span class="tag">the \(s_{12}\) cut of \(\Amp(1^-2^-3^+4^+)\)</span></p>
+<p>Cut the one-loop four-gluon amplitude in the \(s_{12}\) channel. The left tree has incoming momenta \(p_1,p_2,\ell_a,\ell_b\), with \(p_1+p_2+\ell_a+\ell_b=0\) and \(\ell_a^2=\ell_b^2=0\). The right tree has \(-\ell_a,p_3,p_4,-\ell_b\), with helicities opposite to those on the left. The left tree already has two negative helicities from legs 1 and 2. For gluons, if either internal leg on the left had helicity \(-\), the left tree would have at least three negative helicities out of four, and it would vanish. Only \(\ell_a^+,\ell_b^+\) on the left (so \(-\) on the right, making the right tree MHV) survives. The script confirms that the other three internal assignments give zero. In \(\mathcal N=4\) the same counting (Exercise 12.14) shows that no other state of the multiplet crosses this cut either.</p>
+</div>
+
+<div class="box derive" id="der-12-4"><p class="box-title">Derivation 12.4 · fill in the blanks <span class="tag">the cut integrand</span></p>
+<p>Write \(a=\ell_a\) and \(b=\ell_b\) in brackets. By Parke–Taylor, \(\Amp_L=\Amp(1^-,2^-,a^+,b^+)=i\ang{1}{2}^3/(\ang{2}{a}\ang{a}{b}\ang{b}{1})\). For \(\Amp_R=\Amp((-a)^-,3^+,4^+,(-b)^-)\), the angle spinors of \(-a\) and \(-b\) are \(i\) times those of \(a\) and \(b\). The numerator \(\ang{{-}a}{{-}b}^4\) picks up \(i^8\), and the denominator picks up \(i^4\) from \(\ang{{-}a}{3}\), \(\ang{4}{{-}b}\) and \(\ang{{-}b}{{-}a}\), so the net phase is <span class="blank">\(+1\)</span>. So \(\Amp_R=i\ang{a}{b}^4/(\ang{a}{3}\ang{3}{4}\ang{4}{b}\ang{b}{a})=\) <span class="blank">\(-i\ang{a}{b}^3/(\ang{a}{3}\ang{3}{4}\ang{4}{b})\)</span>. The product is</p>
+<p>\(\Amp_L\Amp_R=\dfrac{\ang{1}{2}^3\ang{a}{b}^2}{\ang{2}{a}\ang{b}{1}\ang{a}{3}\ang{3}{4}\ang{4}{b}}\).</p>
+<p>Multiply the numerator and denominator by \(\sq{b}{1}\sq{a}{3}\). Momentum conservation on the left, \(\sum_k\ang{a}{k}\sq{k}{1}=0\), gives \(\ang{a}{b}\sq{b}{1}=\) <span class="blank">\(\ang{2}{a}\sq{2}{1}\)</span>. On the right, \(\ell_a+\ell_b=p_3+p_4\) gives \(\ang{a}{b}\sq{a}{3}=\) <span class="blank">\(\ang{4}{b}\sq{4}{3}\)</span>. The remaining denominators are inverse propagators: \((p_1+\ell_b)^2=\ang{1}{b}\sq{b}{1}\) and \((p_3-\ell_a)^2=\ang{a}{3}\sq{a}{3}\), so \(\ang{b}{1}\sq{b}{1}\,\ang{a}{3}\sq{a}{3}=\) <span class="blank">\(-(p_1+\ell_b)^2(p_3-\ell_a)^2\)</span>. Everything involving \(\ang{2}{a}\) and \(\ang{4}{b}\) cancels, leaving</p>
+<p>\(\Amp_L\Amp_R=-\dfrac{\ang{1}{2}^3\sq{2}{1}\sq{4}{3}}{\ang{3}{4}\,(p_1+\ell_b)^2(p_3-\ell_a)^2}\).</p>
+<p>Finally, \(-\ang{2}{3}\ang{4}{1}\sq{2}{1}\sq{4}{3}=\) <span class="blank">\(s_{12}s_{14}\)</span>, using \(\ang{2}{3}\sq{4}{3}=\ang{1}{2}\sq{4}{1}\). With \(\Amp_{\rm tree}=i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\), the result is (12.10).</p>
+</div>
+
+\[
+\Amp(1^-,2^-,\ell_a^+,\ell_b^+)\ \Amp\big((-\ell_a)^-,3^+,4^+,(-\ell_b)^-\big)=\frac{-i\,\Amp_{\rm tree}(1^-2^-3^+4^+)\ s_{12}\,s_{14}}{(p_1+\ell_b)^2\,(p_3-\ell_a)^2}.
+\tag{12.10}\]
+
+<p>Read (12.10) as an integrand. Together with the two cut propagators \(\ell_a^2\) and \(\ell_b^2\), the denominators \((p_1+\ell_b)^2\) and \((p_3-\ell_a)^2\) are the four propagators of a box with external legs 1, 2, 3, 4 in order. So in the \(s_{12}\) channel the one-loop amplitude looks exactly like \(s_{12}s_{14}\Amp_{\rm tree}\) times the box integral \(I_4(s_{12},s_{14})\). (For the ordering 1234 the two channels are \(s_{12}=s\) and \(s_{14}=u\) in the notation table.) The \(s_{14}\) cut, where all sixteen states of \(\mathcal N=4\) circulate, gives the same box after the state sum. So in \(\mathcal N=4\) super-Yang–Mills the whole one-loop four-gluon amplitude is \(\propto s_{12}s_{14}\Amp_{\rm tree}\,I_4\). There are no triangles, no bubbles and no rational part. Green, Schwarz and Brink found this in 1982 as the low-energy limit of string theory. Bern, Dixon, Dunbar and Kosower obtained all one-loop MHV amplitudes of \(\mathcal N=4\) this way. We have not tracked the overall normalization of the integral here (factors of \(i\), \((2\pi)^{-D}\), and the cut measure), only the coefficient's dependence on the momenta. In QCD the same cut has scalar and fermion loops with different weights, and triangles, bubbles and \(R\) all appear.</p>
+
+<div class="exercise" id="ex-12-14"><p class="box-title">Exercise 12.14 <span class="tag">computation</span></p>
+<p>In \(\mathcal N=4\), the cut is a product of two MHV superamplitudes, each of \(\eta\)-degree 8, summed over the internal states. (a) In the \(s_{12}\) cut of \(\Amp(1^-2^-3^+4^+)\), how many \(\eta\)'s can the internal legs carry on the left? Which states cross? (b) Repeat for the \(s_{14}\) cut, with legs 4 and 1 on the left. List the internal pairs and count them.</p>
+<details class="hint"><summary>Hint</summary><p>\(g^-\) carries four \(\eta\)'s and \(g^+\) none. A state with \(k\) \(\eta\)'s on one side of the cut appears with \(4-k\) on the other.</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) Legs 1 and 2 are \(g^-\) and carry eight \(\eta\)'s, so the internal legs carry none on the left: both are \(g^+\), and therefore \(g^-\) on the right. Only one state configuration crosses, which is why the pure-gluon computation of Derivation 12.4 was complete. (b) On the left, leg 1 (\(g^-\)) supplies four \(\eta\)'s and leg 4 (\(g^+\)) none, so \(k_a+k_b=4\). The pairs are \((g^-,g^+)\), four \((\Lambda^-,\Lambda^+)\), six \((S,S)\), four \((\Lambda^+,\Lambda^-)\) and \((g^+,g^-)\): \(1+4+6+4+1=16\) configurations. Here every state of the multiplet circulates, and the supersymmetric sum over them gives the same box coefficient as the \(s_{12}\) cut.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-15"><p class="box-title">Exercise 12.15 <span class="tag">computation</span></p>
+<p>Check (12.10) for consistency. (a) Show that the left side is invariant under the little group of \(\ell_a\), with \(\ell_a\) and \(-\ell_a\) rescaled together. (b) Show that both sides have the same little-group weights in legs 1 to 4, and the same mass dimension. (c) Why can (12.10) not, by itself, determine the full one-loop amplitude?</p>
+<details class="hint"><summary>Hint</summary><p>The internal leg has helicity \(+1\) on the left and \(-1\) on the right.</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) Under \(\aket{\ell_a}\to t\aket{\ell_a}\) (and the same for \(-\ell_a\), whose spinors are proportional), \(\Amp_L\) scales as \(t^{-2}\) and \(\Amp_R\) as \(t^{+2}\). The product is invariant, as it must be, since the cut sums over physical states and cannot depend on spinor phases. The script checks this numerically. (b) The right side has the weights of \(\Amp_{\rm tree}\) times invariants, so \(t^{2}\) in legs 1 and 2 and \(t^{-2}\) in legs 3 and 4. On the left these come from \(\Amp_L\) (legs 1, 2) and \(\Amp_R\) (legs 3, 4). For dimension, four-point trees are dimensionless, so the left side has dimension 0, and so does \(s_{12}s_{14}/((p_1+\ell_b)^2(p_3-\ell_a)^2)\). (c) A two-particle cut only sees terms with a discontinuity in \(s_{12}\). Integrals with no \(s_{12}\) cut, such as bubbles in the other channel, and the rational part \(R\), are invisible to it. One needs all the cuts, and in non-supersymmetric theories extra information (for example cuts in \(D=4-2\epsilon\) dimensions) to fix \(R\).</p></details>
+</div>
+
+<h2 id="s12-5" data-short="12.5 Further directions">12.5 Further directions</h2>
+
+<p>The ideas of this book now reach well beyond gluon trees. Each paragraph below gives one direction, its key idea and where to start reading.</p>
+
+<p><b>Massive spinor helicity.</b> For a massive momentum, \(\det p_{\alpha\dot\alpha}=m^2\neq0\). The \(2\times2\) matrix has rank 2, so one pair of spinors is not enough, and one writes \(p_{\alpha\dot\alpha}=\lambda_\alpha^{I}\tilde\lambda_{\dot\alpha I}\) with \(I=1,2\). The index \(I\) carries the massive little group \(\SU(2)\) instead of the phase \(\U(1)\) of Unit 2. Lorentz transformations still act as \(p\to\Lambda p\Lambda^\dagger\) (<a href="unit-02.html#note-2-1">Unit 2</a>). Arkani-Hamed, Huang and Huang used these variables to classify three-point amplitudes for particles of any mass and spin, as Unit 9 did for massless ones. At high energy the massive spinors reduce to massless ones, so helicity amplitudes of \(W\), \(Z\) and top quarks, and of spinning black holes, are now routinely written this way.</p>
+
+<p><b>Twistors and MHV rules.</b> Witten (2003) Fourier transformed \(\tilde\lambda\) into a twistor variable. He found that tree amplitudes are supported on algebraic curves in twistor space: MHV amplitudes on lines, and amplitudes with \(q\) negative helicities on curves of degree \(q-1\). This was the first hint that Parke–Taylor simplicity is structural. A practical spin-off was the CSW rules (Cachazo, Svrček and Witten, 2004). Continue an MHV amplitude off shell by replacing \(\aket{P}\) with \(P\sket{r}\) for a fixed reference spinor \(\sket{r}\), and glue such vertices with scalar propagators \(i/P^2\). An NMHV amplitude is then a sum of products of two MHV vertices. BCFW recursion (Unit 11) appeared a few months later, partly in an effort to understand why these rules work.</p>
+
+<p><b>Scattering equations.</b> Cachazo, He and Yuan (2013) wrote tree amplitudes of gauge theory and gravity, in any dimension, as sums over the solutions of</p>
+\[
+\sum_{j\neq i}\frac{s_{ij}}{\sigma_i-\sigma_j}=0,\qquad i=1,\dots,n,
+\tag{12.11}\]
+<p>for \(n\) points \(\sigma_i\) on a sphere. Möbius transformations of the sphere can be used to fix three of the points, and there are \((n-3)!\) solutions. The summand for gauge theory is a Parke–Taylor-like factor \(1/((\sigma_1-\sigma_2)\cdots(\sigma_n-\sigma_1))\) times a kinematic factor built from the polarizations. For gravity it is the kinematic factor twice. This is the double copy of §12.2 again, now as "replace the colour structure by a second copy of the kinematics". Exercise 12.16 solves (12.11) at four points.</p>
+
+<p><b>Dual coordinates and positive geometry.</b> For colour-ordered amplitudes define dual points by \(p_i=x_i-x_{i+1}\). Momentum conservation closes the polygon (\(x_{n+1}=x_1\)), the edges are null, and every planar invariant becomes a squared distance:</p>
+\[
+(p_i+p_{i+1}+\cdots+p_{j-1})^2=(x_i-x_j)^2\equiv x_{ij}^2 .
+\tag{12.12}\]
+<p>In planar \(\mathcal N=4\) super-Yang–Mills the amplitudes have a hidden <b>dual conformal symmetry</b> acting on the \(x\)'s (Drummond, Henn, Korchemsky and Sokatchev, 2008). Hodges' <b>momentum twistors</b> (2009) make it manifest and solve momentum conservation and masslessness identically. In these variables BCFW terms become cells of a Grassmannian (Arkani-Hamed, Cachazo, Cheung and Kaplan, 2009). The whole tree amplitude is then the canonical form of a geometric object, the <b>amplituhedron</b> (Arkani-Hamed and Trnka, 2013), and the BCFW terms are a triangulation of it. The spurious pole \(\asb{5}{3+4}{2}\) of (11.13) is an internal wall between two cells of the triangulation. Each term has it, the sum does not (<a href="unit-11.html#s11-7">§11.7</a>). Exercise 12.17 sets up the dual coordinates.</p>
+
+<p><b>Gravitational waves and soft theorems.</b> Massive spinor helicity, the double copy and generalized unitarity now feed gravitational-wave physics. Bern, Cheung, Roiban, Shen, Solon and Zeng computed the conservative two-body Hamiltonian at third post-Minkowskian order, \(O(G^3)\), from two-loop amplitudes of massive scalars exchanging gravitons. Kosower, Maybee and O'Connell showed how to extract classical observables from amplitudes by tracking \(\hbar\). At the other end, the soft factors of <a href="unit-08.html">Unit 8</a> have gravitational versions. Weinberg's leading soft-graviton theorem implies the equivalence principle (§12.6). Cachazo and Strominger found universal subleading soft-graviton terms, which are tied to the asymptotic (BMS) symmetries of flat space.</p>
+
+<div class="exercise" id="ex-12-16"><p class="box-title">Exercise 12.16 <span class="tag">computation</span></p>
+<p>Solve the scattering equations (12.11) at \(n=4\). (a) Fix \(\sigma_1=0\), \(\sigma_2=1\) and \(\sigma_4\to\infty\). Show that the equation for \(i=3\) gives \(\sigma_3=-s_{13}/s_{12}=-t/s\). (b) Check that the equations for \(i=1\) and \(i=2\) are then also satisfied, once the terms with \(\sigma_4\) are dropped. (c) How many solutions are there, and does this match \((n-3)!\)?</p>
+<details class="hint"><summary>Hint</summary><p>As \(\sigma_4\to\infty\), every term \(s_{i4}/(\sigma_i-\sigma_4)\) with \(i\neq4\) goes to zero. Use \(s_{13}+s_{23}=s_{13}+s_{14}=-s_{12}\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) For \(i=3\): \(s_{13}/\sigma_3+s_{23}/(\sigma_3-1)=0\), so \(s_{13}(\sigma_3-1)+s_{23}\sigma_3=0\) and \(\sigma_3=s_{13}/(s_{13}+s_{23})\). At four points \(s_{23}=s_{14}\), so \(s_{13}+s_{23}=-s_{12}\) and \(\sigma_3=-s_{13}/s_{12}=-t/s\). (b) For \(i=1\): \(s_{12}/(0-1)+s_{13}/(0-\sigma_3)=-s_{12}+s_{12}=0\). For \(i=2\): \(s_{12}/(1-0)+s_{23}/(1-\sigma_3)\). Here \(1-\sigma_3=(s+t)/s=-u/s\), so the second term is \(s_{14}\cdot(-s/u)=-s\), and the sum is \(0\). (c) The equation for \(\sigma_3\) is linear, so there is one solution, and \((4-3)!=1\). The script checks (a) and (b) at complex kinematics. The equation for \(i=4\) is not independent: only \(n-3\) of the \(n\) equations are, because of the Möbius invariance.</p></details>
+</div>
+
+<div class="exercise" id="ex-12-17"><p class="box-title">Exercise 12.17 <span class="tag">computation</span></p>
+<p>Set \(x_1=0\) and \(x_{i+1}=x_i-p_i\). (a) Show that \(x_{n+1}=x_1\) and prove (12.12). (b) At six points, write \(s_{234}\), \(s_{345}\) and \(s_{123}\) as \(x_{ij}^2\). How many distinct non-zero \(x_{ij}^2\) are there? (c) Can \(\asb{5}{3+4}{2}\) be written in terms of the \(x_{ij}^2\)?</p>
+<details class="hint"><summary>Hint</summary><p>\(x_i-x_j=p_i+\cdots+p_{j-1}\) for \(i&lt;j\). Adjacent points are null separated.</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) \(x_{n+1}=x_1-\sum_ip_i=x_1\) by momentum conservation. Telescoping, \(x_i-x_j=p_i+\cdots+p_{j-1}\), which gives (12.12). (b) \(s_{234}=x_{25}^2\), \(s_{345}=x_{36}^2\) and \(s_{123}=x_{14}^2\). The \(x_{i,i+1}^2=p_i^2\) vanish. The non-zero ones are the diagonals of the hexagon: six with \(|i-j|=2\) (the \(s_{i,i+1}\)) and three with \(|i-j|=3\) (the three-particle invariants, since \(s_{123}=s_{456}\) and so on), so \(9=6\cdot3/2\) in all. These are exactly the physical poles a planar six-point amplitude can have. (c) No. \(\asb{5}{3+4}{2}\) has little-group weight in legs 2 and 5, while every \(x_{ij}^2\) is little-group invariant. A spurious pole is not a squared distance in dual space, which is another way to see that it cannot be a physical singularity. The script checks (12.12) numerically at six points.</p></details>
+</div>
+
+<h3>Reading list</h3>
+<ul>
+<li><b>L. Dixon</b>, "Calculating scattering amplitudes efficiently", TASI 1995 lectures, hep-ph/9601359. The classic introduction: colour ordering, spinor helicity, SUSY Ward identities and loops.</li>
+<li><b>L. Dixon</b>, "A brief introduction to modern amplitude methods", arXiv:1310.5353. The same ground after BCFW, with the superamplitude.</li>
+<li><b>H. Elvang and Y.-t. Huang</b>, <i>Scattering Amplitudes in Gauge Theory and Gravity</i> (Cambridge, 2015), arXiv:1308.1697. The standard textbook. It treats Units 9–12 in more depth and goes much further.</li>
+<li><b>J. Henn and J. Plefka</b>, <i>Scattering Amplitudes in Gauge Theories</i>, Lecture Notes in Physics 883 (Springer, 2014). Strong on \(\mathcal N=4\), dual conformal symmetry and loops.</li>
+<li><b>M. Mangano and S. Parke</b>, "Multiparton amplitudes in gauge theories", Phys. Rept. 200 (1991) 301. The pre-BCFW state of the art: colour decomposition, recursion and collinear limits.</li>
+<li><b>R. Britto, F. Cachazo and B. Feng</b>, hep-th/0412308, and <b>with E. Witten</b>, hep-th/0501052. The original BCFW papers; the second is a four-page proof.</li>
+<li><b>Z. Bern</b>, "Perturbative quantum gravity and its relation to gauge theory", Living Rev. Rel. 5 (2002) 5, gr-qc/0206071. KLT, gravity trees and loops.</li>
+<li><b>Z. Bern, J. Carrasco and H. Johansson</b>, arXiv:0805.3993, and the review by <b>Bern, Carrasco, Chiodaroli, Johansson and Roiban</b>, arXiv:1909.01358. Colour–kinematics duality and the double copy.</li>
+<li><b>H. Kawai, D. Lewellen and S.-H. Tye</b>, Nucl. Phys. B269 (1986) 1. The original KLT relations, from string theory. <b>V. Nair</b>, Phys. Lett. B214 (1988) 215, introduced the superamplitude (12.7).</li>
+<li><b>A. Hodges</b>, "A simple formula for gravitational MHV amplitudes", arXiv:1204.1930. The determinant formula for all MHV graviton amplitudes.</li>
+<li><b>The SAGEX review</b>, arXiv:2203.13011. A recent multi-author survey of every direction in §12.5, with extensive references.</li>
+</ul>
+
+<h2 id="s12-6" data-short="12.6 Where in Schwartz">12.6 Where this appears in Schwartz</h2>
+
+<p>Schwartz ends chapter 27 with a short outlook (§27.7) on where on-shell methods lead. This unit has followed several of those paths. The ideas also connect to other parts of his book.</p>
+<ul>
+<li><b>Unitarity (§12.4).</b> Schwartz's chapter on the implications of unitarity (ch. 24) derives the optical theorem and the Cutkosky cutting rules. Generalized unitarity takes the same idea further: cut more propagators, allow complex loop momenta, and use compact helicity trees on each side of the cut.</li>
+<li><b>Collinear limits and DGLAP.</b> Square the gluon splitting amplitudes of <a href="unit-08.html">Unit 8</a> and sum over helicities, and you get the real-emission part of the splitting function \(P_{gg}(z)\propto z/(1-z)+(1-z)/z+z(1-z)\). That function drives the DGLAP evolution in Schwartz's parton-model chapter (ch. 32).</li>
+<li><b>Soft gravitons and the equivalence principle (§12.1).</b> Weinberg's argument, which Schwartz presents in the scalar-QED chapter (ch. 9), runs as follows. Give each species its own coupling \(\kappa_i\) to a soft graviton of momentum \(q\). The soft factor is \(\sum_i\kappa_i\,\varepsilon_{\mu\nu}p_i^\mu p_i^\nu/(p_i\cdot q)\). Under the gauge shift \(\varepsilon_{\mu\nu}\to\varepsilon_{\mu\nu}+q_\mu\xi_\nu+\xi_\mu q_\nu\) it changes by \(2\xi_\mu\sum_i\kappa_ip_i^\mu\). This vanishes for generic momenta only if every \(\kappa_i\) is the same \(\kappa\), and then it vanishes by momentum conservation. In on-shell language: the three-point amplitudes of §12.1 have one free coupling per species, and consistency of four-point factorization fixes them all to \(\kappa\).</li>
+<li><b>Gauge invariance and massless spin.</b> Schwartz's chapter on spin 1 (ch. 8) explains why a massless spin-1 field needs gauge invariance. The spinor-helicity answer of Units 2 and 9 is that amplitudes are functions of spinors with fixed little-group weight. Gauge invariance then appears as independence of the reference spinor, which is the Ward identity in disguise.</li>
+<li><b>Multi-jet physics.</b> Whenever Schwartz's later chapters need multi-gluon cross sections, as for jets and parton showers, the matrix elements behind them are the helicity amplitudes of this book, at tree level and, through §12.4, at one loop.</li>
+</ul>
+
+<p>Schwartz introduces spinor helicity as a computational trick for gluons. By the end of Part III it has become more than that. A massless particle is a pair of spinors and a helicity. Three-point amplitudes are fixed by symmetry. Everything else follows from factorization, which BCFW recursion turns into a construction, and gravity follows from gauge theory by squaring. The reading list above starts where this book stops.</p>
+
+<h2 id="s12-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>Three-graviton amplitudes are squares of three-gluon amplitudes, (12.1). Little-group scaling and dimension analysis force this. There is no colour ordering, and graviton amplitudes are fully Bose symmetric.</li>
+<li>KLT writes gravity trees as sums of products of colour-ordered gauge trees: \(\bar{\M}_4=s_{12}\bar{\Amp}(1234)\bar{\Amp}(1243)\) at four points, (12.3) at five. The relative signs matter: the script checks that all relabellings give the same number. At four points, \(\bar{\M}_4(1^-2^-3^+4^+)=\ang{1}{2}^4\sq{3}{4}^4/(stu)\).</li>
+<li>The BCJ relation \(u\,\bar{\Amp}(1234)=t\,\bar{\Amp}(1243)\) allows numerators that obey the colour Jacobi identity. Replacing colour factors by these numerators (the double copy) gives gravity.</li>
+<li>Supersymmetric Ward identities relate amplitudes with different external states. All-plus and one-minus amplitudes vanish at tree level in any theory, and tree amplitudes with a quark line equal gluino amplitudes, (12.8).</li>
+<li>The \(\mathcal N=4\) MHV superamplitude \(i\delta^8(Q)/(\ang{1}{2}\cdots\ang{n}{1})\) contains every MHV amplitude of the multiplet. Each component is a coefficient of an \(\eta\) monomial.</li>
+<li>One-loop amplitudes reduce to boxes, triangles, bubbles and a rational part, (12.9). Unitarity cuts are products of on-shell trees. The \(s_{12}\) cut of the four-gluon amplitude is the box integrand \(s_{12}s_{14}\Amp_{\rm tree}\), (12.10).</li>
+<li>The same toolkit continues into massive spinor helicity, twistors and CSW rules, scattering equations, the amplituhedron and gravitational-wave physics.</li>
+</ul>
+
+<h2 id="s12-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2"><p>Under the little-group scaling \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\), how does a graviton amplitude scale if leg \(i\) has helicity \(+2\)?</p>
+<ol class="opts"><li>\(t^{4}\)</li><li>\(t^{-2}\)</li><li>\(t^{-4}\)</li><li>It does not scale.</li></ol>
+<p class="why">An amplitude scales as \(t^{-2h_i}\). For \(h_i=+2\) this is \(t^{-4}\), twice the gluon weight, as expected if gravity is the square of gauge theory.</p></div>
+<div class="q" data-answer="1"><p>Which expression equals \(\bar{\M}_4(1^-2^-3^+4^+)\)?</p>
+<ol class="opts"><li>\(\ang{1}{2}^4\sq{3}{4}^4/(s\,t)\)</li><li>\(\ang{1}{2}^4\sq{3}{4}^4/(s\,t\,u)\)</li><li>\(\ang{1}{2}^8/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})^2\)</li><li>\(s_{12}\,\bar{\Amp}(1234)^2\)</li></ol>
+<p class="why">\(\ang{1}{2}^4\sq{3}{4}^4\) is symmetric under every permutation that preserves the helicities, and so is \(stu\). Option (c) is the square of a colour-ordered amplitude, which has only the poles of one ordering. Option (d) mixes up the KLT orderings: the second factor must be \(\bar{\Amp}(1243)\).</p></div>
+<div class="q" data-answer="0"><p>In the superamplitude (12.7), what is the coefficient of \(\eta_1^{1234}\eta_2^{1234}\), up to the overall \(i\) and the Parke–Taylor denominator?</p>
+<ol class="opts"><li>\(\ang{1}{2}^4\)</li><li>\(\ang{1}{2}^8\)</li><li>\(\sq{1}{2}^4\)</li><li>\(\ang{1}{2}^4\sq{1}{2}^4\)</li></ol>
+<p class="why">Each of the four factors \(\sum_{i&lt;j}\ang{i}{j}\eta_i^A\eta_j^A\) must contribute \(\ang{1}{2}\eta_1^A\eta_2^A\). The reordering sign is \(+\), so the coefficient is \(\ang{1}{2}^4\), and the component is the Parke–Taylor amplitude with gluons 1 and 2 of negative helicity.</p></div>
+<div class="q" data-answer="3"><p>QCD is not supersymmetric. Why do its tree amplitudes obey supersymmetric Ward identities?</p>
+<ol class="opts"><li>Because quarks and gluons have the same mass.</li><li>Because the identities hold in every gauge theory to all loop orders.</li><li>Because QCD has a hidden supersymmetry in the massless limit.</li><li>Because a tree with gluons and one quark line has no loops, so it is identical to the same tree in super-Yang–Mills, with the quark replaced by a gluino.</li></ol>
+<p class="why">At tree level no particle circulates in a loop, so the field content beyond the external states is invisible. With one fermion line, the colour-ordered tree is the same as in \(\mathcal N=1\) super-Yang–Mills, where the identities are exact. At loop level they fail in QCD.</p></div>
+<div class="q" data-answer="1"><p>In \(\mathcal N=4\), which states can cross the \(s_{12}\) cut of the one-loop amplitude \(\Amp(1^-2^-3^+4^+)\)?</p>
+<ol class="opts"><li>All sixteen states of the multiplet.</li><li>Only gluons, with helicity \(+\) on the left and \(-\) on the right.</li><li>Only scalars.</li><li>Gluons and gluinos, but not scalars.</li></ol>
+<p class="why">Legs 1 and 2 already carry all eight \(\eta\)'s of the left MHV superamplitude, so the internal legs carry none: both are \(g^+\) on the left. In the \(s_{14}\) channel, by contrast, all sixteen states cross.</p></div>
+<div class="q" data-answer="2"><p>In the double copy, what replaces the colour factors \(c_s,c_t,c_u\) of a gauge-theory amplitude to give gravity?</p>
+<ol class="opts"><li>The Mandelstam invariants \(s,t,u\).</li><li>The colour-ordered amplitudes \(\bar{\Amp}(1234)\), \(\bar{\Amp}(1243)\), \(\bar{\Amp}(1324)\).</li><li>A second copy of kinematic numerators \(n_s,n_t,n_u\) that obey \(n_s+n_t+n_u=0\), like the colour factors.</li><li>Nothing: gravity has no cubic graphs.</li></ol>
+<p class="why">Colour–kinematics duality chooses numerators that obey the same Jacobi identity as the colour factors. Then the substitution \(c_i\to n_i\) gives \(\bar{\M}_4=-\sum_i n_i^2/s_i\), equal to KLT, as in (12.6).</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/u12-klt.js"></script>
+<script src="assets/book.js"></script>
+</body></html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetry in Physics · Start here</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">An interactive textbook</p>
+<h1>Symmetry in Physics</h1>
+<p class="lede">Groups, representations, \(\SU(2)\), \(\SU(3)\) and beyond: from the six symmetries of a triangle to the spin of the electron, the colour of quarks, the geometry of phase space and the exceptional group \(E_8\).</p>
+
+<h2 id="s0-1" data-short="Why symmetry">Why symmetry</h2>
+
+<p>A symmetry of a physical system is an operation that leaves it unchanged: rotate an atom, swap two electrons, relabel the three colours of a quark. That idea sounds modest, yet it predicts things no other argument reaches. If rotating an atom changes nothing, its energy levels must come in families of \(2j+1\) states with exactly equal energies. If a molecule looks the same after a \(120^\circ\) turn, some of its orbitals must be degenerate and some of its vibrations invisible to infrared light. If the strong force cannot tell a proton from a neutron, the ratio of two reaction rates must be \(2\). And if the three lightest kinds of quark are nearly interchangeable, a particle called the \(\Omega^-\) must exist, with a predictable mass, before anyone has seen it. In every case the conclusion follows without solving the dynamics.</p>
+
+<p>The mathematics that turns "this changes nothing" into "these states are degenerate and these transitions are forbidden" is <dfn>group theory</dfn>, and in particular <dfn>representation theory</dfn>. This book builds it from scratch. Every abstract idea arrives together with the physical system that made physicists need it.</p>
+
+<h2 id="s0-2" data-short="What you need">What you need</h2>
+
+<ul>
+<li><b>Linear algebra.</b> Matrices and their products, eigenvalues and eigenvectors, the determinant and trace, change of basis, and complex numbers. Hermitian and unitary matrices are defined when first used.</li>
+<li><b>Some quantum mechanics</b>, from Unit 2 on: a state is a vector, an observable is a Hermitian operator, the Hamiltonian \(H\) gives the energies, and states can be combined linearly. Dirac's bra–ket notation is explained in Unit 2.</li>
+<li><b>No group theory and no particle physics.</b> Every term is defined before it is used, and each unit opens with a panel listing the notation it introduces. The <a href="reference.html">notation and glossary</a> page collects them all.</li>
+</ul>
+
+<h2 id="s0-3" data-short="How to use this book">How to use this book</h2>
+
+<p>Read in order. Each unit depends on the ones before it (see the map in §0.5). Keep paper beside you: you learn group theory by doing the small calculations yourself, so the book is built around them.</p>
+
+<div class="blocks">
+<div class="box definition" style="margin:0"><p class="box-title">Definitions and theorems</p><p>Coloured boxes state precisely what each word means and what is being claimed.</p></div>
+<div class="proof" style="margin:0"><p class="box-title">Proofs and derivations</p><p>Every important formula is derived, not just stated. The steps are short; check each one.</p></div>
+<div class="exercise" style="margin:0"><p class="box-title">Exercises</p><p>Placed <em>inside</em> the text, right where an intermediate step can be filled in. Each has a folded solution, and some a hint.</p></div>
+<div class="box physics" style="margin:0"><p class="box-title">Physics</p><p>Where the mathematics meets the laboratory: molecules, spectra, crystals, particles.</p></div>
+<div class="tool" style="margin:0;padding:0.6rem 0.8rem"><p class="box-title" style="margin:0 0 0.3rem">Figures and tools</p><p style="margin:0">Pictures and interactive panels. Move the controls, but predict the result first.</p></div>
+<div class="quiz" style="margin:0;padding:0.6rem 0.8rem;border:1px solid var(--rule);border-radius:8px"><p class="box-title" style="margin:0 0 0.3rem">Check yourself</p><p style="margin:0">A short quiz ends each unit. Wrong answers explain why the tempting option fails.</p></div>
+</div>
+
+<p>Try each exercise before opening its solution, ideally for several minutes. When you have done one, tick its box; the sidebar keeps count. Ticks are stored only in this browser. The button at the bottom of the sidebar switches between light and dark themes.</p>
+
+<div class="box note" id="habit">
+<p class="box-title">The one habit worth forming</p>
+<p>Whenever a representation is decomposed, check that the dimensions add up. \(E\otimes E = A_1\oplus A_2\oplus E\) is plausible because \(2\times2 = 1+1+2\). Later, \(\mathbf 2\otimes\mathbf 2 = \mathbf 3\oplus\mathbf 1\) for two spin-½ particles because \(4 = 3+1\), and \(\mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1\) for a quark and antiquark because \(9 = 8+1\). This one-line check catches most mistakes in the subject.</p>
+</div>
+
+<h2 id="s0-4" data-short="Conventions">Conventions</h2>
+<ul>
+<li><b>Products act right to left.</b> \(gh\) means "first \(h\), then \(g\)", as for matrices and functions.</li>
+<li><b>Inner products</b> \(\braket{\phi|\psi} = \sum_i\phi_i^*\psi_i\) are linear in the second slot and conjugate-linear in the first, as in physics (mathematics texts often use the opposite).</li>
+<li><b>Units.</b> From Unit 4 on, \(\hbar = 1\) unless a number must come out in joules or hertz. Particle masses are quoted in MeV, meaning MeV\(/c^2\).</li>
+<li><b>Labels.</b> Irreducible representations of finite groups use Mulliken symbols (\(A_1, E, T_2, \dots\), defined in §2.8). Those of \(\SU(2)\) are labelled by spin \(j\) and those of \(\SU(N)\) by their dimension in bold (\(\mathbf 3, \bar{\mathbf 3}, \mathbf 8\)).</li>
+<li><b>Numbering.</b> Equations, figures and exercises are numbered by unit: Exercise 2.7 is the seventh exercise of Unit 2.</li>
+</ul>
+
+<h2 id="s0-5" data-short="The course on one page">The course on one page</h2>
+
+<figure class="fig" id="fig-0-1">
+<svg viewBox="0 0 715 345" width="715" role="img" aria-label="Dependency map of the thirteen units">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--ink-3)"></path></marker></defs>
+  <g font-size="12" font-weight="700" text-anchor="middle" style="fill: var(--ink-2); font-family: var(--sans)">
+    <text x="87" y="16">The machinery</text><text x="267" y="16">Rotations and SU(2)</text><text x="447" y="16">SU(3) and quarks</text><text x="627" y="16">The wider map</text>
+  </g>
+  <g fill="none" stroke-width="1.4" marker-end="url(#arr)" style="stroke: var(--ink-3)">
+    <path d="M87,76 V108"></path><path d="M87,156 V188"></path>
+    <path d="M170,200 L184,64"></path>
+    <path d="M267,76 V108"></path><path d="M267,156 V188"></path><path d="M267,236 V268"></path>
+    <path d="M350,200 L364,146"></path>
+    <path d="M350,282 L364,226"></path>
+    <path d="M447,156 V188"></path><path d="M447,236 V268"></path>
+    <path d="M350,50 H544"></path>
+    <path d="M627,76 V108"></path>
+    <path d="M530,132 H544"></path>
+    <path d="M530,146 L544,196"></path>
+  </g>
+  <g style="font-family: var(--sans)">
+    <a href="unit-01.html"><rect x="5" y="30" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="87" y="50" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">1 · Groups</text><text x="87" y="66" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">triangles, crystals</text></a>
+    <a href="unit-02.html"><rect x="5" y="110" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="87" y="130" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">2 · Representations</text><text x="87" y="146" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">orbitals, NH₃ vibrations</text></a>
+    <a href="unit-03.html"><rect x="5" y="190" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="87" y="210" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">3 · Lie groups</text><text x="87" y="226" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">generators, Lie algebras</text></a>
+    <a href="unit-04.html"><rect x="185" y="30" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="267" y="50" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">4 · SU(2) and spinors</text><text x="267" y="66" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">spin ½ and the 4π turn</text></a>
+    <a href="unit-05.html"><rect x="185" y="110" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="267" y="130" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">5 · Every spin j</text><text x="267" y="146" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">ladders, characters, MRI</text></a>
+    <a href="unit-06.html"><rect x="185" y="190" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="267" y="210" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">6 · Adding spins</text><text x="267" y="226" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">21 cm line, sodium doublet</text></a>
+    <a href="unit-07.html"><rect x="185" y="270" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="267" y="290" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">7 · Isospin</text><text x="267" y="306" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">nucleons, pions, the Δ</text></a>
+    <a href="unit-08.html"><rect x="365" y="110" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="447" y="130" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">8 · SU(3)</text><text x="447" y="146" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">weights, roots and (p,q)</text></a>
+    <a href="unit-09.html"><rect x="365" y="190" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="447" y="210" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">9 · Flavour SU(3)</text><text x="447" y="226" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">eightfold way and quarks</text></a>
+    <a href="unit-10.html"><rect x="365" y="270" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="447" y="290" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">10 · Colour SU(3)</text><text x="447" y="306" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">eight gluons, confinement</text></a>
+    <a href="unit-12.html"><rect x="545" y="30" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--phys)" stroke-dasharray="5 3"></rect><text x="627" y="50" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">12 · Symplectic groups</text><text x="627" y="66" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">phase space, squeezing</text></a>
+    <a href="unit-13.html"><rect x="545" y="110" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--phys)" stroke-dasharray="5 3"></rect><text x="627" y="130" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">13 · Exceptional groups</text><text x="627" y="146" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">Dynkin diagrams and E₈</text></a>
+    <a href="unit-11.html"><rect x="545" y="190" width="165" height="46" rx="7" style="fill: var(--def-soft); stroke: var(--def)"></rect><text x="627" y="210" text-anchor="middle" font-size="12.5" font-weight="700" style="fill: var(--ink)">11 · Hidden symmetries</text><text x="627" y="226" text-anchor="middle" font-size="11" style="fill: var(--ink-2)">SO(4), SU(3), the Higgs</text></a>
+  </g>
+  <text x="5" y="338" font-size="11" style="fill: var(--ink-3); font-family: var(--sans)">Click a unit to open it. Dashed outline: new in this edition. Arrows point from a unit to units that depend on it.</text>
+</svg>
+<figcaption><b>Figure 0.1</b> The thirteen units and their dependencies. The first column builds the general tools; the second applies them to rotations and spin, the third to the quark model, and the fourth looks outward, to hidden symmetries, to the symplectic groups of classical mechanics, and to the classification of all simple Lie groups, which ends with \(E_8\).</figcaption>
+</figure>
+
+<h2 id="s0-6" data-short="Contents">Contents</h2>
+
+<ol class="contents" id="contents"><li><span></span><span class="muted" style="font-family:var(--sans);font-size:0.85rem">Part I · Finite groups</span></li><li><span class="n">1</span><div><a class="t" href="unit-01.html">Symmetry is a group</a><div class="d">Symmetry operations, the group axioms, Cayley tables, subgroups and Lagrange's theorem, conjugacy classes, homomorphisms, normal subgroups and quotients.</div></div></li><li><span class="n">2</span><div><a class="t" href="unit-02.html">Representations and characters</a><div class="d">Representations, unitarity, Maschke and Schur, the great orthogonality theorem, characters, tensor products, projection operators; triangular molecules, Jahn–Teller, and the vibrations of NH₃.</div></div></li><li><span></span><span class="muted" style="font-family:var(--sans);font-size:0.85rem">Part II · Lie groups and angular momentum</span></li><li><span class="n">3</span><div><a class="t" href="unit-03.html">Continuous groups and Lie algebras</a><div class="d">From groups with a continuous dial to generators, the exponential map and the Lie algebra: why rotations fail to commute, the classical groups \(\U(n)\), \(\SO(n)\) and \(\SU(n)\), and how the Haar measure lets compact groups be averaged like finite ones.</div></div></li><li><span class="n">4</span><div><a class="t" href="unit-04.html">SU(2), SO(3) and spinors</a><div class="d">The Pauli matrices and unit quaternions build \(\SU(2)\), which covers the rotation group twice, so a spin-½ state needs a \(4\pi\) turn to come home: the belt trick shows why, and the 1975 neutron experiments measured it.</div></div></li><li><span class="n">5</span><div><a class="t" href="unit-05.html">Every spin from one algebra</a><div class="d">One algebra, \([J_a,J_b]=i\varepsilon_{abc}J_c\), fixes every possible spin: ladder operators build all the irreps, characters and the Haar measure decompose them, and the same matrices run MRI scanners, Zeeman spectra and the colours of gemstones.</div></div></li><li><span class="n">6</span><div><a class="t" href="unit-06.html">Adding angular momentum</a><div class="d">Coupling two angular momenta: the Clebsch–Gordan series and coefficients, exchange symmetry, the 21 cm line, the sodium doublet and the Wigner–Eckart theorem.</div></div></li><li><span></span><span class="muted" style="font-family:var(--sans);font-size:0.85rem">Part III · Internal symmetries</span></li><li><span class="n">7</span><div><a class="t" href="unit-07.html">Isospin</a><div class="d">The proton and neutron as two states of one particle: SU(2) isospin, its breaking by charge, the generalised Pauli principle and the deuteron, the antidoublet, pions and Deltas, and the 3 : 1 ratio in \(\pi N\) scattering.</div></div></li><li><span class="n">8</span><div><a class="t" href="unit-08.html">SU(3): a rank-two algebra</a><div class="d">SU(3) built from its eight generators: weights in a plane, six roots, irreps labelled by two integers \((p,q)\) with their weight diagrams, tensor products and triality, and the Casimir behind QCD's colour factors.</div></div></li><li><span class="n">9</span><div><a class="t" href="unit-09.html">Flavour SU(3) and the quark model</a><div class="d">Strangeness and hypercharge, the hadron octets and decuplet as weight diagrams of flavour SU(3), quarks and the meson nonet, the prediction of the \(\Omega^-\), the Gell-Mann–Okubo mass formula, and the spin–flavour \(\mathbf{56}\) that gives \(\mu_p/\mu_n = -\tfrac32\).</div></div></li><li><span class="n">10</span><div><a class="t" href="unit-10.html">Colour SU(3)</a><div class="d">Why quarks carry a hidden three-valued colour, why only colour singlets are seen, why there are eight gluons, which colour channels attract, and why the strong coupling weakens at high energy.</div></div></li><li><span class="n">11</span><div><a class="t" href="unit-11.html">Hidden symmetries</a><div class="d">Symmetries larger than the geometry suggests (the oscillator's \(\SU(3)\), hydrogen's \(\SO(4)\)) and symmetries hidden by breaking: the electroweak \(\SU(2)\times\U(1)\), the Higgs mechanism counted, and the Standard Model's accidental and approximate symmetries.</div></div></li><li><span></span><span class="muted" style="font-family:var(--sans);font-size:0.85rem">Part IV · The wider map</span></li><li><span class="n">12</span><div><a class="t" href="unit-12.html">Symplectic groups</a><span class="new">new</span><div class="d">Hamiltonian flows preserve the symplectic form, so linear canonical maps form \(\Sp(2n,\R)\), which explains Liouville's theorem, the stability rule \(\abs{\Tr M}\lt2\) for lenses and accelerator lattices, and squeezed light, while its compact cousin \(\Sp(n)\) underlies pseudoreal representations and Kramers degeneracy.</div></div></li><li><span class="n">13</span><div><a class="t" href="unit-13.html">Classification and the exceptional groups</a><span class="new">new</span><div class="d">Roots, Cartan matrices and Dynkin diagrams sort every compact simple Lie algebra into four infinite families and five exceptions, and the largest exception, \(E_8\), returns in grand unification, the heterotic string and the Ising chain in a magnetic field.</div></div></li></ol>
+
+<h2 id="s0-7" data-short="What this book does not do">What this book does not do</h2>
+<p>It is not a course in quantum field theory. Units 10, 11 and 13 explain which groups appear in the Standard Model and in unified theories and what they predict, but they do not construct gauge theories. The aim is that when you later meet the Standard Model or a string-theory text, you recognise every group-theoretic object in it.</p>
+<p>Nor does it prove the full classification of simple Lie algebras or the general theory of compact groups. The finite-group theory of Units 1–2 is proved completely. For Lie groups, the key results are derived for \(\SU(2)\) and \(\SU(3)\) in full, and the general statements in Unit 13 are explained, motivated and checked on examples.</p>
+
+<h2 id="s0-8" data-short="About this edition">About this edition</h2>
+<p>This book follows the syllabus of <a href="https://public.taylor.money/lessons/groups.html">Symmetry in Physics · Groups, SU(2) and SU(3)</a> and is rewritten throughout with six changes:</p>
+<ol>
+<li><b>Typeset mathematics.</b> All formulas are LaTeX, rendered by KaTeX, with numbered display equations.</li>
+<li><b>Every term and symbol defined.</b> Each unit opens with a notation panel, terms are defined in boxes before they are used (for example, the <a href="unit-01.html#def-symmetric-group">symmetric group \(S_n\)</a>), and the <a href="reference.html">reference page</a> collects everything.</li>
+<li><b>Derivations, not assertions.</b> Key results are proved step by step. For instance, <a href="unit-02.html#s2-6">character orthogonality</a> is derived from Schur's lemma and a group average, and then used to prove that the number of irreps equals the number of classes.</li>
+<li><b>More visuals.</b> Interactive tools and figures include the triangle playground, a colourable Cayley table, and <a href="unit-02.html#fig-2-2">three-dimensional hydrogen orbitals you can turn, up to \(n = 7\), sorted into representations of \(\SO(3)\)</a>.</li>
+<li><b>Exercises throughout.</b> Exercises sit at the point in the text where an intermediate step can be filled in, rather than collected at the end of each unit.</li>
+<li><b>A wider map.</b> New units on the symplectic groups \(\Sp(2n)\) and on the classification of simple Lie groups, including the exceptional groups \(G_2, F_4, E_6, E_7, E_8\) and their role in grand unification and string theory.</li>
+</ol>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>
