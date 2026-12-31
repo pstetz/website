@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 · Colour ordering · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 6 · Part II · Amplitudes from Feynman rules</p>
+<h1>Colour ordering</h1>
+<p class="lede">A gluon amplitude depends on both momenta and colours. This unit splits it into colour traces, which are pure group theory, and colour-ordered amplitudes \(\Amp_n\), which are pure kinematics. The \(\Amp_n\) come from simpler Feynman rules, have fewer diagrams and fewer poles, and obey linear relations. Squaring and summing over colours then reduces to counting index loops.</p>
+
+<details class="notation" id="notation-6"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(T^a,\ \Tt^a=\sqrt2\,T^a\)</td><td>\(\SU(N)\) generators in the fundamental representation, \(\Tr(T^aT^b)=\half\delta^{ab}\) and \(\Tr(\Tt^a\Tt^b)=\delta^{ab}\); \(a=1,\dots,N^2-1\) (§6.2)</td></tr>
+<tr><td>\((\Tt^a)_i{}^j\)</td><td>matrix element in row \(i\), column \(j\); \(i,j=1,\dots,N\) are fundamental colour indices (§6.2)</td></tr>
+<tr><td>\(f^{abc}\)</td><td>structure constants, \([T^a,T^b]=if^{abc}T^c\), real and totally antisymmetric (§6.2)</td></tr>
+<tr><td>\(\Tr(1234)\)</td><td>shorthand for \(\Tr(\Tt^{a_1}\Tt^{a_2}\Tt^{a_3}\Tt^{a_4})\) (§6.3)</td></tr>
+<tr><td>\(\Amp_n(\sigma_1,\dots,\sigma_n)\)</td><td>colour-ordered (partial) amplitude: the coefficient of \(g^{n-2}\Tr(\Tt^{a_{\sigma_1}}\cdots\Tt^{a_{\sigma_n}})\) in \(i\M_n\); it includes the \(i\) (§6.3)</td></tr>
+<tr><td>\(S_n/\mathbb Z_n\)</td><td>orderings of \(n\) legs up to cyclic rotation; there are \((n-1)!\) of them (§6.3)</td></tr>
+<tr><td>\(c_s,\ c_t,\ c_u\)</td><td>the three colour factors of four-gluon scattering, e.g. \(c_s=f^{a_1a_2e}f^{ea_3a_4}\) (§6.3)</td></tr>
+<tr><td>\(V_3,\ V_4\)</td><td>colour-ordered three- and four-gluon vertices (§6.4)</td></tr>
+<tr><td>\(\sigma^T\)</td><td>the reversed ordering, \((1,\sigma_2,\dots,\sigma_n)^T=(1,\sigma_n,\dots,\sigma_2)\) (§6.5)</td></tr>
+<tr><td>\(\alpha\sqcup\!\sqcup\,\beta\)</td><td>shuffle product: all merges of the lists \(\alpha\) and \(\beta\) that keep the order within each (§6.5)</td></tr>
+<tr><td>\(C_{\sigma\tau}\)</td><td>colour matrix \(\sum_{\rm colours}\Tr(\sigma)^*\Tr(\tau)\) (§6.6)</td></tr>
+<tr><td>\(\Amp_n(1_{\bar q},\rho,2_q)\)</td><td>colour-ordered amplitude with an antiquark 1, a quark 2 and gluons in the order \(\rho\) between them (§6.7)</td></tr>
+</table></details>
+
+<!-- ============================================================ -->
+<h2 id="s6-1" data-short="6.1 Why colour">6.1 Why colour gets in the way</h2>
+
+<p>In QED every vertex carries the same charge, so a Feynman diagram is kinematics times \(e^{n-2}\). In QCD every gluon carries an adjoint colour index \(a=1,\dots,N^2-1\) and every quark a fundamental index \(i=1,\dots,N\). Each diagram then has its own colour factor, a product of structure constants \(f^{abc}\) and generators \(T^a\), and diagrams with different colour factors cannot be combined. That is a problem for two reasons.</p>
+<ol>
+<li><b>Too many diagrams.</b> The number of Feynman diagrams for \(n\) gluons grows faster than factorially: 4, 25, 220, 2485, 34300, 559405, 10525900 for \(n=4,\dots,10\). Each diagram is gauge dependent, and the big cancellations that produce the Parke–Taylor formula happen only in the sum.</li>
+<li><b>Mixed algebra.</b> To square the amplitude we must sum \(\abs{\M}^2\) over all colours. With colour factors scattered through the diagrams, the group theory and the kinematics are tangled together.</li>
+</ol>
+<p>The fix is to choose a basis of colour structures and expand the amplitude in it. At tree level, single traces of generators are a good choice:</p>
+\[
+i\M_n=g^{n-2}\sum_{\sigma\in S_n/\mathbb Z_n}\Tr\big(\Tt^{a_{\sigma_1}}\Tt^{a_{\sigma_2}}\cdots\Tt^{a_{\sigma_n}}\big)\,\Amp_n(\sigma_1,\sigma_2,\dots,\sigma_n).
+\]
+<p>All of the colour lives in the traces. All of the kinematics lives in the colour-ordered amplitudes \(\Amp_n\), which carry no colour indices at all. Sections 6.3 and 6.4 derive this from the Feynman rules. The \(\Amp_n\) turn out to be much better objects than \(\M_n\).</p>
+<ul>
+<li>They are gauge invariant, because they are coefficients of independent colour structures.</li>
+<li>They come from simpler <em>colour-ordered</em> Feynman rules with far fewer diagrams.</li>
+<li>They have poles only when a set of <em>adjacent</em> momenta goes on shell.</li>
+<li>They obey linear relations (cyclicity, reflection, \(\U(1)\) decoupling, Kleiss–Kuijf), so only a few must be computed.</li>
+</ul>
+<p>All of Part II and Part III works with \(\Amp_n\). For example, Parke–Taylor, \(\Amp_n(\dots i^-\dots j^-\dots)=i\ang{i}{j}^4/(\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1})\), is a statement about a colour-ordered amplitude: the denominator follows the cyclic order of the legs. You have seen the same structure already in <a href="unit-05.html">Unit 5</a>, eq. (5.18), where a QED amplitude turned into a sum over orderings of Parke–Taylor-like terms. Section 6.7 explains why.</p>
+<p>Background: Schwartz ch. 25 (Lie groups and the generators \(T^a\)) and ch. 26 (Yang–Mills Feynman rules); ch. 27 uses colour-ordered amplitudes. Standard reviews are Mangano and Parke, <i>Phys. Rept.</i> 200 (1991) 301, and Dixon's TASI lectures, hep-ph/9601359.</p>
+
+<!-- ============================================================ -->
+<h2 id="s6-2" data-short="6.2 Colour algebra">6.2 Colour algebra</h2>
+
+<p>The generators \(T^a\) of \(\SU(N)\) in the fundamental representation are Hermitian, traceless \(N\times N\) matrices with \([T^a,T^b]=if^{abc}T^c\). Schwartz and Peskin normalize them as \(\Tr(T^aT^b)=\half\delta^{ab}\). The amplitudes literature rescales them to remove factors of 2 from traces:</p>
+\[
+\Tt^a\equiv\sqrt2\,T^a,\qquad \Tr(\Tt^a\Tt^b)=\delta^{ab},\qquad [\Tt^a,\Tt^b]=i\sqrt2\,f^{abc}\,\Tt^c .
+\tag{6.1}\]
+<p>The structure constants \(f^{abc}\) are unchanged: they are the usual ones, real and totally antisymmetric. Repeated adjoint indices are summed. Matrix elements are written \((\Tt^a)_i{}^j\), row \(i\) and column \(j\), so \((XY)_i{}^j=X_i{}^kY_k{}^j\) and \(\Tr X=X_i{}^i\).</p>
+
+<div class="box derive" id="der-6-1"><p class="box-title">Derivation 6.1 · fill in the blanks <span class="tag">structure constants as a trace</span></p>
+<p>Multiply the commutator in (6.1) by \(\Tt^a\) and take the trace. With \(\Tr(\Tt^d\Tt^a)=\delta^{da}\),</p>
+<p>\(\Tr\big([\Tt^b,\Tt^c]\Tt^a\big)=i\sqrt2\,f^{bcd}\Tr(\Tt^d\Tt^a)=\) <span class="blank">\(i\sqrt2\,f^{bca}\)</span>.</p>
+<p>Total antisymmetry makes \(f\) invariant under cyclic permutations, so \(f^{bca}=\) <span class="blank">\(f^{abc}\)</span>. The trace is cyclic as well, so \(\Tr([\Tt^b,\Tt^c]\Tt^a)=\Tr(\Tt^a[\Tt^b,\Tt^c])\). Solving for \(f\):</p>
+\[
+f^{abc}=-\frac{i}{\sqrt2}\Tr\big(\Tt^a[\Tt^b,\Tt^c]\big)=-\frac{i}{\sqrt2}\Big[\Tr(\Tt^a\Tt^b\Tt^c)-\Tr(\Tt^a\Tt^c\Tt^b)\Big].
+\tag{6.2}\]
+<p>Check the reality of the right-hand side. For Hermitian matrices \(\Tr(\Tt^a\Tt^b\Tt^c)^*=\Tr\big((\Tt^a\Tt^b\Tt^c)^\dagger\big)=\) <span class="blank">\(\Tr(\Tt^c\Tt^b\Tt^a)=\Tr(\Tt^a\Tt^c\Tt^b)\)</span>. So the bracket in (6.2) is \(2i\,\mathrm{Im}\Tr(\Tt^a\Tt^b\Tt^c)\), and \(f^{abc}\) is real.</p>
+</div>
+
+<p>Equation (6.2) is the key step in what follows. Every structure constant is a difference of two traces, one for each cyclic ordering of three legs. To merge traces we need one more identity.</p>
+
+<div class="box derive" id="der-6-2"><p class="box-title">Derivation 6.2 · fill in the blanks <span class="tag">the SU(N) Fierz identity</span></p>
+<p>The \(N^2\) matrices \(\{\id/\sqrt N,\ \Tt^1,\dots,\Tt^{N^2-1}\}\) are orthonormal under \(\langle X,Y\rangle=\Tr(X^\dagger Y)\). There are \(N^2\) of them, so they are a basis of all complex \(N\times N\) matrices. Expanding an arbitrary \(X\) in this basis gives</p>
+<p>\(X=\) <span class="blank">\(\frac1N\Tr(X)\,\id+\Tr(\Tt^aX)\,\Tt^a\)</span>.</p>
+<p>In components, with \(\Tr(\Tt^aX)=(\Tt^a)_l{}^kX_k{}^l\), this reads \(X_i{}^j=\frac1N X_k{}^l\delta_l^k\delta_i^j+X_k{}^l(\Tt^a)_l{}^k(\Tt^a)_i{}^j\). The left side is \(X_k{}^l\delta_i^k\delta_l^j\). Since \(X\) is arbitrary, the coefficients of \(X_k{}^l\) must agree:</p>
+<p>\(\delta_i^k\delta_l^j=\) <span class="blank">\(\frac1N\delta_i^j\delta_l^k+(\Tt^a)_i{}^j(\Tt^a)_l{}^k\)</span>.</p>
+<p>Renaming \(k\leftrightarrow l\) gives the \(\SU(N)\) Fierz identity:</p>
+\[
+(\Tt^a)_i{}^j(\Tt^a)_k{}^l=\delta_i^l\,\delta_k^j-\frac1N\,\delta_i^j\,\delta_k^l .
+\tag{6.3}\]
+<p>Contract (6.3) with \(X_j{}^i\,Y_l{}^k\), and then with \(X_j{}^kY_l{}^i\). This gives the <em>merging</em> and <em>splitting</em> rules, and their special cases:</p>
+\[
+\begin{aligned}
+\Tr(\Tt^aX)\,\Tr(\Tt^aY)&=\Tr(XY)-\tfrac1N\Tr X\,\Tr Y,\\[4pt]
+\Tr(\Tt^aX\Tt^aY)&=\Tr X\,\Tr Y-\tfrac1N\Tr(XY),\\[4pt]
+\Tt^aX\Tt^a=\Tr(X)\,\id-\tfrac1N X,&\qquad \Tt^a\Tt^a=\frac{N^2-1}{N}\,\id .
+\end{aligned}
+\tag{6.4}\]
+<p>Apply the merging rule to two structure constants written as in (6.2). Here \(X=[\Tt^a,\Tt^b]\) is a commutator, so \(\Tr X=\) <span class="blank">\(0\)</span> and the \(1/N\) term drops out:</p>
+\[
+\begin{aligned}
+f^{abe}f^{ecd}&=\Big(-\frac{i}{\sqrt2}\Big)^2\Tr\big([\Tt^a,\Tt^b]\Tt^e\big)\Tr\big(\Tt^e[\Tt^c,\Tt^d]\big)\\[4pt]
+&=-\half\Tr\big([\Tt^a,\Tt^b][\Tt^c,\Tt^d]\big).
+\end{aligned}
+\tag{6.5}\]
+</div>
+
+<div class="box example" id="eg-6-1"><p class="box-title">Example 6.1 <span class="tag">SU(3) with Gell-Mann matrices</span></p>
+<p>For \(\SU(3)\), \(T^a=\lambda^a/2\) with the Gell-Mann matrices \(\lambda^a\). These satisfy \(\Tr(\lambda^a\lambda^b)=2\delta^{ab}\), so \(\Tt^a=\lambda^a/\sqrt2\). The first three are the Pauli matrices in the upper-left \(2\times2\) block, so \([\lambda^2,\lambda^3]=2i\lambda^1\). Put this into (6.2):</p>
+\[
+f^{123}=-\frac{i}{\sqrt2}\cdot\frac{1}{2\sqrt2}\Tr\big(\lambda^1[\lambda^2,\lambda^3]\big)=-\frac{i}{4}\cdot2i\,\Tr(\lambda^1\lambda^1)=-\frac{i}{4}\cdot2i\cdot2=1 .
+\]
+<p>The same computation for all triples gives the familiar table. The nonzero values, up to permutations, are</p>
+\[
+f^{123}=1,\quad f^{147}=f^{246}=f^{257}=f^{345}=\tfrac12,\quad f^{156}=f^{367}=-\tfrac12,\quad f^{458}=f^{678}=\tfrac{\sqrt3}{2}.
+\]
+<p>This gives 54 nonzero entries \(f^{abc}\): nine triples times six orderings each. For the Casimir, square each Gell-Mann matrix. Then \(\lambda^1,\lambda^2,\lambda^3\) each give \(\mathrm{diag}(1,1,0)\), \(\lambda^4,\lambda^5\) each give \(\mathrm{diag}(1,0,1)\), \(\lambda^6,\lambda^7\) each give \(\mathrm{diag}(0,1,1)\), and \((\lambda^8)^2=\mathrm{diag}(1,1,4)/3\). The \((1,1)\) entry of the sum is \(3+2+0+\tfrac13=\tfrac{16}{3}\), and so is every other diagonal entry. So</p>
+\[
+\sum_a\Tt^a\Tt^a=\tfrac12\sum_a\lambda^a\lambda^a=\tfrac83\,\id=\frac{N^2-1}{N}\,\id\Big|_{N=3}.
+\]
+<p>In Schwartz's normalization this is \(C_F=\tfrac43\). The tilde doubles every quadratic Casimir in the fundamental representation.</p>
+</div>
+
+<h3>Double-line notation</h3>
+<p>Draw each fundamental index as a line with an arrow, running from an upper index to a lower one. A generator \((\Tt^a)_i{}^j\) is a gluon attached to such a line. A trace is a closed line, and a closed loop with no gluons is \(\delta_i^i=N\). The Fierz identity (6.3) then says that a gluon is a <em>pair</em> of oppositely oriented index lines, minus \(1/N\) times the disconnected piece (Figure 6.1). The \(1/N\) term removes the trace part. Without it the gluon would belong to \(\U(N)\) rather than \(\SU(N)\).</p>
+
+<figure class="fig" id="fig-6-1">
+<svg viewBox="0 0 560 140" width="560" style="max-width:100%;height:auto" role="img" aria-label="Fierz identity in double-line notation">
+<g fill="none" stroke="currentColor" stroke-width="1.6">
+<path d="M22,35 H142"/><path d="M22,105 H142"/>
+<path d="M82,35 q7,4.375 0,8.75 q-7,4.375 0,8.75 q7,4.375 0,8.75 q-7,4.375 0,8.75 q7,4.375 0,8.75 q-7,4.375 0,8.75 q7,4.375 0,8.75 q-7,4.375 0,8.75"/>
+<path d="M212,35 H246 Q256,35 256,45 V95 Q256,105 246,105 H212"/>
+<path d="M332,35 H282 Q272,35 272,45 V95 Q272,105 282,105 H332"/>
+<path d="M416,35 H536"/><path d="M416,105 H536"/>
+</g>
+<g fill="currentColor" stroke="none">
+<path d="M48,35 l8,-4 v8 z"/><path d="M116,105 l-8,-4 v8 z"/>
+<path d="M256,64 l-4,8 h8 z"/><path d="M272,76 l-4,-8 h8 z"/>
+<path d="M472,35 l8,-4 v8 z"/><path d="M480,105 l-8,-4 v8 z"/>
+</g>
+<g fill="currentColor" font-family="Georgia,serif" font-style="italic" font-size="16">
+<text x="8" y="40">i</text><text x="148" y="40">j</text><text x="8" y="110">l</text><text x="148" y="110">k</text>
+<text x="92" y="75">a</text>
+<text x="198" y="40">i</text><text x="338" y="40">j</text><text x="198" y="110">l</text><text x="338" y="110">k</text>
+<text x="402" y="40">i</text><text x="542" y="40">j</text><text x="402" y="110">l</text><text x="542" y="110">k</text>
+</g>
+<g fill="currentColor" font-family="Georgia,serif" font-size="20">
+<text x="168" y="77">=</text><text x="356" y="77">−</text>
+</g>
+<g fill="currentColor" font-family="Georgia,serif" font-size="15">
+<text x="372" y="70" font-style="italic">1</text><path d="M370,74 H386" stroke="currentColor" stroke-width="1.2"/><text x="371" y="90" font-style="italic">N</text>
+</g>
+</svg>
+<figcaption><b>Figure 6.1</b> The Fierz identity (6.3) in double-line notation: \((\Tt^a)_i{}^j(\Tt^a)_k{}^l=\delta_i^l\delta_k^j-\frac1N\delta_i^j\delta_k^l\). The gluon \(a\) (left) is replaced by a pair of index lines (middle), minus the disconnected \(\U(1)\) piece (right). Each closed index loop that results gives a factor \(N\).</figcaption>
+</figure>
+
+<p>Counting powers of \(N\) is therefore the same as counting closed index loops. That is the basis of the large-\(N\) expansion ('t Hooft, <i>Nucl. Phys.</i> B72 (1974) 461) and of the colour sums in §6.6. In this language a single trace \(\Tr(\Tt^{a_1}\cdots\Tt^{a_n})\) is one index loop with the gluons attached in a fixed cyclic order, which is why colour ordering and planarity go together.</p>
+
+<div class="box note" id="note-6-1"><p class="box-title">Note <span class="tag">normalizations in other references</span></p>
+<p>Schwartz (ch. 25–26) and Peskin–Schroeder use \(\Tr(T^aT^b)=\half\delta^{ab}\). Dixon, Mangano–Parke and Elvang–Huang use \(\Tt^a\) with \(\Tr=\delta^{ab}\), as we do. The price of the tilde is a factor \(1/\sqrt2\) in every colour-ordered vertex (§6.4). The structure constants are the same in both conventions, but some papers rescale them as well, e.g. \(\tilde f^{abc}=i\sqrt2 f^{abc}=\Tr(\Tt^a[\Tt^b,\Tt^c])\). Check which one a formula uses before you copy it.</p>
+</div>
+
+<div class="exercise" id="ex-6-1">
+<p class="box-title">Exercise 6.1 <span class="tag">a structure constant by hand</span></p>
+<p>With \(\lambda^5\) having entries \((\lambda^5)_{13}=-i\), \((\lambda^5)_{31}=i\), and \(\lambda^8=\mathrm{diag}(1,1,-2)/\sqrt3\), compute \([\lambda^5,\lambda^8]\). Use the result and (6.2) to find \(f^{458}\).</p>
+<details class="hint"><summary>Hint</summary><p>Only the \((1,3)\) and \((3,1)\) entries of the commutator can be nonzero. Compare the result with \(\lambda^4\), which has 1 in both of those entries.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\((\lambda^5\lambda^8)_{13}=(\lambda^5)_{13}(\lambda^8)_{33}=(-i)(-2/\sqrt3)=2i/\sqrt3\) and \((\lambda^8\lambda^5)_{13}=(\lambda^8)_{11}(\lambda^5)_{13}=-i/\sqrt3\), so the \((1,3)\) entry of the commutator is \(3i/\sqrt3=i\sqrt3\). Likewise \((\lambda^5\lambda^8)_{31}=i/\sqrt3\) and \((\lambda^8\lambda^5)_{31}=(-2/\sqrt3)(i)\), so the \((3,1)\) entry is also \(i\sqrt3\). Hence \([\lambda^5,\lambda^8]=i\sqrt3\,\lambda^4\). Then</p>
+\[
+f^{458}=-\frac{i}{\sqrt2}\cdot\frac{1}{2\sqrt2}\Tr\big(\lambda^4[\lambda^5,\lambda^8]\big)=-\frac i4\cdot i\sqrt3\cdot\Tr(\lambda^4\lambda^4)=-\frac i4\cdot i\sqrt3\cdot2=\frac{\sqrt3}{2}.
+\]
+<p>This agrees with the table in Example 6.1. Equivalently \([\lambda^a,\lambda^b]=2if^{abc}\lambda^c\) gives \(2if^{584}=i\sqrt3\), i.e. \(f^{584}=f^{458}=\sqrt3/2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-2">
+<p class="box-title">Exercise 6.2 <span class="tag">the adjoint Casimir</span></p>
+<p>(a) Use (6.5) and the rules (6.4) to show \(f^{acd}f^{bcd}=N\delta^{ab}\). (b) Check it for \(\SU(3)\), \(a=b=1\), from the table in Example 6.1.</p>
+<details class="hint"><summary>Hint</summary><p>Write \(f^{bcd}=f^{dbc}\). Then \(f^{acd}f^{dbc}\) is (6.5) with the labels \((a,c,b,c)\), summed over \(c\). Expand the commutators and use \(\Tt^c\Tt^c=\frac{N^2-1}{N}\id\) and \(\Tt^c\Tt^b\Tt^c=-\Tt^b/N\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Using (6.5),</p>
+\[
+\begin{aligned}
+f^{acd}f^{bcd}&=f^{acd}f^{dbc}=-\half\Tr\big([\Tt^a,\Tt^c][\Tt^b,\Tt^c]\big)\\[4pt]
+&=-\half\big[\Tr(\Tt^a\Tt^c\Tt^b\Tt^c)-\Tr(\Tt^a\Tt^c\Tt^c\Tt^b)-\Tr(\Tt^c\Tt^a\Tt^b\Tt^c)+\Tr(\Tt^c\Tt^a\Tt^c\Tt^b)\big].
+\end{aligned}
+\]
+<p>By (6.4), \(\Tt^c\Tt^b\Tt^c=\Tr(\Tt^b)\id-\Tt^b/N=-\Tt^b/N\) and \(\Tt^c\Tt^c=\frac{N^2-1}{N}\id\). So the first and last traces are each \(-\delta^{ab}/N\), and the middle two are each \(\frac{N^2-1}{N}\delta^{ab}\). The bracket is \(-\frac2N\delta^{ab}-2\frac{N^2-1}{N}\delta^{ab}=-2N\delta^{ab}\), so \(f^{acd}f^{bcd}=N\delta^{ab}\). This is independent of the normalization of \(T\), because the \(f\)'s are the same in both conventions.</p>
+<p>(b) The nonzero \(f^{1cd}\) are \(f^{123}=1\), \(f^{147}=\tfrac12\), \(f^{156}=-\tfrac12\), each also with \(c\leftrightarrow d\) and a minus sign. Then \(\sum_{cd}(f^{1cd})^2=2\,(1+\tfrac14+\tfrac14)=3=N\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-3">
+<p class="box-title">Exercise 6.3 <span class="tag">three-gluon colour sums</span></p>
+<p>Use the merging and splitting rules (6.4) to compute, for \(\SU(N)\),</p>
+<p>(a) \(\sum_{abc}\abs{\Tr(\Tt^a\Tt^b\Tt^c)}^2\);</p>
+<p>(b) \(\sum_{abc}\Tr(\Tt^a\Tt^b\Tt^c)^2\);</p>
+<p>(c) \(\sum_{abc}(f^{abc})^2\), using (6.2) together with (a) and (b).</p>
+<p>Evaluate all three for \(N=3\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\abs{\Tr(\Tt^a\Tt^b\Tt^c)}^2=\Tr(\Tt^a\Tt^b\Tt^c)\Tr(\Tt^c\Tt^b\Tt^a)\). Merge over \(c\) with \(X=\Tt^a\Tt^b\) and \(Y=\Tt^b\Tt^a\):</p>
+\[
+\begin{aligned}
+&\Tr(\Tt^a\Tt^b\Tt^b\Tt^a)-\tfrac1N\Tr(\Tt^a\Tt^b)\Tr(\Tt^b\Tt^a)\\[4pt]
+&\qquad=\Big(\frac{N^2-1}{N}\Big)^2N-\frac{N^2-1}{N}=\frac{(N^2-1)(N^2-2)}{N}.
+\end{aligned}
+\]
+<p>(b) \(\Tr(\Tt^a\Tt^b\Tt^c)\Tr(\Tt^c\Tt^a\Tt^b)\) merged over \(c\) gives \(\Tr(\Tt^a\Tt^b\Tt^a\Tt^b)-\frac1N\Tr(\Tt^a\Tt^b)^2\). The first term is \(\Tr\big(\Tt^a(-\Tt^a/N)\big)=-(N^2-1)/N\) and the second is \(-(N^2-1)/N\), so the total is \(-2(N^2-1)/N\).</p>
+<p>(c) From (6.2), \(f^{abc}=-\frac{i}{\sqrt2}(t-t^*)\) with \(t=\Tr(\Tt^a\Tt^b\Tt^c)\). Then \((f^{abc})^2=\abs{f^{abc}}^2=\half\abs{t-t^*}^2=\half\big(2\abs t^2-t^2-t^{*2}\big)\). Summing, \(\sum f^2=\frac{(N^2-1)(N^2-2)}{N}+\frac{2(N^2-1)}{N}=N(N^2-1)\). This agrees with Exercise 6.2 summed over \(a=b\).</p>
+<p>For \(N=3\) the three sums are \(56/3\), \(-16/3\) and \(24\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-3" data-short="6.3 Trace decomposition">6.3 The trace decomposition</h2>
+
+<p>The Feynman rules of Yang–Mills theory (Schwartz ch. 26; all momenta incoming, Feynman gauge) are a three-gluon vertex \(g_{\rm s}f^{abc}[\cdots]\), a four-gluon vertex \(-ig_{\rm s}^2[f^{abe}f^{cde}(\cdots)+\cdots]\) and the propagator \(-i\delta^{ab}g_{\mu\nu}/p^2\). Here \(g_{\rm s}\) is the coupling with the sign of Schwartz and Peskin, \(D_\mu=\partial_\mu-ig_{\rm s}A_\mu^aT^a\). Section 6.4 lists these rules in full. In this section only their colour factors matter. A tree diagram with \(n\) external gluons has a colour factor that is a product of \(f\)'s. Every internal adjoint index connects two of them. By (6.2) and (6.5), every such product can be rewritten as traces.</p>
+
+<div class="box example" id="eg-6-2"><p class="box-title">Example 6.2 <span class="tag">four gluons, from structure constants to traces</span></p>
+<p>The four-gluon amplitude has an \(s\)-, a \(t\)- and a \(u\)-channel diagram and a contact diagram. Recall \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\). Each exchange diagram has a product of two \(f\)'s. Each of the three terms of the contact vertex has one of the same three products:</p>
+\[
+c_s=f^{a_1a_2e}f^{ea_3a_4},\qquad c_t=f^{a_1a_3e}f^{ea_4a_2},\qquad c_u=f^{a_1a_4e}f^{ea_2a_3}.
+\]
+<p>So we can write \(i\M_4=g_{\rm s}^2\big(c_s\,n_s/s+c_t\,n_t/t+c_u\,n_u/u\big)\). The kinematic numerators \(n_{s,t,u}\) contain the exchange diagram of each channel and, multiplied by \(s/s\) etc., the piece of the contact diagram with the same colour factor. The Jacobi identity is \(c_s+c_t+c_u=0\).</p>
+<p>Now use (6.5). Write \(\Tr(1234)\) for \(\Tr(\Tt^{a_1}\Tt^{a_2}\Tt^{a_3}\Tt^{a_4})\) and use cyclicity, e.g. \(\Tr(2134)=\Tr(1342)\):</p>
+\[
+\begin{aligned}
+c_s&=-\half\big[\Tr(1234)-\Tr(1243)-\Tr(1342)+\Tr(1432)\big],\\[4pt]
+c_t&=-\half\big[\Tr(1342)-\Tr(1324)-\Tr(1423)+\Tr(1243)\big],\\[4pt]
+c_u&=-\half\big[\Tr(1423)-\Tr(1432)-\Tr(1234)+\Tr(1324)\big].
+\end{aligned}
+\]
+<p>Each of the six traces appears in exactly two of the three colour factors, with opposite signs. So the coefficients cancel in \(c_s+c_t+c_u\), which is the Jacobi identity again. Now collect the coefficient of each trace in \(i\M_4\). The coefficient of \(\Tr(1234)\) gets \(-\half\) from \(c_s\) and \(+\half\) from \(c_u\):</p>
+\[
+\begin{aligned}
+i\M_4=g_{\rm s}^2\Big\{&\big[\Tr(1234)+\Tr(1432)\big]\cdot\half\Big(\frac{n_u}{u}-\frac{n_s}{s}\Big)\\[4pt]
++&\big[\Tr(1342)+\Tr(1243)\big]\cdot\half\Big(\frac{n_s}{s}-\frac{n_t}{t}\Big)\\[4pt]
++&\big[\Tr(1423)+\Tr(1324)\big]\cdot\half\Big(\frac{n_t}{t}-\frac{n_u}{u}\Big)\Big\}.
+\end{aligned}
+\]
+<p>The coefficient of \(\Tr(1234)\) is the colour-ordered amplitude \(\Amp_4(1,2,3,4)\). Four things are already visible.</p>
+<ul>
+<li>\(\Amp_4(1,2,3,4)\) has poles only in \(s=s_{12}\) and \(u=s_{14}=s_{23}\), the channels of <em>adjacent</em> legs in the order 1234. The \(t\)-channel diagram, in which 1 and 3 meet, cannot be drawn without crossing lines when the legs sit in the cyclic order 1, 2, 3, 4. It does not contribute.</li>
+<li>\(\Tr(1234)\) and its reverse \(\Tr(1432)\) have the same coefficient. This is the reflection property at \(n=4\) (§6.5).</li>
+<li>The three different coefficients add up to zero. This is the \(\U(1)\) decoupling identity (§6.5).</li>
+<li>The \(1/N\) terms of the Fierz identity never appeared, because (6.5) is exact.</li>
+</ul>
+<p>The overall sign of the coupling does not matter here, since \(g_{\rm s}^2=g^2\). It matters only at odd \(n\) (§6.4).</p>
+</div>
+
+<p>The same steps work for any tree diagram. Cut an internal gluon line \(e\). The colour factor of each side, as a function of \(e\), has the form \(\Tr(X\Tt^e)\), where \(X\) is a nested commutator of the external generators on that side, for example \(X\propto[[\Tt^{a_1},\Tt^{a_2}],\Tt^{a_3}]\). Merging the two sides with (6.4) gives \(\Tr(XY)-\frac1N\Tr X\,\Tr Y\). The second term vanishes because a commutator has zero trace. Repeating this for every propagator turns each diagram into a single trace of nested commutators. Expanding those commutators gives a sum of single traces \(\Tr(\Tt^{a_{\sigma_1}}\cdots\Tt^{a_{\sigma_n}})\) with coefficients \(\pm1\) times factors of \(-i/\sqrt2\). In every trace that appears, the legs of each subtree are consecutive. Collecting coefficients gives the <b>trace decomposition</b> of the tree amplitude:</p>
+\[
+i\M_n(1^{a_1},\dots,n^{a_n})=g^{n-2}\sum_{\sigma\in S_n/\mathbb Z_n}\Tr\big(\Tt^{a_{\sigma_1}}\Tt^{a_{\sigma_2}}\cdots\Tt^{a_{\sigma_n}}\big)\,\Amp_n(\sigma_1^{h_{\sigma_1}},\dots,\sigma_n^{h_{\sigma_n}}).
+\tag{6.6}\]
+<p>Here \(\M\) is defined by \(S=1+i(2\pi)^4\delta^4(\sum p)\M\), so \(\Amp_n\) <em>includes</em> the factor \(i\) of the Feynman rules. The sum runs over orderings up to cyclic rotation, because the trace is cyclic. Fixing \(\sigma_1=1\) picks one representative from each class, so there are \((n-1)!\) terms. That is 2, 6, 24, 120 for \(n=3,4,5,6\). The coupling \(g\) in (6.6) is \(g=-g_{\rm s}\). Section 6.4 explains why this choice of sign keeps the formulas free of \((-1)^n\).</p>
+
+<p>For three gluons, (6.6) has two terms. By reflection (§6.5), \(\Amp_3(1,3,2)=-\Amp_3(1,2,3)\). With (6.2), \(\Tr(123)-\Tr(132)=i\sqrt2f^{a_1a_2a_3}\), so</p>
+\[
+\begin{gathered}
+i\M_3=g\big[\Tr(123)-\Tr(132)\big]\Amp_3(1,2,3)=i\sqrt2\,g\,f^{a_1a_2a_3}\,\Amp_3(1,2,3),\\[4pt]
+\Amp_3(1^-,2^-,3^+)=\frac{i\ang{1}{2}^3}{\ang{2}{3}\ang{3}{1}} .
+\end{gathered}
+\tag{6.7}\]
+<p>The three-point amplitude needs complex momenta (<a href="unit-02.html">Unit 2</a>, §2.7). The verification script checks (6.6) by building \(i\M_n\) from the \(f^{abc}\) Feynman rules with explicit \(\SU(3)\) generators. It uses a small full-colour Berends–Giele recursion and random colours, helicities and reference spinors. It also checks (6.7) at \(n=3\), with complex momenta. Both work for \(n=3,4,5,6\).</p>
+
+<div class="box note" id="note-6-2"><p class="box-title">Note <span class="tag">are the traces independent?</span></p>
+<p>The \((n-1)!\) traces are linearly independent functions of the colour labels only if \(N\) is large enough. For \(\SU(2)\) or \(\SU(3)\) at large \(n\) there are relations among them, so the coefficients \(\Amp_n\) are not uniquely fixed by \(\M_n\) alone. The \(\Amp_n\) of (6.6) are defined by the colour-ordered Feynman rules of §6.4, and those rules do not depend on \(N\). The full amplitude is gauge invariant for every \(N\). For large \(N\) the traces are independent, so every \(\Amp_n\) is gauge invariant. Since \(\Amp_n\) does not depend on \(N\), it is gauge invariant for all \(N\). In spinor-helicity language, gauge invariance means \(\Amp_n\) does not depend on the reference spinors. <a href="unit-07.html">Unit 7</a> uses this to simplify calculations.</p>
+</div>
+
+<div class="exercise" id="ex-6-4">
+<p class="box-title">Exercise 6.4 <span class="tag">c<sub>t</sub> and c<sub>u</sub> as traces</span></p>
+<p>Derive the trace forms of \(c_t\) and \(c_u\) in Example 6.2 from (6.5). Then use them to read off \(\Amp_4(1,3,4,2)\) and \(\Amp_4(1,4,2,3)\) in terms of \(n_{s,t,u}\), and check that \(\Amp_4(1,2,3,4)+\Amp_4(1,3,4,2)+\Amp_4(1,4,2,3)=0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>By (6.5),</p>
+\[
+\begin{aligned}
+c_t=f^{a_1a_3e}f^{ea_4a_2}&=-\half\Tr\big([\Tt^{a_1},\Tt^{a_3}][\Tt^{a_4},\Tt^{a_2}]\big)\\[4pt]
+&=-\half\big[\Tr(1342)-\Tr(1324)-\Tr(3142)+\Tr(3124)\big].
+\end{aligned}
+\]
+<p>By cyclicity \(\Tr(3142)=\Tr(1423)\) and \(\Tr(3124)=\Tr(1243)\), which gives the stated form. Likewise \(c_u=-\half[\Tr(1423)-\Tr(1432)-\Tr(4123)+\Tr(4132)]\) with \(\Tr(4123)=\Tr(1234)\) and \(\Tr(4132)=\Tr(1324)\).</p>
+<p>The coefficient of \(\Tr(1342)\) gets \(+\half\) from \(c_s\) and \(-\half\) from \(c_t\), so \(\Amp_4(1,3,4,2)=\half(n_s/s-n_t/t)\); recall \(g_{\rm s}^2=g^2\). The coefficient of \(\Tr(1423)\) gets \(+\half\) from \(c_t\) and \(-\half\) from \(c_u\), so \(\Amp_4(1,4,2,3)=\half(n_t/t-n_u/u)\). With \(\Amp_4(1,2,3,4)=\half(n_u/u-n_s/s)\), the three add to zero term by term. Each \(\Amp_4\) has poles only in its two adjacent channels: \(\Amp_4(1,3,4,2)\) in \(s_{13}\) and \(s_{12}\), and \(\Amp_4(1,4,2,3)\) in \(s_{14}\) and \(s_{13}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-5">
+<p class="box-title">Exercise 6.5 <span class="tag">three gluons with colour</span></p>
+<p>(a) Show that \(\Tr(\Tt^a\Tt^b\Tt^c)-\Tr(\Tt^a\Tt^c\Tt^b)=i\sqrt2f^{abc}\), and so derive (6.7) from (6.6). (b) Sum \(\abs{\M_3(1^-2^-3^+)}^2\) over the colours of all three gluons for \(\SU(3)\), and express the result in terms of \(\abs{\Amp_3}^2\). (c) How many terms does (6.6) have for \(n=7\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) This is (6.2) multiplied by \(i\sqrt2\). For \(n=3\) the two orderings in (6.6) are \((1,2,3)\) and \((1,3,2)\). Reversing \((1,2,3)\) gives \((3,2,1)\), which is cyclically \((1,3,2)\), so reflection with \(n=3\) gives \(\Amp_3(1,3,2)=-\Amp_3(1,2,3)\). Then \(i\M_3=g\Amp_3(1,2,3)[\Tr(123)-\Tr(132)]=i\sqrt2gf^{a_1a_2a_3}\Amp_3(1,2,3)\).</p>
+<p>(b) \(\sum_{abc}\abs{\M_3}^2=2g^2\sum_{abc}(f^{abc})^2\abs{\Amp_3}^2=2g^2N(N^2-1)\abs{\Amp_3}^2=48\,g^2\abs{\Amp_3}^2\) for \(N=3\), using Exercise 6.3(c).</p>
+<p>(c) \((7-1)!=720\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-4" data-short="6.4 Colour-ordered rules">6.4 Colour-ordered Feynman rules</h2>
+
+<p>The trace decomposition (6.6) says what to compute: the coefficient of one trace. This section builds Feynman rules that give that coefficient directly, so that the structure constants never appear. Start from the Yang–Mills rules (Schwartz ch. 26; Peskin–Schroeder ch. 16) in Feynman gauge, with all momenta incoming and gluons \((a,\mu,p_1)\), \((b,\nu,p_2)\), \((c,\rho,p_3)\), \((d,\sigma,p_4)\):</p>
+\[
+\begin{aligned}
+&\text{3-vertex:}\quad g_{\rm s}f^{abc}B^{\mu\nu\rho}(p_1,p_2,p_3),\\
+&\qquad B^{\mu\nu\rho}=g^{\nu\rho}(p_2-p_3)^\mu+g^{\rho\mu}(p_3-p_1)^\nu+g^{\mu\nu}(p_1-p_2)^\rho,\\[4pt]
+&\text{4-vertex:}\quad -ig_{\rm s}^2\big[f^{abe}f^{cde}(g^{\mu\rho}g^{\nu\sigma}-g^{\mu\sigma}g^{\nu\rho})+f^{ace}f^{bde}(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\sigma}g^{\nu\rho})\\
+&\qquad\qquad+f^{ade}f^{bce}(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma})\big],\\[4pt]
+&\text{propagator:}\quad \frac{-i\,\delta^{ab}g_{\mu\nu}}{p^2}.
+\end{aligned}
+\tag{6.8}\]
+<p>These rules belong to \(D_\mu=\partial_\mu-ig_{\rm s}A^a_\mu T^a\). Ghosts do not appear in tree amplitudes.</p>
+
+<div class="box derive" id="der-6-3"><p class="box-title">Derivation 6.3 · fill in the blanks <span class="tag">the colour-ordered three-vertex</span></p>
+<p>The bracket \(B\) is antisymmetric under the exchange of any two legs, together with their indices and momenta. For example, swapping legs 2 and 3 gives \(B^{\mu\rho\nu}(p_1,p_3,p_2)=\) <span class="blank">\(-B^{\mu\nu\rho}(p_1,p_2,p_3)\)</span>. Write this as \(B(1,3,2)=-B(1,2,3)\).</p>
+<p>Now insert (6.2), \(f^{abc}=-\frac{i}{\sqrt2}[\Tr(\Tt^a\Tt^b\Tt^c)-\Tr(\Tt^a\Tt^c\Tt^b)]\), and use the antisymmetry on the second term:</p>
+<p>\(g_{\rm s}f^{abc}B(1,2,3)=\) <span class="blank">\(-g_{\rm s}\Big[\Tr(\Tt^a\Tt^b\Tt^c)\,\tfrac{i}{\sqrt2}B(1,2,3)+\Tr(\Tt^a\Tt^c\Tt^b)\,\tfrac{i}{\sqrt2}B(1,3,2)\Big]\)</span>.</p>
+<p>Both orderings now come with the same function, \(V_3(1,2,3)\equiv\frac{i}{\sqrt2}B(1,2,3)\), evaluated with the legs in the order of the trace. The common prefactor is \(-g_{\rm s}\). Define the coupling of the colour-ordered rules as</p>
+<p>\(g\equiv\) <span class="blank">\(-g_{\rm s}\)</span>, so that the full vertex is \(g\sum_{\sigma\in S_3/\mathbb Z_3}\Tr(\sigma)\,V_3(\sigma)\).</p>
+<p>The propagator carries \(\delta^{ab}\). When two vertices are joined by a propagator, the sum over the internal colour \(e\) merges their traces by (6.4). The \(1/N\) term drops out, because each vertex is a combination of commutators, as in (6.5). So the colour-ordered propagator is \(-ig_{\mu\nu}/p^2\), with no colour factor.</p>
+<p>For the four-vertex, collect the coefficient of \(\Tr(\Tt^a\Tt^b\Tt^c\Tt^d)\) in each product of structure constants. By (6.5) it is <span class="blank">\(-\half\)</span> in \(f^{abe}f^{cde}\), <span class="blank">\(0\)</span> in \(f^{ace}f^{bde}\) and <span class="blank">\(+\half\)</span> in \(f^{ade}f^{bce}\). Exercise 6.6 completes the four-vertex.</p>
+</div>
+
+<p>The result is the set of <b>colour-ordered Feynman rules</b>. A colour-ordered vertex has its legs in a definite cyclic order, here \(1,2,3\) or \(1,2,3,4\), with all momenta incoming:</p>
+\[
+\begin{aligned}
+V_3^{\mu\nu\rho}(1,2,3)&=\frac{i}{\sqrt2}\Big[g^{\nu\rho}(p_2-p_3)^\mu+g^{\rho\mu}(p_3-p_1)^\nu+g^{\mu\nu}(p_1-p_2)^\rho\Big],\\[4pt]
+V_4^{\mu\nu\rho\sigma}(1,2,3,4)&=\frac{i}{2}\Big[2g^{\mu\rho}g^{\nu\sigma}-g^{\mu\nu}g^{\rho\sigma}-g^{\mu\sigma}g^{\nu\rho}\Big],\qquad \text{propagator}\quad\frac{-ig_{\mu\nu}}{p^2}.
+\end{aligned}
+\tag{6.9}\]
+<p>The full vertices are \(g\sum\Tr(\sigma)V_3(\sigma)\) over the 2 cyclic orderings of three legs and \(g^2\sum\Tr(\sigma)V_4(\sigma)\) over the 6 cyclic orderings of four. These are the rules (7.1) of <a href="unit-07.html">Unit 7</a> and of the library's Berends–Giele code. To compute \(\Amp_n(1,2,\dots,n)\):</p>
+<ol>
+<li>Put the legs on a circle in the order \(1,2,\dots,n\).</li>
+<li>Draw every tree diagram with cubic and quartic vertices that can be drawn inside the circle without crossing lines. These are the <b>planar</b> diagrams.</li>
+<li>Read the legs of every vertex in the same rotational sense as the external legs, and use (6.9). Each external gluon brings its polarization vector \(\eps_\mu(p_i)\) from <a href="unit-04.html">Unit 4</a>.</li>
+<li>Add the diagrams. There are no colour factors, no couplings and, at tree level, no symmetry factors.</li>
+</ol>
+<p>The result includes the factors of \(i\) from the vertices and propagators, as (6.6) requires. A diagram with \(n_3\) cubic and \(n_4\) quartic vertices carries \(g^{n_3+2n_4}=g^{n-2}\) (Exercise 6.8), which is the prefactor in (6.6).</p>
+
+<div class="box note" id="note-6-3"><p class="box-title">Note <span class="tag">the sign of \(g\)</span></p>
+<p>The colour-ordered coupling is \(g=-g_{\rm s}\), where \(g_{\rm s}\) is the coupling of Schwartz and Peskin. This is a convention, not physics. The field redefinition \(A_\mu\to-A_\mu\) turns \(D_\mu=\partial_\mu-ig_{\rm s}A_\mu\) into \(\partial_\mu+ig_{\rm s}A_\mu\), so it flips the sign of the coupling. It also flips the sign of every external gluon state, which multiplies an \(n\)-gluon amplitude by \((-1)^n\). Concretely:</p>
+<ul>
+<li>With the rules (6.9) and Schwartz's coupling, the decomposition reads \(i\M_n=(-1)^n g_{\rm s}^{n-2}\sum\Tr(\sigma)\Amp_n(\sigma)\). The sign comes from \((-1)^{n_3}=(-1)^n\).</li>
+<li>Only amplitudes with an odd number of gluons change. No \(\abs{\M}^2\) changes.</li>
+<li>With this choice the three-point amplitude is \(\Amp_3(1^-2^-3^+)=+i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\). Every MHV amplitude is \(+i\) times a Parke–Taylor factor, with no \((-1)^n\).</li>
+</ul>
+<p><a href="unit-07.html">Unit 7</a> (§7.3) and the rest of the book use the same convention. Our verification script builds the full-colour amplitude from (6.8) with \(g_{\rm s}=-g\) and confirms (6.6) for \(n=3,4,5,6\). If you compare with another reference, check \(\Amp_3\) or \(\Amp_5\) for a relative sign.</p>
+</div>
+
+<h3>Planar diagrams</h3>
+<p>Figure 6.2 shows the four-gluon case. For the ordering \((1,2,3,4)\) the \(s_{12}\) and \(s_{23}\) exchange diagrams and the contact diagram are planar. The \(s_{13}\) exchange diagram is not: legs 1 and 3 sit opposite each other on the circle, and joining them crosses the line that joins 2 and 4. This is the diagrammatic reason that \(\Amp_4(1,2,3,4)\) has no \(t\)-channel pole, which we saw in Example 6.2.</p>
+
+<figure class="fig" id="fig-6-2">
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"p2":[22,124],"p3":[138,124],"p4":[138,16],"a":[55,70],"b":[105,70]},"e":[["p1","a","g"],["p2","a","g"],["a","b","g"],["b","p3","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["3",148,134],["4",148,16],["(a)  1/s_{12}",80,152]]}'></div>
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"p2":[22,124],"p3":[138,124],"p4":[138,16],"a":[80,45],"b":[80,95]},"e":[["p1","a","g"],["p4","a","g"],["a","b","g"],["b","p2","g"],["b","p3","g"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["3",148,134],["4",148,16],["(b)  1/s_{23}",80,152]]}'></div>
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"p2":[22,124],"p3":[138,124],"p4":[138,16],"c":[80,70]},"e":[["p1","c","g"],["p2","c","g"],["p3","c","g"],["p4","c","g"]],"dot":["c"],"t":[["1",12,16],["2",12,134],["3",148,134],["4",148,16],["(c)  contact",80,152]]}'></div>
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"p2":[22,124],"p3":[138,124],"p4":[138,16],"a":[58,70],"b":[102,70]},"e":[["p1","a","g"],["a","p3","g"],["a","b","g"],["p2","b","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["3",148,134],["4",148,16],["(d)  1/s_{13}",80,152]]}'></div>
+<figcaption><b>Figure 6.2</b> Four-gluon diagrams with the legs in the cyclic order 1, 2, 3, 4 (counter-clockwise from the top left). Diagrams (a)–(c) are planar and make up \(\Amp_4(1,2,3,4)\). Diagram (d) joins the opposite legs 1 and 3, so its lines must cross. It contributes to the orderings \((1,3,2,4)\) and \((1,4,2,3)\) instead, where 1 and 3 are neighbours.</figcaption>
+</figure>
+
+<p>In a planar diagram every propagator separates the circle into two arcs, so it carries the momentum of a set of <em>adjacent</em> legs, \(P_{i,j}=p_i+p_{i+1}+\dots+p_j\). Colour-ordered amplitudes therefore have poles only in the invariants \(s_{i,i+1,\dots,j}=P_{i,j}^2\) of consecutive legs. There are \(n(n-3)/2\) such channels: 2 for \(n=4\), 5 for \(n=5\) and 9 for \(n=6\). These poles, and the corresponding collinear and soft limits, are much simpler than those of \(\M_n\). <a href="unit-08.html">Unit 8</a> and Part III use them heavily.</p>
+<p>Planar diagrams have a neat dual picture. Draw the \(n\) legs as the edges of an \(n\)-gon. Each propagator then crosses one diagonal, a cubic vertex sits in a triangle and a quartic vertex in a quadrilateral. So the colour-ordered diagrams of \(\Amp_n\) are the dissections of the \(n\)-gon into triangles and quadrilaterals by non-crossing diagonals. The cubic diagrams alone are the triangulations, counted by the Catalan number \(C_{n-2}\). The table compares the counts.</p>
+
+<table class="center">
+<tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>Feynman diagrams for \(\M_n\)</td><td>4</td><td>25</td><td>220</td><td>2485</td><td>34300</td><td>559405</td><td>10525900</td></tr>
+<tr><td>colour-ordered diagrams for \(\Amp_n\)</td><td>3</td><td>10</td><td>38</td><td>154</td><td>654</td><td>2871</td><td>12925</td></tr>
+<tr><td>cubic only (Catalan \(C_{n-2}\))</td><td>2</td><td>5</td><td>14</td><td>42</td><td>132</td><td>429</td><td>1430</td></tr>
+</table>
+
+<div class="box example" id="eg-6-3"><p class="box-title">Example 6.3 <span class="tag">counting at five points</span></p>
+<p><b>Full colour.</b> A five-point tree has either three cubic vertices or one cubic and one quartic vertex, because \(n_3+2n_4=3\). With only cubic vertices, the number of trees with \(n\) labelled legs is \((2n-5)!!\), so \(5!!=15\) for \(n=5\). With one quartic vertex, the cubic vertex holds two external legs and the propagator, and the other three legs meet at the quartic vertex. Choosing the pair gives \(\binom52=10\) diagrams. The total is \(15+10=25\).</p>
+<p><b>Colour-ordered.</b> For \(\Amp_5(1,2,3,4,5)\) the diagrams are the dissections of a pentagon. Each triangulation uses two non-crossing diagonals, and there are 5 of them: one for each vertex the two diagonals can share. These are the cubic diagrams, with propagators \(1/(s_{12}s_{45})\), \(1/(s_{23}s_{51})\), \(1/(s_{34}s_{12})\), \(1/(s_{45}s_{23})\) and \(1/(s_{51}s_{34})\). A single diagonal cuts the pentagon into a triangle and a quadrilateral. There are 5 diagonals, so 5 diagrams with one quartic vertex, with propagators \(1/s_{12},\dots,1/s_{51}\). The total is \(5+5=10\).</p>
+<p>So \(\Amp_5\) needs 10 diagrams, but \(\M_5\) needs 25, each with a more complicated colour factor. By §6.5, only \((5-2)!=6\) orderings are independent, and one ordering suffices for many purposes. The verification script computes both counts for \(n\le10\) by brute force.</p>
+</div>
+
+<p>Even 10 diagrams is wasteful, because subdiagrams repeat. Berends and Giele (<i>Nucl. Phys.</i> B306 (1988) 759) organized the sum as a recursion for the off-shell current \(J^\mu(1,\dots,k)\). This current is the sum of all planar diagrams with on-shell legs \(1,\dots,k\) and one off-shell leg, including its propagator:</p>
+\[
+\begin{aligned}
+J^\mu(1,\dots,k)=\frac{-i}{P_{1,k}^2}\Big[&\sum_{j=1}^{k-1}V_3^{\mu\nu\rho}\,J_\nu(1..j)\,J_\rho(j{+}1..k)\\
+&+\sum_{j=1}^{k-2}\sum_{l=j+1}^{k-1}V_4^{\mu\nu\rho\sigma}\,J_\nu(1..j)\,J_\rho(j{+}1..l)\,J_\sigma(l{+}1..k)\Big].
+\end{aligned}
+\]
+<p>The recursion starts from \(J^\mu(i)=\eps_i^\mu\). In \(V_3\) the legs are, in order, the off-shell leg with incoming momentum \(-P_{1,k}\), then the blocks with momenta \(P_{1,j}\) and \(P_{j+1,k}\). The amplitude \(\Amp_n\) is the bracket of \(J(1,\dots,n-1)\), without its propagator, contracted with \(\eps_n\). Each current is computed once and reused, so the cost grows only like \(n^4\). This is the "\(\Amp\)" of the calculator, of every tool in this book and of the verification scripts.</p>
+
+<div class="tool" id="tool-6-1"><div class="tool-head"><span>Tool 6.1 · Calculator: Berends–Giele against Parke–Taylor</span><span class="hint-text">change the helicities and the PT arguments; try n = 6 orderings</span></div><div class="tool-body" data-tool="calc" data-n="5" data-kin="real" data-lhs="A(-+-++)" data-rhs="i*PT(1,3)"></div></div>
+<p>In the calculator, <code>A(-+-++)</code> evaluates the colour-ordered rules (6.9) for the ordering \(1,2,3,4,5\) by Berends–Giele recursion. <code>PT(1,3)</code> is \(\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\). The two sides agree for every choice of the two negative helicities, so \(\Amp_n=i\,\mathrm{PT}\) is the Parke–Taylor formula proved in <a href="unit-08.html">Unit 8</a>. With all helicities \(+\), or with one \(-\), the left side is zero (<a href="unit-07.html">Unit 7</a>).</p>
+
+<div class="exercise" id="ex-6-6">
+<p class="box-title">Exercise 6.6 <span class="tag">the colour-ordered four-vertex</span></p>
+<p>(a) Finish Derivation 6.3: show that the coefficient of \(\Tr(\Tt^a\Tt^b\Tt^c\Tt^d)\) in the four-vertex of (6.8) is \(g_{\rm s}^2V_4^{\mu\nu\rho\sigma}(1,2,3,4)\) with \(V_4\) as in (6.9). (b) Show that \(V_4\) is unchanged when the cyclic order is reversed to \((1,4,3,2)\), and that \(V_3\) changes sign.</p>
+<details class="hint"><summary>Hint</summary><p>Use \(f^{abe}f^{cde}=f^{abe}f^{ecd}\) and (6.5). Only traces that are cyclic rotations of \(\Tr(abcd)\) count, e.g. \(\Tr(dabc)\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) By (6.5), \(f^{abe}f^{ecd}=-\half[\Tr(abcd)-\Tr(abdc)-\Tr(bacd)+\Tr(badc)]\). Only the first trace is a rotation of \(\Tr(abcd)\), so the coefficient is \(-\half\). Next, \(f^{ace}f^{ebd}=-\half[\Tr(acbd)-\Tr(acdb)-\Tr(cabd)+\Tr(cadb)]\), and none of these four is a rotation of \(\Tr(abcd)\). Last, \(f^{ade}f^{ebc}=-\half[\Tr(adbc)-\Tr(adcb)-\Tr(dabc)+\Tr(dacb)]\), and \(\Tr(dabc)=\Tr(abcd)\) gives the coefficient \(+\half\). The coefficient of \(\Tr(abcd)\) in the four-vertex is therefore</p>
+\[
+-ig_{\rm s}^2\Big[-\half\big(g^{\mu\rho}g^{\nu\sigma}-g^{\mu\sigma}g^{\nu\rho}\big)+\half\big(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma}\big)\Big]=\frac{i}{2}g_{\rm s}^2\Big[2g^{\mu\rho}g^{\nu\sigma}-g^{\mu\nu}g^{\rho\sigma}-g^{\mu\sigma}g^{\nu\rho}\Big].
+\]
+<p>Since \(g_{\rm s}^2=g^2\), the sign convention does not enter here. Each of the six cyclic orderings appears once, so the full vertex is \(g^2\sum_{\sigma\in S_4/\mathbb Z_4}\Tr(\sigma)V_4(\sigma)\).</p>
+<p>(b) In the order \((1,4,3,2)\) the four positions hold \((\mu,\sigma,\rho,\nu)\). So \(V_4(1,4,3,2)=\frac i2[2g^{\mu\rho}g^{\sigma\nu}-g^{\mu\sigma}g^{\rho\nu}-g^{\mu\nu}g^{\sigma\rho}]\), which is the same as \(V_4(1,2,3,4)\). The term with weight 2 pairs opposite legs, and reversal keeps opposite legs opposite. For \(V_3\), reversing \((1,2,3)\) gives \((1,3,2)\), a single swap, and \(B\) is antisymmetric.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-7">
+<p class="box-title">Exercise 6.7 <span class="tag">six-point diagrams</span></p>
+<p>(a) Show that \(\Amp_6\) has \(14+21+3=38\) colour-ordered diagrams, with 0, 1 and 2 quartic vertices respectively. (b) List its 9 pole channels. (c) The full-colour count is 220. How many of these diagrams use only cubic vertices?</p>
+<details class="hint"><summary>Hint</summary><p>A hexagon has 9 diagonals: 6 short ones, which cut off a triangle, and 3 long ones, which cut it into two quadrilaterals. A dissection with pieces of sizes \(m_i\) has \(\sum_i(m_i-2)=n-2\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Since \(\sum(m_i-2)=4\), the pieces are four triangles, two triangles and a quadrilateral, or two quadrilaterals. The triangulations number \(C_4=14\). Two quadrilaterals need one long diagonal: 3 ways. A quadrilateral and two triangles need two non-crossing diagonals. Either both are short (cut off two vertices that are not adjacent): \(\binom62-6=9\) ways. Or one is long and the other cuts one of its two quadrilaterals: \(3\times2\times2=12\) ways. That gives \(9+12=21\), and in total \(14+21+3=38\).</p>
+<p>(b) Two-particle channels \(s_{12},s_{23},s_{34},s_{45},s_{56},s_{61}\) and three-particle channels \(s_{123},s_{234},s_{345}\). Note \(s_{456}=s_{123}\) by momentum conservation. That is \(6\cdot3/2=9\).</p>
+<p>(c) \((2\cdot6-5)!!=7!!=105\). The remaining diagrams split as 105 with one quartic vertex and 10 with two, so \(105+105+10=220\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-5" data-short="6.5 Relations">6.5 Relations among colour-ordered amplitudes</h2>
+
+<p>There are \((n-1)!\) colour-ordered amplitudes in (6.6), but they are not independent. Four relations cut the number down.</p>
+
+<p><b>Cyclicity and reflection.</b> \(\Amp_n\) depends only on the cyclic order, because the trace is cyclic and so is the set of planar diagrams. Reversing the order reads every vertex in the opposite sense. By Exercise 6.6(b), \(V_3\) is odd under this, \(V_4\) is even and propagators do not care. So each diagram changes by \((-1)^{n_3}\), and \(n_3\equiv n\) modulo 2 by Exercise 6.8:</p>
+\[
+\begin{gathered}
+\Amp_n(2,3,\dots,n,1)=\Amp_n(1,2,\dots,n),\\[4pt]
+\Amp_n(n,n-1,\dots,1)=(-1)^n\,\Amp_n(1,2,\dots,n).
+\end{gathered}
+\tag{6.10}\]
+<p>In (6.6), the traces \(\Tr(\sigma)\) and \(\Tr(\sigma^T)\) are complex conjugates of each other. So reflection pairs them as \(\Tr(\sigma)+(-1)^n\Tr(\sigma^T)\), which is \(2\,\mathrm{Re}\Tr(\sigma)\) or \(2i\,\mathrm{Im}\Tr(\sigma)\). Example 6.2 showed this at \(n=4\), and (6.7) at \(n=3\).</p>
+
+<p><b>\(\U(1)\) decoupling.</b> Fix the cyclic order of legs \(2,\dots,n\) and move leg 1 through every gap. The sum of the \(n-1\) amplitudes vanishes:</p>
+\[
+\begin{aligned}
+&\Amp_n(1,2,3,\dots,n)+\Amp_n(2,1,3,\dots,n)+\Amp_n(2,3,1,\dots,n)\\
+&\qquad+\dots+\Amp_n(2,3,\dots,n-1,1,n)=0.
+\end{aligned}
+\tag{6.11}\]
+<p>For \(n=4\) this is \(\Amp_4(1,2,3,4)+\Amp_4(1,3,4,2)+\Amp_4(1,4,2,3)=0\), which we met in Example 6.2. The name comes from the proof.</p>
+
+<div class="box derive" id="der-6-4"><p class="box-title">Derivation 6.4 · fill in the blanks <span class="tag">\(\U(1)\) decoupling</span></p>
+<p>Replace \(\SU(N)\) by \(\U(N)\). Add the generator \(\Tt^0=\id/\sqrt N\), so that \(\Tr(\Tt^0\Tt^0)=\) <span class="blank">\(1\)</span>. The Fierz identity for the \(N^2\) generators of \(\U(N)\) has no \(1/N\) term, since this is just the completeness relation of the basis in Derivation 6.2. But the \(1/N\) terms never contributed to (6.6) anyway, so (6.6) holds for \(\U(N)\) with the <em>same</em> \(\Amp_n\).</p>
+<p>The new generator commutes with every matrix, so \(f^{0bc}=\) <span class="blank">\(0\)</span>. The \(\U(1)\) gluon has no three- or four-gluon vertices. A pure-gluon amplitude with one \(\U(1)\) gluon and \(n-1\) \(\SU(N)\) gluons therefore vanishes: every diagram has a vertex at which that gluon attaches.</p>
+<p>Put \(a_1=0\) in (6.6). Each trace becomes \(\Tr(\cdots\Tt^0\cdots)=\) <span class="blank">\(\frac{1}{\sqrt N}\Tr(\cdots)\)</span>, the trace of the other \(n-1\) generators in their cyclic order. Group the \((n-1)!\) terms by that cyclic order \(\tau\) of legs \(2,\dots,n\). Each \(\tau\) occurs <span class="blank">\(n-1\)</span> times, once for each gap into which leg 1 can be inserted. So</p>
+\[
+0=\frac{g^{n-2}}{\sqrt N}\sum_{\tau\in S_{n-1}/\mathbb Z_{n-1}}\Tr\big(\Tt^{a_{\tau_1}}\cdots\Tt^{a_{\tau_{n-1}}}\big)\sum_{\text{gaps}}\Amp_n(\tau\text{ with 1 inserted}).
+\]
+<p>For large enough \(N\) the traces of \(n-1\) generators are linearly independent. The \(\Amp_n\) do not depend on \(N\), so each inner sum vanishes. That is (6.11).</p>
+</div>
+
+<p>The \(\U(1)\) gluon is a photon. It couples to quarks (§6.7), but not to gluons. For an MHV amplitude, (6.11) can be checked directly.</p>
+
+<div class="box example" id="eg-6-4"><p class="box-title">Example 6.4 <span class="tag">\(\U(1)\) decoupling for Parke–Taylor</span></p>
+<p>Let leg \(k\) have positive helicity, and let \(i,j\) be the two negative-helicity legs. Write the cyclic order of the other legs as \(\dots,a,b,\dots\). Inserting \(k\) between \(a\) and \(b\) replaces \(\ang{a}{b}\) in the Parke–Taylor denominator by \(\ang{a}{k}\ang{k}{b}\):</p>
+\[
+\Amp_n(\dots,a,k,b,\dots)=\frac{i\ang{i}{j}^4}{\ang{\cdot}{\cdot}\cdots\ang{a}{b}\cdots\ang{\cdot}{\cdot}}\times\frac{\ang{a}{b}}{\ang{a}{k}\ang{k}{b}}.
+\]
+<p>The first factor is the same for all \(n-1\) insertions. So (6.11) says that the <em>eikonal factors</em> \(\ang{a}{b}/(\ang{a}{k}\ang{k}{b})\) add up to zero around the cycle. Pick any spinor \(\xi\) with \(\ang{\xi}{k}\ne0\) and define \(F(x)=\ang{\xi}{x}/(\ang{\xi}{k}\ang{k}{x})\). Then</p>
+\[
+F(b)-F(a)=\frac{\ang{\xi}{b}\ang{k}{a}-\ang{\xi}{a}\ang{k}{b}}{\ang{\xi}{k}\ang{k}{a}\ang{k}{b}}=\frac{-\ang{\xi}{k}\ang{a}{b}}{\ang{\xi}{k}\ang{k}{a}\ang{k}{b}}=\frac{\ang{a}{b}}{\ang{a}{k}\ang{k}{b}},
+\]
+<p>where the middle step is the Schouten identity, \(\ang{\xi}{b}\ang{k}{a}+\ang{\xi}{k}\ang{a}{b}+\ang{\xi}{a}\ang{b}{k}=0\). Each eikonal factor is a difference, so the sum around a closed cycle telescopes to zero. The same identity appeared in <a href="unit-05.html">Unit 5</a> (Theorem 5.3) as the soft-photon factor. At four points, with \(1^-2^-3^+4^+\), (6.11) is</p>
+\[
+\frac{\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}+\frac{\ang{1}{2}^4}{\ang{1}{3}\ang{3}{4}\ang{4}{2}\ang{2}{1}}+\frac{\ang{1}{2}^4}{\ang{1}{4}\ang{4}{2}\ang{2}{3}\ang{3}{1}}=0,
+\]
+<p>which Tool 6.2 checks numerically.</p>
+</div>
+
+<div class="tool" id="tool-6-2"><div class="tool-head"><span>Tool 6.2 · Calculator: \(\U(1)\) decoupling at four points</span><span class="hint-text">press "New random point"; try A(--++) on the left</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="&lt;12&gt;^4/(&lt;13&gt;&lt;34&gt;&lt;42&gt;&lt;21&gt;) + &lt;12&gt;^4/(&lt;14&gt;&lt;42&gt;&lt;23&gt;&lt;31&gt;)" data-rhs="-&lt;12&gt;^4/(&lt;12&gt;&lt;23&gt;&lt;34&gt;&lt;41&gt;)"></div></div>
+
+<p><b>Kleiss–Kuijf.</b> Kleiss and Kuijf (<i>Nucl. Phys.</i> B312 (1989) 616) found the general linear relations with constant coefficients. Split the legs other than \(1\) and \(n\) into two lists \(\alpha\) and \(\beta\). Then</p>
+\[
+\Amp_n(1,\alpha,n,\beta)=(-1)^{|\beta|}\sum_{\sigma\in\alpha\,\sqcup\!\sqcup\,\beta^T}\Amp_n(1,\sigma,n),
+\tag{6.12}\]
+<p>where \(|\beta|\) is the length of \(\beta\), \(\beta^T\) is \(\beta\) reversed and the shuffle \(\alpha\sqcup\!\sqcup\,\beta^T\) contains every merge of the two lists that keeps the order within each. With \(\alpha\) empty, (6.12) is reflection. With one element in \(\alpha\), it is \(\U(1)\) decoupling combined with reflection. Del Duca, Dixon and Maltoni (hep-ph/9910563) proved the general case by writing the colour factors in a basis of structure constants. For \(n=4\):</p>
+\[
+\Amp_4(1,2,4,3)=-\Amp_4(1,2,3,4)-\Amp_4(1,3,2,4).
+\]
+<p>Every amplitude can be written in terms of the \((n-2)!\) amplitudes \(\Amp_n(1,\sigma,n)\) with legs 1 and \(n\) adjacent. No relation with constant coefficients reduces this further. The verification script checks this by computing the numerical rank of the \((n-1)!\) amplitudes over many phase-space points for \(n=4,5,6\).</p>
+
+<p><b>BCJ, an aside.</b> Bern, Carrasco and Johansson (arXiv:0805.3993) found further relations whose coefficients depend on the kinematics. The simplest family is</p>
+\[
+\sum_{i=3}^{n}\Big(\sum_{j=3}^{i}s_{2j}\Big)\Amp_n(1,3,\dots,i,2,i+1,\dots,n)=0 .
+\tag{6.13}\]
+<p>At four points, momentum conservation gives \(s_{23}+s_{24}=-s_{12}\), and (6.13) becomes \(s_{23}\Amp_4(1,3,2,4)=s_{12}\Amp_4(1,3,4,2)\) (Exercise 6.11). BCJ relations reduce the basis to \((n-3)!\) amplitudes. They are tied to the colour–kinematics duality and the double copy of <a href="unit-12.html">Unit 12</a> (§12.2). Here we only check them numerically.</p>
+
+<table class="center">
+<tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>orderings \((n-1)!\)</td><td>6</td><td>24</td><td>120</td><td>720</td></tr>
+<tr><td>after reflection \((n-1)!/2\)</td><td>3</td><td>12</td><td>60</td><td>360</td></tr>
+<tr><td>after Kleiss–Kuijf \((n-2)!\)</td><td>2</td><td>6</td><td>24</td><td>120</td></tr>
+<tr><td>after BCJ \((n-3)!\)</td><td>1</td><td>2</td><td>6</td><td>24</td></tr>
+</table>
+
+<div class="tool" id="tool-6-3"><div class="tool-head"><span>Tool 6.3 · All orderings at one phase-space point</span><span class="hint-text">change n and the helicities; vary N to see the colour sum</span></div><div class="tool-body" data-tool="u06-orderings" data-n="4"></div></div>
+<p>Tool 6.3 lists every \(\Amp_n(1,\sigma)\) at a random physical point, computed with Berends–Giele, and checks reflection and \(\U(1)\) decoupling. The lower panel anticipates §6.6. It compares the exact colour sum with the leading-colour formula for several \(N\). Try \(n=4\) and \(n=5\), where the two agree for every \(N\), and then \(n=6\).</p>
+
+<div class="exercise" id="ex-6-8">
+<p class="box-title">Exercise 6.8 <span class="tag">vertex counting and reflection</span></p>
+<p>(a) Show that every tree diagram with \(n\) external gluons, \(n_3\) cubic and \(n_4\) quartic vertices has \(n_3+2n_4=n-2\). (b) Deduce reflection, (6.10). (c) Check reflection at \(n=3\) using (6.7).</p>
+<details class="hint"><summary>Hint</summary><p>Count line ends at the vertices in two ways. For a tree, the number of internal lines is one less than the number of vertices.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Let \(P\) be the number of propagators. The vertices have \(3n_3+4n_4\) line ends. Each external line supplies one and each propagator two, so \(3n_3+4n_4=n+2P\). A connected tree with \(V=n_3+n_4\) vertices has \(P=V-1\). Substituting gives \(3n_3+4n_4=n+2n_3+2n_4-2\), i.e. \(n_3+2n_4=n-2\).</p>
+<p>(b) Reversing the order multiplies each diagram by \((-1)^{n_3}\), and \(n_3=n-2-2n_4\) has the parity of \(n\). So every diagram, and hence \(\Amp_n\), picks up \((-1)^n\).</p>
+<p>(c) \((3,2,1)\) is cyclically \((1,3,2)\). Swapping legs 1 and 2 in \(i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\) gives \(i\ang{2}{1}^3/(\ang{1}{3}\ang{3}{2})=-i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\), which is \((-1)^3\) times the original.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-9">
+<p class="box-title">Exercise 6.9 <span class="tag">Kleiss–Kuijf at four and five points</span></p>
+<p>(a) Show that the four-point Kleiss–Kuijf relation above is \(\U(1)\) decoupling with leg 3 as the photon. (b) Show that (6.12) with \(\alpha\) empty is reflection. (c) Write out (6.12) for \(\Amp_5(1,2,5,3,4)\), and check it with Tool 6.1 for helicities \(1^-2^-3^+4^+5^+\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Insert leg 3 into the three gaps of the cyclic order \((1,2,4)\): \(\Amp_4(1,3,2,4)+\Amp_4(1,2,3,4)+\Amp_4(1,2,4,3)=0\). That is the four-point relation.</p>
+<p>(b) With \(\alpha\) empty there is one shuffle, \(\beta^T\), so \(\Amp_n(1,n,\beta)=(-1)^{n-2}\Amp_n(1,\beta^T,n)\). Reversing \((1,\beta^T,n)\) gives \((n,\beta,1)\), which is cyclically \((1,n,\beta)\). So this is (6.10).</p>
+<p>(c) Here \(\alpha=(2)\), \(\beta=(3,4)\), \(\beta^T=(4,3)\), and \(|\beta|=2\). The shuffles of \((2)\) with \((4,3)\) are \((2,4,3)\), \((4,2,3)\) and \((4,3,2)\):</p>
+\[
+\Amp_5(1,2,5,3,4)=\Amp_5(1,2,4,3,5)+\Amp_5(1,4,2,3,5)+\Amp_5(1,4,3,2,5).
+\]
+<p>All four are MHV with numerator \(i\ang{1}{2}^4\). After dividing by \(i\ang{1}{2}^4\), each is the inverse of a cyclic product of angle brackets. In the calculator, enter</p>
+<p><code>1/(&lt;12&gt;&lt;25&gt;&lt;53&gt;&lt;34&gt;&lt;41&gt;)</code> on the left and <code>1/(&lt;12&gt;&lt;24&gt;&lt;43&gt;&lt;35&gt;&lt;51&gt;) + 1/(&lt;14&gt;&lt;42&gt;&lt;23&gt;&lt;35&gt;&lt;51&gt;) + 1/(&lt;14&gt;&lt;43&gt;&lt;32&gt;&lt;25&gt;&lt;51&gt;)</code> on the right.</p>
+<p>The two sides agree at every point.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-10">
+<p class="box-title">Exercise 6.10 <span class="tag">how many to compute</span></p>
+<p>For \(n=6\) and \(n=7\), how many colour-ordered amplitudes appear in (6.6), how many are left after reflection, after Kleiss–Kuijf and after BCJ? For \(n=6\), how many Feynman diagrams do you need for one ordering, and how does that compare with the full-colour count?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(n=6\): 120, 60, 24 and 6. \(n=7\): 720, 360, 120 and 24. One six-point ordering needs 38 colour-ordered diagrams, and Berends–Giele needs even less work. The full-colour amplitude has 220 diagrams, each with its own colour factor. Even all 24 Kleiss–Kuijf basis amplitudes together are cheap compared with summing over colours diagram by diagram.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-11">
+<p class="box-title">Exercise 6.11 <span class="tag">BCJ at four points</span></p>
+<p>(a) Derive \(s_{23}\Amp_4(1,3,2,4)=s_{12}\Amp_4(1,3,4,2)\) from (6.13). (b) Prove it for \(1^-2^-3^+4^+\) using the Parke–Taylor form and momentum conservation.</p>
+<details class="hint"><summary>Hint</summary><p>Use \(s_{ij}=\ang{i}{j}\sq{j}{i}\), and \(\sum_j\ang{4}{j}\sq{j}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The terms of (6.13) are \(i=3\), with coefficient \(s_{23}\) and ordering \((1,3,2,4)\), and \(i=4\), with coefficient \(s_{23}+s_{24}\) and ordering \((1,3,4,2)\). For massless momenta \(s_{21}+s_{23}+s_{24}=2p_2\cdot(p_1+p_3+p_4)=-2p_2^2=0\), so \(s_{23}+s_{24}=-s_{12}\). Then \(s_{23}\Amp_4(1,3,2,4)-s_{12}\Amp_4(1,3,4,2)=0\).</p>
+<p>(b) The ratio of the two Parke–Taylor forms is</p>
+\[
+\frac{\Amp_4(1,3,2,4)}{\Amp_4(1,3,4,2)}=\frac{\ang{1}{3}\ang{3}{4}\ang{4}{2}\ang{2}{1}}{\ang{1}{3}\ang{3}{2}\ang{2}{4}\ang{4}{1}}=\frac{\ang{3}{4}\ang{1}{2}}{\ang{3}{2}\ang{4}{1}} .
+\]
+<p>We need this to equal \(s_{12}/s_{23}=\ang{1}{2}\sq{2}{1}/(\ang{2}{3}\sq{3}{2})\). Cross-multiply, cancel \(\ang{1}{2}\ang{2}{3}\) and use \(\ang{3}{2}=-\ang{2}{3}\), \(\sq{2}{1}=-\sq{1}{2}\). The claim becomes \(\ang{4}{1}\sq{1}{2}=\ang{3}{4}\sq{3}{2}\). Momentum conservation, \(\sum_j\ang{4}{j}\sq{j}{2}=0\), gives \(\ang{4}{1}\sq{1}{2}+\ang{4}{3}\sq{3}{2}=0\), which is exactly this.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-6" data-short="6.6 Colour sums">6.6 Colour sums</h2>
+
+<p>Cross sections need \(\abs{\M}^2\) summed over the colours of all external gluons. Squaring (6.6) and fixing \(\sigma_1=\tau_1=1\) gives a quadratic form in the colour-ordered amplitudes:</p>
+\[
+\begin{gathered}
+\sum_{\rm colours}\abs{\M_n}^2=g^{2n-4}\sum_{\sigma,\tau\in S_{n-1}}\Amp_n(1,\sigma)^*\,C_{\sigma\tau}\,\Amp_n(1,\tau),\\[4pt]
+C_{\sigma\tau}=\sum_{a_1,\dots,a_n}\Tr(1,\sigma)^*\,\Tr(1,\tau).
+\end{gathered}
+\tag{6.14}\]
+<p>The <b>colour matrix</b> \(C\) is pure group theory. Since the generators are Hermitian, \(\Tr(\sigma)^*=\Tr(\sigma^T)\), so each entry is a sum of products of two traces. Replace every gluon by the Fierz identity (6.3), as in Figure 6.1. Each gluon then gives either a pair of index lines or \(-1/N\) times a disconnected piece. Each of the \(2^n\) terms is a power of \(-1/N\) times one factor of \(N\) for every closed index loop. So \(C_{\sigma\tau}\) is an explicit polynomial in \(N\) and \(1/N\), and it is real and symmetric. The tool and the verification script compute it this way, and the script also checks it by summing over explicit \(\SU(3)\) labels.</p>
+<p>On the diagonal, the two traces have the same cyclic order. Gluing them gives \(n\) index loops, the maximum, so \(C_{\sigma\sigma}=N^{n-2}(N^2-1)\,[1+O(1/N^2)]\). Off the diagonal at least two loops are lost, so \(C_{\sigma\tau}=O(N^{n-2})\). Hence the <b>leading-colour</b> approximation</p>
+\[
+\sum_{\rm colours}\abs{\M_n}^2=g^{2n-4}N^{n-2}(N^2-1)\Big[\sum_{\sigma\in S_{n-1}}\abs{\Amp_n(1,\sigma_2,\dots,\sigma_n)}^2+O\Big(\frac{1}{N^2}\Big)\Big].
+\tag{6.15}\]
+<p>The sum runs over all \((n-1)!\) orderings with leg 1 fixed, reflection partners included. For four and five gluons the correction vanishes. The off-diagonal terms are not zero, but they cancel once the relations of §6.5 are used:</p>
+\[
+\begin{gathered}
+\sum_{\rm colours}\abs{\M_n}^2=g^{2n-4}N^{n-2}(N^2-1)\sum_{\sigma\in S_{n-1}}\abs{\Amp_n(1,\sigma)}^2\qquad(n=4,5),\\[4pt]
+\sum_{\rm colours}\abs{\M_4}^2=2g^4N^2(N^2-1)\big(\abs{\Amp_{1234}}^2+\abs{\Amp_{1342}}^2+\abs{\Amp_{1423}}^2\big).
+\end{gathered}
+\tag{6.16}\]
+<p>Here \(\Amp_{1234}=\Amp_4(1,2,3,4)\), and so on. The second form uses reflection to pair the six orderings into three. For \(\SU(3)\), the prefactor of the four-point sum is \(2\cdot9\cdot8=144\).</p>
+
+<div class="box example" id="eg-6-5"><p class="box-title">Example 6.5 <span class="tag">the four-point colour matrix</span></p>
+<p>Order the six traces as \(\Tr(1234),\Tr(1243),\Tr(1324),\Tr(1342),\Tr(1423),\Tr(1432)\). Relabelling the legs shows that the row of \(\Tr(1234)\) has only three distinct entries: the diagonal \(D\), the entry \(R\) for the reflection partner \(\Tr(1432)\), and a common value \(O\) for the other four. Those four come from swapping two neighbours in the cyclic order. Write \(\Tr(abcd)\) for \(\Tr(\Tt^a\Tt^b\Tt^c\Tt^d)\) and \(C_F=(N^2-1)/N\).</p>
+<p><b>Diagonal.</b> \(D=\sum\Tr(abcd)\Tr(dcba)\). Merge over \(d\) with (6.4):</p>
+\[
+\begin{aligned}
+D&=\sum\Big[\Tr(abccba)-\tfrac1N\Tr(abc)\Tr(cba)\Big]\\[4pt]
+&=C_F^3N-\frac1N\cdot\frac{(N^2-1)(N^2-2)}{N}=\frac{(N^2-1)(N^4-3N^2+3)}{N^2}.
+\end{aligned}
+\]
+<p>The first term collapses from the middle, \(\Tt^c\Tt^c=C_F\id\) three times, and \(\Tr\id=N\). The second uses Exercise 6.3(a).</p>
+<p><b>Neighbours swapped.</b> \(O=\sum\Tr(1234)^*\Tr(1243)=\sum\Tr(dcba)\Tr(abdc)\). Rotate both so that \(\Tt^c\) comes first, \(\Tr(c\,bad)\) and \(\Tr(c\,abd)\), and merge over \(c\):</p>
+\[
+\begin{aligned}
+O&=\sum\Big[\Tr(bad\,abd)-\tfrac1N\Tr(bad)\Tr(abd)\Big]\\[4pt]
+&=\frac{N^2-1}{N^2}-\frac{(N^2-1)(N^2-2)}{N^2}=\frac{(N^2-1)(3-N^2)}{N^2}.
+\end{aligned}
+\]
+<p>In the first term, \(\Tt^a\Tt^d\Tt^a=-\Tt^d/N\) leaves \(-\frac1N\sum\Tr(bdbd)=\frac{N^2-1}{N^2}\). In the second, \(\Tr(bad)=\Tr(abd)^*\). Exercise 6.12 gives \(R=(N^2-1)(N^2+3)/N^2\).</p>
+<p>For \(\SU(3)\), \(D=152/3\), \(R=32/3\) and \(O=-16/3\). The off-diagonal entries are \(1/N^2\) smaller, but not zero.</p>
+<p><b>Why (6.16) is exact.</b> By reflection, \(\Amp_{\sigma^T}=\Amp_\sigma\) at \(n=4\). So the six amplitudes come in three pairs with values \(A_1=\Amp_{1234}\), \(A_2=\Amp_{1342}\) and \(A_3=\Amp_{1423}\), and \(\U(1)\) decoupling says \(A_1+A_2+A_3=0\). In the row of an ordering from pair 1, the four "other" amplitudes add up to \(2(A_2+A_3)=-2A_1\). So</p>
+\[
+\begin{gathered}
+\Amp^\dagger C\Amp=\sum_\sigma\abs{\Amp_\sigma}^2\big(D+R-2O\big),\\[4pt]
+D+R-2O=\frac{N^2-1}{N^2}\big[(N^4-3N^2+3)+(N^2+3)-2(3-N^2)\big]=N^2(N^2-1).
+\end{gathered}
+\]
+<p>The \(1/N^2\) terms cancel exactly, leaving (6.16). For \(\SU(3)\), \(D+R-2O=(152+32+32)/3=72\) per ordering, or 144 per reflection pair. The same thing happens at five points, where the verification script checks it by summing over all \(8^5\) colour labels. At six points the cancellation is incomplete.</p>
+</div>
+
+<div class="box example" id="eg-6-6"><p class="box-title">Example 6.6 <span class="tag">\(gg\to gg\) in four lines</span></p>
+<p>At four points only the six helicity configurations with two minus signs are nonzero (<a href="unit-07.html">Unit 7</a>). For negative-helicity legs \(i,j\), Parke–Taylor gives \(\abs{\Amp_4(1,2,3,4)}^2=s_{ij}^4/(s_{12}s_{23}s_{34}s_{41})=s_{ij}^4/(s^2u^2)\), using \(\abs{\ang{a}{b}}^2=\abs{s_{ab}}\) and \(s_{34}=s\), \(s_{23}=s_{14}=u\). Likewise \(\abs{\Amp_{1342}}^2=s_{ij}^4/(s^2t^2)\) and \(\abs{\Amp_{1423}}^2=s_{ij}^4/(t^2u^2)\). So</p>
+\[
+\abs{\Amp_{1234}}^2+\abs{\Amp_{1342}}^2+\abs{\Amp_{1423}}^2=s_{ij}^4\,\frac{s^2+t^2+u^2}{s^2t^2u^2}.
+\]
+<p>The pairs \(\{i,j\}\) are \(\{1,2\},\{3,4\}\), with \(s_{ij}=s\), then \(\{1,3\},\{2,4\}\), with \(t\), and \(\{1,4\},\{2,3\}\), with \(u\). The helicity sum gives \(2(s^4+t^4+u^4)\). With (6.16) and the average \(1/(2\cdot2\cdot8\cdot8)=1/256\) over initial helicities and colours:</p>
+\[
+\begin{aligned}
+\frac{1}{256}\sum_{\rm hel,\,col}\abs{\M}^2&=\frac{144}{256}\cdot2(s^4+t^4+u^4)\,\frac{s^2+t^2+u^2}{s^2t^2u^2}\,g^4\\[4pt]
+&=\frac{9}{16}\,g^4\,\frac{(s^2+t^2+u^2)^3}{s^2t^2u^2}=\frac92\,g^4\Big(3-\frac{tu}{s^2}-\frac{su}{t^2}-\frac{st}{u^2}\Big).
+\end{aligned}
+\]
+<p>The middle step uses \(s^4+t^4+u^4=\half(s^2+t^2+u^2)^2\), which holds because \(s+t+u=0\). The last form is the textbook one, which <a href="unit-07.html">Unit 7</a> (§7.5) also derives. At \(\theta=90^\circ\), \(t=u=-s/2\), and the bracket is \(3-\frac14+2+2=\frac{27}{4}\), so the result is \(\frac{243}{8}g^4=30.375\,g^4\).</p>
+</div>
+
+<div class="box note" id="note-6-4"><p class="box-title">Note <span class="tag">a factor of 2 that is easy to lose</span></p>
+<p>The sum in (6.15) and (6.16) runs over all \((n-1)!\) orderings with leg 1 fixed. Reflection partners give equal \(\abs{\Amp}^2\), so it equals twice the sum over the \((n-1)!/2\) reflection-inequivalent orderings. Writing \(g^4N^2(N^2-1)\) times the sum over three orderings at four points gives half the right answer: \(15.19\,g^4\) instead of \(30.375\,g^4\) at \(90^\circ\). The cross section of Example 6.6 is a quick test for any normalization of the colour sum.</p>
+</div>
+
+<div class="box physics" id="phys-6-1"><p class="box-title">Physics <span class="tag">large \(N\) and colour flow</span></p>
+<p>In the 't Hooft limit, \(N\to\infty\) with \(g^2N\) fixed, (6.15) says that the orderings do not interfere. Each \(\abs{\Amp_n(1,\sigma)}^2\) is the squared amplitude for one <em>colour flow</em>, in which colour lines run between neighbouring gluons. Parton showers and many event generators use this picture to decide which partons radiate coherently. For \(\SU(3)\) the corrections are of relative size \(1/N^2\approx0.11\) times kinematic factors. They first appear at six gluons, and Tool 6.3 shows them: at \(n=6\) the column \((\text{exact}/\text{leading}-1)\times N^2\) is the same for every \(N\). The six-gluon sum is exactly \(N^4(N^2-1)\sum_\sigma\abs{\Amp_6}^2\,(1+c/N^2)\), with a kinematics-dependent \(c>0\) and no higher powers of \(1/N^2\). Exact colour sums for any \(n\) are best organized in the \((n-2)!\)-dimensional basis of Del Duca, Dixon and Maltoni (hep-ph/9910563). With quarks, subleading-colour terms survive already at four points (§6.7).</p>
+</div>
+
+<div class="exercise" id="ex-6-12">
+<p class="box-title">Exercise 6.12 <span class="tag">the reflection entry</span></p>
+<p>(a) Show that \(R=\sum\Tr(1234)^*\Tr(1432)=(N^2-1)(N^2+3)/N^2\), which is \(32/3\) for \(\SU(3)\).</p>
+<p>(b) Check \(D+R-2O=N^2(N^2-1)\) for \(N=2\), using the formulas of Example 6.5.</p>
+<details class="hint"><summary>Hint</summary><p>\(\Tr(1234)^*=\Tr(4321)=\Tr(1432)\), so \(R=\sum\Tr(abcd)^2\). Merge over \(d\), then use \(\sum_c\Tt^c X\Tt^c=\Tr(X)\id-X/N\) with \(X=\Tt^a\Tt^b\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(R=\sum\Tr(abc\,d)\Tr(d\,abc)=\sum\big[\Tr(abc\,abc)-\frac1N\Tr(abc)^2\big]\). In the first term, write \(\Tr(abcabc)=\Tr(\Tt^c X\Tt^c X)\) with \(X=\Tt^a\Tt^b\). The sum over \(c\) gives \(\sum[\Tr(ab)^2-\frac1N\Tr(abab)]=(N^2-1)+\frac{N^2-1}{N^2}\). By Exercise 6.3(b), the second term is \(-\frac1N\cdot\big(-\frac{2(N^2-1)}{N}\big)=\frac{2(N^2-1)}{N^2}\). In total, \(R=(N^2-1)(1+3/N^2)=(N^2-1)(N^2+3)/N^2\). For \(N=3\) this is \(8\cdot12/9=32/3\).</p>
+<p>(b) For \(N=2\): \(D=3\cdot7/4=21/4\), \(R=3\cdot7/4=21/4\) and \(O=3\cdot(-1)/4=-3/4\). So \(D+R-2O=(21+21+6)/4=12=4\cdot3\). For \(\SU(2)\), \(D=R\): the reflection partner is as large as the diagonal, so leading colour is a poor guide entry by entry. The four-point sum is still exact.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-13">
+<p class="box-title">Exercise 6.13 <span class="tag">prefactors</span></p>
+<p>Evaluate the prefactor \(N^{n-2}(N^2-1)\) of (6.16) for \(n=4\) and \(n=5\), for \(\SU(2)\) and \(\SU(3)\). Then write the four-point \(\SU(3)\) result as a multiple of the sum over three reflection-inequivalent orderings.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(n=4\): \(\SU(2)\) gives \(4\cdot3=12\) and \(\SU(3)\) gives \(9\cdot8=72\). \(n=5\): \(\SU(2)\) gives \(8\cdot3=24\) and \(\SU(3)\) gives \(27\cdot8=216\). These multiply the sum over all \((n-1)!\) orderings. At four points in \(\SU(3)\), \(72\sum_6\abs{\Amp}^2=144\sum_3\abs{\Amp}^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-14">
+<p class="box-title">Exercise 6.14 <span class="tag">\(gg\to gg\) at 60 degrees</span></p>
+<p>Evaluate \(\frac{1}{256}\sum\abs{\M}^2\) for \(gg\to gg\) at \(\theta=60^\circ\), in units of \(g^4\), using both forms of Example 6.6.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(t=-\frac s2(1-\cos\theta)=-\frac s4\) and \(u=-\frac{3s}{4}\). Then \(s^2+t^2+u^2=\frac{13}{8}s^2\) and \(s^2t^2u^2=\frac{9}{256}s^6\), so \(\frac9{16}\cdot\frac{2197}{512}\cdot\frac{256}{9}=\frac{2197}{32}\approx68.66\). Check with the other form: \(tu/s^2=\frac3{16}\), \(su/t^2=-12\) and \(st/u^2=-\frac49\). Then \(\frac92(3-\frac3{16}+12+\frac49)=\frac92\cdot\frac{2197}{144}=\frac{2197}{32}\). The forward peak, \(\propto1/t^2\), is already visible: the rate is more than twice the \(90^\circ\) value.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-7" data-short="6.7 Quarks">6.7 Quarks</h2>
+
+<p>A quark carries a fundamental index, so along a quark line the colour factors form a <em>string</em> of generators \((\Tt^a\Tt^b\cdots)_i{}^j\) instead of a trace. Label the antiquark 1 and the quark 2, both incoming, with colour indices \(i_1\) and \(j_2\). For one quark line and \(n-2\) gluons:</p>
+\[
+i\M_n(1_{\bar q},2_q,3,\dots,n)=g^{n-2}\sum_{\rho\in S_{n-2}}\big(\Tt^{a_{\rho_1}}\cdots\Tt^{a_{\rho_{n-2}}}\big)_{i_1}{}^{j_2}\,\Amp_n(1_{\bar q},\rho_1,\dots,\rho_{n-2},2_q).
+\tag{6.17}\]
+<p>A string has two distinguishable ends, so all \((n-2)!\) orders of the gluons appear, with no cyclic identification. The derivation is the one of §6.3. Each gluon vertex is turned into traces with (6.2). A gluon tree attached to the line merges into the string by \((\Tt^e)_i{}^j\Tr(\Tt^eX)=X_i{}^j-\frac1N\delta_i^j\Tr X\), and the \(1/N\) term vanishes because \(X\) is a commutator. The quark–gluon vertex of Schwartz, \(ig_{\rm s}\gamma^\mu T^a\), becomes</p>
+\[
+ig_{\rm s}\gamma^\mu T^a=g\cdot\Big(-\frac{i}{\sqrt2}\gamma^\mu\Big)\Tt^a,\qquad\text{quark propagator}\quad\frac{i\sla{p}}{p^2}.
+\tag{6.18}\]
+<p>So the colour-ordered quark–gluon vertex is \(-\frac{i}{\sqrt2}\gamma^\mu\). It holds for a gluon that sits between \(\bar q\) and \(q\) in the cyclic order \((\bar q,g,q)\), which is the case for every gluon in (6.17). The diagrams for \(\Amp_n(1_{\bar q},\rho,2_q)\) are the planar diagrams with the legs on a circle in the order \(1,\rho,2\). The quark line runs along the edge from 2 to 1, and gluon trees attach to the side that faces the gluons (Figure 6.3). The external spinors are those of <a href="unit-05.html">Unit 5</a>: the antiquark 1 of helicity \(\mp\) is \(\abra{1}\) or \(\sbra{1}\), and the quark 2 of helicity \(\mp\) is \(\aket{2}\) or \(\sket{2}\). Reading the gluons in the opposite order \((\bar q,q,g)\) flips the sign of the vertex, which gives the reflection identity \(\Amp_n(1_{\bar q},2_q,\rho^T)=(-1)^n\Amp_n(1_{\bar q},\rho,2_q)\).</p>
+
+<figure class="fig" id="fig-6-3">
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"p2":[22,124],"p3":[138,16],"p4":[138,124],"a":[60,42],"b":[60,98]},"e":[["p2","b","f"],["b","a","f"],["a","p1","f"],["a","p3","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["3",148,16],["4",148,134],["(a)  1/s_{13}",80,152]]}'></div>
+<div data-tool="feyn" data-spec='{"w":160,"h":162,"n":{"p1":[22,16],"p2":[22,124],"p3":[138,16],"p4":[138,124],"a":[50,70],"b":[100,70]},"e":[["p2","a","f"],["a","p1","f"],["a","b","g"],["b","p3","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1",12,16],["2",12,134],["3",148,16],["4",148,134],["(b)  1/s_{34}",80,152]]}'></div>
+<figcaption><b>Figure 6.3</b> The two colour-ordered diagrams for \(\Amp_4(1_{\bar q},3,4,2_q)\), with the legs in the clockwise order 1, 3, 4, 2. The arrow shows fermion flow from the quark 2 to the antiquark 1. (a) Both gluons attach to the quark line, 3 next to 1. (b) The gluons meet at \(V_3\). The third full-colour diagram, with 4 next to 1, belongs to \(\Amp_4(1_{\bar q},4,3,2_q)\).</figcaption>
+</figure>
+
+<p>Unit 8 derives the MHV amplitudes with a quark line. In our conventions, with one negative-helicity gluon \(j\) and all other gluons positive,</p>
+\[
+\begin{aligned}
+\Amp_n(1_{\bar q}^-,\rho,2_q^+)&=\frac{-i\ang{1}{j}^3\ang{2}{j}}{\ang{1}{\rho_1}\ang{\rho_1}{\rho_2}\cdots\ang{\rho_{n-2}}{2}\ang{2}{1}},\\[6pt]
+\Amp_n(1_{\bar q}^+,\rho,2_q^-)&=\frac{+i\ang{2}{j}^3\ang{1}{j}}{\ang{1}{\rho_1}\ang{\rho_1}{\rho_2}\cdots\ang{\rho_{n-2}}{2}\ang{2}{1}}.
+\end{aligned}
+\tag{6.19}\]
+<p>The denominator is a Parke–Taylor factor for the cyclic order \((1,\rho,2)\). The verification script checks (6.17) and (6.19) against the full-colour Feynman rules, with explicit \(\SU(3)\) matrices, at four and five points.</p>
+
+<h3>Photon decoupling</h3>
+<p>The \(\U(1)\) trick of Derivation 6.4 now does something useful. Replace every gluon in (6.17) by the \(\U(1)\) generator \(\Tt^0=\id/\sqrt N\). This "gluon" has no gluon self-couplings, and it couples to the quark with \(ig_{\rm s}\gamma^\mu T^0=-i\frac{g}{\sqrt{2N}}\gamma^\mu\). That is the QED vertex \(-ie\gamma^\mu\) of Unit 5 with \(e=g/\sqrt{2N}\), so the left side of (6.17) becomes a QED amplitude. Every string becomes \(N^{-(n-2)/2}\delta_{i_1}{}^{j_2}\). Comparing the two sides gives</p>
+\[
+\sum_{\rho\in S_{n-2}}\Amp_n(1_{\bar q},\rho,2_q)=i\Big(\frac{1}{\sqrt2}\Big)^{n-2}\M_{\rm QED}(1_{\bar f},2_f,3_\gamma,\dots,n_\gamma)\Big|_{e=1}.
+\tag{6.20}\]
+<p>Summing a colour-ordered quark amplitude over all orders of the gluons gives the amplitude in which the gluons are photons. This is why (5.18) in <a href="unit-05.html">Unit 5</a> looks like a sum of Parke–Taylor factors. Put the second formula of (6.19) on the left of (6.20) and swap the labels \(1\leftrightarrow2\), since Unit 5 calls the fermion 1. The result is exactly (5.18). The verification script checks (6.20) for \(n=4,5\) against the explicit Dirac-spinor computation of Unit 5.</p>
+
+<h3>The four-point colour sum</h3>
+<p>For \(\bar qq gg\), write \(A_1=\Amp_4(1_{\bar q},3,4,2_q)\) and \(A_2=\Amp_4(1_{\bar q},4,3,2_q)\). Then \(i\M=g^2[(\Tt^{a_3}\Tt^{a_4})_{i_1}{}^{j_2}A_1+(\Tt^{a_4}\Tt^{a_3})_{i_1}{}^{j_2}A_2]\). Summing \(\abs{\M}^2\) over \(i_1,j_2,a_3,a_4\) needs two colour factors (Exercise 6.15). The result is</p>
+\[
+\sum_{\rm colours}\abs{\M}^2=g^4\,\frac{N^2-1}{N}\Big[N^2\big(\abs{A_1}^2+\abs{A_2}^2\big)-\abs{A_1+A_2}^2\Big].
+\tag{6.21}\]
+<p>The first term is leading colour. The second is suppressed by \(1/N^2\), and by (6.20) it is a QED amplitude: \(A_1+A_2\) is the amplitude with both gluons replaced by photons. Unlike the pure-gluon case, the subleading term does not cancel.</p>
+
+<div class="box example" id="eg-6-7"><p class="box-title">Example 6.7 <span class="tag">\(q\bar q\to gg\)</span></p>
+<p>Take \(1_{\bar q}^-2_q^+3^-4^+\), with \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\). From (6.19) with \(j=3\),</p>
+\[
+A_1=\frac{-i\ang{1}{3}^2\ang{2}{3}}{\ang{3}{4}\ang{4}{2}\ang{2}{1}},\qquad A_2=\frac{-i\ang{1}{3}^3\ang{2}{3}}{\ang{1}{4}\ang{4}{3}\ang{3}{2}\ang{2}{1}},\qquad A_1+A_2=\frac{i\ang{1}{3}^2}{\ang{1}{4}\ang{2}{4}}.
+\]
+<p>The sum follows from Schouten (Exercise 6.16). Taking absolute values with \(\abs{\ang{a}{b}}^2=\abs{s_{ab}}\), and \(s_{24}=t\), \(s_{23}=u\):</p>
+\[
+\abs{A_1}^2=\frac{tu}{s^2},\qquad\abs{A_2}^2=\frac{t^3}{us^2},\qquad\abs{A_1+A_2}^2=\frac tu .
+\]
+<p>(In the physical region \(t,u&lt;0\), so all three are positive.) Then (6.21) gives \(g^4\frac{N^2-1}{N}\cdot\frac tu\big[N^2\frac{t^2+u^2}{s^2}-1\big]\). Gluon helicities \(3^+4^-\) give the same with \(t\leftrightarrow u\), and the two quark helicities give equal results. So</p>
+\[
+\sum_{\rm hel,\,col}\abs{\M}^2=2g^4\,\frac{N^2-1}{N}\,\frac{t^2+u^2}{tu}\Big[N^2\,\frac{t^2+u^2}{s^2}-1\Big].
+\]
+<p>Average over the initial quark and antiquark, \(1/(2\cdot2\cdot3\cdot3)=1/36\), set \(N=3\) and use \(t^2+u^2=s^2-2tu\):</p>
+\[
+\frac{1}{36}\sum\abs{\M}^2=g^4\Big[\frac43\,\frac{(t^2+u^2)^2}{tus^2}-\frac{4}{27}\,\frac{t^2+u^2}{tu}\Big]=g^4\Big[\frac{32}{27}\,\frac{t^2+u^2}{tu}-\frac83\,\frac{t^2+u^2}{s^2}\Big].
+\]
+<p>This is the standard result tabulated by Ellis, Stirling and Webber (<i>QCD and Collider Physics</i>). At \(90^\circ\) it is \(\frac{64}{27}-\frac43=\frac{28}{27}\approx1.04\) in units of \(g^4\).</p>
+</div>
+
+<div class="box note" id="note-6-5"><p class="box-title">Note <span class="tag">quark conventions</span></p>
+<ul>
+<li>In this unit and in <a href="unit-08.html">Unit 8</a>, leg 1 is the antiquark and leg 2 the quark. <a href="unit-05.html">Unit 5</a> labels the fermion 1 and the antifermion 2, so (6.20) involves a relabelling.</li>
+<li>The string \((\Tt\cdots\Tt)_{i_1}{}^{j_2}\) starts at the antiquark. Some references start at the quark. Their \(\rho\) is then reversed, which by reflection changes \(\Amp_n\) by \((-1)^n\).</li>
+<li>With \(T^a\) instead of \(\Tt^a\) in the strings, each vertex loses its \(1/\sqrt2\), and the couplings in (6.17) change accordingly.</li>
+<li>The sign of the vertex follows from \(g=-g_{\rm s}\), as for gluons. None of these choices changes \(\sum\abs{\M}^2\).</li>
+</ul>
+</div>
+
+<div class="exercise" id="ex-6-15">
+<p class="box-title">Exercise 6.15 <span class="tag">string colour factors</span></p>
+<p>Show that \(\sum\abs{(\Tt^a\Tt^b)_i{}^j}^2=(N^2-1)^2/N\) and \(\sum(\Tt^a\Tt^b)_i{}^j\,\big((\Tt^b\Tt^a)_i{}^j\big)^*=-(N^2-1)/N\), summed over \(i,j,a,b\). Evaluate both for \(\SU(3)\) and derive (6.21).</p>
+<details class="solution"><summary>Solution</summary>
+<p>For matrices, \(\sum_{ij}X_i{}^j(Y_i{}^j)^*=\Tr(XY^\dagger)\). First: \(\Tr(\Tt^a\Tt^b\Tt^b\Tt^a)=C_F^2N=(N^2-1)^2/N\), which is \(64/3\) for \(N=3\). Second: \(\Tr(\Tt^a\Tt^b(\Tt^b\Tt^a)^\dagger)=\Tr(\Tt^a\Tt^b\Tt^a\Tt^b)=\Tr\big(\Tt^a(-\Tt^a/N)\big)=-(N^2-1)/N\), which is \(-8/3\). So</p>
+\[
+\sum\abs{\M}^2=g^4\Big[\frac{(N^2-1)^2}{N}\big(\abs{A_1}^2+\abs{A_2}^2\big)-\frac{N^2-1}{N}\,2\,\mathrm{Re}(A_1A_2^*)\Big],
+\]
+<p>and \(2\,\mathrm{Re}(A_1A_2^*)=\abs{A_1+A_2}^2-\abs{A_1}^2-\abs{A_2}^2\) turns this into (6.21).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-16">
+<p class="box-title">Exercise 6.16 <span class="tag">photon decoupling at four points</span></p>
+<p>Show that \(A_1+A_2=i\ang{1}{3}^2/(\ang{1}{4}\ang{2}{4})\) for the amplitudes of Example 6.7. Compare with (5.17) of <a href="unit-05.html">Unit 5</a> to confirm (6.20) at \(n=4\).</p>
+<details class="hint"><summary>Hint</summary><p>Factor out \(-i\ang{1}{3}^3\ang{2}{3}/\ang{2}{1}\) and combine the remaining two fractions. Schouten gives \(\ang{1}{4}\ang{3}{2}+\ang{1}{3}\ang{2}{4}=\ang{1}{2}\ang{3}{4}\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(A_1+A_2=\frac{-i\ang{1}{3}^3\ang{2}{3}}{\ang{2}{1}}\Big[\frac{1}{\ang{1}{3}\ang{3}{4}\ang{4}{2}}-\frac{1}{\ang{1}{4}\ang{3}{4}\ang{3}{2}}\Big]\). The bracket is \(\frac{\ang{1}{4}\ang{3}{2}+\ang{1}{3}\ang{2}{4}}{\ang{1}{3}\ang{1}{4}\ang{3}{4}\ang{4}{2}\ang{3}{2}}=\frac{\ang{1}{2}}{\ang{1}{3}\ang{1}{4}\ang{4}{2}\ang{3}{2}}\). Then</p>
+\[
+A_1+A_2=-i\ang{1}{3}^2\,\frac{\ang{2}{3}}{\ang{3}{2}}\,\frac{\ang{1}{2}}{\ang{2}{1}}\,\frac{1}{\ang{1}{4}\ang{4}{2}}=\frac{i\ang{1}{3}^2}{\ang{1}{4}\ang{2}{4}}.
+\]
+<p>In Unit 5's labels the fermion is our 2 (helicity \(+\)) and the antifermion our 1 (helicity \(-\)). The second line of (5.17) with \(n=4\), \(c=2e^2\) and \(j=3\) gives \(\M_{\rm QED}=2e^2\ang{1}{3}^3\ang{2}{3}/(\ang{2}{3}\ang{3}{1}\ang{2}{4}\ang{4}{1})=2e^2\ang{1}{3}^2/(\ang{1}{4}\ang{2}{4})\). With \(e=1\), \(i(1/\sqrt2)^2\M_{\rm QED}=i\ang{1}{3}^2/(\ang{1}{4}\ang{2}{4})\), as (6.20) says.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-17">
+<p class="box-title">Exercise 6.17 <span class="tag">how big is subleading colour?</span></p>
+<p>Split the \(q\bar q\to gg\) result of Example 6.7 at \(90^\circ\) into its leading-colour part (the \(N^2\) term of (6.21)) and its subleading part. What is their ratio, and how does it compare with \(1/N^2\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>At \(90^\circ\), \(t=u=-s/2\), so \((t^2+u^2)/s^2=\frac12\) and \((t^2+u^2)/(tu)=2\). The averaged result is \(\frac{4}{27}\cdot\frac{t^2+u^2}{tu}\big[9\frac{t^2+u^2}{s^2}-1\big]=\frac{4}{27}\cdot2\cdot\big[\frac92-1\big]\). The leading part is \(\frac{8}{27}\cdot\frac92=\frac43\) and the subleading part is \(-\frac{8}{27}\). They add to \(\frac{28}{27}\). The ratio is \(-\frac29=-\frac{2}{N^2}\), so the "\(1/N^2\)" correction comes with a coefficient of 2 here. It is a 22% effect, and it lowers the rate.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>With \(\Tt^a=\sqrt2T^a\), structure constants are differences of traces, \(f^{abc}=-\frac{i}{\sqrt2}\Tr(\Tt^a[\Tt^b,\Tt^c])\), and the Fierz identity merges traces. Contracting two \(f\)'s gives \(-\half\Tr([\Tt^a,\Tt^b][\Tt^c,\Tt^d])\), with no \(1/N\) term.</li>
+<li>Every tree amplitude of gluons is \(i\M_n=g^{n-2}\sum\Tr(\Tt^{a_{\sigma_1}}\cdots\Tt^{a_{\sigma_n}})\Amp_n(\sigma)\), with \((n-1)!\) orderings. The colour-ordered amplitudes \(\Amp_n\) are gauge invariant and carry no colour.</li>
+<li>\(\Amp_n\) comes from the colour-ordered rules (6.9), with \(V_3=\frac{i}{\sqrt2}[\cdots]\), \(V_4=\frac i2[2g^{\mu\rho}g^{\nu\sigma}-\cdots]\) and \(-ig_{\mu\nu}/p^2\). The coupling is \(g=-g_{\rm s}\), a convention that affects only odd \(n\).</li>
+<li>Only planar diagrams contribute, so \(\Amp_n\) has poles only in invariants of adjacent legs. The diagram counts are 3, 10, 38 instead of 4, 25, 220.</li>
+<li>Cyclicity, reflection \(\Amp_n(n,\dots,1)=(-1)^n\Amp_n(1,\dots,n)\), \(\U(1)\) decoupling and Kleiss–Kuijf leave \((n-2)!\) independent orderings. BCJ relations with kinematic coefficients leave \((n-3)!\).</li>
+<li>The colour sum is \(\Amp^\dagger C\Amp\), with \(C\) computed by counting index loops. At leading colour it is \(g^{2n-4}N^{n-2}(N^2-1)\sum_{(n-1)!}\abs{\Amp}^2\). This is exact for \(n=4,5\), and at four points in \(\SU(3)\) it is \(144\) times the sum over three orderings. It gives \(gg\to gg\) in a few lines.</li>
+<li>A quark line gives strings \((\Tt\cdots\Tt)_{i}{}^{j}\) with all \((n-2)!\) orders and the vertex \(-\frac{i}{\sqrt2}\gamma^\mu\). Summing over the orders turns gluons into photons (6.20). The \(\bar qqgg\) colour sum has a \(1/N^2\) term, and it reproduces the textbook \(q\bar q\to gg\) cross section.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s6-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2"><p>How many single-trace colour structures appear in the five-gluon decomposition (6.6)?</p>
+<ol class="opts"><li>6</li><li>12</li><li>24</li><li>120</li></ol>
+<p class="why">Orderings of five legs up to cyclic rotation: \((5-1)!=24\). Reflection relates them in pairs, but the traces themselves are different.</p></div>
+<div class="q" data-answer="1"><p>Keep the colour-ordered amplitudes of (6.9), but write Schwartz's coupling \(g_{\rm s}\) in place of \(g=-g_{\rm s}\) in the decomposition (6.6). The five-gluon amplitude \(\M_5\) changes by a factor</p>
+<ol class="opts"><li>\(1\)</li><li>\(-1\)</li><li>\(i\)</li><li>it depends on the helicities</li></ol>
+<p class="why">\(g^{n-2}=(-g_{\rm s})^{3}=-g_{\rm s}^3\). Odd-point amplitudes flip sign, and no \(\abs{\M}^2\) changes.</p></div>
+<div class="q" data-answer="3"><p>Which poles does \(\Amp_4(1,2,3,4)\) have?</p>
+<ol class="opts"><li>Only \(s_{13}\)</li><li>\(s_{12}\), \(s_{13}\) and \(s_{14}\)</li><li>None: it is a polynomial</li><li>Only \(s_{12}\) and \(s_{23}\)</li></ol>
+<p class="why">Only planar diagrams contribute, so the propagators carry sums of adjacent momenta: \(s_{12}=s_{34}\) and \(s_{23}=s_{14}\).</p></div>
+<div class="q" data-answer="0"><p>For \(\SU(3)\), \(\sum_{\rm colours}\abs{\M_4}^2\) equals \(g^4\) times which multiple of \(\abs{\Amp_{1234}}^2+\abs{\Amp_{1342}}^2+\abs{\Amp_{1423}}^2\)?</p>
+<ol class="opts"><li>144</li><li>72</li><li>36</li><li>216</li></ol>
+<p class="why">\(2N^2(N^2-1)=2\cdot9\cdot8=144\). The factor 2 counts the reflection partners, and 72 would be the coefficient of the sum over all six orderings.</p></div>
+<div class="q" data-answer="2"><p>Why do the \(1/N\) terms of the Fierz identity never appear in the pure-gluon trace decomposition?</p>
+<ol class="opts"><li>Because we take \(N\) large</li><li>Because the generators are Hermitian</li><li>Because every internal gluon joins two commutators, and a commutator is traceless</li><li>Because of gauge invariance</li></ol>
+<p class="why">The \(1/N\) term of the merging rule is \(\Tr X\,\Tr Y\). Both \(X\) and \(Y\) are commutators coming from \(f^{abc}\), so it vanishes. The result is exact for every \(N\).</p></div>
+<div class="q" data-answer="1"><p>For a quark line with two gluons, \(\Amp_4(1_{\bar q},3,4,2_q)+\Amp_4(1_{\bar q},4,3,2_q)\) is</p>
+<ol class="opts"><li>zero, by \(\U(1)\) decoupling</li><li>\(\frac{i}{2}\) times the QED amplitude with \(e=1\)</li><li>the leading-colour part of the amplitude</li><li>a sum with poles at \(s_{34}\)</li></ol>
+<p class="why">Photon decoupling (6.20): replacing both gluons by \(\U(1)\) gluons gives QED with \(e=g/\sqrt{2N}\). The \(s_{34}\) poles cancel in the sum, because photons do not couple to each other.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/feyn.js"></script>
+<script src="assets/tools/u06-orderings.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

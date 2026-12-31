@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 9 · Flavour SU(3) and the quark model · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 9 · Part III · Internal symmetries</p>
+<h1>Flavour SU(3) and the quark model</h1>
+<p class="lede">The strongly interacting particles sorted themselves into octets and a decuplet of SU(3) years before anyone believed in quarks. This unit reads the quark model off those representations, predicts a particle from an empty corner of a triangle, derives the mass formula that measures how far the symmetry is broken, and gets the ratio of the proton and neutron magnetic moments from symmetry alone.</p>
+
+<details class="notation" id="notation-9">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(B,\ S\)</td><td>baryon number (\(+1\) for baryons, \(-1\) for antibaryons, \(0\) for mesons) and strangeness</td></tr>
+<tr><td>\(Y = B+S\)</td><td>(strong) hypercharge; with the isospin \(I, I_3\) of Unit 7 it gives the charge \(Q = I_3 + Y/2\) in units of \(e\)</td></tr>
+<tr><td>\(J^P\)</td><td>spin \(J\) and parity \(P=\pm\) of a particle, as in \(\tfrac12^+\)</td></tr>
+<tr><td>\(\tau,\ \Gamma\)</td><td>mean life and decay width, \(\Gamma = \hbar/\tau\) with \(\hbar = 6.582\times10^{-22}\) MeV s; masses in MeV (\(c=1\))</td></tr>
+<tr><td>\(u, d, s\)</td><td>up, down and strange quarks, the basis of the \(\mathbf 3\); \(\bar u,\bar d,\bar s\) the antiquarks, basis of the \(\bar{\mathbf 3}\)</td></tr>
+<tr><td>\(N,\Lambda,\Sigma,\Xi\)</td><td>the \(\tfrac12^+\) baryons (nucleon, lambda, sigma, xi); \(\Delta,\Sigma^*,\Xi^*,\Omega^-\) the \(\tfrac32^+\) baryons</td></tr>
+<tr><td>\(\pi, K, \bar K, \eta, \eta'\)</td><td>the \(0^-\) (pseudoscalar) mesons; \(\rho, K^*, \omega, \phi\) the \(1^-\) (vector) mesons</td></tr>
+<tr><td>\(I_\pm, U_\pm, V_\pm\)</td><td>the six ladder operators of SU(3) (Unit 8); I-spin, <dfn>U-spin</dfn> and <dfn>V-spin</dfn> are the three SU(2) subalgebras they generate</td></tr>
+<tr><td>\(\eta_8,\ \eta_1,\ \theta_P,\ \theta_V\)</td><td>octet and singlet isoscalar mesons; pseudoscalar and vector mixing angles</td></tr>
+<tr><td>\(N_s\)</td><td>number of strange quarks minus number of strange antiquarks, \(N_s = -S\)</td></tr>
+<tr><td>\(d_{abc}\)</td><td>the symmetric constants of SU(3): \(\{T_a,T_b\} = \tfrac13\delta_{ab}\id + d_{abc}T_c\) in the \(\mathbf 3\)</td></tr>
+<tr><td>\(D_8\)</td><td>the operator \(\sum_{a,b} d_{8ab}T_aT_b\)</td></tr>
+<tr><td>\(a, b, c\)</td><td>the three constants of the Gell-Mann–Okubo mass formula for one multiplet</td></tr>
+<tr><td>\(\chi_{\text{MS}},\chi_{\text{MA}},\ \phi_{\text{MS}},\phi_{\text{MA}}\)</td><td>three-quark spin and flavour states of mixed symmetry, symmetric or antisymmetric in quarks 1 and 2</td></tr>
+<tr><td>\(\mu_q,\ \mu_N\)</td><td>magnetic moment of quark \(q\); nuclear magneton \(\mu_N = e\hbar/2m_p\)</td></tr>
+<tr><td>\(g_A\)</td><td>axial coupling of the nucleon, measured in neutron beta decay</td></tr>
+<tr><td>\(\mathbf{56},\ \mathbf{70},\ \mathbf{20}\)</td><td>the irreps of SU(6) (three flavours times two spin states) in a product of three quarks</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s9-1" data-short="9.1 Strangeness">9.1 Strangeness</h2>
+
+<p>In 1947 Rochester and Butler photographed two forked tracks in a cloud chamber exposed to cosmic rays: a neutral particle decaying into two charged ones, and a charged particle decaying into a charged and a neutral one. These "V particles" are today's kaons and the \(\Lambda\), the first <dfn>hyperon</dfn> (a baryon heavier than the nucleon). When accelerators of a few GeV started running in the early 1950s they were produced in abundance, and two facts did not fit.</p>
+<ol>
+<li>They were made at the high rates typical of the strong interaction, yet each lived about \(10^{-10}\) s. Whatever the strong force makes easily it should also destroy easily, in roughly the time light takes to cross a proton, \(10^{-23}\) s.</li>
+<li>They came in pairs. The reaction \(\pi^-p\to K^0\Lambda\) occurs, but \(\pi^-p\to K^0 n\) and single \(\Lambda\)s are never seen. Pais proposed this <dfn>associated production</dfn> in 1952, and it was observed at the Brookhaven Cosmotron in 1953–54.</li>
+</ol>
+
+<div class="box physics" id="phys-clocks">
+<p class="box-title">Physics · three clocks</p>
+<p>An unstable state with mean life \(\tau\) has an energy spread, its <dfn>width</dfn>, \(\Gamma=\hbar/\tau\). Hadron decays fall into three bands. <b>Strong:</b> the \(\Delta(1232)\to N\pi\) has \(\Gamma\approx117\) MeV, so \(\tau\approx5.6\times10^{-24}\) s. <b>Electromagnetic:</b> \(\Sigma^0\to\Lambda\gamma\) takes \(7.4\times10^{-20}\) s and \(\pi^0\to\gamma\gamma\) takes \(8.4\times10^{-17}\) s. <b>Weak:</b> \(\Lambda\to p\pi^-\) takes \(2.6\times10^{-10}\) s and \(\pi^+\to\mu^+\nu_\mu\) takes \(2.6\times10^{-8}\) s. Phase space spreads each band, but the gaps between them are enormous. A lifetime tells us which force did the decay.</p>
+</div>
+
+<p>The explanation, found by Gell-Mann and independently by Nakano and Nishijima in 1953, is a new additive quantum number that the strong and electromagnetic interactions conserve and the weak interaction does not.</p>
+
+<div class="box definition" id="def-hypercharge">
+<p class="box-title">Definition 9.1 <span class="tag">strangeness and hypercharge</span></p>
+<p>The <dfn>baryon number</dfn> \(B\) is \(+1\) for baryons, \(-1\) for antibaryons and \(0\) for mesons. The <dfn>strangeness</dfn> \(S\) is \(+1\) for \(K^+,K^0\), \(-1\) for \(\Lambda\), the \(\Sigma\)s, \(K^-\) and \(\bar K^0\), \(-2\) for the \(\Xi\)s, and \(0\) for nucleons and pions; an antiparticle has the opposite value. Both are additive: a collection of particles carries the sum. The <dfn>hypercharge</dfn> is
+\[ Y = B + S. \tag{9.1}\]</p>
+</div>
+
+<p>Associated production follows at once. The initial state \(\pi^-p\) has \(S=0\), so a strong collision must make strangeness \(+1\) and \(-1\) together, such as \(K^0\) and \(\Lambda\). The \(\Lambda\) is the lightest baryon with \(S=-1\), so every strong or electromagnetic decay is closed to it, and it waits for the weak interaction: \(\Lambda\to p\pi^-\) changes \(S\) by one.</p>
+
+<p>Hypercharge also tidies up the charge. In an isospin multiplet (Unit 7, <a href="unit-07.html#s7-2">§7.2</a>) the charge \(Q\) steps by one whenever \(I_3\) does, so \(Q-I_3\) is the same for every member. For the nucleons it is \(\tfrac12\), for the pions \(0\), for \((K^+,K^0)\) \(\tfrac12\), for \(\Lambda\) and the \(\Sigma\)s \(0\), and for \((\Xi^0,\Xi^-)\) \(-\tfrac12\). Each time it equals \(\tfrac12(B+S)\):</p>
+\[ Q = I_3 + \tfrac12 Y. \tag{9.2}\]
+<p>This is the <dfn>Gell-Mann–Nishijima relation</dfn>. For \(S=0\) it reduces to the nucleon formula \(Q = I_3+\tfrac12B\) of Unit 7.</p>
+
+<div class="box theorem" id="thm-strangeness">
+<p class="box-title">Theorem 9.1 <span class="tag">which forces conserve strangeness</span></p>
+<p>Any interaction that conserves \(Q\), \(B\) and \(I_3\) conserves \(S\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Solve (9.1) and (9.2) for \(S\):
+\[ S = 2(Q - I_3) - B. \tag{9.3}\]
+Every term on the right is conserved. ∎</p>
+</div>
+
+<p>The strong interaction conserves all of isospin, so \(I_3\) in particular. The electromagnetic interaction breaks isospin, since \(\Sigma^0\to\Lambda\gamma\) changes \(I\) from \(1\) to \(0\), but it conserves \(I_3\). Both therefore conserve \(S\). The weak interaction changes \(I_3\), by \(\pm\tfrac12\) in hadron decays, so it can change \(S\). In the quark language of §9.3, \(S\) counts strange antiquarks minus strange quarks, and the theorem says that only the weak interaction changes the flavour of a quark.</p>
+
+<div class="exercise" id="ex-9-1">
+<p class="box-title">Exercise 9.1 <span class="tag">allowed or forbidden</span></p>
+<p>For each process, decide whether \(Q\), \(B\) and \(S\) are conserved, and so which interaction (if any) can cause it: (a) \(\pi^-p\to K^0\Lambda\); (b) \(\pi^-p\to K^0n\); (c) \(pp\to p\Lambda K^+\); (d) \(\pi^-p\to K^-\Sigma^+\); (e) \(\Xi^-\to\Lambda\pi^-\); (f) \(\Sigma^0\to\Lambda\gamma\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(Q\): \(0\to0\); \(B\): \(1\to1\); \(S\): \(0\to+1-1=0\). Strong; this is the classic associated production. (b) \(S\): \(0\to+1\). Forbidden for the strong force, and a weak process at these energies is far too rare to see. (c) \(Q\): \(2\to1+0+1\); \(B\): \(2\to2\); \(S\): \(0\to-1+1\). Strong. (d) \(S\): \(0\to-1-1=-2\). Forbidden. (e) \(S\): \(-2\to-1\), so \(\Delta S=+1\). Weak, and indeed \(\tau_{\Xi^-}=1.6\times10^{-10}\) s. (f) Everything is conserved, including \(S=-1\), but the photon makes it electromagnetic. Isospin changes from \(1\) to \(0\), which only the electromagnetic force allows.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-2">
+<p class="box-title">Exercise 9.2 <span class="tag">hypercharge as average charge</span></p>
+<p>(a) Show that \(\tfrac12Y\) is the average charge of an isospin multiplet. (b) Use this to find \(Y\) and \(S\) for \((\Sigma^+,\Sigma^0,\Sigma^-)\) and for \((\bar K^0,K^-)\) from their charges alone. (c) In \(\Lambda\to p\pi^-\), find \(\Delta I_3\) and \(\Delta S\), and check them against (9.3).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(I_3\) runs over \(-I,\dots,I\), so \(\sum I_3=0\) over the multiplet. Averaging (9.2) over its \(2I+1\) members gives \(\langle Q\rangle = \tfrac12Y\). (b) For the \(\Sigma\)s \(\langle Q\rangle=0\), so \(Y=0\) and \(S=Y-B=-1\). For \((\bar K^0,K^-)\), \(\langle Q\rangle=-\tfrac12\), so \(Y=-1\), and with \(B=0\), \(S=-1\). (c) Before: \(I_3=0\), \(S=-1\). After: \(I_3=\tfrac12-1=-\tfrac12\), \(S=0\). So \(\Delta I_3=-\tfrac12\) and \(\Delta S=+1\), while \(\Delta Q=\Delta B=0\). Then (9.3) gives \(\Delta S = 2(0+\tfrac12)-0 = 1\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-3">
+<p class="box-title">Exercise 9.3 <span class="tag">widths, lifetimes and tracks</span></p>
+<p>(a) Convert the \(\Delta\) width of 117 MeV to a lifetime. (b) The \(\Lambda\) lives \(2.6\times10^{-10}\) s. Find its width, \(c\tau\), and its mean decay length \(L = (p/m)\,c\tau\) at momentum \(p=1\) GeV/c (\(m_\Lambda = 1115.7\) MeV). (c) By what factor do the strong and weak clocks differ?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\tau=\hbar/\Gamma = 6.582\times10^{-22}/117 = 5.6\times10^{-24}\) s. (b) \(\Gamma = 6.582\times10^{-22}/2.6\times10^{-10} = 2.5\times10^{-12}\) MeV, or 2.5 meV. \(c\tau = 3.0\times10^{10}\ \text{cm/s}\times2.6\times10^{-10}\ \text{s}=7.8\) cm. With \(p/m = \beta\gamma = 0.90\), \(L = 7.0\) cm: a gap of several centimetres between production and the "V", easily seen. (c) \(2.6\times10^{-10}/5.6\times10^{-24}\approx5\times10^{13}\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9-2" data-short="9.2 Plotting the hadrons">9.2 Plotting the hadrons</h2>
+
+<p>Take the eight lightest baryons, all with \(J^P=\tfrac12^+\): the nucleons \(p,n\), the \(\Lambda\), the three \(\Sigma\)s and the two \(\Xi\)s. Plot each at the point \((I_3, Y)\). Do the same for the eight lightest mesons with \(J^P = 0^-\): three pions, two kaons, two antikaons and the \(\eta\). Figure 9.1 shows the result: both sets fill a hexagon with two states at its centre.</p>
+
+<figure class="fig" id="fig-9-1">
+<svg viewBox="0 0 640 300" width="640" role="img" aria-label="The spin one-half baryon octet and the spin zero meson octet plotted in the isospin-hypercharge plane">
+<g font-size="11" class="svg-ink3" text-anchor="middle"><text x="16" y="40.3" font-style="italic">Y</text><text x="16" y="74.3">+1</text><text x="16" y="154">0</text><text x="16" y="233.7">−1</text><text x="322" y="275.7" font-style="italic">I₃</text></g>
+<polygon points="221,70.3 267,150 221,229.7 129,229.7 83,150 129,70.3" fill="none" stroke-width="1.2" style="stroke: var(--rule)"></polygon>
+<circle cx="129" cy="70.3" r="7" style="fill: var(--c2)"></circle>
+<text x="118.5" y="57.1" text-anchor="middle" font-size="15" class="svg-ink">n</text><text x="142.5" y="97.7" text-anchor="middle" font-size="10.5" class="svg-ink3">939.6</text>
+<circle cx="221" cy="70.3" r="7" style="fill: var(--c2)"></circle>
+<text x="231.5" y="57.1" text-anchor="middle" font-size="15" class="svg-ink">p</text><text x="207.5" y="97.7" text-anchor="middle" font-size="10.5" class="svg-ink3">938.3</text>
+<circle cx="83" cy="150" r="7" style="fill: var(--c4)"></circle>
+<text x="62" y="155" text-anchor="middle" font-size="15" class="svg-ink">Σ⁻</text><text x="110" y="154" text-anchor="middle" font-size="10.5" class="svg-ink3">1197.4</text>
+<circle cx="267" cy="150" r="7" style="fill: var(--c4)"></circle>
+<text x="288" y="155" text-anchor="middle" font-size="15" class="svg-ink">Σ⁺</text><text x="240" y="154" text-anchor="middle" font-size="10.5" class="svg-ink3">1189.4</text>
+<circle cx="129" cy="229.7" r="7" style="fill: var(--c1)"></circle>
+<text x="118.5" y="252.9" text-anchor="middle" font-size="15" class="svg-ink">Ξ⁻</text><text x="142.5" y="210.3" text-anchor="middle" font-size="10.5" class="svg-ink3">1321.7</text>
+<circle cx="221" cy="229.7" r="7" style="fill: var(--c1)"></circle>
+<text x="231.5" y="252.9" text-anchor="middle" font-size="15" class="svg-ink">Ξ⁰</text><text x="207.5" y="210.3" text-anchor="middle" font-size="10.5" class="svg-ink3">1314.9</text>
+<circle cx="175" cy="150" r="12" fill="none" stroke-width="2.2" style="stroke: var(--c4)"></circle><circle cx="175" cy="150" r="6" style="fill: var(--c4)"></circle>
+<text x="175" y="131" text-anchor="middle" font-size="14" class="svg-ink">Σ⁰, Λ</text><text x="175" y="178" text-anchor="middle" font-size="10.5" class="svg-ink3">1192.6, 1115.7</text>
+<text x="83" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">−1</text><text x="129" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">−½</text><text x="175" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">0</text><text x="221" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">½</text><text x="267" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">1</text>
+<text x="175" y="295.7" text-anchor="middle" font-size="13" class="svg-ink2">spin ½, parity + baryons (MeV)</text>
+<polygon points="526,70.3 572,150 526,229.7 434,229.7 388,150 434,70.3" fill="none" stroke-width="1.2" style="stroke: var(--rule)"></polygon>
+<circle cx="434" cy="70.3" r="7" style="fill: var(--c2)"></circle>
+<text x="423.5" y="57.1" text-anchor="middle" font-size="15" class="svg-ink">K⁰</text><text x="447.5" y="97.7" text-anchor="middle" font-size="10.5" class="svg-ink3">497.6</text>
+<circle cx="526" cy="70.3" r="7" style="fill: var(--c2)"></circle>
+<text x="536.5" y="57.1" text-anchor="middle" font-size="15" class="svg-ink">K⁺</text><text x="512.5" y="97.7" text-anchor="middle" font-size="10.5" class="svg-ink3">493.7</text>
+<circle cx="388" cy="150" r="7" style="fill: var(--c4)"></circle>
+<text x="367" y="155" text-anchor="middle" font-size="15" class="svg-ink">π⁻</text><text x="415" y="154" text-anchor="middle" font-size="10.5" class="svg-ink3">139.6</text>
+<circle cx="572" cy="150" r="7" style="fill: var(--c4)"></circle>
+<text x="593" y="155" text-anchor="middle" font-size="15" class="svg-ink">π⁺</text><text x="545" y="154" text-anchor="middle" font-size="10.5" class="svg-ink3">139.6</text>
+<circle cx="434" cy="229.7" r="7" style="fill: var(--c1)"></circle>
+<text x="423.5" y="252.9" text-anchor="middle" font-size="15" class="svg-ink">K⁻</text><text x="447.5" y="210.3" text-anchor="middle" font-size="10.5" class="svg-ink3">493.7</text>
+<circle cx="526" cy="229.7" r="7" style="fill: var(--c1)"></circle>
+<text x="536.5" y="252.9" text-anchor="middle" font-size="15" class="svg-ink"><tspan style="text-decoration: overline">K</tspan>⁰</text><text x="512.5" y="210.3" text-anchor="middle" font-size="10.5" class="svg-ink3">497.6</text>
+<circle cx="480" cy="150" r="12" fill="none" stroke-width="2.2" style="stroke: var(--c4)"></circle><circle cx="480" cy="150" r="6" style="fill: var(--c4)"></circle>
+<text x="480" y="131" text-anchor="middle" font-size="14" class="svg-ink">π⁰, η</text><text x="480" y="178" text-anchor="middle" font-size="10.5" class="svg-ink3">135.0, 547.9</text>
+<text x="388" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">−1</text><text x="434" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">−½</text><text x="480" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">0</text><text x="526" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">½</text><text x="572" y="275.7" text-anchor="middle" font-size="10.5" class="svg-ink3">1</text>
+<text x="480" y="295.7" text-anchor="middle" font-size="13" class="svg-ink2">spin 0, parity − mesons (MeV)</text>
+</svg>
+<figcaption><b>Figure 9.1</b> The eight lightest baryons (\(J^P=\tfrac12^+\), left) and mesons (\(0^-\), right), each placed at its \((I_3,Y)\) and labelled with its mass in MeV. Both fill the weight diagram of the \(\mathbf 8\), with two states at the centre (ringed). Colour marks the row: masses agree within 1% along a row and differ by up to 40% between rows.</figcaption>
+</figure>
+
+<p>In 1961 Gell-Mann, and independently Ne'eman, recognised the pattern as the weight diagram of the adjoint representation \(\mathbf 8 = (1,1)\) of SU(3) (Unit 8, <a href="unit-08.html#s8-5">§8.5</a>), doubled centre included. Gell-Mann called the scheme the <dfn>eightfold way</dfn>.</p>
+
+<div class="box definition" id="def-flavour-su3">
+<p class="box-title">Definition 9.2 <span class="tag">flavour SU(3)</span></p>
+<p><dfn>Flavour SU(3)</dfn> is the hypothesis that the strong interaction is approximately invariant under a group SU(3) whose generators \(T_1,T_2,T_3\) are the isospin generators, and whose \(T_8\) is proportional to the hypercharge. Hadrons with the same \(B\) and \(J^P\) then fall into multiplets that carry irreps of SU(3), and the weight \((T_3, T_8)\) of each state is fixed by
+\[ I_3 = T_3,\qquad Y = \tfrac{2}{\sqrt3}\,T_8. \tag{9.4}\]
+The factor \(2/\sqrt3\) gives the kaons, which sit at \(T_8=\pm\tfrac{\sqrt3}2\) in the adjoint, hypercharge \(Y=\pm1\).</p>
+</div>
+
+<p>Since \(T_1,T_2,T_3\) commute with \(T_8\) (Unit 8, <a href="unit-08.html#s8-1">§8.1</a>: \(f_{ab8}\neq0\) only for \(a,b\in\{4,5,6,7\}\)), each horizontal row of a weight diagram carries a representation of isospin. In the octet the top row holds \(I_3=\pm\tfrac12\), which is a doublet. The middle row holds \(I_3 = -1,0,0,+1\), which can only be a triplet plus a singlet. Labelling each isospin multiplet by its hypercharge,
+\[ \mathbf 8 \;\to\; \big(\tfrac12\big)_{Y=1}\oplus(1)_{Y=0}\oplus(0)_{Y=0}\oplus\big(\tfrac12\big)_{Y=-1}. \tag{9.5}\]
+This is why the centre is doubled, and why the two states there, \(\Sigma^0\) with \(I=1\) and \(\Lambda\) with \(I=0\), are different particles with masses 77 MeV apart.</p>
+
+<p>The six ladder operators of Unit 8 (<a href="unit-08.html#s8-3">§8.3</a>) move a weight by a root. In the \((I_3,Y)\) plane, \(I_+\) moves it by \((1,0)\), \(U_+\) by \((-\tfrac12,1)\) and \(V_+\) by \((\tfrac12,1)\). Each pair \(I_\pm\), \(U_\pm\), \(V_\pm\), together with one diagonal generator, closes into an \(\mathfrak{su}(2)\): <dfn>I-spin</dfn>, <dfn>U-spin</dfn> and <dfn>V-spin</dfn>. I-spin multiplets lie along horizontal lines and U-spin multiplets along the lines that rise to the left. By (9.2), \(U_\pm\) changes the charge by \(\mp\tfrac12\pm\tfrac12=0\), so <em>U-spin multiplets have a single charge</em>. The photon couples to \(Q\), so electromagnetism respects U-spin to the extent that SU(3) holds (Exercise 9.4).</p>
+
+<p>Antiparticles have the opposite \(I_3\), \(Y\) and \(Q\). The antibaryons therefore fill the octet reflected through the origin, which is the weight diagram of the conjugate representation (Unit 8, <a href="unit-08.html#def-conjugate-rep">Definition 8.4</a>). The meson octet is its own reflection: \(K^+\leftrightarrow K^-\), \(K^0\leftrightarrow\bar K^0\), \(\pi^+\leftrightarrow\pi^-\), so it contains its own antiparticles.</p>
+
+<p>The masses are not equal. Within an isospin row they agree to better than 1%: \(m_n-m_p = 1.29\) MeV, \(m_{\Sigma^-}-m_{\Sigma^+}=8.1\) MeV. From row to row they differ by up to \(m_\Xi-m_N = 379\) MeV, or 40%. SU(3) is far more broken than isospin, and the breaking follows hypercharge: the lower the row, the heavier the particles. §9.5 turns this into a formula.</p>
+
+<div class="tool" id="tool-9-1">
+<div class="tool-head"><span>Tool 9.1 · Hadron multiplets in the \((I_3, Y)\) plane</span><span class="hint-text">pick a multiplet; hover or tap a state</span></div>
+<div class="tool-body" data-tool="u09-multiplets"></div>
+</div>
+
+<div class="exercise" id="ex-9-4">
+<p class="box-title">Exercise 9.4 <span class="tag">U-spin conserves charge</span></p>
+<p>(a) Find the change in \(Q\) caused by each of \(I_\pm, U_\pm, V_\pm\). (b) Sort the baryon octet into U-spin multiplets. (c) The magnetic-moment operator is built from the charge, so in the SU(3) limit it commutes with U-spin. Use Schur's lemma (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>) to show that all members of a U-spin multiplet then have the same magnetic moment, and compare \(\mu_p=2.793\) with \(\mu_{\Sigma^+}=2.458\), and \(\mu_{\Sigma^-}=-1.160\) with \(\mu_{\Xi^-}=-0.651\) (in nuclear magnetons \(\mu_N\)).</p>
+<details class="hint"><summary>Hint</summary><p>Along a U-line the charge is constant. Count the states on each U-line, then remember the centre holds two.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\Delta Q = \Delta I_3+\tfrac12\Delta Y\): for \(I_\pm\), \(\pm1\); for \(U_\pm\), \(\mp\tfrac12\pm\tfrac12 = 0\); for \(V_\pm\), \(\pm\tfrac12\pm\tfrac12=\pm1\). (b) The U-lines are the lines of constant \(Q\). \(Q=+1\): \(p\) and \(\Sigma^+\), a U-spin doublet. \(Q=-1\): \(\Sigma^-\) and \(\Xi^-\), another doublet. \(Q=0\): \(n\), \(\Xi^0\) and the two centre states. These make a U-spin triplet (\(n\), one combination of \(\Sigma^0\) and \(\Lambda\), \(\Xi^0\)) and a U-spin singlet (the orthogonal combination). (c) An operator commuting with the U-spin algebra acts on each U-spin irrep as a multiple of the identity, so its expectation value is the same in every state of the multiplet. The prediction is \(\mu_p=\mu_{\Sigma^+}\) and \(\mu_{\Sigma^-}=\mu_{\Xi^-}\) (Coleman and Glashow, 1961). The data agree only roughly, 2.79 against 2.46 and \(-1.16\) against \(-0.65\), because SU(3) breaking also enters the moments. §9.6 does better by building it in through the strange-quark mass.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-5">
+<p class="box-title">Exercise 9.5 <span class="tag">antiparticles as a point reflection</span></p>
+<p>(a) The conjugate representation is \(D(g)^*\), with generators \(-T_a^*\) (Unit 8, <a href="unit-08.html#def-conjugate-rep">Definition 8.4</a>). Explain in one line why its weights are the negatives of the original weights. (b) Where do \(\bar p\) and \(\bar\Xi^+\) (the antiparticle of \(\Xi^-\)) sit? (c) Which members of the meson octet are their own antiparticles?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(T_3\) and \(T_8\) are real diagonal matrices, so \(-T_3^* = -T_3\) and \(-T_8^*=-T_8\), and every eigenvalue changes sign. (b) \(\bar p\) is at \((-\tfrac12,-1)\) and \(\bar\Xi^+\) at \((\tfrac12,+1)\). (c) Only the states at the origin, where the reflection maps a point to itself: \(\pi^0\) and \(\eta\) (and the \(\eta'\) of §9.3). The other six mesons are swapped in pairs.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-6">
+<p class="box-title">Exercise 9.6 <span class="tag">how broken is each symmetry?</span></p>
+<p>(a) Compute the fractional splittings \((m_n-m_p)/m_N\) and \((m_{\Sigma^-}-m_{\Sigma^+})/m_\Sigma\) from Figure 9.1. (b) Compute \((m_\Xi-m_N)/m_N\) using isospin-averaged masses \(m_N = 938.9\) and \(m_\Xi = 1318.3\) MeV. (c) In Figure 9.3 below, the \(\tfrac32^+\) rows are at 1232, 1384.6, 1533.4 and 1672.5 MeV. Estimate the extra mass carried by each strange quark.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(1.29/938.9 = 0.14\%\) and \(8.08/1193.2=0.68\%\). (b) \(379.4/938.9 = 40\%\). Isospin is broken at the level of a few parts per thousand and SU(3) at tens of percent. (c) Each row down replaces a \(u\) or \(d\) by an \(s\). The steps are 152.6, 148.8 and 139.0 MeV, so roughly 150 MeV per strange quark.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9-3" data-short="9.3 Quarks">9.3 Quarks</h2>
+
+<p>If the hadrons fill octets, where is the triplet? No hadron has the weights of the \(\mathbf 3\): they have \(Y = \tfrac13,\tfrac13,-\tfrac23\), which by (9.2) would mean fractional charge. In 1964 Gell-Mann, and independently Zweig (who called them "aces"), proposed that the \(\mathbf 3\) is carried by constituents. Gell-Mann named them <dfn>quarks</dfn>, after "Three quarks for Muster Mark!" in Joyce's <i>Finnegans Wake</i>.</p>
+
+<p>The quantum numbers follow from the weights. The weights of the \(\mathbf 3\) are \((T_3,T_8) = (\tfrac12,\tfrac1{2\sqrt3}),\ (-\tfrac12,\tfrac1{2\sqrt3}),\ (0,-\tfrac1{\sqrt3})\) (Unit 8, <a href="unit-08.html#s8-2">§8.2</a>), so by (9.4) \((I_3,Y) = (\tfrac12,\tfrac13), (-\tfrac12,\tfrac13), (0,-\tfrac23)\). If a baryon is three quarks, each quark has \(B = \tfrac13\). Then \(S = Y - B\) and \(Q = I_3+\tfrac12Y\) give the table. As matrices on the basis \((u,d,s)\),
+\[ Y = \tfrac2{\sqrt3}T_8 = \diag\big(\tfrac13,\tfrac13,-\tfrac23\big) = B\,\id + S,\qquad Q = T_3 + \tfrac1{\sqrt3}T_8 = \diag\big(\tfrac23,-\tfrac13,-\tfrac13\big). \tag{9.6}\]</p>
+<div class="u09-scroll"><table class="center u09-table">
+<tbody><tr><th>quark</th><th>\(I_3\)</th><th>\(Y\)</th><th>\(B\)</th><th>\(S\)</th><th>\(Q\)</th></tr>
+<tr><td>\(u\)</td><td>\(+\tfrac12\)</td><td>\(+\tfrac13\)</td><td>\(\tfrac13\)</td><td>\(0\)</td><td>\(+\tfrac23\)</td></tr>
+<tr><td>\(d\)</td><td>\(-\tfrac12\)</td><td>\(+\tfrac13\)</td><td>\(\tfrac13\)</td><td>\(0\)</td><td>\(-\tfrac13\)</td></tr>
+<tr><td>\(s\)</td><td>\(0\)</td><td>\(-\tfrac23\)</td><td>\(\tfrac13\)</td><td>\(-1\)</td><td>\(-\tfrac13\)</td></tr>
+</tbody></table></div>
+<p>The antiquarks carry the \(\bar{\mathbf 3}\), with every number negated. Note that \(Q\) is traceless: the charge is itself a generator of SU(3), a member of an octet. That is the fact behind U-spin in Exercise 9.4. As in Unit 7 (<a href="unit-07.html#s7-4">§7.4</a>), the antiquark isospin doublet needs a sign to transform like \((u,d)\). We keep Unit 7's choice \((-\bar d,\bar u)\); the other common choice, \((\bar d,-\bar u)\), differs by an overall sign and changes nothing physical.</p>
+
+<div class="box physics" id="phys-dis">
+<p class="box-title">Physics · seeing the quarks</p>
+<p>Fractional charges made most physicists treat quarks as bookkeeping. From 1968 the SLAC–MIT experiments of Friedman, Kendall and Taylor scattered 20 GeV electrons off protons and found far more scattering at large angles than a smooth charge cloud allows: the proton contains point-like spin-\(\tfrac12\) constituents. Comparing electron with neutrino scattering on nuclei later confirmed the charges \(\tfrac23\) and \(-\tfrac13\). Free quarks have never been seen; Unit 10 explains why.</p>
+</div>
+
+<h3>Mesons: \(\mathbf 3\otimes\bar{\mathbf 3}\)</h3>
+<p>A meson is a quark and an antiquark. Under \(U\in\SU(3)\) a quark transforms as \(q^i\to U_{ij}q^j\) and an antiquark as \(\bar q_i\to U^*_{ij}\bar q_j\), so the nine products \(M_{ij} = q^i\bar q_j\) transform as \(M\to UMU^\dagger\). The trace is invariant, \(\Tr(UMU^\dagger) = \Tr M\), and the traceless part stays traceless:
+\[ \mathbf 3\otimes\bar{\mathbf 3} = \mathbf 8\oplus\mathbf 1,\qquad \text{singlet } \tfrac1{\sqrt3}\textstyle\sum_i \bar q_i q^i. \tag{9.7}\]
+This is (8.28) of Unit 8 (<a href="unit-08.html#s8-6">§8.6</a>), and the traceless \(3\times3\) matrices carry the adjoint representation. Their weights are the sums of one quark weight and one antiquark weight, which Figure 9.2 builds by placing a copy of the \(\bar{\mathbf 3}\) at each quark.</p>
+
+<figure class="fig" id="fig-9-2">
+<svg viewBox="0 0 640 300" width="640" role="img" aria-label="The quark triplet, the antiquark triplet, and the nine quark-antiquark states built by placing the antitriplet at each quark weight">
+<polygon points="130,106.1 30,106.1 80,192.7" fill="none" stroke-width="1.2" style="stroke: var(--ink-3)"></polygon>
+<circle cx="130" cy="106.1" r="7" style="fill: var(--c2)"></circle>
+<text x="130" y="92.1" text-anchor="middle" font-size="15" class="svg-ink serif">u</text>
+<circle cx="30" cy="106.1" r="7" style="fill: var(--c4)"></circle>
+<text x="30" y="92.1" text-anchor="middle" font-size="15" class="svg-ink serif">d</text>
+<circle cx="80" cy="192.7" r="7" style="fill: var(--c1)"></circle>
+<text x="80" y="216.7" text-anchor="middle" font-size="15" class="svg-ink serif">s</text>
+<text x="80" y="245" text-anchor="middle" font-size="12.5" class="svg-ink2">quarks, 3</text>
+<polygon points="165,163.9 265,163.9 215,77.3" fill="none" stroke-width="1.2" style="stroke: var(--ink-3)"></polygon>
+<circle cx="165" cy="163.9" r="6.5" fill="none" stroke-width="2.4" style="stroke: var(--c2)"></circle>
+<text x="165" y="187.9" text-anchor="middle" font-size="15" class="svg-ink serif">ū</text>
+<circle cx="265" cy="163.9" r="6.5" fill="none" stroke-width="2.4" style="stroke: var(--c4)"></circle>
+<text x="265" y="187.9" text-anchor="middle" font-size="15" class="svg-ink serif">d̄</text>
+<circle cx="215" cy="77.3" r="6.5" fill="none" stroke-width="2.4" style="stroke: var(--c1)"></circle>
+<text x="215" y="63.3" text-anchor="middle" font-size="15" class="svg-ink serif">s̄</text>
+<text x="215" y="245" text-anchor="middle" font-size="12.5" class="svg-ink2">antiquarks, <tspan style="text-decoration: overline">3</tspan></text>
+<text x="147" y="141" text-anchor="middle" font-size="20" class="svg-ink2">⊗</text>
+<text x="300" y="141" text-anchor="middle" font-size="20" class="svg-ink2">=</text>
+<polygon points="528,38 584,135 528,232 416,232 360,135 416,38" fill="none" stroke-width="1" style="stroke: var(--rule)"></polygon>
+<polygon points="472,135 584,135 528,38" fill="none" stroke-width="1.6" stroke-dasharray="5 3" style="stroke: var(--c2)"></polygon>
+<circle cx="528" cy="102.7" r="3.5" style="fill: var(--c2)"></circle>
+<polygon points="360,135 472,135 416,38" fill="none" stroke-width="1.6" stroke-dasharray="5 3" style="stroke: var(--c4)"></polygon>
+<circle cx="416" cy="102.7" r="3.5" style="fill: var(--c4)"></circle>
+<polygon points="416,232 528,232 472,135" fill="none" stroke-width="1.6" stroke-dasharray="5 3" style="stroke: var(--c1)"></polygon>
+<circle cx="472" cy="199.7" r="3.5" style="fill: var(--c1)"></circle>
+<circle cx="584" cy="135" r="7" style="fill: var(--ink-2)"></circle>
+<text x="606" y="134" text-anchor="middle" font-size="14.5" class="svg-ink">π⁺</text><text x="606" y="148" text-anchor="middle" font-size="11.5" class="svg-ink3 serif">ud̄</text>
+<circle cx="528" cy="38" r="7" style="fill: var(--ink-2)"></circle>
+<text x="539" y="18" text-anchor="middle" font-size="14.5" class="svg-ink">K⁺</text><text x="539" y="32" text-anchor="middle" font-size="11.5" class="svg-ink3 serif">us̄</text>
+<circle cx="360" cy="135" r="7" style="fill: var(--ink-2)"></circle>
+<text x="338" y="134" text-anchor="middle" font-size="14.5" class="svg-ink">π⁻</text><text x="338" y="148" text-anchor="middle" font-size="11.5" class="svg-ink3 serif">dū</text>
+<circle cx="416" cy="38" r="7" style="fill: var(--ink-2)"></circle>
+<text x="405" y="18" text-anchor="middle" font-size="14.5" class="svg-ink">K⁰</text><text x="405" y="32" text-anchor="middle" font-size="11.5" class="svg-ink3 serif">ds̄</text>
+<circle cx="416" cy="232" r="7" style="fill: var(--ink-2)"></circle>
+<text x="405" y="250" text-anchor="middle" font-size="14.5" class="svg-ink">K⁻</text><text x="405" y="264" text-anchor="middle" font-size="11.5" class="svg-ink3 serif">sū</text>
+<circle cx="528" cy="232" r="7" style="fill: var(--ink-2)"></circle>
+<text x="539" y="250" text-anchor="middle" font-size="14.5" class="svg-ink"><tspan style="text-decoration: overline">K</tspan>⁰</text><text x="539" y="264" text-anchor="middle" font-size="11.5" class="svg-ink3 serif">sd̄</text>
+<circle cx="472" cy="135" r="7" style="fill: var(--ink-2)"></circle><circle cx="472" cy="135" r="12" fill="none" stroke-width="2" style="stroke: var(--ink-2)"></circle><circle cx="472" cy="135" r="17" fill="none" stroke-width="2" style="stroke: var(--ink-2)"></circle>
+<rect x="438" y="159" width="68" height="16" rx="3" style="fill: var(--paper)" fill-opacity="0.9"></rect><text x="472" y="171" text-anchor="middle" font-size="11.5" class="svg-ink2 serif">uū, dd̄, ss̄</text>
+<text x="472" y="290" text-anchor="middle" font-size="12.5" class="svg-ink2">nine states: 8 ⊕ 1</text>
+</svg>
+<figcaption><b>Figure 9.2</b> Building \(\mathbf 3\otimes\bar{\mathbf 3}\). A copy of the antiquark triangle placed at each quark weight (dashed; blue for \(u\), green for \(d\), red for \(s\)) gives nine weights: six around the hexagon and three at the centre, \(u\bar u\), \(d\bar d\), \(s\bar s\). The nine split into an octet and a singlet, (9.7). Quark content is shown up to sign.</figcaption>
+</figure>
+
+<p>The quark content of each outer state is read from Figure 9.2: \(K^+ = u\bar s\), \(K^0 = d\bar s\), \(\pi^\pm\) are \(u\bar d\) and \(d\bar u\) up to sign, and so on. At the centre, isospin and SU(3) fix the combinations. With our antiquark doublet, the isospin-1 combination of \(u\) and \(d\) with \((-\bar d,\bar u)\) is the \(\pi^0\) (Unit 7). Of the two states orthogonal to it, the SU(3) singlet is (9.7), and the remaining one is the isoscalar member of the octet:
+\[ \pi^0 = \tfrac1{\sqrt2}(u\bar u - d\bar d),\qquad \eta_8 = \tfrac1{\sqrt6}(u\bar u + d\bar d - 2s\bar s),\qquad \eta_1 = \tfrac1{\sqrt3}(u\bar u + d\bar d + s\bar s). \tag{9.8}\]</p>
+
+<div class="box note" id="note-mixing">
+<p class="box-title">Note · mixing of \(\eta_8\) and \(\eta_1\)</p>
+<p>The physical \(\eta(548)\) and \(\eta'(958)\) are not exactly \(\eta_8\) and \(\eta_1\). Both have \(I=0\), \(Y=0\) and \(J^P=0^-\), so once SU(3) is broken nothing stops them mixing. We write
+\[ \eta = \cos\theta_P\,\eta_8 - \sin\theta_P\,\eta_1,\qquad \eta' = \sin\theta_P\,\eta_8+\cos\theta_P\,\eta_1. \tag{9.9}\]
+For the pseudoscalars the mixing is small, \(\theta_P\approx-11^\circ\) (Exercise 9.18). The \(\eta'\) is far heavier than the octet because the axial \(\U(1)\) symmetry that would make it light is broken by a quantum effect, an anomaly (Unit 11, <a href="unit-11.html#s11-5">§11.5</a>). For the \(1^-\) mesons the mixing is nearly <dfn>ideal</dfn>, \(\tan\theta_V = 1/\sqrt2\). Then \(\phi(1020)\approx s\bar s\) and \(\omega(783)\approx(u\bar u+d\bar d)/\sqrt2\) (Exercise 9.10).</p>
+</div>
+
+<div class="box physics" id="phys-ozi">
+<p class="box-title">Physics · the OZI rule</p>
+<p>The \(\phi\) decays to \(K\bar K\) 83% of the time (\(K^+K^-\) 49.1%, \(K_LK_S\) 33.9%), although those decays release only 32 and 24 MeV of kinetic energy. The decay to three pions, which would release 605 MeV, takes only 15%. If \(\phi = s\bar s\), then \(K\bar K\) keeps the \(s\) and \(\bar s\) and merely creates a light pair, while three pions need the \(s\bar s\) to annihilate. Diagrams in which the initial quark lines do not continue into the final state are strongly suppressed. This is the <dfn>OZI rule</dfn> of Okubo (1963), Zweig (1964) and Iizuka (1966). The same rule makes the \(c\bar c\) meson \(J/\psi(3097)\) only 93 keV wide.</p>
+</div>
+
+<h3>Baryons: \(\mathbf 3\otimes\mathbf 3\otimes\mathbf 3\)</h3>
+<p>Unit 8 (<a href="unit-08.html#s8-6">§8.6</a>, equation (8.30)) found \(\mathbf3\otimes\mathbf3\otimes\mathbf3 = \mathbf{10}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1\). For identical quarks we also need to know how each piece behaves when the quarks are swapped. The symmetric group \(S_3\) (<a href="unit-01.html#def-symmetric-group">Definition 1.1</a>) acts on \(V\otimes V\otimes V\) by permuting the three factors, and this commutes with \(U\otimes U\otimes U\).</p>
+
+<div class="box theorem" id="thm-schur-weyl">
+<p class="box-title">Theorem 9.2 <span class="tag">three-particle states sorted by symmetry</span></p>
+<p>For \(V=\C^n\), under \(\SU(n)\times S_3\),
+\[ V^{\otimes3} = (\mathrm{Sym}^3V\otimes A_1)\ \oplus\ (M_n\otimes E)\ \oplus\ (\Lambda^3V\otimes A_2), \tag{9.10}\]
+where the totally symmetric tensors \(\mathrm{Sym}^3V\), a mixed-symmetry space \(M_n\), and the totally antisymmetric tensors \(\Lambda^3V\) are irreps of \(\SU(n)\) of dimensions \(\tfrac16n(n+1)(n+2)\), \(\tfrac13n(n^2-1)\) and \(\tfrac16n(n-1)(n-2)\). For \(n=3\) they are \(\mathbf{10}\), \(\mathbf 8\) and \(\mathbf 1\). For spin, \(n=2\), they are \(J=\tfrac32\), \(J=\tfrac12\) and nothing.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>A permutation \(\sigma\) maps the basis tensor \(e_i\otimes e_j\otimes e_k\) to another basis tensor, so its trace counts the basis tensors it fixes. These are the ones whose indices are constant on each cycle of \(\sigma\), so \(\chi(\sigma) = n^{c(\sigma)}\), where \(c\) is the number of cycles: \(n^3\) for \(e\), \(n^2\) for a transposition and \(n\) for a 3-cycle. The decomposition formula of Unit 2 with the \(S_3\) table (<a href="unit-02.html#table-s3">Table</a>) gives multiplicities \(\tfrac16(n^3+3n^2+2n)\) for \(A_1\), \(\tfrac16(n^3-3n^2+2n)\) for \(A_2\) and \(\tfrac16(2n^3-2n)\) for \(E\). These are the dimensions claimed. That each multiplicity space is a single irrep of \(\SU(n)\) is <dfn>Schur–Weyl duality</dfn>; we do not prove it here (see Fulton and Harris, <i>Representation Theory</i>, Lecture 6). For \(n=3\) it agrees with Unit 8: \(\mathrm{Sym}^3\) is \((3,0)=\mathbf{10}\), \(\Lambda^3\) is spanned by \(\varepsilon_{ijk}\), and the \(E\) part gives the two octets. ∎</p>
+</div>
+
+<p>In words: the decuplet is totally symmetric in flavour, the singlet totally antisymmetric, and the two octets form an \(E\) doublet of mixed symmetry. Three spins give a symmetric quartet (\(J=\tfrac32\)) and two doublets forming an \(E\). §9.6 combines the two lists.</p>
+
+<div class="exercise" id="ex-9-7">
+<p class="box-title">Exercise 9.7 <span class="tag">reading the octet</span></p>
+<p>Find the quark content of \(\Sigma^+\), \(\Xi^-\), \(K^+\) and \(\bar K^0\) from their positions, and check each charge with \(Q=I_3+\tfrac12Y\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\Sigma^+\) at \((1,0)\): \(Y=0\) for three quarks needs one \(s\), and \(I_3=1\) needs two \(u\): \(uus\), with \(Q = 1+0 = 1\). \(\Xi^-\) at \((-\tfrac12,-1)\): two \(s\) and a \(d\): \(dss\), with \(Q=-\tfrac12-\tfrac12=-1\). \(K^+\) at \((\tfrac12,1)\): \(u\) \((\tfrac12,\tfrac13)\) plus \(\bar s\) \((0,\tfrac23)\): \(u\bar s\), with \(Q=\tfrac12+\tfrac12 = 1\). \(\bar K^0\) at \((\tfrac12,-1)\): \(s\) \((0,-\tfrac23)\) plus \(\bar d\) \((\tfrac12,-\tfrac13)\): \(s\bar d\), with \(Q = \tfrac12-\tfrac12=0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-8">
+<p class="box-title">Exercise 9.8 <span class="tag">the centre of the meson octet</span></p>
+<p>Treat \(u\bar u, d\bar d, s\bar s\) as orthonormal. (a) Check that \(\pi^0\), \(\eta_8\), \(\eta_1\) in (9.8) are orthonormal. (b) Show directly that \(\sum_i\bar q_iq^i\) is invariant under \(q\to Uq\), \(\bar q\to U^*\bar q\). (c) U-spin acts on \((d,s)\) as isospin acts on \((u,d)\), so the neutral member of the U-spin triplet is \(\tfrac1{\sqrt2}(d\bar d-s\bar s)\) up to sign. Write it in terms of \(\pi^0\) and \(\eta_8\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) As vectors of coefficients, \(\pi^0 = (1,-1,0)/\sqrt2\), \(\eta_8 = (1,1,-2)/\sqrt6\), \(\eta_1=(1,1,1)/\sqrt3\). Each has length 1, and the dot products are \((1-1)/\sqrt{12}=0\), \((1-1)/\sqrt6 = 0\) and \((1+1-2)/\sqrt{18}=0\). (b) \(\sum_i \bar q_iq^i \to \sum_{i,j,k} U^*_{ij}\bar q_j\,U_{ik}q^k = \sum_{j,k}(U^\dagger U)_{jk}\,\bar q_jq^k = \sum_j\bar q_jq^j\). (c) The overlaps are \(\langle\pi^0|\cdot\rangle = (0-1+0)/2 = -\tfrac12\) and \(\langle\eta_8|\cdot\rangle = (0+1+2)/\sqrt{12} = \tfrac{\sqrt3}2\), with none along \(\eta_1\). So \(\tfrac1{\sqrt2}(d\bar d-s\bar s) = -\tfrac12\pi^0+\tfrac{\sqrt3}2\eta_8\). The U-spin triplet contains a quarter of the \(\pi^0\) and three quarters of the \(\eta_8\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-9">
+<p class="box-title">Exercise 9.9 <span class="tag">counting with \(S_3\) characters</span></p>
+<p>Carry out the proof of Theorem 9.2 for \(n=3\) and \(n=2\): write down \(\chi(e),\chi(\text{transposition}),\chi(\text{3-cycle})\), compute the three multiplicities, and check the dimensions.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(n=3\): \(\chi = (27, 9, 3)\). With class sizes \(1,3,2\): \(n_{A_1} = \tfrac16(27+27+6)=10\), \(n_{A_2}=\tfrac16(27-27+6) = 1\), \(n_E = \tfrac16(54+0-6)=8\). Check: \(10\cdot1+8\cdot2+1\cdot1 = 27\). \(n=2\): \(\chi=(8,4,2)\), \(n_{A_1}=\tfrac16(8+12+4)=4\), \(n_{A_2}=\tfrac16(8-12+4) = 0\), \(n_E=\tfrac16(16-4)=2\). Check: \(4+2\cdot2=8\), matching \(\tfrac12\otimes\tfrac12\otimes\tfrac12 = \tfrac32\oplus\tfrac12\oplus\tfrac12\) (<a href="unit-06.html#ex-6-4">Exercise 6.4</a>).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-10">
+<p class="box-title">Exercise 9.10 <span class="tag">ideal mixing</span></p>
+<p>Write the vector mesons as \(\phi=\cos\theta_V\,\omega_8-\sin\theta_V\,\omega_1\) and \(\omega = \sin\theta_V\,\omega_8 + \cos\theta_V\,\omega_1\), with \(\omega_8,\omega_1\) built like \(\eta_8,\eta_1\). (a) Find the angle at which \(\phi\) contains no \(u\bar u\), and show that \(\phi = -s\bar s\) and \(\omega = (u\bar u+d\bar d)/\sqrt2\) there. (b) Using \(m_\phi = 1019.5\), \(m_K = 493.7\) (charged) and \(497.6\) (neutral) and \(m_\pi\approx138\) MeV, compute the energy released in \(\phi\to K^+K^-\), \(K^0\bar K^0\) and \(3\pi\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The \(u\bar u\) coefficient of \(\phi\) is \(\cos\theta_V/\sqrt6-\sin\theta_V/\sqrt3\), which vanishes for \(\tan\theta_V = 1/\sqrt2\), so \(\theta_V = 35.26^\circ\), \(\cos\theta_V=\sqrt{2/3}\), \(\sin\theta_V = \sqrt{1/3}\). The \(s\bar s\) coefficient is then \(-2\sqrt{2/3}/\sqrt6 - \sqrt{1/3}/\sqrt3 = -\tfrac23-\tfrac13=-1\). For \(\omega\): the \(u\bar u\) coefficient is \(\tfrac1{\sqrt3}\cdot\tfrac1{\sqrt6}+\sqrt{\tfrac23}\cdot\tfrac1{\sqrt3} = \tfrac1{3\sqrt2}+\tfrac{\sqrt2}3 = \tfrac1{\sqrt2}\), and the \(s\bar s\) coefficient is \(-\tfrac2{\sqrt{18}}+\tfrac{\sqrt2}{3}=0\). (b) \(1019.5-987.4 = 32\) MeV, \(1019.5-995.2=24\) MeV and \(1019.5-414\approx605\) MeV. Phase space favours three pions overwhelmingly, yet \(K\bar K\) wins by more than five to one: the OZI rule.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9-4" data-short="9.4 Decuplet and Ω⁻">9.4 The decuplet and the \(\Omega^-\)</h2>
+
+<p>The \(\Delta(1232)\), found by Fermi's group in pion–nucleon scattering in 1952 (Unit 7, <a href="unit-07.html#s7-5">§7.5</a>–<a href="unit-07.html#s7-6">7.6</a>), has \(J^P=\tfrac32^+\) and \(I=\tfrac32\). By mid-1962 two more \(\tfrac32^+\) multiplets were known: the \(\Sigma^*(1385)\) with \(I=1\), \(S=-1\), and the \(\Xi^*(1530)\) with \(I=\tfrac12\), \(S=-2\), announced at the International Conference on High-Energy Physics at CERN in July 1962. In the weight plane these nine states fill the top three rows of a triangle of side 3, the weight diagram of \((3,0) = \mathbf{10}\) (Unit 8, <a href="unit-08.html#s8-4">§8.4</a>). One corner was empty.</p>
+
+<figure class="fig" id="fig-9-3">
+<svg viewBox="0 0 640 300" width="640" role="img" aria-label="The spin three-halves baryon decuplet in the isospin-hypercharge plane, and its masses drawn to scale">
+<polygon points="54,52 276,52 165,244.3" fill="none" stroke-width="1.2" style="stroke: var(--rule)"></polygon>
+<circle cx="54" cy="52" r="7" style="fill: var(--c2)"></circle><text x="54" y="39" text-anchor="middle" font-size="14" class="svg-ink">Δ⁻</text><text x="54" y="72" text-anchor="middle" font-size="10.5" class="svg-ink3">1232</text>
+<circle cx="128" cy="52" r="7" style="fill: var(--c2)"></circle><text x="128" y="39" text-anchor="middle" font-size="14" class="svg-ink">Δ⁰</text><text x="128" y="72" text-anchor="middle" font-size="10.5" class="svg-ink3">1232</text>
+<circle cx="202" cy="52" r="7" style="fill: var(--c2)"></circle><text x="202" y="39" text-anchor="middle" font-size="14" class="svg-ink">Δ⁺</text><text x="202" y="72" text-anchor="middle" font-size="10.5" class="svg-ink3">1232</text>
+<circle cx="276" cy="52" r="7" style="fill: var(--c2)"></circle><text x="276" y="39" text-anchor="middle" font-size="14" class="svg-ink">Δ⁺⁺</text><text x="276" y="72" text-anchor="middle" font-size="10.5" class="svg-ink3">1232</text>
+<circle cx="91" cy="116.1" r="7" style="fill: var(--c4)"></circle><text x="91" y="103.1" text-anchor="middle" font-size="14" class="svg-ink">Σ*⁻</text><text x="91" y="136.1" text-anchor="middle" font-size="10.5" class="svg-ink3">1387.2</text>
+<circle cx="165" cy="116.1" r="7" style="fill: var(--c4)"></circle><text x="165" y="103.1" text-anchor="middle" font-size="14" class="svg-ink">Σ*⁰</text><text x="165" y="136.1" text-anchor="middle" font-size="10.5" class="svg-ink3">1383.7</text>
+<circle cx="239" cy="116.1" r="7" style="fill: var(--c4)"></circle><text x="239" y="103.1" text-anchor="middle" font-size="14" class="svg-ink">Σ*⁺</text><text x="239" y="136.1" text-anchor="middle" font-size="10.5" class="svg-ink3">1382.8</text>
+<circle cx="128" cy="180.2" r="7" style="fill: var(--c1)"></circle><text x="128" y="167.2" text-anchor="middle" font-size="14" class="svg-ink">Ξ*⁻</text><text x="128" y="200.2" text-anchor="middle" font-size="10.5" class="svg-ink3">1535.0</text>
+<circle cx="202" cy="180.2" r="7" style="fill: var(--c1)"></circle><text x="202" y="167.2" text-anchor="middle" font-size="14" class="svg-ink">Ξ*⁰</text><text x="202" y="200.2" text-anchor="middle" font-size="10.5" class="svg-ink3">1531.8</text>
+<circle cx="165" cy="244.3" r="7" style="fill: var(--c5)"></circle><text x="165" y="231.3" text-anchor="middle" font-size="14" class="svg-ink">Ω⁻</text><text x="165" y="264.3" text-anchor="middle" font-size="10.5" class="svg-ink3">1672.5</text>
+<circle cx="165" cy="244.3" r="13" fill="none" stroke-width="1.5" stroke-dasharray="3 3" style="stroke: var(--accent)"></circle><text x="187" y="248.3" font-size="11" style="fill: var(--accent)">empty in 1962</text>
+<text x="22" y="56" text-anchor="middle" font-size="11" class="svg-ink3">+1</text>
+<text x="22" y="120.1" text-anchor="middle" font-size="11" class="svg-ink3">0</text>
+<text x="22" y="184.2" text-anchor="middle" font-size="11" class="svg-ink3">−1</text>
+<text x="22" y="248.3" text-anchor="middle" font-size="11" class="svg-ink3">−2</text>
+<text x="22" y="26" text-anchor="middle" font-size="11" font-style="italic" class="svg-ink3">Y</text>
+<line x1="372" y1="268" x2="372" y2="39.2" stroke-width="1" style="stroke: var(--ink-3)"></line>
+<line x1="368" y1="268" x2="372" y2="268" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="364" y="272" text-anchor="end" font-size="10.5" class="svg-ink3">1200</text>
+<line x1="368" y1="224" x2="372" y2="224" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="364" y="228" text-anchor="end" font-size="10.5" class="svg-ink3">1300</text>
+<line x1="368" y1="180" x2="372" y2="180" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="364" y="184" text-anchor="end" font-size="10.5" class="svg-ink3">1400</text>
+<line x1="368" y1="136" x2="372" y2="136" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="364" y="140" text-anchor="end" font-size="10.5" class="svg-ink3">1500</text>
+<line x1="368" y1="92" x2="372" y2="92" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="364" y="96" text-anchor="end" font-size="10.5" class="svg-ink3">1600</text>
+<line x1="368" y1="48" x2="372" y2="48" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="364" y="52" text-anchor="end" font-size="10.5" class="svg-ink3">1700</text>
+<text x="364" y="33.2" text-anchor="end" font-size="10.5" class="svg-ink3">MeV</text>
+<rect x="401" y="251.9" width="20" height="4" rx="1" style="fill: var(--c2)"></rect>
+<rect x="427" y="251.9" width="20" height="4" rx="1" style="fill: var(--c2)"></rect>
+<rect x="453" y="251.9" width="20" height="4" rx="1" style="fill: var(--c2)"></rect>
+<rect x="479" y="251.9" width="20" height="4" rx="1" style="fill: var(--c2)"></rect>
+<text x="508" y="257.9" font-size="13" class="svg-ink">Δ</text><text x="530" y="257.9" font-size="10.5" class="svg-ink3">1232.0</text>
+<rect x="414" y="184.8" width="20" height="4" rx="1" style="fill: var(--c4)"></rect>
+<rect x="440" y="184.8" width="20" height="4" rx="1" style="fill: var(--c4)"></rect>
+<rect x="466" y="184.8" width="20" height="4" rx="1" style="fill: var(--c4)"></rect>
+<text x="508" y="190.8" font-size="13" class="svg-ink">Σ*</text><text x="530" y="190.8" font-size="10.5" class="svg-ink3">1384.6</text>
+<rect x="427" y="119.3" width="20" height="4" rx="1" style="fill: var(--c1)"></rect>
+<rect x="453" y="119.3" width="20" height="4" rx="1" style="fill: var(--c1)"></rect>
+<text x="508" y="125.3" font-size="13" class="svg-ink">Ξ*</text><text x="530" y="125.3" font-size="10.5" class="svg-ink3">1533.4</text>
+<rect x="440" y="58.1" width="20" height="4" rx="1" style="fill: var(--c5)"></rect>
+<text x="508" y="64.1" font-size="13" class="svg-ink">Ω⁻</text><text x="530" y="64.1" font-size="10.5" class="svg-ink3">1672.5</text>
+<line x1="410" y1="54.6" x2="490" y2="54.6" stroke-width="1.3" stroke-dasharray="4 3" style="stroke: var(--accent)"></line><text x="450" y="46.6" text-anchor="middle" font-size="10.5" style="fill: var(--accent)">1962 prediction ≈ 1685</text>
+<line x1="585" y1="249.9" x2="585" y2="190.8" stroke-width="1" style="stroke: var(--ink-3)"></line><line x1="582" y1="249.9" x2="588" y2="249.9" stroke-width="1" style="stroke: var(--ink-3)"></line><line x1="582" y1="190.8" x2="588" y2="190.8" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="590" y="224.3" font-size="10.5" class="svg-ink2">152.6</text>
+<line x1="585" y1="182.8" x2="585" y2="125.3" stroke-width="1" style="stroke: var(--ink-3)"></line><line x1="582" y1="182.8" x2="588" y2="182.8" stroke-width="1" style="stroke: var(--ink-3)"></line><line x1="582" y1="125.3" x2="588" y2="125.3" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="590" y="158" font-size="10.5" class="svg-ink2">148.8</text>
+<line x1="585" y1="117.3" x2="585" y2="64.1" stroke-width="1" style="stroke: var(--ink-3)"></line><line x1="582" y1="117.3" x2="588" y2="117.3" stroke-width="1" style="stroke: var(--ink-3)"></line><line x1="582" y1="64.1" x2="588" y2="64.1" stroke-width="1" style="stroke: var(--ink-3)"></line><text x="590" y="94.7" font-size="10.5" class="svg-ink2">139.0</text>
+<text x="160" y="292" text-anchor="middle" font-size="12.5" class="svg-ink2">weights in the (I₃, Y) plane</text><text x="470" y="292" text-anchor="middle" font-size="12.5" class="svg-ink2">masses to scale (MeV)</text>
+</svg>
+<figcaption><b>Figure 9.3</b> The \(\tfrac32^+\) decuplet. Left: the nine states known in 1962 filled three rows of the triangle \((3,0)\), and the corner \((0,-2)\) was empty. Right: isospin-averaged masses to scale, with the steps between rows in MeV. The 1962 prediction (dashed) lies 12 MeV above today's \(\Omega^-\) mass.</figcaption>
+</figure>
+
+<p>By Theorem 9.2, the \(\mathbf{10}\) is \(\mathrm{Sym}^3\) of the \(\mathbf 3\): the ten totally symmetric combinations of three quarks, \(uuu, uud, \dots, sss\). A row with \(N_s\) strange quarks has \(3-N_s\) non-strange ones in a symmetric state, so it has isospin \(I = \tfrac12(3-N_s)\). Since \(Y = 1-N_s\),
+\[ I = 1 + \tfrac12Y\quad\text{in the decuplet.}\]
+The tenth state must sit at \((0,-2)\): \(Y = -2\), so \(S=-3\), \(Q=-1\), \(I=0\). It is \(sss\). At the 1962 conference Gell-Mann predicted it, and called it the \(\Omega^-\). The rows above were nearly equally spaced (§9.5 explains why), which put its mass near 1685 MeV.</p>
+
+<p>That mass made a further prediction. Strong and electromagnetic decays conserve \(S\), so their final states need \(S=-3\) and \(B=1\). The lightest are \(\Xi^0K^-\) at 1808.5 MeV and \(\Xi^-\bar K^0\) at 1819.3 MeV, both about 130 MeV above the prediction. So the \(\Omega^-\) could only decay weakly, with \(\Delta S=1\), and should travel a few centimetres before decaying. Today: \(m_\Omega = 1672.45\) MeV, \(\tau = 8.21\times10^{-11}\) s, \(c\tau=2.46\) cm, decaying to \(\Lambda K^-\) (67.8%), \(\Xi^0\pi^-\) (23.6%) and \(\Xi^-\pi^0\) (8.6%).</p>
+
+<div class="box physics" id="phys-omega">
+<p class="box-title">Physics · the \(\Omega^-\) event</p>
+<p>Brookhaven's 80-inch liquid-hydrogen bubble chamber was exposed to a 5 GeV/c \(K^-\) beam from the AGS. In February 1964 Barnes and 32 co-authors (<i>Phys. Rev. Lett.</i> <b>12</b>, 204) reported one event: \(K^-p\to\Omega^-K^+K^0\), followed by \(\Omega^-\to\Xi^0\pi^-\), \(\Xi^0\to\Lambda\pi^0\), \(\Lambda\to p\pi^-\), and \(\pi^0\to\gamma\gamma\), with <em>both</em> photons converting to electron pairs in the hydrogen, a rare piece of luck that let the whole chain be reconstructed. The measured mass was \(1686\pm12\) MeV. The prediction of a new particle's charge, strangeness, spin, approximate mass and long life, from the shape of a representation, convinced the field that flavour SU(3) was real.</p>
+</div>
+
+<div class="exercise" id="ex-9-11">
+<p class="box-title">Exercise 9.11 <span class="tag">the decuplet as symmetric products</span></p>
+<p>(a) Count the symmetric products of three objects drawn from \(\{u,d,s\}\) with repetition, and list them by row. (b) Check \(I = 1+\tfrac12Y\) in each row, and find the charges of the top row.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The number of multisets of size 3 from 3 kinds is \(\binom{3+3-1}{3}=\binom53 = 10\). \(Y=1\): \(uuu, uud, udd, ddd\); \(Y=0\): \(uus, uds, dds\); \(Y=-1\): \(uss, dss\); \(Y=-2\): \(sss\). (b) The rows have \(4,3,2,1\) states, so \(I = \tfrac32,1,\tfrac12,0\) at \(Y = 1,0,-1,-2\), which is \(1+\tfrac12Y\). Top row, \(Q = I_3+\tfrac12\): \(\Delta^{++},\Delta^+,\Delta^0,\Delta^-\) for \(uuu,uud,udd,ddd\). A charge of \(+2\) on a baryon, natural here, was one of the early hints for the model.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-12">
+<p class="box-title">Exercise 9.12 <span class="tag">predicting the \(\Omega^-\) mass</span></p>
+<p>Using \(m_\Delta = 1232\), \(m_{\Sigma^*} = 1385\) and \(m_{\Xi^*}=1533\) MeV, predict \(m_\Omega\) in two ways: from the average spacing, and from the last spacing alone. Compare with 1672.45 MeV.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Average spacing \((1533-1232)/2 = 150.5\) MeV gives \(m_\Omega\approx1683.5\) MeV, 0.7% high. The last spacing alone, 148 MeV, gives 1681 MeV, 0.5% high. A least-squares straight line through the three modern isospin averages (Tool 9.2, leaving out \(\Omega\)) gives 1684.7 MeV. Either way the prediction lands within about 12 MeV.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-13">
+<p class="box-title">Exercise 9.13 <span class="tag">why the \(\Omega^-\) lives so long</span></p>
+<p>(a) List the two-body final states with \(S=-3\), \(B=1\) made of the lightest hadrons, and compare their masses with 1672 MeV (\(m_{\Xi^0} = 1314.9\), \(m_{\Xi^-} = 1321.7\), \(m_{K^-} = 493.7\), \(m_{\bar K^0}=497.6\) MeV). (b) What is \(\Delta S\) in \(\Omega^-\to\Lambda K^-\), and which force does it need? (c) How far does an \(\Omega^-\) of momentum 2 GeV/c travel on average?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\Xi^0K^-\): 1808.5 MeV; \(\Xi^-\bar K^0\): 1819.3 MeV. Both are more than 130 MeV too heavy, so no strong or electromagnetic decay exists. (b) \(\Lambda\) and \(K^-\) (\(s\bar u\)) each have \(S=-1\), so \(\Delta S=+1\): weak. (c) \(\beta\gamma = p/m = 2000/1672.5 = 1.20\), so \(L = 1.20\times2.46\) cm \(= 2.9\) cm, a clear track in a bubble chamber.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9-5" data-short="9.5 Broken symmetry, quantified">9.5 Broken symmetry, quantified</h2>
+
+<p>Masses in one multiplet differ by up to 40%, yet the pattern is regular. We find how the symmetry-breaking term transforms, count how many free constants it can contribute to a multiplet, and evaluate them.</p>
+
+<p><b>What breaks SU(3).</b> The force between quarks is flavour-blind (Unit 10), so flavour SU(3) is broken by the unequal quark masses. The mass matrix splits in the basis \(\{\id,\lambda_a\}\) of Unit 8:
+\[ \diag(m_u,m_d,m_s) = \bar m\,\id + \tfrac12(m_u-m_d)\,\lambda_3 + \tfrac1{2\sqrt3}(m_u+m_d-2m_s)\,\lambda_8,\qquad \bar m = \tfrac13(m_u+m_d+m_s). \tag{9.11}\]
+With \(m_u = 2.16\), \(m_d=4.70\) and \(m_s = 93.5\) MeV (\(\overline{\mathrm{MS}}\) masses at 2 GeV), the \(\lambda_8\) coefficient is \(-52\) MeV and the \(\lambda_3\) coefficient \(-1.3\) MeV. We drop the small isospin-breaking part. What remains, \(H_8\), transforms like the eighth component of an octet. The constituent picture gives the same answer: an extra \((m_s-m_u)\) for each strange quark, and \(N_s = B - Y\) with \(B\) fixed in a multiplet and \(Y\propto T_8\).</p>
+
+<div class="box definition" id="def-octet-operator">
+<p class="box-title">Definition 9.3 <span class="tag">octet operator</span></p>
+<p>Eight operators \(O_1,\dots,O_8\) on a representation space form an <dfn>octet operator</dfn> if
+\[ [T_a, O_b] = i f_{abc}\,O_c, \tag{9.12}\]
+that is, if they transform among themselves like the generators. This is the SU(3) analogue of a vector operator, \([J_a,V_b] = i\varepsilon_{abc}V_c\) (Unit 6, <a href="unit-06.html#s6-7">§6.7</a>). The generators \(T_a\) themselves are one example.</p>
+</div>
+
+<p>By first-order perturbation theory for a degenerate level, the mass shifts in a multiplet \(R\) are the eigenvalues of \(H_8\) restricted to \(R\). Since \(f_{i8c}=0\) for \(i=1,2,3\) and \(f_{88c} = 0\), (9.12) gives \([T_i,O_8] = 0\) and \([T_8,O_8]=0\). So \(O_8\) commutes with isospin and hypercharge, and by Schur's lemma for SU(2) it takes one value on each isospin multiplet. That leaves four unknowns for the octet (\(N,\Sigma,\Lambda,\Xi\)) and four for the decuplet. SU(3) itself cuts this down.</p>
+
+<div class="box theorem" id="thm-octet-operators">
+<p class="box-title">Theorem 9.3 <span class="tag">how many octet operators</span></p>
+<p>On an irrep \(R\), the octet operators form a vector space whose dimension is the number of times \(\mathbf 8\) occurs in \(R\otimes\bar R\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The operators on \(R\) form a representation, \(X\mapsto D(g)XD(g)^{-1}\), with generators acting as \(X\mapsto[T_a,X]\). It is \(R\otimes\bar R\): the operator \(\sum c_{ij}\ket i\bra j\) has \(\ket i\) transforming by \(D\) and \(\bra j\) by \(D^*\). Condition (9.12) says exactly that the linear map \(\varphi\) from the adjoint representation to operators, sending the \(b\)th basis vector to \(O_b\), is an intertwiner. Decompose \(R\otimes\bar R\) into irreps. By Schur's lemma (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>), \(\varphi\) can be nonzero only on copies of \(\mathbf 8\), and on each copy it is a multiple of a fixed isomorphism. If \(\mathbf 8\) occurs \(n_8\) times, the intertwiners form an \(n_8\)-dimensional space. ∎</p>
+</div>
+
+<p>Unit 8 (<a href="unit-08.html#s8-6">§8.6</a>, equation (8.33)) gives \(\mathbf8\otimes\mathbf8 = \mathbf{27}\oplus\mathbf{10}\oplus\overline{\mathbf{10}}\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1\) (dimension check: 64), and peeling weights the same way gives \(\mathbf{10}\otimes\overline{\mathbf{10}} = \mathbf{64}\oplus\mathbf{27}\oplus\mathbf8\oplus\mathbf1\) (dimension check: 100). These products are also tabulated by de Swart, <i>Rev. Mod. Phys.</i> <b>35</b>, 916 (1963). So the octet has room for two independent octet operators and the decuplet for one. Two are available on every representation. The first is \(O_a = T_a\). The second is built from the symmetric constants \(d_{abc}\) of Unit 8 (equations (8.6) and (8.7), <a href="unit-08.html#s8-1">§8.1</a>):
+\[ D_a = \sum_{b,c} d_{abc}\,T_bT_c, \tag{9.13}\]
+which is an octet operator because \(d_{abc}\) is an invariant tensor. The nonzero \(d_{8ab}\) are \(d_{118}=d_{228}=d_{338} = \tfrac1{\sqrt3}\), \(d_{448}=d_{558}=d_{668}=d_{778} = -\tfrac1{2\sqrt3}\) and \(d_{888}=-\tfrac1{\sqrt3}\). Write the Casimir as \(C_2 = \sum_aT_a^2 = \vec I^{\,2} + (T_4^2+\dots+T_7^2) + T_8^2\). Eliminating \(T_4^2+\dots+T_7^2\) and using \(T_8 = \tfrac{\sqrt3}2Y\) gives (Exercise 9.14)
+\[ D_8 = \tfrac{\sqrt3}{2}\Big[I(I+1)-\tfrac14Y^2\Big] - \tfrac1{2\sqrt3}\,C_2. \tag{9.14}\]</p>
+
+<div class="box theorem" id="thm-gmo">
+<p class="box-title">Theorem 9.4 <span class="tag">Gell-Mann–Okubo mass formula</span></p>
+<p>To first order in the SU(3) breaking, the masses in one irrep are
+\[ m = a + b\,Y + c\Big[I(I+1)-\tfrac14Y^2\Big] \tag{9.15}\]
+with \(a,b,c\) constant on the multiplet. In the decuplet the masses are equally spaced in \(Y\). In the baryon octet
+\[ \tfrac12(m_N+m_\Xi) = \tfrac14(3m_\Lambda+m_\Sigma). \tag{9.16}\]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>By Theorem 9.3, \(H_8\) restricted to the octet is \(\alpha T_8+\beta D_8\) for some \(\alpha,\beta\). (These two are independent: \(T_8\) vanishes on both \(\Sigma\) and \(\Lambda\), while \(D_8\) separates them.) Add the symmetric mass \(m_0\), substitute \(T_8=\tfrac{\sqrt3}2Y\) and (9.14), and use the fact that \(C_2\) is constant on an irrep: this gives (9.15). On the decuplet, \(D_8\) must be a multiple of \(T_8\), and (9.15) still holds. There \(I = 1+\tfrac12Y\), so the bracket is \((1+\tfrac12Y)(2+\tfrac12Y)-\tfrac14Y^2 = 2+\tfrac32Y\), which is linear in \(Y\). For the octet, the four isospin multiplets give
+\[ m_N = a+b+\tfrac12c,\quad m_\Sigma = a+2c,\quad m_\Lambda = a,\quad m_\Xi = a-b+\tfrac12c. \]
+Then \(m_N+m_\Xi = 2a+c\) and \(3m_\Lambda+m_\Sigma = 4a+2c\), which is (9.16). ∎</p>
+</div>
+
+<p>Okubo derived the operator form in 1962, and Gell-Mann stated the formula in 1961–62. With isospin-averaged masses, the left side of (9.16) is \(\tfrac12(938.9+1318.3) = 1128.6\) MeV and the right side \(\tfrac14(3\times1115.7+1193.2) = 1135.1\) MeV. They agree to 0.6%, across particles whose masses differ by 40%. The decuplet steps of 152.6, 148.8 and 139.0 MeV are equal to within about 10%. That is the size of the second-order corrections a first-order argument ignores.</p>
+
+<p><b>Mesons.</b> For mesons the natural quantity is the squared mass, which is what appears in a boson's equation of motion. For the pseudoscalars, chiral symmetry makes \(m^2\) proportional to quark masses (Unit 11, <a href="unit-11.html#s11-5">§11.5</a>). Charge conjugation makes \(K\) and \(\bar K\) degenerate, so \(b=0\). Then \(m_K^2 = a+\tfrac12c\), \(m_\pi^2 = a+2c\) and \(m_{\eta_8}^2 = a\), so
+\[ 4m_K^2 = 3m_{\eta_8}^2+m_\pi^2. \tag{9.17}\]
+This gives \(m_{\eta_8}= 567\) MeV, against \(m_\eta=547.9\) MeV. The 3.5% miss is the \(\eta\)–\(\eta'\) mixing of (9.9): mixing pushes the two levels apart, and the \(\eta\) is pushed down.</p>
+
+<div class="tool" id="tool-9-2">
+<div class="tool-head"><span>Tool 9.2 · The Gell-Mann–Okubo fan</span><span class="hint-text">drag across the plot; leave one multiplet out to predict it</span></div>
+<div class="tool-body" data-tool="u09-gmo"></div>
+</div>
+
+<div class="exercise" id="ex-9-14">
+<p class="box-title">Exercise 9.14 <span class="tag">deriving \(D_8\)</span></p>
+<p>(a) In the \(\mathbf 3\), \(\{T_a,T_b\} = \tfrac13\delta_{ab}\id + d_{abc}T_c\), so \(d_{abc} = 2\Tr(\{T_a,T_b\}T_c)\). Compute \(d_{118}\), \(d_{448}\) and \(d_{888}\), and compare with (8.7) of Unit 8. (b) Derive (9.14). (c) Check (9.14) on the \(\mathbf 3\), where \(C_2=\tfrac43\): show that \(D_8=\tfrac56T_8\) on \(u\) and on \(s\).</p>
+<details class="hint"><summary>Hint</summary><p>Only \(\lambda_8 = \tfrac1{\sqrt3}\diag(1,1,-2)\) is needed with \(\lambda_1^2 = \diag(1,1,0)\) and \(\lambda_4^2=\diag(1,0,1)\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\{T_1,T_1\} = \tfrac12\lambda_1^2 = \tfrac12\diag(1,1,0)\), so \(d_{118} = 2\Tr\big(\tfrac12\diag(1,1,0)\cdot\tfrac1{2\sqrt3}\diag(1,1,-2)\big) = \tfrac1{\sqrt3}\). Likewise \(d_{448} = \tfrac1{2\sqrt3}(1+0-2) = -\tfrac1{2\sqrt3}\). \(\{T_8,T_8\} = \tfrac16\diag(1,1,4)\), so \(d_{888} = 2\cdot\tfrac16\cdot\tfrac1{2\sqrt3}(1+1-8) = -\tfrac1{\sqrt3}\). (b) Since \(d\) is diagonal in \(a,b\) for \(c=8\), \(D_8 = \tfrac1{\sqrt3}\vec I^{\,2} - \tfrac1{2\sqrt3}(T_4^2+\dots+T_7^2) - \tfrac1{\sqrt3}T_8^2\). Substituting \(T_4^2+\dots+T_7^2 = C_2-\vec I^{\,2}-T_8^2\) gives \(D_8 = \tfrac{\sqrt3}2\vec I^{\,2} - \tfrac1{2\sqrt3}T_8^2-\tfrac1{2\sqrt3}C_2\), and \(\tfrac1{2\sqrt3}T_8^2 = \tfrac1{2\sqrt3}\cdot\tfrac34Y^2 = \tfrac{\sqrt3}2\cdot\tfrac14Y^2\). (c) On \(u\) (\(I=\tfrac12\), \(Y=\tfrac13\)): \(\tfrac{\sqrt3}2(\tfrac34-\tfrac1{36})-\tfrac{2}{3\sqrt3} = \tfrac{13\sqrt3}{36}-\tfrac{8\sqrt3}{36} = \tfrac{5\sqrt3}{36}\), and \(\tfrac56T_8 = \tfrac56\cdot\tfrac{\sqrt3}6\) agrees. On \(s\) (\(I=0\), \(Y=-\tfrac23\)): \(-\tfrac{\sqrt3}{18}-\tfrac{4\sqrt3}{18} = -\tfrac{5\sqrt3}{18} = \tfrac56\cdot(-\tfrac1{\sqrt3})\). This fits Theorem 9.3: \(\mathbf3\otimes\bar{\mathbf3}\) contains \(\mathbf8\) once, so on the \(\mathbf 3\), \(D_8\) must be proportional to \(T_8\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-15">
+<p class="box-title">Exercise 9.15 <span class="tag">\(D_8\) on the decuplet and the octet</span></p>
+<p>(a) With \(C_2(3,0)=6\) and \(I=1+\tfrac12Y\), show that \(D_8 = \tfrac32T_8\) on the decuplet. (b) Evaluate \(D_8\) on \(N,\Sigma,\Lambda,\Xi\) (\(C_2 = 3\)), and check that its trace over the eight states vanishes. (c) Why must the trace of any \(O_8\) over an irrep vanish, and what does this mean for the average mass of a multiplet?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(D_8 = \tfrac{\sqrt3}2(2+\tfrac32Y) - \tfrac{6}{2\sqrt3} = \sqrt3+\tfrac{3\sqrt3}4Y-\sqrt3 = \tfrac32\cdot\tfrac{\sqrt3}2Y = \tfrac32T_8\). (b) \(N\): \(\tfrac{\sqrt3}2\cdot\tfrac12-\tfrac{\sqrt3}2 = -\tfrac{\sqrt3}4\); \(\Sigma\): \(\sqrt3-\tfrac{\sqrt3}2 = \tfrac{\sqrt3}2\); \(\Lambda\): \(-\tfrac{\sqrt3}2\); \(\Xi\): \(-\tfrac{\sqrt3}4\). Trace: \(2(-\tfrac{\sqrt3}4)+3\tfrac{\sqrt3}2-\tfrac{\sqrt3}2+2(-\tfrac{\sqrt3}4)=0\). (c) \(X\mapsto\Tr X\) is an intertwiner from the operators to the trivial representation (\(\Tr DXD^{-1} = \Tr X\)). Restricted to a copy of \(\mathbf 8\) it must vanish by Schur's lemma. So the breaking moves masses without changing their average over the multiplet. The average is the SU(3)-symmetric mass \(m_0\), from which Tool 9.2 fans the levels out.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-16">
+<p class="box-title">Exercise 9.16 <span class="tag">predicting the \(\Xi\)</span></p>
+<p>Use \(m_N = 938.9\), \(m_\Lambda = 1115.7\), \(m_\Sigma = 1193.2\) MeV and (9.16) to predict \(m_\Xi\). Compare with 1318.3 MeV.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\tfrac12(m_N+m_\Xi) = \tfrac14(3\times1115.7+1193.2) = 1135.1\), so \(m_\Xi = 2270.2-938.9=1331.3\) MeV, 13 MeV (1.0%) above the measured value (Tool 9.2, with unrounded masses, gives 1331.2). Predicting the \(\Lambda\) instead from \(N\), \(\Sigma\) and \(\Xi\) gives 1107.1 MeV, 8.6 MeV low.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-17">
+<p class="box-title">Exercise 9.17 <span class="tag">the same formula from a spurion</span></p>
+<p>Arrange the octet in a traceless matrix that transforms as \(\mathcal B\to U\mathcal BU^\dagger\):
+\[ \mathcal B = \begin{pmatrix} \tfrac1{\sqrt2}\Sigma^0+\tfrac1{\sqrt6}\Lambda &amp; \Sigma^+ &amp; p\\ \Sigma^- &amp; -\tfrac1{\sqrt2}\Sigma^0+\tfrac1{\sqrt6}\Lambda &amp; n\\ \Xi^- &amp; \Xi^0 &amp; -\tfrac2{\sqrt6}\Lambda\end{pmatrix}. \]
+Take \(\mathcal M = \diag(0,0,1)\), which counts strange quarks. If \(\mathcal M\) also transformed as \(\mathcal M\to U\mathcal MU^\dagger\) (a <dfn>spurion</dfn>), the terms \(\Tr(\mathcal B^\dagger\mathcal B\mathcal M)\) and \(\Tr(\mathcal B^\dagger\mathcal M\mathcal B)\) would be invariant. Treating the particle symbols as orthonormal amplitudes, find the mass of each baryon from \(m_0\Tr(\mathcal B^\dagger\mathcal B) + \alpha\Tr(\mathcal B^\dagger\mathcal B\mathcal M) + \beta\Tr(\mathcal B^\dagger\mathcal M\mathcal B)\), and verify (9.16).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\Tr(\mathcal B^\dagger\mathcal B)\) is the sum of \(|{\cdot}|^2\) over all entries, which gives every particle coefficient 1. \(\Tr(\mathcal B^\dagger\mathcal B\mathcal M) = (\mathcal B^\dagger\mathcal B)_{33} = \sum_k|\mathcal B_{k3}|^2 = |p|^2+|n|^2+\tfrac23|\Lambda|^2\). \(\Tr(\mathcal B^\dagger\mathcal M\mathcal B) = \sum_j|\mathcal B_{3j}|^2 = |\Xi^-|^2+|\Xi^0|^2+\tfrac23|\Lambda|^2\). So \(m_N = m_0+\alpha\), \(m_\Xi = m_0+\beta\), \(m_\Lambda = m_0+\tfrac23(\alpha+\beta)\) and \(m_\Sigma = m_0\). Then \(\tfrac12(m_N+m_\Xi) = m_0+\tfrac12(\alpha+\beta) = \tfrac14(3m_\Lambda+m_\Sigma)\). The two invariants are the two octet operators of Theorem 9.3; a third, \(\Tr(\mathcal B^\dagger\mathcal B)\Tr\mathcal M\), only shifts \(m_0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-18">
+<p class="box-title">Exercise 9.18 <span class="tag">the \(\eta\), and a mixing angle</span></p>
+<p>(a) With \(m_K = 495.6\) and \(m_\pi = 138.0\) MeV (isospin averages), predict \(m_{\eta_8}\) from (9.17). (b) From (9.9), show that \(m_{88}^2\equiv\bra{\eta_8}M^2\ket{\eta_8} = \cos^2\theta_P\,m_\eta^2+\sin^2\theta_P\,m_{\eta'}^2\), and hence \(\tan^2\theta_P = (m_{88}^2-m_\eta^2)/(m_{\eta'}^2-m_{88}^2)\). (c) Evaluate \(|\theta_P|\) with \(m_\eta = 547.9\) and \(m_{\eta'} = 957.8\) MeV.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(m_{\eta_8}^2 = \tfrac13(4\times495.6^2-138.0^2) = \tfrac13(982{,}500-19{,}000) = 321{,}200\ \mathrm{MeV}^2\), so \(m_{\eta_8} = 567\) MeV. (b) Inverting (9.9), \(\eta_8 = \cos\theta_P\,\eta+\sin\theta_P\,\eta'\). The physical states are eigenstates of \(M^2\), so the cross terms vanish and the stated expectation value follows. Writing \(\cos^2 = 1/(1+\tan^2)\) and solving gives the ratio. (c) \(\tan^2\theta_P = (321{,}200-300{,}200)/(917{,}300-321{,}200) = 0.0353\), so \(|\theta_P| = 10.6^\circ\). The sign needs other data, such as \(\eta,\eta'\to\gamma\gamma\), which give \(\theta_P\approx-11^\circ\) in this quadratic scheme. The linear formula gives about \(24^\circ\) instead; the angle depends on the scheme, but its existence is evidence for the singlet in (9.7).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9-6" data-short="9.6 Spin and flavour together">9.6 Spin and flavour together: magnetic moments</h2>
+
+<p>The lightest baryons are a spin-\(\tfrac12\) octet and a spin-\(\tfrac32\) decuplet. There is no spin-\(\tfrac32\) octet, no spin-\(\tfrac12\) decuplet and no low-lying flavour singlet. Quarks are fermions, so the full state must be antisymmetric under exchange of any two. In the ground state there is no orbital motion, so the spatial part is symmetric. Every hadron is a colour singlet (Unit 10, <a href="unit-10.html#s10-1">§10.1</a>–<a href="unit-10.html#s10-2">10.2</a>), and the three-quark colour singlet \(\tfrac1{\sqrt6}\varepsilon_{ijk}q^iq^jq^k\) is totally antisymmetric. So <em>spin \(\times\) flavour must be totally symmetric</em>, a generalised Pauli principle like the one for nucleons in Unit 7 (<a href="unit-07.html#s7-3">§7.3</a>).</p>
+
+<div class="box theorem" id="thm-56">
+<p class="box-title">Theorem 9.5 <span class="tag">the ground-state baryons</span></p>
+<p>The totally symmetric spin \(\times\) flavour states of three quarks are a flavour decuplet with \(J=\tfrac32\) and a flavour octet with \(J=\tfrac12\): \(10\times4+8\times2 = 56\) states, and nothing else.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>By Theorem 9.2, flavour is \((\mathbf{10},A_1)\oplus(\mathbf8,E)\oplus(\mathbf1,A_2)\) and spin is \((\tfrac32,A_1)\oplus(\tfrac12,E)\). A product of an \(S_3\) irrep \(\Gamma\) from spin with an irrep \(\Gamma'\) from flavour contains \(A_1\) with multiplicity \(\inner{\chi_{A_1}}{\chi_\Gamma\chi_{\Gamma'}}\). The characters of \(S_3\) are real, so by character orthogonality (<a href="unit-02.html#thm-2-5">Theorem 2.5</a>) this is \(1\) if \(\Gamma=\Gamma'\) and \(0\) otherwise. Spin has no \(A_2\), so only \(A_1\otimes A_1\), giving \((\mathbf{10},\tfrac32)\), and \(E\otimes E = A_1\oplus A_2\oplus E\) (<a href="unit-02.html#s2-9">§2.9</a>), giving \((\mathbf 8,\tfrac12)\), contribute, each once. ∎</p>
+</div>
+
+<p>Six states per quark, three flavours times two spins, suggest an \(\SU(6)\) acting on them all (Gürsey and Radicati; Sakita; 1964). By Theorem 9.2 with \(n=6\), three quarks give \(\mathbf{56}\oplus\mathbf{70}\oplus\mathbf{70}\oplus\mathbf{20}\). The ground-state baryons fill the \(\mathbf{56}\), and the first orbitally excited baryons fit a \(\mathbf{70}\).</p>
+
+<p>To write the proton explicitly, take the \(E\) doublets that are symmetric (MS) and antisymmetric (MA) under exchange of quarks 1 and 2:
+\[ \chi_{\text{MS}} = \tfrac1{\sqrt6}(\uparrow\downarrow\uparrow+\downarrow\uparrow\uparrow-2\uparrow\uparrow\downarrow),\quad \chi_{\text{MA}} = \tfrac1{\sqrt2}(\uparrow\downarrow\uparrow-\downarrow\uparrow\uparrow), \]
+and \(\phi_{\text{MS}},\phi_{\text{MA}}\) the same with \(\uparrow\to u\), \(\downarrow\to d\). Both pairs are built the same way, so every permutation acts on them by the same real orthogonal \(2\times2\) matrix \(R\). Since \((Rx)\cdot(Ry) = x\cdot y\),
+\[ p\!\uparrow\; = \tfrac1{\sqrt2}\big(\chi_{\text{MS}}\phi_{\text{MS}}+\chi_{\text{MA}}\phi_{\text{MA}}\big) \tag{9.18}\]
+is totally symmetric. The neutron is the same with \(u\leftrightarrow d\).</p>
+
+<p>For magnetic moments a shortcut is quicker. Look at the part of \(p\!\uparrow\) in which quarks 1 and 2 are the \(u\)s. It is symmetric under swapping them, and so is their flavour, so their spin state is symmetric: the two \(u\) quarks have total spin 1. Coupling spin 1 with the \(d\) quark's spin \(\tfrac12\) to \(J=M=\tfrac12\) with the Clebsch–Gordan coefficients of Unit 6 (<a href="unit-06.html#s6-3">§6.3</a>):
+\[ \ket{p\!\uparrow} = \sqrt{\tfrac23}\,\ket{1,1}_{uu}\ket{\downarrow}_d - \sqrt{\tfrac13}\,\ket{1,0}_{uu}\ket{\uparrow}_d. \]
+The magnetic moment operator is \(\sum_i\mu_{q_i}\sigma_z^{(i)}\), where \(\mu_q = Q_q e/2m_q\) is the Dirac moment of a quark of <dfn>constituent mass</dfn> \(m_q\). The first term gives \(2\mu_u-\mu_d\) with probability \(\tfrac23\). In the second, the \(u\) spins cancel and the \(d\) gives \(\mu_d\), with probability \(\tfrac13\). So
+\[ \mu_p = \tfrac13(4\mu_u-\mu_d),\qquad \mu_n = \tfrac13(4\mu_d-\mu_u). \tag{9.19}\]
+If \(m_u=m_d\), then \(\mu_u = -2\mu_d\) and
+\[ \frac{\mu_p}{\mu_n} = -\frac32. \tag{9.20}\]
+The measured ratio is \(2.793/(-1.913) = -1.460\), within 3%. This result (Bég, Lee and Pais, 1964) uses nothing about the forces, only the symmetry of the state. Before quarks there was no reason for two magnetic moments to stand in a simple ratio.</p>
+
+<div class="box physics" id="phys-moments">
+<p class="box-title">Physics · constituent masses and hyperon moments</p>
+<p>With \(m_u=m_d=m\), (9.19) gives \(\mu_p = \tfrac13(\tfrac83+\tfrac13)\tfrac{e}{2m} = \tfrac{e}{2m}\), so \(\mu_p/\mu_N = m_p/m\) and \(m = 938.3/2.793 = 336\) MeV: about a third of the nucleon mass, and a hundred times the \(\overline{\mathrm{MS}}\) masses of (9.11). This is the mass of a quark dressed by the strong interaction inside a hadron. In the \(\Lambda\) the \(ud\) pair has \(I=0\), which is antisymmetric in flavour, so its spin is 0 and \(\mu_\Lambda = \mu_s\). From \(\mu_\Lambda = -0.613\,\mu_N\), \(m_s = 938.3/(3\times0.613) = 510\) MeV. The difference \(m_s-m_u\approx175\) MeV matches the steps of §9.4. Fitting \(\mu_u, \mu_d, \mu_s\) to \(p, n, \Lambda\) and predicting the others (Exercise 9.22), in units of \(\mu_N\):</p>
+<div class="u09-scroll"><table class="center u09-table">
+<tbody><tr><th></th><th>\(\Sigma^+\)</th><th>\(\Sigma^-\)</th><th>\(\Xi^0\)</th><th>\(\Xi^-\)</th><th>\(\Omega^-\)</th></tr>
+<tr><td>quark model</td><td>\(2.67\)</td><td>\(-1.09\)</td><td>\(-1.43\)</td><td>\(-0.49\)</td><td>\(-1.84\)</td></tr>
+<tr><td>measured</td><td>\(2.458\)</td><td>\(-1.160\)</td><td>\(-1.250\)</td><td>\(-0.651\)</td><td>\(-2.02\)</td></tr>
+</tbody></table></div>
+<p>The pattern is right everywhere, with errors of 0.1–0.2 \(\mu_N\).</p>
+</div>
+
+<div class="exercise" id="ex-9-19">
+<p class="box-title">Exercise 9.19 <span class="tag">counting SU(6) states</span></p>
+<p>(a) Use the proof of Theorem 9.2 with \(n=6\) to find the dimensions in \(\mathbf6\otimes\mathbf6\otimes\mathbf6\). (b) Decompose the \(\mathbf{56}\) into (flavour, spin) and check its size. (c) Which (flavour, spin) pairs are totally antisymmetric, and how many states do they hold?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\chi=(216,36,6)\): \(n_{A_1} = \tfrac16(216+108+12)=56\), \(n_{A_2} = \tfrac16(216-108+12)=20\), \(n_E = \tfrac16(432-12) = 70\). So \(216 = 56+20+2\times70\). (b) \((\mathbf{10},\tfrac32)\oplus(\mathbf8,\tfrac12)\): \(40+16=56\). (c) \(A_2\) appears in \(A_1\otimes A_2\), \(A_2\otimes A_1\) and \(E\otimes E\). With no spin \(A_2\): \((\mathbf1,\tfrac32)\), 4 states, and \((\mathbf8,\tfrac12)\) once more, 16 states. Total 20. ✓</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-20">
+<p class="box-title">Exercise 9.20 <span class="tag">the proton state is symmetric</span></p>
+<p>(a) Find how \(P_{12}\) and \(P_{23}\) (swap quarks 1 and 2, or 2 and 3) act on \((\chi_{\text{MS}},\chi_{\text{MA}})\). (b) Conclude that (9.18) is invariant under all of \(S_3\). (c) From (9.18), find the probability that the \(d\) quark has spin up, and compare with the Clebsch–Gordan form.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(P_{12}\) swaps \(\uparrow\downarrow\uparrow\leftrightarrow\downarrow\uparrow\uparrow\) and fixes \(\uparrow\uparrow\downarrow\), so \(\chi_{\text{MS}}\to\chi_{\text{MS}}\) and \(\chi_{\text{MA}}\to-\chi_{\text{MA}}\). \(P_{23}\) maps \(\uparrow\downarrow\uparrow\leftrightarrow\uparrow\uparrow\downarrow\) and fixes \(\downarrow\uparrow\uparrow\). Expanding, \(P_{23}\chi_{\text{MS}} = -\tfrac12\chi_{\text{MS}}-\tfrac{\sqrt3}2\chi_{\text{MA}}\) and \(P_{23}\chi_{\text{MA}} = -\tfrac{\sqrt3}2\chi_{\text{MS}}+\tfrac12\chi_{\text{MA}}\): a reflection matrix, orthogonal. (b) The flavour pair transforms by the same matrices, so \(\chi_{\text{MS}}\phi_{\text{MS}}+\chi_{\text{MA}}\phi_{\text{MA}}\) is invariant under \(P_{12}\) and \(P_{23}\), which generate \(S_3\). (c) Collect the terms with flavour \(uud\) (the \(d\) in slot 3): \(\phi_{\text{MS}}\) contributes \(-\tfrac2{\sqrt6}\) and \(\phi_{\text{MA}}\) nothing, so the spin state there is \(-\tfrac1{\sqrt3}\chi_{\text{MS}}\). Its \(\uparrow\uparrow\downarrow\) component is \(\tfrac2{\sqrt{18}}\) and its \(\uparrow\downarrow\uparrow,\downarrow\uparrow\uparrow\) components are \(-\tfrac1{\sqrt{18}}\) each. The \(d\) is up with relative weight \(\tfrac1{18}+\tfrac1{18}\) out of \(\tfrac4{18}+\tfrac2{18}\), so the probability is \(\tfrac13\), matching \(\big(\sqrt{1/3}\big)^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-21">
+<p class="box-title">Exercise 9.21 <span class="tag">\(\mu_p/\mu_n\)</span></p>
+<p>Starting from (9.19) with \(\mu_q\propto Q_q\) (equal \(u\) and \(d\) masses), derive (9.20) and compare with the measured \(2.793/(-1.913)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\mu_u = -2\mu_d\), from the charges \(\tfrac23\) and \(-\tfrac13\). Then \(\mu_p = \tfrac13(-8\mu_d-\mu_d) = -3\mu_d\) and \(\mu_n = \tfrac13(4\mu_d+2\mu_d)=2\mu_d\), so \(\mu_p/\mu_n = -\tfrac32 = -1.500\). Measured: \(-1.460\), 2.7% away.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-22">
+<p class="box-title">Exercise 9.22 <span class="tag">hyperon moments</span></p>
+<p>(a) The \(\Sigma^+\) (\(uus\)) is the proton with \(d\to s\), and the \(\Xi^0\) (\(uss\)) is the neutron with \(d\to s\). Write their moments, and those of \(\Sigma^-\), \(\Xi^-\) and the \(\Omega^-\) with all spins up. (b) Fit \(\mu_u,\mu_d\) to \(\mu_p = 2.793\), \(\mu_n=-1.913\), take \(\mu_s = \mu_\Lambda = -0.613\), and reproduce the table above.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\mu_{\Sigma^+} = \tfrac13(4\mu_u-\mu_s)\), \(\mu_{\Sigma^-} = \tfrac13(4\mu_d-\mu_s)\), \(\mu_{\Xi^0} = \tfrac13(4\mu_s-\mu_u)\), \(\mu_{\Xi^-} = \tfrac13(4\mu_s-\mu_d)\) and \(\mu_{\Omega^-} = 3\mu_s\). (b) Solving (9.19): \(\mu_u = \tfrac15(4\mu_p+\mu_n) = 1.852\) and \(\mu_d = \tfrac15(4\mu_n+\mu_p) = -0.972\). Then \(\Sigma^+\): \(\tfrac13(7.407+0.613) = 2.67\); \(\Sigma^-\): \(\tfrac13(-3.887+0.613)=-1.09\); \(\Xi^0\): \(\tfrac13(-2.452-1.852) = -1.43\); \(\Xi^-\): \(\tfrac13(-2.452+0.972)=-0.49\); \(\Omega^-\): \(-1.84\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-9-23">
+<p class="box-title">Exercise 9.23 <span class="tag">the axial coupling \(g_A\)</span></p>
+<p>Neutron beta decay measures \(g_A = \bra{p\!\uparrow}\sum_i\sigma_z^{(i)}\tau_3^{(i)}\ket{p\!\uparrow}\), where \(\tau_3=+1\) on \(u\) and \(-1\) on \(d\). Compute it in the quark model and compare with the measured \(1.2754\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>In \(\ket{1,1}_{uu}\ket\downarrow_d\) (probability \(\tfrac23\)), the \(u\)s give \((+1)(+1)\times2\) and the \(d\) gives \((-1)(-1)=+1\): total \(3\). In \(\ket{1,0}_{uu}\ket\uparrow_d\) (probability \(\tfrac13\)) the \(u\)s give 0 and the \(d\) gives \((+1)(-1) = -1\). So \(g_A = \tfrac23\cdot3-\tfrac13 = \tfrac53\approx1.67\), about 30% above experiment. The magnetic-moment ratio works better because it is a ratio: relativistic motion of light quarks inside the nucleon reduces both moments and \(g_A\), and a ratio cancels most of that reduction.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s9-summary" data-short="Summary">Summary</h2>
+<ul>
+<li><b>Strangeness</b> explains associated production and the long lives of kaons and hyperons. It is conserved by strong and electromagnetic forces because they conserve \(Q\), \(B\) and \(I_3\), and \(S = 2(Q-I_3)-B\). With \(Y = B+S\), \(Q = I_3+\tfrac12Y\).</li>
+<li>Plotted at \((I_3,Y)\), with \(Y = \tfrac2{\sqrt3}T_8\), the \(\tfrac12^+\) baryons and \(0^-\) mesons fill the weight diagram of the <b>octet</b> (eightfold way). Rows are isospin multiplets; U-spin multiplets have a single charge.</li>
+<li><b>Quarks</b> \(u,d,s\) carry the \(\mathbf 3\), with \(B = \tfrac13\) and charges \(\tfrac23,-\tfrac13,-\tfrac13\). Mesons are \(\mathbf3\otimes\bar{\mathbf3} = \mathbf8\oplus\mathbf1\). Baryons are \(\mathbf3^{\otimes3} = (\mathbf{10},A_1)\oplus(\mathbf8,E)\oplus(\mathbf1,A_2)\) under SU(3) \(\times\,S_3\). Isoscalar mesons mix: \(\theta_P\approx-11^\circ\), and the vector mesons are nearly ideally mixed.</li>
+<li>The \(\tfrac32^+\) <b>decuplet</b> predicted the \(\Omega^-\) (\(sss\), \(S=-3\)), found in 1964 at 1672 MeV. It lies below every strong decay threshold, so it decays weakly.</li>
+<li>The breaking transforms as \(T_8\) of an octet. By Schur's lemma the number of free constants equals the multiplicity of \(\mathbf 8\) in \(R\otimes\bar R\). This gives the <b>Gell-Mann–Okubo formula</b> \(m = a+bY+c[I(I+1)-\tfrac14Y^2]\): equal spacing in the decuplet, and \(\tfrac12(m_N+m_\Xi) = \tfrac14(3m_\Lambda+m_\Sigma)\) to 0.6%.</li>
+<li>Colour antisymmetry makes spin \(\times\) flavour symmetric, which allows only \((\mathbf{10},\tfrac32)\oplus(\mathbf8,\tfrac12)\), the \(\mathbf{56}\) of SU(6). The same symmetry gives \(\mu_p/\mu_n = -\tfrac32\) (measured \(-1.46\)) and constituent masses of about 336 and 510 MeV.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s9-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="0">
+<p>1. Which \(\tfrac12^+\) baryon sits at \((I_3,Y) = (1,0)\), and what is it made of?</p>
+<ol class="opts"><li>\(\Sigma^+\), \(uus\)</li><li>\(\Sigma^0\), \(uds\)</li><li>\(p\), \(uud\)</li><li>\(\Xi^0\), \(uss\)</li></ol>
+<p class="why">\(Y=0\) for three quarks needs exactly one \(s\), and \(I_3 = 1\) needs both others to be \(u\). Then \(Q = 1+0 = 1\).</p>
+</div>
+<div class="q" data-answer="1">
+<p>2. Why does the \(\Omega^-\) live about \(10^{-10}\) s instead of \(10^{-23}\) s?</p>
+<ol class="opts"><li>Because it has spin \(\tfrac32\).</li><li>Every final state with \(S=-3\) and \(B=1\) is heavier than the \(\Omega^-\), so strong and electromagnetic decays, which conserve \(S\), are impossible.</li><li>Because it is an SU(3) singlet.</li><li>Because colour forbids three identical quarks from decaying.</li></ol>
+<p class="why">The lightest \(S=-3\) final states, \(\Xi\bar K\), lie about 140 MeV above it. Only the weak interaction, which changes \(S\) by one, can act.</p>
+</div>
+<div class="q" data-answer="2">
+<p>3. Why are the decuplet rows equally spaced to first order?</p>
+<ol class="opts"><li>Because the strange quark mass is small.</li><li>Because every decuplet state has the same spin.</li><li>Because \(\mathbf{10}\otimes\overline{\mathbf{10}}\) contains \(\mathbf8\) once, so the breaking acts as a multiple of \(T_8\propto Y\). Equivalently, \(I = 1+\tfrac12Y\) makes the bracket in (9.15) linear in \(Y\).</li><li>Because the Casimir is the same for all ten states.</li></ol>
+<p class="why">One octet operator means one constant, and \(T_8\) is linear in \(Y\). In the octet there are two octet operators, which is why the formula there has real content beyond a straight line.</p>
+</div>
+<div class="q" data-answer="0">
+<p>4. With \(m_u = m_d\), what does the quark model predict for \(\mu_p/\mu_n\), and what is measured?</p>
+<ol class="opts"><li>\(-\tfrac32\); measured \(-1.46\)</li><li>\(-2\); measured \(-1.91\)</li><li>\(+\tfrac32\); measured \(+1.46\)</li><li>\(-1\); measured \(-1.46\)</li></ol>
+<p class="why">\(\mu_p = \tfrac13(4\mu_u-\mu_d) = -3\mu_d\) and \(\mu_n = \tfrac13(4\mu_d-\mu_u) = 2\mu_d\), so the ratio is \(-\tfrac32\), within 3% of \(2.793/(-1.913)\).</p>
+</div>
+<div class="q" data-answer="3">
+<p>5. Why is there no spin-\(\tfrac12\) decuplet among the ground-state baryons?</p>
+<ol class="opts"><li>A decuplet has too many states to have spin \(\tfrac12\).</li><li>Spin \(\tfrac12\) forbids isospin \(\tfrac32\).</li><li>It exists but decays too fast to be seen.</li><li>Spin \(\times\) flavour must be totally symmetric. The \(\mathbf{10}\) is symmetric (\(A_1\)) and the spin-\(\tfrac12\) states form an \(E\), and \(A_1\otimes E = E\) contains no symmetric state.</li></ol>
+<p class="why">Space is symmetric and colour antisymmetric in the ground state, so spin \(\times\) flavour must be symmetric. Only matching \(S_3\) irreps combine to \(A_1\): \((\mathbf{10},\tfrac32)\) and \((\mathbf8,\tfrac12)\).</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

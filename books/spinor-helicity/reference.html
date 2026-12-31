@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conventions, identities, glossary · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+
+<p class="kicker">Reference</p>
+<h1>Conventions, identities, glossary</h1>
+<p class="lede">Every symbol in the book with its meaning and where it is introduced, our conventions compared with the main references, a cheat-sheet of identities and amplitudes, and a glossary. Every formula on this page is checked numerically by <code>npm run verify -- ref</code>.</p>
+
+<h2 id="r-1" data-short="Spinor notation">Spinors and brackets</h2>
+<table class="ref">
+<tr><th>Symbol</th><th>Meaning</th><th>Where</th></tr>
+<tr><td>\(p^\mu,\ p_i,\ i\)</td><td>a four-momentum; the momentum of particle \(i\). In brackets a label \(i\) stands for \(p_i\). All momenta are incoming, \(\sum_i p_i = 0\)</td><td><a href="unit-01.html#s1-5">§1.5</a></td></tr>
+<tr><td>\(g_{\mu\nu}\)</td><td>the metric, \(\mathrm{diag}(1,-1,-1,-1)\)</td><td><a href="unit-01.html#s1-5">§1.5</a></td></tr>
+<tr><td>\(\sigma^\mu,\ \bar\sigma^\mu\)</td><td>\((\id,\vec\sigma)\) and \((\id,-\vec\sigma)\), where \(\vec\sigma\) are the Pauli matrices</td><td><a href="unit-01.html#s1-3">§1.3</a></td></tr>
+<tr><td>\(\gamma^\mu,\ \gamma_5\)</td><td>Dirac matrices in the Weyl basis, \(\gamma^\mu = \begin{pmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{pmatrix}\), \(\gamma_5 = \mathrm{diag}(-\id,\id)\)</td><td><a href="unit-01.html#s1-3">§1.3</a></td></tr>
+<tr><td>\(\sla{p}\)</td><td>Feynman slash, \(\gamma^\mu p_\mu\)</td><td><a href="unit-01.html#s1-3">§1.3</a></td></tr>
+<tr><td>\(P_{L,R}\)</td><td>chiral projectors \((1\mp\gamma_5)/2\)</td><td><a href="unit-01.html#s1-3">§1.3</a></td></tr>
+<tr><td>\(\SL(2,\C)\)</td><td>complex \(2\times2\) matrices of determinant 1; the double cover of the Lorentz group</td><td><a href="unit-02.html#s2-1">§2.1</a></td></tr>
+<tr><td>\(p_{\alpha\dot\alpha}\)</td><td>the \(2\times2\) matrix \(p_\mu\sigma^\mu_{\alpha\dot\alpha}\), with \(\det p_{\alpha\dot\alpha} = p^2\)</td><td><a href="unit-02.html#s2-1">§2.1</a></td></tr>
+<tr><td>\(\lambda_\alpha,\ \lamt_{\dot\alpha}\)</td><td>the two-component spinors of a null momentum, \(p_{\alpha\dot\alpha} = \lambda_\alpha\lamt_{\dot\alpha}\); undotted indices are left-handed \((\tfrac12,0)\), dotted are right-handed \((0,\tfrac12)\)</td><td><a href="unit-02.html#s2-2">§2.2</a></td></tr>
+<tr><td>\(\eps^{\alpha\beta},\ \eps^{\dot\alpha\dot\beta}\)</td><td>antisymmetric tensors with \(\eps^{12} = +1\) that raise indices, \(\lambda^\alpha = \eps^{\alpha\beta}\lambda_\beta\)</td><td><a href="unit-02.html#s2-3">§2.3</a></td></tr>
+<tr><td>\(\ang{p}{q}\)</td><td>angle bracket \(\lambda_p^\alpha\lambda_{q\alpha}\); antisymmetric</td><td><a href="unit-02.html#s2-3">§2.3</a></td></tr>
+<tr><td>\(\sq{p}{q}\)</td><td>square bracket \(\lamt_{p\dot\alpha}\lamt_q^{\dot\alpha}\); antisymmetric</td><td><a href="unit-02.html#s2-3">§2.3</a></td></tr>
+<tr><td>\(\aket{p},\ \sket{p}\)</td><td>four-component kets: \(\aket{p} = u_-(p) = (\lambda_\alpha,0)^T\) (left-handed) and \(\sket{p} = u_+(p) = (0,\lamt^{\dot\alpha})^T\) (right-handed)</td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(\abra{p},\ \sbra{p}\)</td><td>four-component bras: \(\abra{p} = \bar u_+(p)\), \(\sbra{p} = \bar u_-(p)\)</td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(u_\pm(p),\ v_\pm(p)\)</td><td>massless Dirac spinors of helicity \(\pm\tfrac12\); for massless particles \(v_\pm = u_\mp\)</td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(\asb{a}{\gamma^\mu}{b},\ \sba{b}{\gamma^\mu}{a}\)</td><td>the sandwich \(\lambda_a^\alpha\sigma^\mu_{\alpha\dot\beta}\lamt_b^{\dot\beta}\); the two are equal</td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(\asb{a}{K}{b}\)</td><td>\(\asb{a}{\gamma^\mu}{b}K_\mu\); when \(K = p_2+p_3\) we write \(\asb{a}{2+3}{b}\)</td><td><a href="unit-03.html#s3-4">§3.4</a></td></tr>
+<tr><td>\(t\)</td><td>little-group scaling parameter: \(\aket{p}\to t\aket{p}\), \(\sket{p}\to t^{-1}\sket{p}\)</td><td><a href="unit-02.html#s2-6">§2.6</a></td></tr>
+<tr><td>\(h,\ h_i\)</td><td>helicity; the helicity label of particle \(i\) (that of the <em>incoming</em> particle)</td><td><a href="unit-01.html#s1-2">§1.2</a></td></tr>
+</table>
+
+<h2 id="r-2" data-short="Amplitude notation">Kinematics, amplitudes and colour</h2>
+<table class="ref">
+<tr><th>Symbol</th><th>Meaning</th><th>Where</th></tr>
+<tr><td>\(s_{ij},\ s_{ijk}\)</td><td>\((p_i+p_j)^2\) and \((p_i+p_j+p_k)^2\)</td><td><a href="unit-03.html#s3-1">§3.1</a></td></tr>
+<tr><td>\(P_{ij},\ P_I\)</td><td>\(p_i+p_j\); the sum of the momenta in a set or channel \(I\)</td><td><a href="unit-10.html#s10-2">§10.2</a></td></tr>
+<tr><td>\(s,\ t,\ u\)</td><td>Mandelstams for four particles: \(s = s_{12}\), \(t = s_{13}\), \(u = s_{14}\), with \(s+t+u = 0\). For \(12\to34\) in the CM frame, \(t = -\tfrac{s}{2}(1-\cos\theta)\), where \(\theta\) is the angle between particle 1 and the outgoing particle 3</td><td><a href="unit-01.html#s1-5">§1.5</a></td></tr>
+<tr><td>\(\eps_\pm^\mu(p;r)\)</td><td>polarization vector of helicity \(\pm1\) for momentum \(p\), built with the null reference momentum \(r\)</td><td><a href="unit-04.html#s4-1">§4.1</a></td></tr>
+<tr><td>\(\M\)</td><td>the matrix element: \(S = 1 + i(2\pi)^4\delta^4(\textstyle\sum p)\,\M\)</td><td><a href="unit-05.html#s5-1">§5.1</a></td></tr>
+<tr><td>\(\Amp_n(1^{h_1},\dots,n^{h_n})\)</td><td>colour-ordered (partial) tree amplitude with the coupling stripped off. It <em>includes</em> the factor \(i\) from the Feynman rules</td><td><a href="unit-06.html#s6-3">§6.3</a></td></tr>
+<tr><td>\(T^a,\ \Tt^a\)</td><td>\(\SU(N)\) generators in the fundamental representation: \(\Tr(T^aT^b) = \half\delta^{ab}\) (Schwartz) and \(\Tt^a = \sqrt2\,T^a\), so \(\Tr(\Tt^a\Tt^b) = \delta^{ab}\)</td><td><a href="unit-06.html#s6-2">§6.2</a></td></tr>
+<tr><td>\(f^{abc}\)</td><td>structure constants: \([T^a,T^b] = if^{abc}T^c\)</td><td><a href="unit-06.html#s6-2">§6.2</a></td></tr>
+<tr><td>\(N,\ g\)</td><td>number of colours (3 for QCD); gauge coupling</td><td><a href="unit-06.html#s6-2">§6.2</a></td></tr>
+<tr><td>\(\SU(N),\ \U(1),\ \SO(3)\)</td><td>special unitary, unitary and rotation groups</td><td></td></tr>
+<tr><td>\(\Tr,\ \tr\)</td><td>trace over colour indices; trace over Dirac indices</td><td></td></tr>
+<tr><td>\(z,\ \hat p_i,\ \hat\lambda,\ \hat{\lamt}\)</td><td>BCFW deformation parameter and shifted (hatted) quantities</td><td><a href="unit-11.html#s11-1">§11.1</a></td></tr>
+<tr><td>\(z_I\)</td><td>location of the pole where \(\hat P_I^2(z) = 0\)</td><td><a href="unit-11.html#s11-2">§11.2</a></td></tr>
+<tr><td>\(\Res_{z=z_I}\)</td><td>residue at \(z = z_I\)</td><td><a href="unit-10.html#s10-5">§10.5</a></td></tr>
+<tr><td>\(\Ord(x)\)</td><td>terms of order \(x\)</td><td></td></tr>
+<tr><td>\(\C,\ \R\)</td><td>complex and real numbers</td><td></td></tr>
+<tr><td>\(\id,\ \dd,\ \half\)</td><td>identity matrix; differential (as in \(\dd z\)); one half</td><td></td></tr>
+<tr><td>\(\sgn x,\ \abs{x}\)</td><td>sign and modulus</td><td></td></tr>
+</table>
+
+<h2 id="r-3" data-short="Conventions compared">Conventions compared</h2>
+<p>Spinor-helicity formulas from different sources often disagree by signs, factors of \(i\) or the meaning of a helicity label. This book follows Schwartz wherever he fixes a convention. Two choices are ours: the continuation \(\aket{-p} = i\aket{p}\), \(\sket{-p} = i\sket{p}\) for negative energies, and the sign of the colour-ordered three-gluon vertex. The table compares the two most-used reviews.</p>
+<table class="ref compare">
+<tr><th></th><th>This book (Schwartz ch. 27)</th><th>Dixon (1996, 2013)</th><th>Elvang–Huang</th></tr>
+<tr><td>metric</td><td>\((+,-,-,-)\)</td><td>\((+,-,-,-)\)</td><td>\((-,+,+,+)\)</td></tr>
+<tr><td>momenta</td><td>all incoming</td><td>all outgoing</td><td>all outgoing</td></tr>
+<tr><td>helicity label means</td><td>helicity of the incoming particle</td><td>helicity of the outgoing particle</td><td>helicity of the outgoing particle</td></tr>
+<tr><td>bracket normalization</td><td>\(\ang{p}{q}\sq{q}{p} = 2p\cdot q = s_{pq}\)</td><td>\(\ang{i}{j}\sq{j}{i} = s_{ij}\)</td><td>\(\ang{p}{q}\sq{p}{q} = 2p\cdot q = -s_{pq}\)</td></tr>
+<tr><td>polarizations</td><td>\(\eps_+ = \dfrac{\asb{r}{\gamma^\mu}{p}}{\sqrt2\ang{r}{p}}\), \(\eps_- = \dfrac{\asb{p}{\gamma^\mu}{r}}{\sqrt2\sq{p}{r}}\)</td><td>the same</td><td></td></tr>
+<tr><td>colour normalization</td><td>\(\Tr(\Tt^a\Tt^b) = \delta^{ab}\)</td><td>\(\Tr(T^aT^b) = \delta^{ab}\)</td><td></td></tr>
+<tr><td>MHV formula</td><td>\(i\,\ang{i}{j}^4/(\ang{1}{2}\cdots\ang{n}{1})\)</td><td>the same</td><td>without the \(i\)</td></tr>
+</table>
+<p class="muted">Blank cells are not compared here; check the source before copying a formula from it.</p>
+<div class="box note" id="translate">
+<p class="box-title">Translating from an all-outgoing reference</p>
+<p>A formula from Dixon or Elvang–Huang is the same function of the spinors in our convention. What changes is the meaning of the labels: their helicity \(-\) for a final-state gluon is a physical negative-helicity outgoing gluon. In our convention, that same gluon is an incoming gluon of momentum \(-k\) with label \(+\). Since \(\aket{-k} = i\aket{k}\) and \(\sket{-k} = i\sket{k}\), the spinors of crossed legs differ only by phases, so \(|\M|^2\) can be computed from either form. When in doubt, check the little-group weights: each label must give \(t^{-2h}\).</p>
+</div>
+<p>Other notations you will meet: Peskin and Schroeder (Problem 5.3) write \(s(p,q)\) and \(t(p,q)\) for spinor products, and older papers write \(\langle ij\rangle = \langle i^-|j^+\rangle\) and \([ij] = \langle i^+|j^-\rangle\). Srednicki treats spinor helicity in chapters 50 and 60, with the mostly-plus metric.</p>
+
+<h2 id="r-4" data-short="Identity cheat-sheet">Identity cheat-sheet</h2>
+<p>All momenta are null and incoming. "Real" means real momenta; everything else also holds for complex momenta.</p>
+<table class="ref">
+<tr><th>Identity</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(\ang{p}{q} = -\ang{q}{p},\quad \sq{p}{q} = -\sq{q}{p},\quad \ang{p}{p} = \sq{p}{p} = 0\)</td><td>antisymmetry</td><td><a href="unit-02.html#s2-3">§2.3</a></td></tr>
+<tr><td>\(\ang{p}{q}\sq{q}{p} = 2p\cdot q = s_{pq}\)</td><td>note the order</td><td><a href="unit-02.html#s2-3">§2.3</a></td></tr>
+<tr><td>\(\abs{\ang{p}{q}} = \abs{\sq{p}{q}} = \sqrt{\abs{s_{pq}}}\)</td><td>real</td><td><a href="unit-02.html#s2-5">§2.5</a></td></tr>
+<tr><td>\(\sq{p}{q} = -\ang{p}{q}^*\) (same sign of energy), \(\ +\ang{p}{q}^*\) (opposite)</td><td>real</td><td><a href="unit-02.html#s2-5">§2.5</a></td></tr>
+<tr><td>\(\aket{-p} = i\aket{p},\quad \sket{-p} = i\sket{p}\)</td><td>our continuation</td><td><a href="unit-02.html#s2-7">§2.7</a></td></tr>
+<tr><td>\(\sla{p} = \aket{p}\sbra{p} + \sket{p}\abra{p},\quad \abra{p}q] = \sbra{p}q\rangle = 0\)</td><td></td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(\asb{p}{\gamma^\mu}{p} = 2p^\mu\)</td><td></td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(\asb{p}{\gamma^\mu}{q} = \sba{q}{\gamma^\mu}{p},\quad \asb{p}{\gamma^\mu}{q}^* = \pm\asb{q}{\gamma^\mu}{p}\)</td><td>\(\pm\): same / opposite sign of energy (real)</td><td><a href="unit-02.html#s2-4">§2.4</a></td></tr>
+<tr><td>\(\asb{p}{\gamma^\mu}{q}\,\asb{p}{\gamma_\mu}{q} = 0\), and \(\asb{p}{\gamma^\mu}{q}\) is orthogonal to \(p\) and \(q\)</td><td>a complex null vector</td><td><a href="unit-04.html#s4-1">§4.1</a></td></tr>
+<tr><td>\(\asb{1}{\gamma^\mu}{2}\,\asb{3}{\gamma_\mu}{4} = 2\ang{1}{3}\sq{4}{2}\)</td><td>Fierz</td><td><a href="unit-03.html#s3-2">§3.2</a></td></tr>
+<tr><td>\(\asb{a}{k}{b} = \ang{a}{k}\sq{k}{b}\) for null \(k\); \(\asb{a}{K}{b} = \sum_{k\in K}\ang{a}{k}\sq{k}{b}\)</td><td>sandwich</td><td><a href="unit-03.html#s3-4">§3.4</a></td></tr>
+<tr><td>\(\ang{i}{j}\ang{k}{l} + \ang{i}{k}\ang{l}{j} + \ang{i}{l}\ang{j}{k} = 0\), and the same for \([\,]\)</td><td>Schouten</td><td><a href="unit-03.html#s3-3">§3.3</a></td></tr>
+<tr><td>\(\sum_k\ang{i}{k}\sq{k}{j} = 0\)</td><td>momentum conservation</td><td><a href="unit-03.html#s3-4">§3.4</a></td></tr>
+<tr><td>\(n = 4\): \(\ang{1}{2}\sq{2}{3} = -\ang{1}{4}\sq{4}{3}\), \(\ s_{12} = s_{34}\), \(\ s+t+u = 0\)</td><td>four points</td><td><a href="unit-03.html#s3-4">§3.4</a></td></tr>
+<tr><td>\(\ang{1}{2}\sq{2}{3}\ang{3}{4}\sq{4}{1} = \half(s_{12}s_{34} - s_{13}s_{24} + s_{14}s_{23}) + 2i\det(p_1,p_2,p_3,p_4)\)</td><td>trace \(\tr(P_L\sla{p}_1\sla{p}_2\sla{p}_3\sla{p}_4)\); the determinant uses the contravariant components, with rows = momenta</td><td><a href="unit-03.html#s3-5">§3.5</a></td></tr>
+</table>
+
+<h3 id="r-4-1">Polarization vectors</h3>
+<table class="ref">
+<tr><th>Identity</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(\eps_+^\mu(p;r) = \dfrac{\asb{r}{\gamma^\mu}{p}}{\sqrt2\,\ang{r}{p}},\quad \eps_-^\mu(p;r) = \dfrac{\asb{p}{\gamma^\mu}{r}}{\sqrt2\,\sq{p}{r}}\)</td><td>definition</td><td><a href="unit-04.html#s4-1">§4.1</a></td></tr>
+<tr><td>\(\eps_\pm\cdot p = \eps_\pm\cdot r = 0,\quad \eps_\pm\cdot\eps_\pm = 0,\quad \eps_+\cdot\eps_- = -1,\quad (\eps_+)^* = \eps_-\) (real)</td><td>properties</td><td><a href="unit-04.html#s4-2">§4.2</a></td></tr>
+<tr><td>\(\eps_+(p;s) - \eps_+(p;r) = \dfrac{\sqrt2\,\ang{r}{s}}{\ang{r}{p}\ang{s}{p}}\,p,\quad \eps_-(p;s) - \eps_-(p;r) = \dfrac{\sqrt2\,\sq{s}{r}}{\sq{p}{r}\sq{p}{s}}\,p\)</td><td>changing \(r\) is a gauge transformation</td><td><a href="unit-04.html#s4-3">§4.3</a></td></tr>
+<tr><td>\(\eps_+(i;r)\cdot\eps_+(j;s) = \dfrac{\ang{r}{s}\sq{j}{i}}{\ang{r}{i}\ang{s}{j}}\)</td><td>vanishes if \(r = s\)</td><td><a href="unit-04.html#s4-4">§4.4</a></td></tr>
+<tr><td>\(\eps_-(i;r)\cdot\eps_-(j;s) = \dfrac{\ang{i}{j}\sq{s}{r}}{\sq{i}{r}\sq{j}{s}}\)</td><td>vanishes if \(r = s\)</td><td><a href="unit-04.html#s4-4">§4.4</a></td></tr>
+<tr><td>\(\eps_+(i;r)\cdot\eps_-(j;s) = \dfrac{\ang{r}{j}\sq{s}{i}}{\ang{r}{i}\sq{j}{s}}\)</td><td>vanishes if \(r = p_j\) or \(s = p_i\)</td><td><a href="unit-04.html#s4-4">§4.4</a></td></tr>
+<tr><td>\(\eps_+(i;r)\cdot p_j = \dfrac{\ang{r}{j}\sq{j}{i}}{\sqrt2\,\ang{r}{i}},\quad \eps_-(i;r)\cdot p_j = \dfrac{\ang{i}{j}\sq{j}{r}}{\sqrt2\,\sq{i}{r}}\)</td><td></td><td><a href="unit-04.html#s4-4">§4.4</a></td></tr>
+<tr><td>\(\sum_{h=\pm}\eps_h^\mu(\eps_h^\nu)^* = -g^{\mu\nu} + \dfrac{p^\mu r^\nu + r^\mu p^\nu}{p\cdot r}\)</td><td>real; for complex momenta, replace \(\eps_h^*\) by \(\eps_{-h}\)</td><td><a href="unit-04.html#s4-5">§4.5</a></td></tr>
+<tr><td>under \(\aket{p}\to t\aket{p},\ \sket{p}\to t^{-1}\sket{p}\): \(\ \eps_+\to t^{-2}\eps_+,\ \ \eps_-\to t^{2}\eps_-\)</td><td>little group</td><td><a href="unit-04.html#s4-1">§4.1</a></td></tr>
+</table>
+
+<h2 id="r-5" data-short="External states">External states</h2>
+<p>All particles are incoming. An outgoing particle of momentum \(k\) and helicity \(h\) is an incoming one of momentum \(-k\) and helicity \(-h\). An outgoing fermion becomes an incoming antifermion, and vice versa.</p>
+<table class="ref">
+<tr><th>Incoming particle</th><th>Helicity</th><th>Wavefunction</th><th>Weight under \(t\)</th></tr>
+<tr><td>fermion</td><td>\(-\tfrac12\)</td><td>\(u_-(p) = \aket{p}\)</td><td>\(t\)</td></tr>
+<tr><td>fermion</td><td>\(+\tfrac12\)</td><td>\(u_+(p) = \sket{p}\)</td><td>\(t^{-1}\)</td></tr>
+<tr><td>antifermion</td><td>\(+\tfrac12\)</td><td>\(\bar v_+(p) = \bar u_-(p) = \sbra{p}\)</td><td>\(t^{-1}\)</td></tr>
+<tr><td>antifermion</td><td>\(-\tfrac12\)</td><td>\(\bar v_-(p) = \bar u_+(p) = \abra{p}\)</td><td>\(t\)</td></tr>
+<tr><td>photon, gluon</td><td>\(+1\)</td><td>\(\eps_+^\mu(p;r)\)</td><td>\(t^{-2}\)</td></tr>
+<tr><td>photon, gluon</td><td>\(-1\)</td><td>\(\eps_-^\mu(p;r)\)</td><td>\(t^{2}\)</td></tr>
+</table>
+<p>In every row the weight is \(t^{-2h}\), so an amplitude scales as \(\prod_i t_i^{-2h_i}\). A vector coupling \(\bar\psi\gamma^\mu\psi\) connects only \(\asb{a}{\gamma^\mu}{b}\) or \(\sba{a}{\gamma^\mu}{b}\). Brackets such as \(\abra{a}\gamma^\mu\aket{b}\) vanish, so helicity is conserved along a massless fermion line.</p>
+
+<h2 id="r-6" data-short="Amplitude cheat-sheet">Amplitude cheat-sheet</h2>
+<p>Colour-ordered tree amplitudes of gluons, all incoming, with the factor \(i\) included.</p>
+<table class="ref">
+<tr><th>Result</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(i\M_n = g^{n-2}\sum_{\sigma\in S_n/\mathbb Z_n}\Tr(\Tt^{a_{\sigma_1}}\cdots\Tt^{a_{\sigma_n}})\,\Amp_n(\sigma_1,\dots,\sigma_n)\)</td><td>colour decomposition</td><td><a href="unit-06.html#s6-3">§6.3</a></td></tr>
+<tr><td>\(\Amp_n(n,\dots,1) = (-1)^n\Amp_n(1,\dots,n)\)</td><td>reflection</td><td><a href="unit-06.html#s6-5">§6.5</a></td></tr>
+<tr><td>\(\sum_{\text{cyclic}}\Amp_n(1,2,\dots,n) = 0\), summing over the \(n-1\) positions of leg 1 with the others in fixed cyclic order</td><td>\(\U(1)\) decoupling</td><td><a href="unit-06.html#s6-5">§6.5</a></td></tr>
+<tr><td>\(\sum_{\text{colours}}\abs{\M_n}^2 = g^{2n-4}N^{n-2}(N^2-1)\sum_{\sigma\in S_{n-1}}\abs{\Amp_n(1,\sigma_2,\dots,\sigma_n)}^2\)</td><td>exact for \(n = 4, 5\); the sum runs over all \((n-1)!\) orderings</td><td><a href="unit-06.html#s6-6">§6.6</a></td></tr>
+<tr><td>\(\Amp_n(+\cdots+) = \Amp_n(-+\cdots+) = 0\)</td><td>tree level, \(n\ge4\)</td><td><a href="unit-07.html#s7-1">§7.1</a></td></tr>
+<tr><td>\(\Amp_n(\dots i^-\dots j^-\dots) = i\,\dfrac{\ang{i}{j}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}}\)</td><td>MHV (Parke–Taylor); all other legs \(+\)</td><td><a href="unit-08.html#s8-1">§8.1</a></td></tr>
+<tr><td>\(\Amp_n(\dots i^+\dots j^+\dots) = i(-1)^n\,\dfrac{\sq{i}{j}^4}{\sq{1}{2}\sq{2}{3}\cdots\sq{n}{1}}\)</td><td>anti-MHV; all other legs \(-\)</td><td><a href="unit-08.html#s8-1">§8.1</a></td></tr>
+<tr><td>\(\begin{aligned}\Amp_6(1^-2^-3^-4^+5^+6^+) ={}& \frac{i\,\asb{1}{2+3}{4}^3}{\sq{2}{3}\sq{3}{4}\ang{5}{6}\ang{6}{1}\,s_{234}\,\asb{5}{3+4}{2}}\\ &+ \frac{i\,\asb{3}{4+5}{6}^3}{\sq{6}{1}\sq{1}{2}\ang{3}{4}\ang{4}{5}\,s_{345}\,\asb{5}{3+4}{2}}\end{aligned}\)</td><td>six-gluon NMHV; the spurious pole \(\asb{5}{3+4}{2} = 0\) cancels</td><td><a href="unit-08.html#s8-7">§8.7</a></td></tr>
+<tr><td>\(\Amp_3(1^-2^-3^+) = i\,\dfrac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{1}},\quad \Amp_3(1^+2^+3^-) = -i\,\dfrac{\sq{1}{2}^3}{\sq{2}{3}\sq{3}{1}}\)</td><td>complex kinematics with \([\,] = 0\), respectively \(\langle\,\rangle = 0\)</td><td><a href="unit-09.html#s9-4">§9.4</a></td></tr>
+<tr><td>\(\Amp_n\big(\dots,t_i\lambda_i,t_i^{-1}\lamt_i,\dots\big) = t_i^{-2h_i}\,\Amp_n\)</td><td>little-group scaling</td><td><a href="unit-09.html#s9-1">§9.1</a></td></tr>
+<tr><td>\(\frac14\sum\abs{\M}^2(e^+e^-\to\mu^+\mu^-) = 2e^4\,\dfrac{t^2+u^2}{s^2}\)</td><td>massless; spin-averaged</td><td><a href="unit-05.html#s5-2">§5.2</a></td></tr>
+</table>
+
+<h3 id="r-6-1">Factorization and BCFW</h3>
+<table class="ref">
+<tr><th>Formula</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(\sket{\hat\imath} = \sket{i} + z\sket{j},\quad \aket{\hat\jmath} = \aket{j} - z\aket{i}\)</td><td>the \([i,j\rangle\) shift</td><td><a href="unit-11.html#s11-1">§11.1</a></td></tr>
+<tr><td>\(\hat p_i = p_i + zq,\quad \hat p_j = p_j - zq,\quad q^\mu = \half\asb{i}{\gamma^\mu}{j}\)</td><td>\(q^2 = q\cdot p_i = q\cdot p_j = 0\), so \(\hat p_i,\hat p_j\) stay null and the sum is conserved</td><td><a href="unit-11.html#s11-1">§11.1</a></td></tr>
+<tr><td>\(\hat P_I^2(z) = P_I^2 + z\asb{i}{P_I}{j},\quad z_I = -P_I^2/\asb{i}{P_I}{j}\)</td><td>for a channel \(I\) containing \(i\) but not \(j\)</td><td><a href="unit-11.html#s11-2">§11.2</a></td></tr>
+<tr><td>\(\displaystyle\lim_{P_I^2\to0}P_I^2\,\Amp_n = i\sum_{h=\pm}\Amp_L\big(I,(-P_I)^h\big)\,\Amp_R\big(P_I^{-h},\bar I\big)\)</td><td>factorization on a multiparticle pole, \(P_I=\sum_{k\in I}p_k\); the internal leg of \(\Amp_L\) uses \(\aket{-P}=i\aket{P}\), \(\sket{-P}=i\sket{P}\)</td><td><a href="unit-10.html#s10-2">§10.2</a></td></tr>
+<tr><td>\(\Amp(z)\sim 1/z\) for \((h_i,h_j)=(-,+),(-,-),(+,+)\); \(\ \Amp(z)\sim z^3\) for \((+,-)\)</td><td>large-\(z\) behaviour for adjacent \(i,j\); the first three are good shifts</td><td><a href="unit-11.html#s11-3">§11.3</a></td></tr>
+<tr><td>\(\displaystyle\Amp_n=\sum_{I}\sum_{h=\pm}\Amp_L\big(\hat I,(-\hat P_I)^{h}\big)\,\frac{i}{P_I^2}\,\Amp_R\big(\hat P_I^{-h},\hat{\bar I}\big)\Big|_{z=z_I}\)</td><td>BCFW recursion for a good shift; \(I\) runs over the arcs containing \(i\) but not \(j\), with at least two legs on each side; the propagator has the <em>unshifted</em> \(P_I^2\)</td><td><a href="unit-11.html#s11-4">§11.4</a></td></tr>
+</table>
+
+<h3 id="r-6-2">Colour algebra</h3>
+<table class="ref">
+<tr><th>Identity</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(\Tr(\Tt^a\Tt^b) = \delta^{ab},\quad f^{abc} = -\tfrac{i}{\sqrt2}\Tr\big(\Tt^a[\Tt^b,\Tt^c]\big)\)</td><td></td><td><a href="unit-06.html#s6-2">§6.2</a></td></tr>
+<tr><td>\(\sum_a(\Tt^a)_i{}^j(\Tt^a)_k{}^l = \delta_i^l\delta_k^j - \tfrac1N\delta_i^j\delta_k^l\)</td><td>\(\SU(N)\) Fierz</td><td><a href="unit-06.html#s6-2">§6.2</a></td></tr>
+</table>
+
+<h3 id="r-6-3">Soft and collinear limits</h3>
+<p>Soft: gluon \(s\) between its neighbours \(a,b\) carries \(p_s = \delta q\), \(\delta\to0\). Collinear: adjacent gluons with \(\lambda_a \to \sqrt z\,\lambda_P\), \(\lamt_a \to \sqrt z\,\lamt_P\), \(\lambda_b \to \sqrt{1-z}\,\lambda_P\), \(\lamt_b \to \sqrt{1-z}\,\lamt_P\), and \(h\) is the helicity of \(P\) in \(\Amp_{n-1}\). Both limits hold for every helicity of the other gluons. Other books label splitting amplitudes by the outgoing helicity \(-h\) and use other phases.</p>
+<table class="ref">
+<tr><th>Formula</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(\Amp_{n+1}(\dots,a,s^\pm,b,\dots) \to \mathrm{Soft}^\pm(a,s,b)\,\Amp_n(\dots,a,b,\dots)\)</td><td>soft theorem, up to \(\Ord(\delta)\)</td><td><a href="unit-08.html#s8-3">§8.3</a></td></tr>
+<tr><td>\(\mathrm{Soft}^+(a,s,b) = \dfrac{\ang{a}{b}}{\ang{a}{s}\ang{s}{b}},\quad \mathrm{Soft}^-(a,s,b) = -\dfrac{\sq{a}{b}}{\sq{a}{s}\sq{s}{b}}\)</td><td>the minus is the \((-1)^n\) of anti-MHV</td><td><a href="unit-08.html#s8-3">§8.3</a></td></tr>
+<tr><td>\(\Amp_n(\dots,a^{h_a},b^{h_b},\dots) \to \sum_{h=\pm}\mathrm{Split}_h(a^{h_a},b^{h_b})\,\Amp_{n-1}(\dots,P^h,\dots)\)</td><td>collinear limit \(a \parallel b\)</td><td><a href="unit-08.html#s8-4">§8.4</a></td></tr>
+<tr><td>\(\mathrm{Split}_+(a^+,b^+) = \dfrac{1}{\sqrt{z(1-z)}\,\ang{a}{b}},\quad \mathrm{Split}_-(a^-,b^-) = -\dfrac{1}{\sqrt{z(1-z)}\,\sq{a}{b}}\)</td><td>the other column is \(0\)</td><td><a href="unit-08.html#s8-4">§8.4</a></td></tr>
+<tr><td>\(\mathrm{Split}_-(a^-,b^+) = \dfrac{z^2}{\sqrt{z(1-z)}\,\ang{a}{b}},\quad \mathrm{Split}_+(a^-,b^+) = -\dfrac{(1-z)^2}{\sqrt{z(1-z)}\,\sq{a}{b}}\)</td><td>\((a^+,b^-)\): \(z \leftrightarrow 1-z\)</td><td><a href="unit-08.html#s8-4">§8.4</a></td></tr>
+</table>
+
+<h3 id="r-6-4">Quarks</h3>
+<p>One antiquark 1 and one quark 2, both incoming; \(j\) is the only gluon of helicity \(-\). The colour-ordered quark–gluon vertex is \(-\tfrac{i}{\sqrt2}\gamma^\mu\) for the cyclic order \((\bar q, g, q)\). Amplitudes vanish if \(h_1 = h_2\) or if every gluon is \(+\). In the four-quark row \(m,m'\) are the two fermions of helicity \(-\), the sign is \(+\) iff the antiquarks have opposite helicities (\(h_1 \ne h_3\)), and for identical quarks \(\M = \M_t - \M_u\).</p>
+<table class="ref">
+<tr><th>Formula</th><th>Comment</th><th>Where</th></tr>
+<tr><td>\(i\M_n = g^{n-2}\sum_{\rho\in S_{n-2}}\big(\Tt^{a_{\rho_1}}\cdots\Tt^{a_{\rho_{n-2}}}\big)_{i_1}{}^{j_2}\,\Amp_n(1_{\bar q},\rho_1,\dots,\rho_{n-2},2_q)\)</td><td>one quark line</td><td><a href="unit-06.html#s6-7">§6.7</a></td></tr>
+<tr><td>\(\Amp_n(1_{\bar q}^-,\rho,2_q^+) = \dfrac{-i\ang{1}{j}^3\ang{2}{j}}{\ang{1}{\rho_1}\cdots\ang{\rho_{n-2}}{2}\ang{2}{1}},\quad \Amp_n(1_{\bar q}^+,\rho,2_q^-) = \dfrac{i\ang{2}{j}^3\ang{1}{j}}{\ang{1}{\rho_1}\cdots\ang{\rho_{n-2}}{2}\ang{2}{1}}\)</td><td>quark MHV</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(\Amp_n(1_{\bar q},2_q,\rho^T) = (-1)^n\Amp_n(1_{\bar q},\rho,2_q)\), so \(\Amp_n(1_{\bar q}^-,2_q^+,3,\dots,n) = \dfrac{-i\ang{1}{j}^3\ang{2}{j}}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}}\)</td><td>quarks adjacent (<a href="unit-12.html">Unit 12</a>)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(i\M = g^2\,\Tt^x{}_{i_1}{}^{j_2}\,\Tt^x{}_{i_3}{}^{j_4}\,\Amp,\quad \Amp(1_{\bar q},2_q;3_{\bar Q},4_Q) = \pm\dfrac{i\ang{m}{m'}^2}{\ang{1}{2}\ang{3}{4}}\)</td><td>four quarks</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+</table>
+
+<h3 id="r-6-5">QCD \(2\to2\) cross sections</h3>
+<p>\(\langle\abs{\M}^2\rangle\) is averaged over the spins and colours of the two incoming particles and summed over the final ones, with no final-state symmetry factor. \(s = (p_1+p_2)^2\), \(t = (p_1-p_3)^2\), \(u = (p_1-p_4)^2\) with physical momenta; particle 3 is the first one named in the final state.</p>
+<table class="ref compare">
+<tr><th>Process</th><th>\(\langle\abs{\M}^2\rangle/g^4\)</th><th>Where</th></tr>
+<tr><td>\(qq'\to qq'\)</td><td>\(\dfrac49\,\dfrac{s^2+u^2}{t^2}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(qq\to qq\)</td><td>\(\dfrac49\Big(\dfrac{s^2+u^2}{t^2}+\dfrac{s^2+t^2}{u^2}\Big)-\dfrac{8}{27}\,\dfrac{s^2}{ut}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(q\bar q\to q'\bar q'\)</td><td>\(\dfrac49\,\dfrac{t^2+u^2}{s^2}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(q\bar q\to q\bar q\)</td><td>\(\dfrac49\Big(\dfrac{s^2+u^2}{t^2}+\dfrac{t^2+u^2}{s^2}\Big)-\dfrac{8}{27}\,\dfrac{u^2}{st}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(q\bar q\to gg\)</td><td>\(\dfrac{32}{27}\,\dfrac{t^2+u^2}{tu}-\dfrac83\,\dfrac{t^2+u^2}{s^2}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(gg\to q\bar q\)</td><td>\(\dfrac16\,\dfrac{t^2+u^2}{tu}-\dfrac38\,\dfrac{t^2+u^2}{s^2}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(qg\to qg\)</td><td>\(-\dfrac49\,\dfrac{s^2+u^2}{su}+\dfrac{u^2+s^2}{t^2}\)</td><td><a href="unit-08.html#s8-6">§8.6</a></td></tr>
+<tr><td>\(gg\to gg\)</td><td>\(\dfrac92\Big(3-\dfrac{tu}{s^2}-\dfrac{su}{t^2}-\dfrac{st}{u^2}\Big)\)</td><td><a href="unit-07.html#s7-5">§7.5</a></td></tr>
+</table>
+
+<h2 id="r-7" data-short="Glossary">Glossary</h2>
+<dl class="glossary">
+<dt>Anti-MHV (\(\overline{\text{MHV}}\))</dt><dd>Amplitudes with exactly two positive-helicity gluons; the parity conjugates of MHV amplitudes. <a href="unit-08.html#s8-1">§8.1</a></dd>
+<dt>BCFW recursion</dt><dd>Britto–Cachazo–Feng–Witten on-shell recursion. Shift two external spinors by a complex parameter \(z\), and recover the amplitude from the residues of \(\Amp(z)/z\). Each residue is a product of smaller on-shell amplitudes. <a href="unit-11.html">Unit 11</a></dd>
+<dt>Berends–Giele recursion</dt><dd>Off-shell recursion for currents of consecutive gluons. It is equivalent to summing colour-ordered Feynman diagrams, but polynomial in \(n\). The book's numerical checks use it. <a href="unit-07.html">Unit 7</a></dd>
+<dt>Boundary term</dt><dd>The contribution from \(z\to\infty\) in a BCFW contour argument. It vanishes for good shifts, where \(\Amp(z)\to0\). <a href="unit-11.html#s11-3">§11.3</a></dd>
+<dt>Celestial sphere</dt><dd>The sphere of directions of a null momentum. The phase of \(\ang{p}{q}\) is an angle on this sphere. <a href="unit-02.html#s2-5">§2.5</a></dd>
+<dt>Collinear limit</dt><dd>Two adjacent momenta becoming parallel, \(p_a\to zP,\ p_b\to(1-z)P\). The amplitude factorizes into a splitting amplitude times a lower-point amplitude. <a href="unit-08.html#s8-4">§8.4</a></dd>
+<dt>Colour ordering</dt><dd>Writing the full amplitude as a sum of colour traces times colour-ordered amplitudes \(\Amp_n\). Each \(\Amp_n\) depends on a cyclic order of the legs and has poles only in channels of adjacent momenta. <a href="unit-06.html">Unit 6</a></dd>
+<dt>Crossing</dt><dd>Turning an outgoing particle of momentum \(k\) and helicity \(h\) into an incoming one of momentum \(-k\) and helicity \(-h\). <a href="unit-02.html#s2-7">§2.7</a></dd>
+<dt>Double copy, KLT</dt><dd>Gravity tree amplitudes built from products of gauge-theory amplitudes (Kawai–Lewellen–Tye). <a href="unit-12.html#s12-2">§12.2</a></dd>
+<dt>Factorization</dt><dd>On a pole \(P^2\to0\), an amplitude becomes a product of two on-shell amplitudes joined by a propagator, summed over the helicity of the internal particle. <a href="unit-10.html#s10-2">§10.2</a></dd>
+<dt>Helicity</dt><dd>The projection of spin on the direction of motion. For a massless particle it is Lorentz invariant and labels the representation of the little group. <a href="unit-01.html#s1-2">§1.2</a></dd>
+<dt>Holomorphic</dt><dd>Depending only on the \(\lambda\)s (angle brackets), like the MHV amplitude. Antiholomorphic means depending only on the \(\lamt\)s. <a href="unit-08.html">Unit 8</a></dd>
+<dt>Kleiss–Kuijf relations</dt><dd>Linear relations among colour-ordered amplitudes that reduce the independent ones to \((n-2)!\). <a href="unit-06.html#s6-5">§6.5</a></dd>
+<dt>Little group</dt><dd>The subgroup of Lorentz transformations that leaves a momentum unchanged. For a null momentum it acts on spinors as \(\lambda\to t\lambda,\ \lamt\to t^{-1}\lamt\). <a href="unit-02.html#s2-6">§2.6</a></dd>
+<dt>Little-group scaling</dt><dd>The rule that an amplitude scales as \(t_i^{-2h_i}\) in each leg. It fixes three-point amplitudes completely. <a href="unit-09.html">Unit 9</a></dd>
+<dt>MHV</dt><dd>Maximally helicity violating: tree amplitudes with exactly two negative-helicity gluons. Those with none or one vanish, so these are as far from equal helicities as a nonzero tree amplitude can be. Given by the Parke–Taylor formula. <a href="unit-08.html">Unit 8</a></dd>
+<dt>Multiparticle pole</dt><dd>A pole at \(P_I^2 = 0\) with three or more momenta in \(P_I\). Unlike two-particle poles, it is a genuine \(1/P^2\) pole even for real momenta. <a href="unit-10.html#s10-3">§10.3</a></dd>
+<dt>N<sup>k</sup>MHV</dt><dd>Amplitudes with \(k+2\) negative-helicity gluons. NMHV (\(k = 1\)) first appears at six points. <a href="unit-11.html#s11-7">§11.7</a></dd>
+<dt>On-shell</dt><dd>Satisfying \(p^2 = m^2\) (here \(p^2 = 0\)). On-shell methods build amplitudes only from on-shell amplitudes, without off-shell propagating states. <a href="unit-10.html">Unit 10</a></dd>
+<dt>Parke–Taylor formula</dt><dd>The MHV formula \(i\ang{i}{j}^4/(\ang{1}{2}\cdots\ang{n}{1})\). <a href="unit-08.html#s8-1">§8.1</a></dd>
+<dt>Partial amplitude</dt><dd>Another name for a colour-ordered amplitude \(\Amp_n\). <a href="unit-06.html#s6-3">§6.3</a></dd>
+<dt>Reference momentum</dt><dd>The auxiliary null vector \(r\) in \(\eps_\pm(p;r)\). Changing it is a gauge transformation, so the total amplitude does not depend on it, and a clever choice kills diagrams. <a href="unit-04.html#s4-3">§4.3</a></dd>
+<dt>Schouten identity</dt><dd>Any three two-component spinors are linearly dependent, so \(\ang{i}{j}\ang{k}{l} + \ang{i}{k}\ang{l}{j} + \ang{i}{l}\ang{j}{k} = 0\). <a href="unit-03.html#s3-3">§3.3</a></dd>
+<dt>Soft limit</dt><dd>One gluon momentum going to zero. The amplitude becomes a universal soft factor times the lower-point amplitude. <a href="unit-08.html#s8-3">§8.3</a></dd>
+<dt>Spinor product, bracket</dt><dd>\(\ang{p}{q}\) or \(\sq{p}{q}\): a Lorentz-invariant complex square root of \(2p\cdot q\). <a href="unit-02.html#s2-3">§2.3</a></dd>
+<dt>Splitting amplitude</dt><dd>The universal factor \(\mathrm{Split}\) in the collinear limit. <a href="unit-08.html#s8-4">§8.4</a></dd>
+<dt>Superamplitude</dt><dd>In \(\mathcal N = 4\) super-Yang–Mills, a generating function that packages all amplitudes related by supersymmetry. <a href="unit-12.html#s12-3">§12.3</a></dd>
+<dt>Three-particle special kinematics</dt><dd>For three null momenta summing to zero, either all \(\ang{i}{j} = 0\) or all \(\sq{i}{j} = 0\). This requires complex momenta. <a href="unit-09.html#s9-2">§9.2</a></dd>
+<dt>Twistors</dt><dd>Variables built from \(\lambda\) and a Fourier transform of \(\lamt\). In them, tree amplitudes localize on curves (Witten 2003). <a href="unit-12.html#s12-5">§12.5</a></dd>
+<dt>Ward identity</dt><dd>Replacing \(\eps\) by \(p\) on any external gluon gives zero when the other gluons are physical. This is why the reference momentum drops out. <a href="unit-04.html#s4-3">§4.3</a></dd>
+</dl>
+
+<h2 id="r-8" data-short="Further reading">Further reading</h2>
+<ul>
+<li>M. D. Schwartz, <em>Quantum Field Theory and the Standard Model</em> (Cambridge, 2014), chapter 27.</li>
+<li>L. Dixon, "Calculating scattering amplitudes efficiently", TASI 1995, <a href="https://arxiv.org/abs/hep-ph/9601359">hep-ph/9601359</a>. The classic introduction.</li>
+<li>L. Dixon, "A brief introduction to modern amplitude methods", <a href="https://arxiv.org/abs/1310.5353">arXiv:1310.5353</a>.</li>
+<li>H. Elvang and Y.-t. Huang, <em>Scattering Amplitudes in Gauge Theory and Gravity</em> (Cambridge, 2015), <a href="https://arxiv.org/abs/1308.1697">arXiv:1308.1697</a>.</li>
+<li>M. Mangano and S. Parke, "Multiparton amplitudes in gauge theories", Phys. Rept. 200 (1991) 301.</li>
+<li>S. Parke and T. Taylor, "An amplitude for \(n\) gluon scattering", Phys. Rev. Lett. 56 (1986) 2459.</li>
+<li>F. Berends and W. Giele, "Recursive calculations for processes with \(n\) gluons", Nucl. Phys. B306 (1988) 759.</li>
+<li>R. Britto, F. Cachazo, B. Feng and E. Witten, "Direct proof of tree-level recursion relation in Yang–Mills theory", Phys. Rev. Lett. 94 (2005) 181602, <a href="https://arxiv.org/abs/hep-th/0501052">hep-th/0501052</a>.</li>
+<li>J. Henn and J. Plefka, <em>Scattering Amplitudes in Gauge Theories</em>, Lecture Notes in Physics 883 (Springer, 2014).</li>
+</ul>
+
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

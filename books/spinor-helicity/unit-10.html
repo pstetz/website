@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 10 · Complex momenta and factorization · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 10 · Part III · Amplitudes without diagrams</p>
+<h1>Complex momenta and factorization</h1>
+<p class="lede">A tree amplitude is a rational function of the spinors, so we may evaluate it at complex momenta. There its poles can be approached from any direction, and at every pole the amplitude splits into two smaller on-shell amplitudes. This unit derives that factorization rule, fixes its exact normalization in our conventions, and collects the complex analysis that Unit 11 needs to turn it into a recursion.</p>
+<details class="notation" id="notation-10"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(\lambda,\ \lamt\) independent</td><td>spinors of a complex null momentum, no longer related by complex conjugation (§10.1)</td></tr>
+<tr><td>\((2,2)\) signature</td><td>real \(\lambda\) and real \(\lamt\): momenta with imaginary \(y\)-component, metric \((+,-,+,-)\) after \(p^2\to ip^2\) (§10.1)</td></tr>
+<tr><td>\(I,\ \bar I\)</td><td>a channel: a set of cyclically adjacent legs, and the complementary legs in cyclic order (§10.2)</td></tr>
+<tr><td>\(P_I,\ P_{ij}\)</td><td>\(P_I=\sum_{i\in I}p_i\) is the channel momentum; \(P_{ij}=p_i+p_j\) (§10.2)</td></tr>
+<tr><td>\(A_L,\ A_R\)</td><td>the on-shell amplitudes on the two sides of a pole: \(A_L(I,(-P)^h)\) and \(A_R(P^{-h},\bar I)\) (§10.2)</td></tr>
+<tr><td>\(\aket{-P}=i\aket{P},\ \sket{-P}=i\sket{P}\)</td><td>spinors of the internal leg of \(A_L\), from those of \(P\) (§10.2)</td></tr>
+<tr><td>\(J_L^\mu,\ J_R^\nu\)</td><td>sums of the diagrams on either side of the propagator, with the off-shell leg amputated (§10.2)</td></tr>
+<tr><td>\(n_-,\ k\)</td><td>number of negative-helicity gluons, and \(k=n_--2\): an amplitude is N\(^k\)MHV (§10.3)</td></tr>
+<tr><td>\(\Res_{z=z_I}f\)</td><td>residue of \(f\) at \(z_I\) (§10.5)</td></tr>
+<tr><td>\(B\)</td><td>boundary term: the value of \(f(z)\) as \(z\to\infty\) (§10.5)</td></tr>
+<tr><td>\(z,\ \hat p,\ \hat P_I(z)\)</td><td>deformation parameter and deformed momenta: \(\sbra{\hat i}=\sbra{i}+z\sbra{j}\), \(\aket{\hat j}=\aket{j}-z\aket{i}\) (§10.6)</td></tr>
+</table></details>
+
+<p>Unit 9 needed complex momenta for one reason: three-point amplitudes vanish for real momenta. This unit shows that complex momenta are more than a trick for three points. They are where the structure of tree amplitudes is most visible. A tree amplitude is a rational function of the spinors. Its only singularities are poles where an internal momentum goes on shell, and at each pole the residue is a product of two smaller amplitudes. That statement, <dfn>factorization</dfn>, together with some complex analysis, is all that BCFW recursion (Unit 11) needs.</p>
+
+<h2 id="s10-1" data-short="10.1 Why complex momenta">10.1 Why complex momenta</h2>
+
+<p><b>Amplitudes are rational functions.</b> Every tree-level Feynman diagram is a product of vertices (polynomials in momenta), propagators \(1/P^2\) and polarization vectors. In spinor form the polarization vectors are \(\eps_-(p;r)=\asb{p}{\gamma^\mu}{r}/(\sqrt2\sq{p}{r})\) and \(\eps_+(p;r)=\asb{r}{\gamma^\mu}{p}/(\sqrt2\ang{r}{p})\), which are rational in the spinor components. So a tree amplitude is a rational function of the components of the \(\lambda_i\) and \(\lamt_i\). A rational function is fixed by its values on any open set, so its values at real momenta determine a unique continuation to complex spinors. Nothing is invented by going complex. We only look at the same function in a bigger space.</p>
+
+<p><b>Real versus complex spinors.</b> A null momentum is a \(2\times2\) matrix of rank one, \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\) (Unit 2). A real Lorentz transformation acts as \(p\to\Lambda p\Lambda^\dagger\) with \(\Lambda\in\SL(2,\C)\), so \(\lambda\to\Lambda\lambda\) and \(\lamt\to\Lambda^*\lamt\). For a real momentum of positive energy, \(\lamt=\lambda^*\) in our conventions. Then</p>
+\[\sq{p}{q}=\lambda^*_{p1}\lambda^*_{q2}-\lambda^*_{p2}\lambda^*_{q1}=-\ang{p}{q}^{*},\qquad \abs{\ang{p}{q}}=\abs{\sq{p}{q}}=\sqrt{\abs{s_{pq}}}. \tag{10.1}\]
+<p>For complex momenta, \(p^\mu\in\C^4\) with \(p^2=0\) means \(\det p_{\alpha\dot\alpha}=0\), so \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\) still holds. But now \(\lambda\) and \(\lamt\) are two <em>independent</em> complex spinors. The complexified Lorentz group acts on them with two independent \(\SL(2,\C)\) matrices,</p>
+\[\lambda\to\Lambda\lambda,\qquad \lamt\to\tilde\Lambda\lamt,\qquad p\to\Lambda\,p\,\tilde\Lambda^{T},\qquad \Lambda,\tilde\Lambda\in\SL(2,\C). \tag{10.2}\]
+<p>This preserves \(\det p\) and so maps null momenta to null momenta. Angle brackets are invariant under \(\Lambda\), square brackets under \(\tilde\Lambda\), and each is blind to the other matrix. Real Lorentz transformations are the special case \(\tilde\Lambda=\Lambda^*\), which gives back \(p\to\Lambda p\Lambda^\dagger\) (<a href="unit-02.html">Unit 2</a> explains this form). The result is the fact that drives Part III:</p>
+<div class="box physics" id="phys-10-1"><p class="box-title">Angle and square brackets are independent <span class="tag">physical picture</span></p>
+<p>For complex momenta \(\ang{p}{q}\) and \(\sq{p}{q}\) are independent numbers. Their product is still \(s_{pq}=\ang{p}{q}\sq{q}{p}\), but \(s_{pq}\to0\) can now happen in two different ways: \(\ang{p}{q}\to0\) with \(\sq{p}{q}\) finite (the \(\lambda\)'s become parallel), or \(\sq{p}{q}\to0\) with \(\ang{p}{q}\) finite (the \(\lamt\)'s become parallel). For real momenta both vanish together like \(\sqrt{s_{pq}}\). Section 10.3 shows that an amplitude can respond very differently to the two routes.</p>
+</div>
+
+<p><b>Split signature.</b> One useful real slice of complex momentum space takes \(\lambda\) and \(\lamt\) real and independent. Then \(p^0,p^1,p^3\) are real and \(p^2\) (the \(y\)-component) is imaginary. Writing \(p^2=iq\) with real \(q\), the invariant becomes \(p\cdot p=(p^0)^2-(p^1)^2+q^2-(p^3)^2\): a real space with two plus and two minus signs, called <dfn>\((2,2)\) signature</dfn> or Klein space. Its Lorentz group is \(\SL(2,\R)\times\SL(2,\R)\). In split signature every bracket is real, and three-point kinematics with all \(\sq{i}{j}=0\) is real. Example 9.2's momenta were of this type. Witten's 2003 twistor-string paper often works in this signature. We use it only as a check that complex kinematics is not exotic.</p>
+
+<div class="exercise" id="ex-10-1">
+<p class="box-title">Exercise 10.1 <span class="tag">(2,2) signature</span></p>
+<p>Use \(p_{\alpha\dot\alpha}=\begin{pmatrix}p^0-p^3&-(p^1-ip^2)\\-(p^1+ip^2)&p^0+p^3\end{pmatrix}=\lambda_\alpha\lamt_{\dot\alpha}\). (a) Show that real \(\lambda\), \(\lamt\) give real \(p^0,p^1,p^3\) and imaginary \(p^2\), and find \(p^1\) and \(p^2\) in terms of the spinor components. (b) Check your formulas on particle 1 of Example 9.2, \(\lambda_1=(1,0)\), \(\lamt_1=(1,2)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Write \(\lambda=(\lambda_1,\lambda_2)\) and \(\lamt=(\lamt_1,\lamt_2)\) for the components. The diagonal entries give \(p^0-p^3=\lambda_1\lamt_1\) and \(p^0+p^3=\lambda_2\lamt_2\), both real, so \(p^0\) and \(p^3\) are real. The off-diagonal entries give \(p^1-ip^2=-\lambda_1\lamt_2\) and \(p^1+ip^2=-\lambda_2\lamt_1\). Adding gives \(2p^1=-(\lambda_1\lamt_2+\lambda_2\lamt_1)\), and subtracting gives \(2ip^2=\lambda_1\lamt_2-\lambda_2\lamt_1\). So</p>
+\[p^1=-\tfrac12\big(\lambda_1\lamt_2+\lambda_2\lamt_1\big)\in\R,\qquad p^2=-\tfrac{i}{2}\big(\lambda_1\lamt_2-\lambda_2\lamt_1\big),\]
+<p>and \(p^2\) is purely imaginary. Null-ness is automatic: \(\det p=\lambda_1\lamt_1\lambda_2\lamt_2-\lambda_1\lamt_2\lambda_2\lamt_1=0\).</p>
+<p>(b) Here \(\lambda=(1,0)\) and \(\lamt=(1,2)\). \(p^0-p^3=1\cdot1=1\), \(p^0+p^3=0\cdot2=0\), so \(p^0=\tfrac12\) and \(p^3=-\tfrac12\). Then \(p^1=-\tfrac12(1\cdot2+0)=-1\) and \(p^2=-\tfrac i2(1\cdot2-0)=-i\). This is \(p_1=(\tfrac12,-1,-i,-\tfrac12)\), as in Example 9.2.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-2">
+<p class="box-title">Exercise 10.2 <span class="tag">conjugation fails</span></p>
+<p>(a) Derive (10.1) from \(\lamt=\lambda^*\), and show that it implies \(s_{pq}=\abs{\ang{p}{q}}^2\ge0\) for two real momenta of positive energy. (b) In Example 9.2, \(\ang{1}{2}=-1\) while \(\sq{1}{2}=0\). Which statement of (10.1) fails, and what does that say about the momenta?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) With \(\lamt_{p\dot a}=\lambda_{pa}^*\), \(\sq{p}{q}=\lambda^*_{p1}\lambda^*_{q2}-\lambda^*_{p2}\lambda^*_{q1}=-(\lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2})^*=-\ang{p}{q}^*\). Then \(\sq{q}{p}=-\sq{p}{q}=\ang{p}{q}^*\), so \(s_{pq}=\ang{p}{q}\sq{q}{p}=\ang{p}{q}\ang{p}{q}^*=\abs{\ang{p}{q}}^2\). This is non-negative, as it must be: two positive-energy null momenta have \(2p\cdot q=2E_pE_q(1-\cos\theta)\ge0\).</p>
+<p>(b) \(\abs{\sq{1}{2}}=0\neq1=\abs{\ang{1}{2}}\), so the moduli differ. No real momenta of either energy sign can do this. For real momenta \(\lamt=\pm\lambda^*\) (the minus sign for negative energy, Unit 2), so the moduli always agree. The momenta must be complex. Indeed Exercise 10.1 found an imaginary \(p^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-3">
+<p class="box-title">Exercise 10.3 <span class="tag">counting parameters</span></p>
+<p>Count the complex parameters of a complex null momentum in two ways: from \(p^\mu\in\C^4\) with \(p^2=0\), and from the pair \((\lambda,\lamt)\). How many real parameters does a real null momentum have, and why is it not half the complex count?</p>
+<details class="solution"><summary>Solution</summary>
+<p>From \(p^\mu\): four complex components and one complex equation leave 3 complex parameters. From spinors: \(\lambda\) and \(\lamt\) have 4 complex components, but \((t\lambda,t^{-1}\lamt)\) gives the same \(p\) for every \(t\in\C^\times\), which removes 1. Again 3 complex parameters, or 6 real. A real null momentum has 3 real parameters (its 3-momentum fixes \(E=\abs{\vec p}\)), half of the complex count. On the spinor side, \(\lamt=\lambda^*\) leaves only \(\lambda\): 4 real parameters, minus the little-group phase \(\lambda\to e^{i\theta}\lambda\), which drops out of \(p\). Again 3.</p>
+</details>
+</div>
+
+<h2 id="s10-2" data-short="10.2 Factorization on poles">10.2 Factorization on poles</h2>
+
+<p>Colour-ordered amplitudes \(A_n(1,\dots,n)\) come from planar diagrams with the legs in cyclic order. Every internal line of such a diagram separates the legs into two cyclically adjacent sets. So the only propagators are \(1/P_I^2\), with</p>
+\[P_I=\sum_{i\in I}p_i,\qquad I=\{i,i+1,\dots,j\}\ \text{(cyclically adjacent)},\qquad 2\le\abs{I}\le n-2 .\]
+<p>We write \(P_{ij}=p_i+p_j\) for the two-particle case. A set \(I\) and its complement \(\bar I\) define the same channel, since \(P_{\bar I}=-P_I\). We call \(I\) a <dfn>channel</dfn>. Away from the surfaces \(P_I^2=0\), \(A_n\) is finite. The theorem says what happens on them.</p>
+
+<div class="box theorem" id="thm-10-1"><p class="box-title">Theorem 10.1 <span class="tag">tree-level factorization in our conventions</span></p>
+<p>Let \(I\) be a channel and \(P=P_I\). Approach a generic point with \(P^2=0\) at complex momenta. Then</p>
+\[\lim_{P^2\to0}P^2\,A_n(1,\dots,n)\;=\;i\sum_{h=\pm}A_L\big(I,\,(-P)^{h}\big)\,A_R\big(P^{-h},\,\bar I\big). \tag{10.3}\]
+<p>Here \(A_L\) has the legs of \(I\) in their order, followed by an extra incoming gluon of momentum \(-P\) and helicity \(h\). \(A_R\) starts with an incoming gluon of momentum \(P\) and helicity \(-h\), followed by the legs of \(\bar I\) in cyclic order. Both are ordinary on-shell amplitudes, including their factors of \(i\). The spinors are any \(\aket{P},\sket{P}\) with \(P=\aket{P}\sbra{P}\), and</p>
+\[\aket{-P}=i\aket{P},\qquad \sket{-P}=i\sket{P}. \tag{10.4}\]
+<p>Equivalently, near the pole \(A_n\approx\sum_hA_L\,\dfrac{i}{P^2}\,A_R\): the internal gluon propagates with \(i/P^2\).</p>
+</div>
+
+<p>The factor \(i\) in (10.3) depends on conventions: on the factor \(i\) inside \(A_n\), on the continuation (10.4), and on the metric. Note 10.1 below lists the alternatives. In ours it is exactly \(i\), and the numerical checks of this unit confirm it on two- and multiparticle channels from \(n=4\) to \(n=8\), on MHV, NMHV and N\(^2\)MHV amplitudes. The rule (10.4) is the one Unit 2 adopted for negative-energy momenta. It is also what the library's square roots give automatically for real \(p^0\lt0\).</p>
+
+<figure class="fig" id="fig-10-1"><div data-tool="feyn" data-spec='{"w":440,"h":190,"n":{"a1":[44,30],"a2":[44,160],"L":[135,95],"R":[305,95],"b1":[396,30],"b2":[396,160]},"e":[["a1","L","g"],["a2","L","g"],["L","R","g"],["R","b1","g"],["R","b2","g"]],"blob":[["L",36,"A_L"],["R",36,"A_R"]],"t":[["i",36,30,"end"],["j",36,168,"end"],["i‑1",404,30,"start"],["j+1",404,168,"start"],["⋮",60,101],["⋮",380,101],["(-P)^h",186,72],["P^{-h}",254,72],["i/P^2",220,135]]}'></div><figcaption><b>Figure 10.1</b> Factorization (10.3). Near \(P^2=0\) the amplitude is dominated by diagrams with a propagator carrying \(P=p_i+\dots+p_j\). Everything to the left of it sums to the on-shell amplitude \(A_L\), with an outgoing \(P\) read as an incoming \(-P\), and everything to the right to \(A_R\). The helicity is \(h\) on one end of the propagator and \(-h\) on the other.</figcaption></figure>
+
+<p>The derivation uses the colour-ordered Feynman rules (Unit 6) in Feynman gauge, with propagator \(-ig_{\mu\nu}/P^2\). Only diagrams containing the propagator \(1/P^2\) are singular as \(P^2\to0\). In each of them, cut that propagator. The pieces on the left sum to the <dfn>amputated current</dfn> \(J_L^\mu\): all colour-ordered diagrams with the legs of \(I\) on shell and one off-shell leg with Lorentz index \(\mu\), without its propagator. The pieces on the right sum to \(J_R^\nu\) in the same way. On shell, contracting the off-shell leg with a polarization vector turns a current into an amplitude.</p>
+
+<div class="box derive" id="der-10-1"><p class="box-title">Derivation 10.1 · fill in the blanks <span class="tag">the residue from the propagator</span></p>
+<p><b>Step 1, the singular part.</b> Grouping the singular diagrams, \(A_n=J_L^\mu\,X_{\mu\nu}\,J_R^\nu\) plus terms finite at \(P^2=0\), where the propagator is \(X_{\mu\nu}=\) <span style="white-space:nowrap"><span class="blank">\(\dfrac{-i\,g_{\mu\nu}}{P^2}\)</span>.</span> Multiplying by \(P^2\) and letting \(P^2\to0\) kills the finite terms, so \(\lim P^2A_n=\) <span style="white-space:nowrap"><span class="blank">\(-i\,J_L^\mu g_{\mu\nu}J_R^\nu\big|_{P^2=0}\)</span>.</span></p>
+<p><b>Step 2, the polarization sum.</b> For null \(P\) and any null reference \(r\) with <span style="white-space:nowrap">\(P\cdot r\neq0\),</span> the polarization vectors of Unit 4 obey</p>
+\[\sum_{h=\pm}\eps_h^\mu(P;r)\,\eps_{-h}^\nu(P;r)=-g^{\mu\nu}+\frac{P^\mu r^\nu+r^\mu P^\nu}{P\cdot r}. \tag{10.5}\]
+<p>For real \(P\), \(\eps_{-h}=\eps_h^*\) and this is the familiar completeness relation. For complex \(P\), (10.5) is the analytic continuation, with no complex conjugates. So \(-g_{\mu\nu}\) equals <span style="white-space:nowrap"><span class="blank">\(\sum_h\eps_{h\mu}(P)\eps_{-h\,\nu}(P)-\dfrac{P_\mu r_\nu+r_\mu P_\nu}{P\cdot r}\)</span>.</span></p>
+<p><b>Step 3, the Ward identity.</b> On the pole the off-shell leg of \(J_L\) is on shell, and \(P_\mu J_L^\mu\) is an amplitude with a polarization vector replaced by its momentum. By the Ward identity (Unit 4), \(P_\mu J_L^\mu=\) <span class="blank">\(0\)</span> at \(P^2=0\), and likewise \(P_\nu J_R^\nu=0\). The gauge terms of (10.5) therefore drop, and</p>
+\[\lim_{P^2\to0}P^2A_n=i\sum_h\big(J_L\cdot\eps_h(P)\big)\big(J_R\cdot\eps_{-h}(P)\big).\]
+<p><b>Step 4, reading off the amplitudes.</b> \(J_R\cdot\eps_{-h}(P)\) is the amplitude with an incoming gluon of momentum \(P\) and helicity \(-h\), that is, \(A_R(P^{-h},\bar I)\). On the left, momentum \(P\) flows <em>out</em> of the blob, so the extra leg is an incoming gluon of momentum \(-P\), and \(A_L(I,(-P)^h)=J_L\cdot\eps_h(-P)\). With (10.4),</p>
+\[\eps_-^\mu(-P;r)=\frac{\asb{-P}{\gamma^\mu}{r}}{\sqrt2\,\sq{-P}{r}}=\frac{i\,\asb{P}{\gamma^\mu}{r}}{\sqrt2\,i\,\sq{P}{r}}=\eps_-^\mu(P;r),\]
+<p>and in the same way \(\eps_+(-P;r)=\) <span style="white-space:nowrap"><span class="blank">\(\dfrac{\asb{r}{\gamma^\mu}{{-P}}}{\sqrt2\ang{r}{{-P}}}=\eps_+(P;r)\)</span>.</span> So \(J_L\cdot\eps_h(P)=A_L(I,(-P)^h)\), and</p>
+<p class="center"><span class="blank">\(\displaystyle\lim_{P^2\to0}P^2A_n=i\sum_hA_L\big(I,(-P)^h\big)\,A_R\big(P^{-h},\bar I\big)\)</span></p>
+</div>
+
+<p>The \(i\) in (10.3) is the product of the propagator's \(-i\) and the minus sign in \(-g_{\mu\nu}=\sum\eps\eps+\dots\). Two inputs were checked numerically rather than assumed: the complex polarization sum (10.5), and the statement that \(A_L\) at the pole does not depend on the reference vectors. That second check is the on-shell Ward identity used in Step 3.</p>
+
+<p>Each term in (10.3) is little-group invariant. Rescaling \(\aket{P}\to t\aket{P}\), \(\sket{P}\to t^{-1}\sket{P}\) rescales the spinors of \(-P\) in the same way by (10.4), so \(A_L\) picks up \(t^{-2h}\) and \(A_R\) picks up \(t^{+2h}\). Which spinors we use for \(P\) does not matter. What matters is the <em>relative</em> choice (10.4) between \(P\) and \(-P\).</p>
+
+<div class="box note" id="note-10-1"><p class="box-title">Note 10.1 <span class="tag">the factor depends on conventions</span></p>
+<p>Different references write the same physics with different factors. All of the following were checked numerically.</p>
+<ul>
+<li><b>Other continuations of \(-P\).</b> Elvang and Huang continue spinors as \(\aket{-p}=-\aket{p}\), \(\sket{-p}=+\sket{p}\). Then \(\eps_h(-P)=-\eps_h(P)\), and (10.3) reads \(\lim P^2A_n=-i\sum_hA_LA_R\).</li>
+<li><b>Parke–Taylor factors with the spinors of \(P\).</b> A common shortcut writes \(A_L\) as a Parke–Taylor formula in \(\aket{P}\) instead of \(\aket{-P}\). Each such left factor flips sign: in a Parke–Taylor factor the spinor of \(-P\) appears with net power \(+2\) or \(-2\), and \(i^{\pm2}=-1\). The same holds for anti-MHV factors and square spinors. The formula then reads \(-i\sum A_LA_R\).</li>
+<li><b>Stripped amplitudes.</b> Many references drop the \(i\) and define \(\hat A=A/i\). Then (10.3) becomes \(\lim P^2\hat A_n=-\sum_h\hat A_L\hat A_R\), or \(+\sum_h\hat A_L\hat A_R\) combined with the Elvang–Huang continuation. A mostly-plus metric flips the sign of \(P^2\) as well.</li>
+</ul>
+<p>None of these is wrong. Do not mix factorization formulas from different sources without converting. Unit 11 uses (10.3) exactly as stated.</p>
+</div>
+
+<div class="tool" id="tool-10-1"><div class="tool-head"><span>Tool 10.1 · Watch an amplitude factorize</span><span class="hint-text">pick a channel; the ratio tends to i, or to −i with the other continuation</span></div><div class="tool-body" data-tool="u10-factor"></div></div>
+
+<p>The tool deforms the momenta along a one-parameter family (the BCFW shift of §10.6) that drives \(P^2\) to zero, and evaluates \(P^2A_n\) by Feynman rules ever closer to the pole. The ratio printed under the tables uses \(P^2A_n\) extrapolated to the pole. The tool then builds \(A_L\) and \(A_R\) separately from Feynman rules, at the pole. All gluons get random reference vectors. If instead a reference is a neighbouring momentum, it can become collinear with a leg at the pole. Single diagrams then grow faster than \(1/P^2\), the excess cancels in the sum, and the sum loses digits to rounding. The shaded rows are the internal helicities that contribute. For the MHV amplitude on a three-particle channel both products vanish, and so does \(P^2A_n\). Section 10.3 explains why.</p>
+
+<div class="box example" id="eg-10-1"><p class="box-title">Example 10.1 <span class="tag">A₄(1⁻2⁻3⁺4⁺) on the s₁₂ pole</span></p>
+<p><b>The limit.</b> In its square-bracket form \(A_4=i\sq{3}{4}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1})\), the amplitude has a pole as \(\sq{1}{2}\to0\) and none as \(\ang{1}{2}\to0\) (its angle form \(i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\) even vanishes there). So approach \(s=s_{12}=0\) with \(\sq{1}{2}\to0\):</p>
+\[s\,A_4=\ang{1}{2}\sq{2}{1}\,\frac{i\sq{3}{4}^3}{\sq{1}{2}\sq{2}{3}\sq{4}{1}}=-\frac{i\ang{1}{2}\sq{3}{4}^3}{\sq{2}{3}\sq{4}{1}} .\]
+<p>The Schouten identity \(\sq{1}{2}\sq{3}{4}+\sq{1}{3}\sq{4}{2}+\sq{1}{4}\sq{2}{3}=0\) at \(\sq{1}{2}=0\) gives \(\sq{1}{4}\sq{2}{3}=\sq{1}{3}\sq{2}{4}\), so \(\sq{2}{3}\sq{4}{1}=-\sq{1}{3}\sq{2}{4}\) and</p>
+\[\lim_{s\to0}s\,A_4=\frac{i\ang{1}{2}\sq{3}{4}^3}{\sq{1}{3}\sq{2}{4}}. \tag{10.6}\]
+<p><b>Which helicity.</b> At \(\sq{1}{2}=0\), \(\lamt_1\parallel\lamt_2\), and since \(P=p_1+p_2\) is null, \(\lamt_P\) is parallel to them too. The left three-point amplitude sits on \([\,]=0\) kinematics. There only the MHV form \(A_3(-\,-\,+)\) is non-zero (Unit 9), so \(A_L(1^-,2^-,(-P)^h)\) needs \(h=+\). The right amplitude is then \(A_3(P^-,3^+,4^+)\), with two plus helicities, on \(\langle\rangle=0\) kinematics. Consistent.</p>
+<p><b>The factors.</b> Using (10.4) in the Parke–Taylor formula,</p>
+\[\begin{gathered}A_L=\frac{i\ang{1}{2}^4}{\ang{1}{2}\ang{2}{{-P}}\ang{-P}{1}}=\frac{i\ang{1}{2}^3}{i^2\ang{2}{P}\ang{P}{1}}=-\frac{i\ang{1}{2}^3}{\ang{2}{P}\ang{P}{1}},\\ A_R=-\frac{i\sq{3}{4}^4}{\sq{P}{3}\sq{3}{4}\sq{4}{P}}=-\frac{i\sq{3}{4}^3}{\sq{P}{3}\sq{4}{P}},\end{gathered}\]
+<p>with the anti-MHV three-point amplitude \(A_3(1^+2^+3^-)=-i\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\) of Unit 9. So</p>
+\[i\,A_LA_R=i\,(-i)(-i)\,\frac{\ang{1}{2}^3\sq{3}{4}^3}{\ang{2}{P}\sq{P}{3}\;\sq{4}{P}\ang{P}{1}}=-\frac{i\ang{1}{2}^3\sq{3}{4}^3}{\asb{2}{P}{3}\,\sba{4}{P}{1}} .\]
+<p><b>Removing \(P\).</b> With \(P=p_1+p_2\), \(\asb{2}{P}{3}=\ang{2}{1}\sq{1}{3}\) and \(\sba{4}{P}{1}=\sq{4}{2}\ang{2}{1}\). Their product is \(\ang{1}{2}^2\sq{1}{3}\sq{4}{2}=-\ang{1}{2}^2\sq{1}{3}\sq{2}{4}\), and</p>
+\[i\,A_LA_R=\frac{i\ang{1}{2}\sq{3}{4}^3}{\sq{1}{3}\sq{2}{4}},\]
+<p>which is (10.6). The spinors of \(P\) have dropped out, as little-group invariance promised.</p>
+</div>
+
+<p>The pole term \(i\ang{1}{2}\sq{3}{4}^3/(\sq{1}{3}\sq{2}{4}\,s)\) is not the whole amplitude. Away from the pole it equals \((-u/t)\,A_4\), with \(t=s_{13}\) and \(u=s_{14}\) (Exercise 10.13). Since \(s+t+u=0\), \(-u/t=1+s/t\), so the two differ by \((s/t)A_4\), which is finite at \(s=0\). Factorization fixes the residue. It says nothing about terms that are regular on the pole. Recursion (§10.6) closes this gap by using all poles at once.</p>
+
+<div class="tool" id="tool-10-2"><div class="tool-head"><span>Tool 10.2 · The pole term versus the amplitude</span><span class="hint-text">A(…) is the Feynman-rules amplitude; try replacing −s14/s13 by 1</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="complex" data-lhs="i&lt;12&gt;[34]^3/([13][24]s12)" data-rhs="-(s14/s13)A(--++)"></div></div>
+
+<div class="exercise" id="ex-10-4">
+<p class="box-title">Exercise 10.4 <span class="tag">ε(−P) in two continuations</span></p>
+<p>Compute \(\eps_\pm(-P;r)\) in terms of \(\eps_\pm(P;r)\) (a) for \(\aket{-P}=i\aket{P}\), \(\sket{-P}=i\sket{P}\), and (b) for \(\aket{-P}=-\aket{P}\), \(\sket{-P}=\sket{P}\). Check in both cases that the spinors give the momentum \(-P\). (c) Use (b) to explain the factor \(-i\) in Note 10.1.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Both continuations reproduce \(-P\): \(\aket{-P}\sbra{-P}=i\cdot i\,\aket{P}\sbra{P}=-P\) and \((-1)(+1)\aket{P}\sbra{P}=-P\).</p>
+<p>(a) \(\eps_-(-P;r)=i\asb{P}{\gamma^\mu}{r}/(\sqrt2\,i\sq{P}{r})=\eps_-(P;r)\). \(\eps_+(-P;r)=\asb{r}{\gamma^\mu}{{-P}}/(\sqrt2\ang{r}{{-P}})=i\asb{r}{\gamma^\mu}{P}/(\sqrt2\,i\ang{r}{P})=\eps_+(P;r)\).</p>
+<p>(b) \(\eps_-(-P;r)=-\asb{P}{\gamma^\mu}{r}/(\sqrt2\sq{P}{r})=-\eps_-(P;r)\), since only the angle spinor flips. \(\eps_+(-P;r)=\asb{r}{\gamma^\mu}{P}/(\sqrt2\cdot(-\ang{r}{P}))=-\eps_+(P;r)\).</p>
+<p>(c) In Step 4 of Derivation 10.1 we need \(J_L\cdot\eps_h(P)\). With (b) this is \(-J_L\cdot\eps_h(-P)=-A_L\), so \(\lim P^2A_n=i\sum_h(-A_L)A_R=-i\sum_hA_LA_R\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-5">
+<p class="box-title">Exercise 10.5 <span class="tag">the polarization sum, explicitly</span></p>
+<p>Take \(P=E(1,0,0,1)\) and \(r=(1,0,0,-1)\). Up to phases that cancel in the sum, \(\eps_\pm=(0,1,\pm i,0)/\sqrt2\). Compute \(\sum_h\eps_h^\mu\eps_{-h}^\nu\) and the right-hand side of (10.5) as \(4\times4\) matrices, and show they agree.</p>
+<details class="solution"><summary>Solution</summary>
+<p><b>Left side.</b> \(\eps_+^\mu\eps_-^\nu+\eps_-^\mu\eps_+^\nu\). The only non-zero components have \(\mu,\nu\in\{1,2\}\): the \((1,1)\) entry is \((1+1)/2=1\), the \((2,2)\) entry is \((i(-i)+(-i)i)/2=1\), and the \((1,2)\) entry is \((1\cdot(-i)+1\cdot i)/2=0\). So the sum is \(\mathrm{diag}(0,1,1,0)\). (A phase \(e^{\pm i\phi}\) on \(\eps_\pm\) cancels in each product.)</p>
+<p><b>Right side.</b> \(-g^{\mu\nu}=\mathrm{diag}(-1,1,1,1)\). \(P\cdot r=E(1\cdot1-1\cdot(-1))=2E\). The tensor \(P^\mu r^\nu+r^\mu P^\nu\) has \((0,0)\) entry \(2E\), \((3,3)\) entry \(-2E\), and \((0,3)\) entry \(-E+E=0\). Divided by \(2E\) it is \(\mathrm{diag}(1,0,0,-1)\). The sum is \(\mathrm{diag}(0,1,1,0)\). They agree: the gauge term removes the unphysical time-like and longitudinal directions.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-6">
+<p class="box-title">Exercise 10.6 <span class="tag">why the gauge terms drop</span></p>
+<p>(a) Show that the gauge term of (10.5) contributes \(\big[(P\cdot J_L)(r\cdot J_R)+(r\cdot J_L)(P\cdot J_R)\big]/(P\cdot r)\) to \(J_L^\mu(-g_{\mu\nu})J_R^\nu\). (b) Off the pole, \(P\cdot J_L\) need not vanish. Why does that not affect (10.3)? (c) Why must both polarization vectors in the sum carry the same reference \(r\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Contract \(-(P_\mu r_\nu+r_\mu P_\nu)/(P\cdot r)\) with \(J_L^\mu J_R^\nu\) and move it to the other side: \(J_L(-g)J_R=\sum_h(J_L\cdot\eps_h)(J_R\cdot\eps_{-h})-[(P\cdot J_L)(r\cdot J_R)+(r\cdot J_L)(P\cdot J_R)]/(P\cdot r)\).</p>
+<p>(b) The currents are smooth functions of the momenta near the pole, and \(P\cdot J_L\to0\) as \(P^2\to0\). So the gauge term, divided by \(P^2\), is less singular than \(1/P^2\). It can contribute to the finite part of \(A_n\) but not to \(\lim P^2A_n\), which is all (10.3) claims.</p>
+<p>(c) The identity (10.5) holds for \(\eps_h(P;r)\eps_{-h}(P;r)\) with one \(r\). With different references, each \(\eps\) shifts by a multiple of \(P^\mu\) (the gauge shift of Unit 4), so the sum changes by terms proportional to \(P^\mu\) or \(P^\nu\). These again drop by the Ward identity, so the residue is the same. That is the content of the numerical check that \(A_L\) is reference independent.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-7">
+<p class="box-title">Exercise 10.7 <span class="tag">stripped conventions</span></p>
+<p>Many papers use \(\hat A=A/i\). (a) Rewrite (10.3) for \(\hat A\). (b) Combine with the continuation \(\aket{-P}=-\aket{P}\), \(\sket{-P}=\sket{P}\) of Exercise 10.4(b). (c) Which combination gives the familiar-looking \(\hat A_n\to\sum\hat A_L\,(1/P^2)\,\hat A_R\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Substitute \(A=i\hat A\) everywhere: \(i\lim P^2\hat A_n=i\sum_h(i\hat A_L)(i\hat A_R)=-i\sum_h\hat A_L\hat A_R\). So \(\lim P^2\hat A_n=-\sum_h\hat A_L\hat A_R\).</p>
+<p>(b) With that continuation the factor in (10.3) is \(-i\) (Exercise 10.4). Then \(i\lim P^2\hat A_n=-i\sum(i\hat A_L)(i\hat A_R)=i\sum\hat A_L\hat A_R\), so \(\lim P^2\hat A_n=+\sum_h\hat A_L\hat A_R\).</p>
+<p>(c) Combination (b): stripped amplitudes with \(\aket{-P}=-\aket{P}\), \(\sket{-P}=\sket{P}\). This is why recursion formulas in the literature often show no \(i\). In a mostly-plus metric \(P^2\) also changes sign, so check which metric a source uses before copying its signs.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-8">
+<p class="box-title">Exercise 10.8 <span class="tag">all continuations at once</span></p>
+<p>Any spinors of \(-P\) have the form \(\aket{-P}=c\aket{P}\), \(\sket{-P}=-c^{-1}\sket{P}\) for some \(c\in\C^\times\). (a) Show that this choice is a little-group rescaling of (10.4) by \(t=c/i\). (b) Show that with it, (10.3) becomes \(\lim P^2A_n=i\sum_h(c/i)^{2h}A_LA_R\). (c) Recover the factor \(-i\) for \(c=-1\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Start from (10.4) and rescale by \(t=c/i\): \(\aket{-P}=t\cdot i\aket{P}=c\aket{P}\) and \(\sket{-P}=t^{-1}\cdot i\sket{P}=(i^2/c)\sket{P}=-c^{-1}\sket{P}\). The product is \(-\aket{P}\sbra{P}=-P\) for every \(c\).</p>
+<p>(b) \(A_L\) has helicity \(h\) on leg \(-P\), so under the rescaling it picks up \(t^{-2h}\): \(A_L^{(c)}=(c/i)^{-2h}A_L^{(i)}\). Then \(i\sum_hA_L^{(i)}A_R=i\sum_h(c/i)^{2h}A_L^{(c)}A_R\).</p>
+<p>(c) For \(c=-1\), \((c/i)^{2h}=(i)^{2h}=(-1)^h=-1\) for \(h=\pm1\). The factor becomes \(-i\), as in Note 10.1.</p>
+</details>
+</div>
+
+<h2 id="s10-3" data-short="10.3 Two-particle vs multiparticle">10.3 Two-particle and multiparticle poles</h2>
+
+<p><b>Two-particle channels.</b> For \(I=\{i,i+1\}\), \(P^2=s_{i,i+1}=\ang{i}{i+1}\sq{i+1}{i}\) is a product of two brackets. For complex momenta it vanishes in two different ways, and the left amplitude in (10.3) is a three-point amplitude. Unit 9 showed that on \([\,]=0\) kinematics only the MHV form (two minus helicities) survives, and on \(\langle\rangle=0\) kinematics only the anti-MHV form (two plus). So:</p>
+<ul>
+<li>\(\sq{i}{i+1}\to0\): \(A_L\) is MHV\(_3\). It needs two minus helicities among \(i,i+1,-P\), which fixes \(h\) (or kills the pole).</li>
+<li>\(\ang{i}{i+1}\to0\): \(A_L\) is anti-MHV\(_3\). It needs two plus helicities, which fixes \(h\) the other way.</li>
+</ul>
+<p>So on a two-particle channel at most one internal helicity contributes, and which one depends on the route to the pole.</p>
+
+<div class="box example" id="eg-10-2"><p class="box-title">Example 10.2 <span class="tag">A₅(1⁻2⁻3⁺4⁺5⁺) as 4 and 5 become collinear</span></p>
+<p>Take \(I=\{1,2,3\}\), so \(P=p_1+p_2+p_3=-(p_4+p_5)\) and \(P^2=s_{45}=\ang{4}{5}\sq{5}{4}\).</p>
+<p><b>Route 1: \(\ang{4}{5}\to0\).</b> The Parke–Taylor formula has \(\ang{4}{5}\) in its denominator, so there is a pole:</p>
+\[\lim s_{45}A_5=\ang{4}{5}\sq{5}{4}\,\frac{i\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1}}=\frac{i\ang{1}{2}^3\sq{5}{4}}{\ang{2}{3}\ang{3}{4}\ang{5}{1}}=-\frac{i\ang{1}{2}^3\sq{5}{4}}{\ang{2}{3}\ang{3}{5}\ang{1}{4}},\]
+<p>where the last step uses Schouten, \(\ang{3}{4}\ang{5}{1}+\ang{3}{5}\ang{1}{4}+\ang{3}{1}\ang{4}{5}=0\), at \(\ang{4}{5}=0\).</p>
+<p><b>Factorization.</b> The right amplitude \(A_R(P^{-h},4^+,5^+)\) sits on \(\langle\rangle=0\) kinematics, so it is anti-MHV and needs \(-h=-\), so \(h=+\):</p>
+\[A_L=A_4(1^-2^-3^+(-P)^+)=-\frac{i\ang{1}{2}^3}{\ang{2}{3}\ang{3}{P}\ang{P}{1}},\qquad A_R=A_3(P^-4^+5^+)=-\frac{i\sq{4}{5}^3}{\sq{P}{4}\sq{5}{P}}.\]
+<p>The \(-\) in \(A_L\) is \(1/i^2\) from \(\ang{3}{{-P}}\ang{-P}{1}\). Then \(iA_LA_R=-i\ang{1}{2}^3\sq{4}{5}^3/(\ang{2}{3}\,\asb{3}{P}{4}\,\sba{5}{P}{1})\). With \(P=-(p_4+p_5)\), \(\asb{3}{P}{4}=-\ang{3}{5}\sq{5}{4}\) and \(\sba{5}{P}{1}=-\sq{5}{4}\ang{4}{1}=-\ang{1}{4}\sq{4}{5}\). The product of these two is \(-\ang{3}{5}\ang{1}{4}\sq{4}{5}^2\), and</p>
+\[iA_LA_R=\frac{i\ang{1}{2}^3\sq{4}{5}}{\ang{2}{3}\ang{3}{5}\ang{1}{4}}=-\frac{i\ang{1}{2}^3\sq{5}{4}}{\ang{2}{3}\ang{3}{5}\ang{1}{4}},\]
+<p>as found directly.</p>
+<p><b>Route 2: \(\sq{4}{5}\to0\).</b> Now \(\ang{4}{5}\) stays finite and \(A_5\) is finite: no pole at all. On this route \(A_R\) would have to be MHV\(_3\), with two minus helicities among \(P^{-h},4^+,5^+\). There is at most one, so both terms vanish.</p>
+<p><b>Real momenta.</b> For real momenta both brackets vanish together, \(\abs{\ang{4}{5}}=\abs{\sq{4}{5}}=\sqrt{s_{45}}\), by (10.1). Then \(\abs{A_5}\propto1/\abs{\ang{4}{5}}=1/\sqrt{s_{45}}\): a square-root singularity, not a pole.</p>
+</div>
+
+<p>The real-momentum behaviour is the <dfn>collinear limit</dfn>. As two outgoing gluons become parallel, \(\abs{A_n}\sim1/\sqrt{s}\), so \(\abs{A_n}^2\sim1/s\), the familiar collinear singularity of QCD cross sections. It is described by universal splitting amplitudes (see Dixon's 1996 TASI lectures). The complex view separates the two halves of \(\sqrt s\cdot\sqrt s\). Each half belongs to one of the two three-point amplitudes. This is why the three-point amplitudes of Unit 9, which vanish for real momenta, still control real collinear physics.</p>
+
+<p><b>Multiparticle channels.</b> For \(\abs{I}\ge3\) and \(\abs{\bar I}\ge3\), \(P_I^2\) is not a product of two brackets. Near a generic zero it vanishes linearly along any path, real or complex, and \(1/P^2\) is a genuine simple pole. Both \(A_L\) and \(A_R\) have at least four legs. Then the four vanishing tree amplitudes, \(A(+\cdots+)\), \(A(-+\cdots+)\) and their parity conjugates, restrict which channels can have poles at all.</p>
+
+<div class="box derive" id="der-10-2"><p class="box-title">Derivation 10.2 · fill in the blanks <span class="tag">helicity counting</span></p>
+<p>Let \(n_-\) be the number of minus helicities in \(A_n\), and \(n_-^L\), \(n_-^R\) those of \(A_L\) and \(A_R\), counting the internal leg. The internal line has helicity \(h\) at one end and \(-h\) at the other, so it contributes exactly <span class="blank">\(\text{one}\)</span> minus helicity in total. Hence \(n_-^L+n_-^R=\) <span style="white-space:nowrap"><span class="blank">\(n_-+1\)</span>.</span> A tree amplitude with four or more legs vanishes unless it has at least <span class="blank">\(2\)</span> minus and at least 2 plus helicities. On a multiparticle channel both sides have four or more legs, so \(n_-+1\ge\) <span style="white-space:nowrap"><span class="blank">\(4\)</span>,</span> that is, \(n_-\ge3\). In terms of \(k=n_--2\) (N\(^k\)MHV), the count reads <span style="white-space:nowrap">\(k_L+k_R=\) <span class="blank">\(k-1\)</span>.</span></p>
+<p><b>Conclusion.</b> MHV amplitudes (\(n_-=2\)) have <span style="white-space:nowrap"><span class="blank">\(\text{no multiparticle poles}\)</span>.</span> By parity, neither do anti-MHV amplitudes. For NMHV (\(k=1\)) every multiparticle residue is <span style="white-space:nowrap"><span class="blank">\(\text{MHV}\times\text{MHV}\)</span>.</span></p>
+</div>
+
+<p>In equations, for every channel,</p>
+\[n_-^L+n_-^R=n_-+1,\qquad k_L+k_R=k-1. \tag{10.7}\]
+<p>You can see the first conclusion directly in the Parke–Taylor formula: its denominator contains only adjacent \(\ang{i}{i+1}\), so it has two-particle poles only. Counting also explains the internal helicity in each case. For three-point sides the same counting holds with \(k=0\) for MHV\(_3\) and \(k=-1\) for anti-MHV\(_3\). The table lists what the numerical checks found. The column \(h\) is the helicity of the \(-P\) leg of \(A_L\).</p>
+
+<div class="table-wrap"><table>
+<tr><th>amplitude</th><th>channel \(I\)</th><th>route</th><th>\(h\)</th><th>\(A_L\times A_R\)</th></tr>
+<tr><td>\(A_4(1^-2^-3^+4^+)\)</td><td>\(\{1,2\}\)</td><td>\(\sq{1}{2}\to0\)</td><td>\(+\)</td><td>MHV\(_3\) × anti-MHV\(_3\)</td></tr>
+<tr><td>\(A_4(1^-2^+3^-4^+)\)</td><td>\(\{2,3\}\)</td><td>\(\sq{2}{3}\to0\)</td><td>\(-\)</td><td>MHV\(_3\) × anti-MHV\(_3\)</td></tr>
+<tr><td>\(A_5(1^-2^-3^+4^+5^+)\)</td><td>\(\{1,2,3\}\)</td><td>\(\ang{4}{5}\to0\)</td><td>\(+\)</td><td>MHV\(_4\) × anti-MHV\(_3\)</td></tr>
+<tr><td>\(A_5(1^+2^+3^-4^-5^-)\)</td><td>\(\{1,2,3\}\)</td><td>\(\sq{4}{5}\to0\)</td><td>\(-\)</td><td>\(A_4\) × MHV\(_3\)</td></tr>
+<tr><td>\(A_6(1^-2^-3^+4^+5^+6^+)\)</td><td>\(\{6,1\}\)</td><td>\(\ang{6}{1}\to0\)</td><td>\(+\)</td><td>anti-MHV\(_3\) × MHV\(_5\)</td></tr>
+<tr><td>\(A_6(1^-2^-3^+4^+5^+6^+)\)</td><td>any 3 legs</td><td></td><td>none</td><td>no pole</td></tr>
+<tr><td>\(A_6(1^-2^-3^-4^+5^+6^+)\)</td><td>\(\{2,3,4\}\)</td><td></td><td>\(+\)</td><td>MHV\(_4\) × MHV\(_4\)</td></tr>
+<tr><td>\(A_6(1^-2^-3^-4^+5^+6^+)\)</td><td>\(\{3,4,5\}\)</td><td></td><td>\(-\)</td><td>MHV\(_4\) × MHV\(_4\)</td></tr>
+<tr><td>\(A_6(1^-2^-3^-4^+5^+6^+)\)</td><td>\(\{1,2,3\}\)</td><td></td><td>none</td><td>no pole</td></tr>
+<tr><td>\(A_6(1^-2^+3^-4^+5^-6^+)\)</td><td>\(\{1,2,3\}\)</td><td></td><td>\(+\)</td><td>MHV\(_4\) × MHV\(_4\)</td></tr>
+<tr><td>\(A_6(1^-2^+3^-4^+5^-6^+)\)</td><td>\(\{1,2\}\)</td><td>\(\sq{1}{2}\to0\) / \(\ang{1}{2}\to0\)</td><td>\(-\) / \(+\)</td><td>MHV\(_3\)×MHV\(_5\) / anti×anti</td></tr>
+<tr><td>\(A_7(1^-2^-3^-4^+5^+6^+7^+)\)</td><td>\(\{2,3,4,5\}\)</td><td></td><td>\(+\)</td><td>MHV\(_5\) × MHV\(_4\)</td></tr>
+<tr><td>\(A_7(1^-2^+3^+4^-5^+6^-7^+)\)</td><td>\(\{3,4,5\}\)</td><td></td><td>\(-\)</td><td>MHV\(_4\) × MHV\(_5\)</td></tr>
+<tr><td>\(A_8(1^-2^-3^+4^+5^-6^-7^+8^+)\)</td><td>\(\{1,2,3,4\}\)</td><td></td><td>both</td><td>MHV\(_5\)×anti-MHV\(_5\) + anti-MHV\(_5\)×MHV\(_5\)</td></tr>
+</table></div>
+
+<div class="exercise" id="ex-10-9">
+<p class="box-title">Exercise 10.9 <span class="tag">which channels of the split NMHV amplitude</span></p>
+<p>For \(A_6(1^-2^-3^-4^+5^+6^+)\) the three-particle channels are \(\{1,2,3\}\), \(\{2,3,4\}\) and \(\{3,4,5\}\). Use helicity counting to find which have poles and which internal helicity contributes. Check against the table.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Each side has four legs and must have exactly two minus and two plus helicities.</p>
+<ul>
+<li>\(\{1,2,3\}\): \(A_L(1^-2^-3^-(-P)^h)\) already has three minus helicities. It vanishes for both <span style="white-space:nowrap">\(h\):</span> no pole.</li>
+<li>\(\{2,3,4\}\): \(A_L(2^-3^-4^+(-P)^h)\) needs \(h=+\). Then \(A_R(P^-5^+6^+1^-)\) has two minus. Pole, with \(h=+\).</li>
+<li>\(\{3,4,5\}\): \(A_L(3^-4^+5^+(-P)^h)\) needs \(h=-\). Then \(A_R(P^+6^+1^-2^-)\) has two minus. Pole, with \(h=-\).</li>
+</ul>
+<p>This matches the table. The two poles are the two terms of the NMHV formula in §10.4.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-10">
+<p class="box-title">Exercise 10.10 <span class="tag">the route decides the helicity</span></p>
+<p>For \(A_6(1^-2^+3^-4^+5^-6^+)\) on the channel \(\{1,2\}\), find the contributing \(h\) and the type of \(A_R\) when (a) \(\sq{1}{2}\to0\) and (b) \(\ang{1}{2}\to0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \([\,]=0\) kinematics on the left: \(A_L(1^-2^+(-P)^h)\) must be MHV\(_3\), with two minus, so \(h=-\). Then \(A_R(P^+3^-4^+5^-6^+)\) has two minus: MHV\(_5\).</p>
+<p>(b) \(\langle\rangle=0\) kinematics on the left: \(A_L\) must be anti-MHV\(_3\), with two plus, so \(h=+\). Then \(A_R(P^-3^-4^+5^-6^+)\) has three minus and two plus: anti-MHV\(_5\). Both routes were checked numerically, and in each the other helicity gives exactly zero.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-11">
+<p class="box-title">Exercise 10.11 <span class="tag">no pole as [45] → 0</span></p>
+<p>In Example 10.2, \(A_5(1^-2^-3^+4^+5^+)\) is finite as \(\sq{4}{5}\to0\). Explain this (a) from the Parke–Taylor formula and (b) from the three-point amplitudes. (c) What happens for \(A_5(1^+2^+3^-4^-5^-)\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The formula \(i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\) contains no square brackets. With \(\ang{4}{5}\) fixed, nothing blows up.</p>
+<p>(b) On \(\sq{4}{5}\to0\), \(A_R(P^{-h},4^+,5^+)\) sits on \([\,]=0\) kinematics, where only MHV\(_3\) is non-zero. It needs two minus helicities, but there is at most one. Both terms of (10.3) vanish, so the residue is zero.</p>
+<p>(c) By parity the roles swap. The anti-MHV formula \(i(-1)^5\sq{1}{2}^4/(\sq{1}{2}\cdots\sq{5}{1})\) has a pole as \(\sq{4}{5}\to0\), with \(A_R=\) MHV\(_3(P^+4^-5^-)\) and \(h=-\) (see the table). It has none as \(\ang{4}{5}\to0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-12">
+<p class="box-title">Exercise 10.12 <span class="tag">real collinear limit</span></p>
+<p>Let gluons 4 and 5 of \(A_5(1^-2^-3^+4^+5^+)\) become collinear along a real path with \(s_{45}\to0\). (a) Show that \(\abs{A_5}\sqrt{s_{45}}\) tends to a non-zero constant and that \(s_{45}A_5\to0\). (b) Why does \(\sqrt{s_{45}}\,A_5\) itself have no limit?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) All brackets except \(\ang{4}{5}\) tend to finite, non-zero limits. By (10.1), \(\abs{\ang{4}{5}}=\sqrt{s_{45}}\), so \(\abs{A_5}\sqrt{s_{45}}\to\abs{\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{5}{1})}\), a constant. Then \(\abs{s_{45}A_5}=\sqrt{s_{45}}\cdot\abs{A_5}\sqrt{s_{45}}\to0\). The numerical check confirms both: from \(s_{45}\sim10^{-8}\) to \(10^{-10}\), \(\abs{A_5}\sqrt{s_{45}}\) is constant and \(\abs{A_5}s_{45}\) drops by a factor of 10.</p>
+<p>(b) \(\ang{4}{5}=\sqrt{s_{45}}\,e^{i\phi}\) with a phase \(\phi\) that depends on the azimuth of \(\vec p_5\) around \(\vec p_4\) as the two directions merge. Different approach directions give different limiting phases. Only the modulus has a limit, which is all \(\abs{A}^2\) needs.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-13">
+<p class="box-title">Exercise 10.13 <span class="tag">pole term versus amplitude</span></p>
+<p>Show that \(\dfrac{i\ang{1}{2}\sq{3}{4}^3}{\sq{1}{3}\sq{2}{4}\,s}=-\dfrac{u}{t}\,A_4(1^-2^-3^+4^+)\) for all four-point kinematics, with \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\). Check it with Tool 10.2.</p>
+<details class="hint"><summary>Hint</summary><p>Use \(sA_4=-i\ang{1}{2}\sq{3}{4}^3/(\sq{2}{3}\sq{4}{1})\), which holds everywhere, and momentum conservation in the form \(\sum_k\ang{1}{k}\sq{k}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>From Example 10.1, \(sA_4=-i\ang{1}{2}\sq{3}{4}^3/(\sq{2}{3}\sq{4}{1})\) without any limit. The ratio of the pole term to \(A_4\) is therefore \(-\sq{2}{3}\sq{4}{1}/(\sq{1}{3}\sq{2}{4})\). Momentum conservation gives \(\ang{1}{3}\sq{3}{2}+\ang{1}{4}\sq{4}{2}=0\), so \(\sq{2}{3}/\sq{2}{4}=\sq{3}{2}/\sq{4}{2}=-\ang{1}{4}/\ang{1}{3}\). Hence</p>
+\[-\frac{\sq{2}{3}\sq{4}{1}}{\sq{1}{3}\sq{2}{4}}=\frac{\ang{1}{4}\sq{4}{1}}{\ang{1}{3}\sq{1}{3}}=\frac{s_{14}}{-s_{13}}=-\frac{u}{t},\]
+<p>using \(\ang{1}{3}\sq{1}{3}=-\ang{1}{3}\sq{3}{1}=-s_{13}\). At \(s=0\), \(t=-u\) and the ratio is 1.</p>
+</details>
+</div>
+
+<h2 id="s10-4" data-short="10.4 Worked factorizations">10.4 Worked factorizations at five and six points</h2>
+
+<p>Checking that a formula factorizes correctly on every pole is the most powerful test of a candidate amplitude. This section does it for MHV and NMHV amplitudes at six points, in the spirit of Schwartz Problem 27.8. The technique is always the same. Write \(A_L\) and \(A_R\) with (10.4), collect the spinors of \(P\) into sandwiches \(\asb{a}{P}{b}=\ang{a}{P}\sq{P}{b}\), and use momentum conservation to remove \(P\).</p>
+
+<div class="box example" id="eg-10-3"><p class="box-title">Example 10.3 <span class="tag">MHV A₆ as 6 and 1 become collinear</span></p>
+<p>Take \(A_6(1^-2^-3^+4^+5^+6^+)\) and the channel \(I=\{6,1\}\), approached with \(\ang{6}{1}\to0\) while all the \(\lamt_i\) stay fixed.</p>
+<p><b>Direct limit.</b> \(s_{61}A_6=\ang{6}{1}\sq{1}{6}\cdot i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{6}\ang{6}{1})\), so</p>
+\[\lim s_{61}A_6=\frac{i\ang{1}{2}^3\sq{1}{6}}{\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{6}}.\]
+<p><b>Spinors at the pole.</b> \(\ang{6}{1}=0\) means \(\aket{6}=c\aket{1}\) for some \(c\). Then \(P=p_6+p_1=\aket{1}\big(\sbra{1}+c\sbra{6}\big)\), so we may take \(\aket{P}=\aket{1}\) and \(\sket{P}=\sket{1}+c\sket{6}\). This gives \(\sq{6}{P}=\sq{6}{1}\) and \(\sq{1}{P}=c\sq{1}{6}\).</p>
+<p><b>Helicity.</b> On \(\langle\rangle=0\) kinematics the left amplitude \(A_L(6^+,1^-,(-P)^h)\) is anti-MHV, so \(h=+\). The right amplitude is \(A_R(P^-,2^-,3^+,4^+,5^+)\), which is MHV.</p>
+<p><b>The factors.</b> With \(\sket{-P}=i\sket{P}\),</p>
+\[A_L=-\frac{i\sq{6}{{-P}}^4}{\sq{6}{1}\sq{1}{{-P}}\sq{-P}{6}}=-\frac{i\cdot i^4\sq{6}{P}^4}{i^2\sq{6}{1}\sq{1}{P}\sq{P}{6}}=-\frac{i\sq{6}{P}^3}{\sq{6}{1}\sq{1}{P}}=-\frac{i\sq{6}{1}^2}{c\sq{1}{6}}=\frac{i\sq{6}{1}}{c},\]
+<p>using \(\sq{P}{6}=-\sq{6}{P}\) and \(\sq{6}{1}^2/\sq{1}{6}=-\sq{6}{1}\). On the right, \(\aket{P}=\aket{1}\):</p>
+\[A_R=\frac{i\ang{P}{2}^4}{\ang{P}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{P}}=\frac{i\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1}}.\]
+<p><b>Product.</b> \(iA_LA_R=i\cdot\dfrac{i\sq{6}{1}}{c}\cdot\dfrac{i\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1}}=-\dfrac{i\sq{6}{1}\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{5}\,c\ang{5}{1}}\). Since \(c\ang{5}{1}=\ang{5}{6}\) and \(-\sq{6}{1}=\sq{1}{6}\), this is the direct limit.</p>
+</div>
+
+<p>The pattern is general for MHV. On every two-particle pole the Parke–Taylor formula factorizes into a three-point amplitude times a Parke–Taylor formula with one fewer leg. That is the inductive step of the all-\(n\) proof in Unit 11.</p>
+
+<div class="box example" id="eg-10-4"><p class="box-title">Example 10.4 <span class="tag">NMHV A₆(1⁻2⁻3⁻4⁺5⁺6⁺) on s₂₃₄</span></p>
+<p>Now a genuine multiparticle pole. Take \(I=\{2,3,4\}\), \(P=p_2+p_3+p_4\). Helicity counting (Exercise 10.9) gives \(h=+\), and both sides are MHV\(_4\):</p>
+\[\begin{gathered}A_L=A_4(2^-3^-4^+(-P)^+)=-\frac{i\ang{2}{3}^3}{\ang{3}{4}\ang{4}{P}\ang{P}{2}},\\ A_R=A_4(P^-5^+6^+1^-)=-\frac{i\ang{P}{1}^3}{\ang{P}{5}\ang{5}{6}\ang{6}{1}}.\end{gathered}\]
+<p>The first minus sign is \(1/i^2\) from \(\ang{4}{{-P}}\ang{-P}{2}\). The second comes from \(\ang{1}{P}=-\ang{P}{1}\). The product is</p>
+\[iA_LA_R=-\frac{i\ang{2}{3}^3\,\ang{P}{1}^3}{\ang{3}{4}\ang{5}{6}\ang{6}{1}\;\ang{4}{P}\ang{P}{2}\ang{P}{5}}.\]
+<p><b>Removing \(P\).</b> Multiply each \(\ang{x}{P}\) by a convenient \(\sq{P}{y}\) to make a sandwich, using \(P=p_2+p_3+p_4\):</p>
+\[\begin{gathered}\ang{4}{P}=\frac{\ang{4}{3}\sq{3}{2}}{\sq{P}{2}},\qquad \ang{P}{2}=-\frac{\ang{2}{3}\sq{3}{4}}{\sq{P}{4}},\\ \ang{P}{5}=-\frac{\asb{5}{3+4}{2}}{\sq{P}{2}},\qquad \ang{P}{1}=-\frac{\asb{1}{2+3}{4}}{\sq{P}{4}} .\end{gathered}\]
+<p>For example \(\ang{4}{P}\sq{P}{2}=\asb{4}{P}{2}=\ang{4}{3}\sq{3}{2}\), because \(\ang{4}{4}=0\) and \(\sq{2}{2}=0\). The leftover ratio follows from \(\asb{3}{P}{2}=\ang{3}{4}\sq{4}{2}\) and \(\asb{3}{P}{4}=\ang{3}{2}\sq{2}{4}\): \(\sq{P}{2}/\sq{P}{4}=\ang{3}{4}/\ang{2}{3}\). Substituting,</p>
+\[\frac{\ang{P}{1}^3}{\ang{4}{P}\ang{P}{2}\ang{P}{5}}=-\frac{\asb{1}{2+3}{4}^3}{\ang{4}{3}\sq{3}{2}\ang{2}{3}\sq{3}{4}\asb{5}{3+4}{2}}\Big(\frac{\sq{P}{2}}{\sq{P}{4}}\Big)^2=-\frac{\asb{1}{2+3}{4}^3\,\ang{3}{4}}{\ang{2}{3}^3\sq{2}{3}\sq{3}{4}\asb{5}{3+4}{2}} .\]
+<p>The \(\ang{2}{3}^3\) cancels against \(A_L\)'s numerator, and</p>
+\[\lim_{s_{234}\to0}s_{234}A_6=iA_LA_R=\frac{i\,\asb{1}{2+3}{4}^3}{\asb{5}{3+4}{2}\,\sq{2}{3}\sq{3}{4}\ang{5}{6}\ang{6}{1}}. \tag{10.8}\]
+<p>The factor \(\asb{5}{3+4}{2}\) in the denominator is not a physical pole of \(A_6\). It is a <dfn>spurious pole</dfn>, and Unit 11 shows how it cancels between terms.</p>
+</div>
+
+<p>The \(\{3,4,5\}\) residue (Exercise 10.15) has the same structure. Remarkably, the two residues divided by their \(P^2\) already add up to the full amplitude:</p>
+\[\begin{aligned}A_6(1^-2^-3^-4^+5^+6^+)=i\,\bigg[&\frac{\asb{1}{2+3}{4}^3}{\asb{5}{3+4}{2}\sq{2}{3}\sq{3}{4}\ang{5}{6}\ang{6}{1}\,s_{234}}\\&+\frac{\asb{3}{4+5}{6}^3}{\asb{5}{3+4}{2}\sq{6}{1}\sq{1}{2}\ang{3}{4}\ang{4}{5}\,s_{345}}\bigg].\end{aligned} \tag{10.9}\]
+<p>Factorization alone cannot guarantee this. A sum of pole terms could miss a piece that is regular on every pole. Section 10.6 and Unit 11 explain why nothing is missing. Tool 10.3 lets you confirm it now.</p>
+
+<div class="tool" id="tool-10-3"><div class="tool-head"><span>Tool 10.3 · Two residues make the whole NMHV amplitude</span><span class="hint-text">delete either term and the match fails</span></div><div class="tool-body" data-tool="calc" data-n="6" data-kin="complex" data-lhs="A(---+++)" data-rhs="i(&lt;1|2+3|4]^3/(&lt;5|3+4|2][23][34]&lt;56&gt;&lt;61&gt;s234) + &lt;3|4+5|6]^3/(&lt;5|3+4|2][61][12]&lt;34&gt;&lt;45&gt;s345))"></div></div>
+
+<div class="exercise" id="ex-10-14">
+<p class="box-title">Exercise 10.14 <span class="tag">MHV A₆ as 3 and 4 become collinear</span></p>
+<p>Repeat Example 10.3 for \(A_6(1^-2^-3^+4^+5^+6^+)\) on the channel \(\{3,4\}\) with \(\ang{3}{4}\to0\). Show that \(iA_LA_R=i\ang{1}{2}^3\sq{4}{3}/(\ang{2}{3}\ang{4}{5}\ang{5}{6}\ang{6}{1})\), and that this is \(\lim s_{34}A_6\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Direct: \(s_{34}A_6=\ang{3}{4}\sq{4}{3}\,i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{6}\ang{6}{1})=i\ang{1}{2}^3\sq{4}{3}/(\ang{2}{3}\ang{4}{5}\ang{5}{6}\ang{6}{1})\).</p>
+<p>Factorization: \(\aket{4}=c\aket{3}\), so \(P=\aket{3}(\sbra{3}+c\sbra{4})\), \(\aket{P}=\aket{3}\), \(\sket{P}=\sket{3}+c\sket{4}\), \(\sq{4}{P}=\sq{4}{3}\), \(\sq{P}{3}=c\sq{4}{3}\). The left side \(A_L(3^+4^+(-P)^h)\) is anti-MHV, so \(h=-\):</p>
+\[A_L=-\frac{i\sq{3}{4}^4}{\sq{3}{4}\sq{4}{{-P}}\sq{-P}{3}}=\frac{i\sq{3}{4}^3}{\sq{4}{P}\sq{P}{3}}=\frac{i\sq{3}{4}^3}{c\sq{4}{3}^2}=\frac{i\sq{3}{4}}{c}.\]
+<p>The right side is \(A_R(P^+5^+6^+1^-2^-)=i\ang{1}{2}^3/(\ang{P}{5}\ang{5}{6}\ang{6}{1}\ang{2}{P})=i\ang{1}{2}^3/(\ang{3}{5}\ang{5}{6}\ang{6}{1}\ang{2}{3})\). Then</p>
+\[iA_LA_R=-\frac{i\sq{3}{4}\ang{1}{2}^3}{c\ang{3}{5}\ang{5}{6}\ang{6}{1}\ang{2}{3}}=\frac{i\ang{1}{2}^3\sq{4}{3}}{\ang{2}{3}\ang{4}{5}\ang{5}{6}\ang{6}{1}},\]
+<p>using \(c\ang{3}{5}=\ang{4}{5}\). This agrees with the direct limit.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-15">
+<p class="box-title">Exercise 10.15 <span class="tag">the s₃₄₅ residue</span></p>
+<p>For \(A_6(1^-2^-3^-4^+5^+6^+)\) on \(I=\{3,4,5\}\), show that</p>
+\[\lim_{s_{345}\to0}s_{345}A_6=\frac{i\,\asb{3}{4+5}{6}^3}{\asb{5}{3+4}{2}\,\sq{6}{1}\sq{1}{2}\ang{3}{4}\ang{4}{5}} .\]
+<details class="hint"><summary>Hint</summary><p>\(h=-\). Use \(\ang{3}{P}=\asb{3}{4+5}{6}/\sq{P}{6}\), \(\ang{5}{P}=\asb{5}{3+4}{2}/\sq{P}{2}\), \(\ang{2}{P}=-\ang{1}{2}\sq{6}{1}/\sq{P}{6}\), \(\ang{P}{6}=\ang{6}{1}\sq{1}{2}/\sq{P}{2}\), and \(\sq{P}{2}/\sq{P}{6}=\ang{6}{1}/\ang{1}{2}\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>With \(h=-\),</p>
+\[A_L=A_4(3^-4^+5^+(-P)^-)=\frac{i\ang{3}{{-P}}^4}{\ang{3}{4}\ang{4}{5}\ang{5}{{-P}}\ang{-P}{3}}=\frac{i\ang{3}{P}^3}{\ang{3}{4}\ang{4}{5}\ang{5}{P}},\]
+<p>because \(i^4/i^2=-1\) and \(\ang{P}{3}=-\ang{3}{P}\). Also \(A_R=A_4(P^+6^+1^-2^-)=i\ang{1}{2}^3/(\ang{P}{6}\ang{6}{1}\ang{2}{P})\). So \(iA_LA_R=-i\ang{3}{P}^3\ang{1}{2}^3/(\ang{3}{4}\ang{4}{5}\ang{6}{1}\,\ang{5}{P}\ang{P}{6}\ang{2}{P})\).</p>
+<p>The hint's relations come from sandwiches with \(P=p_3+p_4+p_5=-(p_6+p_1+p_2)\). For example \(\asb{2}{P}{6}=-\ang{2}{1}\sq{1}{6}=-\ang{1}{2}\sq{6}{1}\), and \(\asb{1}{P}{2}=-\ang{1}{6}\sq{6}{2}\), \(\asb{1}{P}{6}=-\ang{1}{2}\sq{2}{6}\), whose ratio gives \(\sq{P}{2}/\sq{P}{6}=\ang{6}{1}/\ang{1}{2}\). Then</p>
+\[\ang{5}{P}\ang{P}{6}\ang{2}{P}=-\frac{\asb{5}{3+4}{2}\ang{6}{1}\sq{1}{2}\ang{1}{2}\sq{6}{1}}{\sq{P}{2}^2\sq{P}{6}},\qquad \ang{3}{P}^3=\frac{\asb{3}{4+5}{6}^3}{\sq{P}{6}^3},\]
+\[\begin{aligned}\frac{\ang{3}{P}^3}{\ang{5}{P}\ang{P}{6}\ang{2}{P}}&=-\frac{\asb{3}{4+5}{6}^3}{\asb{5}{3+4}{2}\ang{6}{1}\sq{1}{2}\ang{1}{2}\sq{6}{1}}\Big(\frac{\sq{P}{2}}{\sq{P}{6}}\Big)^2\\&=-\frac{\asb{3}{4+5}{6}^3\ang{6}{1}}{\asb{5}{3+4}{2}\sq{1}{2}\sq{6}{1}\ang{1}{2}^3}.\end{aligned}\]
+<p>Multiplying by \(-i\ang{1}{2}^3/(\ang{3}{4}\ang{4}{5}\ang{6}{1})\) gives the stated result.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-16">
+<p class="box-title">Exercise 10.16 <span class="tag">no s₁₂₃ pole for MHV</span></p>
+<p>Show term by term that both helicities in (10.3) vanish for \(A_6(1^-2^-3^+4^+5^+6^+)\) on \(\{1,2,3\}\). Then explain in one line, from the Parke–Taylor formula, why the residue must vanish.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(h=+\): \(A_R(P^-4^+5^+6^+)\) has one minus helicity, and one-minus tree amplitudes with four or more legs vanish. \(h=-\): \(A_L(1^-2^-3^+(-P)^-)\) has one plus helicity, and vanishes by parity. So the residue is zero. Directly: the Parke–Taylor denominator \(\ang{1}{2}\ang{2}{3}\cdots\ang{6}{1}\) contains no \(s_{123}\), so \(A_6\) is finite as \(s_{123}\to0\).</p>
+</details>
+</div>
+
+<h2 id="s10-5" data-short="10.5 Complex analysis toolkit">10.5 A complex-analysis toolkit</h2>
+
+<p>Unit 11 turns factorization into a recursion by studying the amplitude as a function of one complex variable. This section collects the facts it needs, with proofs. Everything is about rational functions, so no subtle analysis is required.</p>
+
+<p><b>Rational functions and residues.</b> A rational function \(f(z)=N(z)/D(z)\) is <dfn>meromorphic</dfn>: analytic except at isolated poles, the zeros of \(D\). At a simple pole \(z_I\) the <dfn>residue</dfn> is</p>
+\[\Res_{z=z_I}f=\lim_{z\to z_I}(z-z_I)f(z)=\frac{N(z_I)}{D'(z_I)}.\]
+<p>The residue theorem says that for a closed contour \(C\) circling some poles anticlockwise, \(\oint_C\frac{dz}{2\pi i}f(z)=\sum_{\text{poles inside}}\Res f\).</p>
+
+<div class="box derive" id="der-10-3"><p class="box-title">Derivation 10.3 · fill in the blanks <span class="tag">a function from its poles</span></p>
+<p>Let \(f\) be rational with simple poles at \(z_I\neq0\), and suppose \(f(z)\to B\) as \(z\to\infty\). Consider \(\oint\frac{dz}{2\pi i}\frac{f(z)}{z}\) around a circle \(\abs{z}=R\) that encloses every pole.</p>
+<p>Inside the circle, \(f(z)/z\) has a pole at \(z=0\) with residue <span style="white-space:nowrap"><span class="blank">\(f(0)\)</span>,</span> and poles at each \(z_I\) with residue <span style="white-space:nowrap"><span class="blank">\(\Res_{z=z_I}f(z)/z=r_I/z_I\)</span>,</span> where \(r_I=\Res_{z=z_I}f\).</p>
+<p>So the contour integral equals <span style="white-space:nowrap"><span class="blank">\(f(0)+\sum_I\Res_{z=z_I}\dfrac{f(z)}{z}\)</span>.</span></p>
+<p>On the circle \(f(z)/z=B/z+\Ord(1/z^2)\). The \(\Ord(1/z^2)\) part contributes at most \(2\pi R\cdot c/R^2\to0\), so as \(R\to\infty\) the integral tends to <span style="white-space:nowrap"><span class="blank">\(B\)</span>.</span> Therefore \(f(0)=\) <span style="white-space:nowrap"><span class="blank">\(\displaystyle B-\sum_I\Res_{z=z_I}\frac{f(z)}{z}\)</span>.</span></p>
+</div>
+
+<p>We record the result:</p>
+\[f(0)=B-\sum_I\Res_{z=z_I}\frac{f(z)}{z},\qquad B=\lim_{z\to\infty}f(z). \tag{10.10}\]
+<p>If \(f\to0\) at infinity, \(f(0)=-\sum_I\Res f(z)/z\).</p>
+
+<p>Equation (10.10) is the value at \(z=0\) of the partial-fraction decomposition. The function \(f(z)-B-\sum_Ir_I/(z-z_I)\) has no poles (each has been subtracted) and tends to zero at infinity. A bounded entire function is constant (Liouville's theorem), and this one tends to zero, so</p>
+\[f(z)=B+\sum_I\frac{r_I}{z-z_I}. \tag{10.11}\]
+<p>At \(z=0\) this is (10.10), because \(r_I/(0-z_I)=-\Res f(z)/z\). A rational function with simple poles is completely fixed by three pieces of data: where its poles are, their residues, and its value at infinity. Section 10.6 applies this to an amplitude. There the residues are known from factorization, and Unit 11 shows that \(B=0\) for good deformations.</p>
+
+<div class="box example" id="eg-10-5"><p class="box-title">Example 10.5 <span class="tag">a toy reconstruction</span></p>
+<p>Take \(f(z)=\dfrac{1}{(z-1)(z-2)}\), which tends to zero at infinity, so \(B=0\).</p>
+<p><b>Residues of \(f(z)/z\).</b> At \(z=1\) and \(z=2\),</p>
+\[\Res_{z=1}\frac{f(z)}{z}=\frac{1}{z(z-2)}\Big|_{z=1}=-1,\qquad \Res_{z=2}\frac{f(z)}{z}=\frac{1}{z(z-1)}\Big|_{z=2}=\frac12 .\]
+<p><b>Reconstruction.</b> (10.10) gives \(f(0)=-(-1+\tfrac12)=\tfrac12\), and directly \(f(0)=1/((-1)(-2))=\tfrac12\) too.</p>
+<p><b>Partial fractions.</b> The residues of \(f\) itself are \(r_1=1/(1-2)=-1\) and <span style="white-space:nowrap">\(r_2=1/(2-1)=1\),</span> so (10.11) reads</p>
+\[f(z)=-\frac{1}{z-1}+\frac{1}{z-2}=\frac{-(z-2)+(z-1)}{(z-1)(z-2)}=\frac{1}{(z-1)(z-2)} .\]
+</div>
+
+<div class="exercise" id="ex-10-17">
+<p class="box-title">Exercise 10.17 <span class="tag">residues and the boundary term</span></p>
+<p>(a) For \(f(z)=\dfrac{z+3}{(z-1)(z+2)}\), compute the residues of \(f(z)/z\) and check (10.10). (b) For \(g(z)=\dfrac{z}{z-1}\), show that \(-\sum\Res g(z)/z\) does <em>not</em> give \(g(0)\), and repair it with the boundary term.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) At \(z=1\): \((z+3)/(z(z+2))=4/(1\cdot3)=\tfrac43\). At \(z=-2\): \((z+3)/(z(z-1))=1/((-2)(-3))=\tfrac16\). \(f\to0\) at infinity, so \(f(0)=-(\tfrac43+\tfrac16)=-\tfrac32\). Directly \(f(0)=3/((-1)\cdot2)=-\tfrac32\).</p>
+<p>(b) \(g(z)/z=1/(z-1)\) has one residue, 1, so \(-\sum\Res=-1\), but \(g(0)=0\). The fix: \(g\to B=1\) at infinity, and (10.10) gives \(g(0)=1-1=0\). Forgetting a non-zero boundary term is exactly how a recursion can fail. Unit 11's "bad shifts" are of this kind.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-18">
+<p class="box-title">Exercise 10.18 <span class="tag">partial fractions with B ≠ 0</span></p>
+<p>Decompose \(f(z)=\dfrac{2z^2+1}{z^2-1}\) in the form (10.11) and check (10.10) at \(z=0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(B=\lim_{z\to\infty}f=2\). Poles at \(z=\pm1\) with \(r_{+1}=(2+1)/(2\cdot1)=\tfrac32\) and \(r_{-1}=(2+1)/(2\cdot(-1))=-\tfrac32\), using \(D'(z)=2z\). So \(f(z)=2+\dfrac{3/2}{z-1}-\dfrac{3/2}{z+1}\). Check: \(2+\tfrac{3}{2}\cdot\frac{(z+1)-(z-1)}{z^2-1}=2+\frac{3}{z^2-1}=\frac{2z^2+1}{z^2-1}\). At \(z=0\): the residues of \(f/z\) are \(r_{+1}/1=\tfrac32\) and \(r_{-1}/(-1)=\tfrac32\), so (10.10) gives \(f(0)=2-3=-1\), and indeed \(f(0)=1/(-1)=-1\).</p>
+</details>
+</div>
+
+<h2 id="s10-6" data-short="10.6 Toward recursion">10.6 From factorization to recursion</h2>
+
+<p>Now combine §10.2 and §10.5. Pick two legs \(i\) and \(j\) and deform their spinors with a complex parameter \(z\) (Schwartz's shift, studied in depth in Unit 11):</p>
+\[\sbra{\hat i}=\sbra{i}+z\sbra{j},\qquad \aket{\hat j}=\aket{j}-z\aket{i},\qquad \hat p_i=p_i+zq,\quad \hat p_j=p_j-zq,\quad q=\aket{i}\sbra{j}.\]
+<p>All momenta stay null and their sum is unchanged, so \(A(z)\equiv A_n(\hat p_1,\dots,\hat p_n)\) is an honest on-shell amplitude for every \(z\). It is a rational function of \(z\) because the spinors are linear in \(z\). For a channel \(I\) that contains \(i\) but not \(j\), \(\hat P_I=P_I+zq\), and since \(q^2=0\),</p>
+\[\hat P_I(z)^2=P_I^2+z\,\asb{i}{P_I}{j},\qquad z_I=-\frac{P_I^2}{\asb{i}{P_I}{j}}. \tag{10.12}\]
+<p>Channels that contain both \(i\) and \(j\), or neither, do not depend on \(z\). So the poles of \(A(z)\) are the simple poles \(z_I\), one for each channel that separates \(i\) from \(j\). Near \(z_I\), Theorem 10.1 applies at the deformed momenta: \(A(z)\approx i\sum_h\hat A_L\hat A_R/\hat P_I(z)^2\), where the hats mean evaluation at \(z_I\). With \(\hat P_I^2=\asb{i}{P_I}{j}(z-z_I)\),</p>
+\[\Res_{z=z_I}\frac{A(z)}{z}=\frac{i\sum_h\hat A_L\hat A_R}{z_I\asb{i}{P_I}{j}}=-\sum_h\hat A_L\,\frac{i}{P_I^2}\,\hat A_R. \tag{10.13}\]
+<p>Then (10.10) gives</p>
+\[A_n=A(0)=B+\sum_I\sum_{h=\pm}\hat A_L\big(\hat I,(-\hat P_I)^h\big)\,\frac{i}{P_I^2}\,\hat A_R\big(\hat P_I^{-h},\hat{\bar I}\big)\Big|_{z=z_I}. \tag{10.14}\]
+<p>The amplitude is rebuilt from smaller on-shell amplitudes, plus whatever \(A(z)\) does at infinity. Unit 11 shows that \(B=0\) for the right choice of helicities \(h_i,h_j\), and (10.14) becomes the BCFW recursion relation (Britto, Cachazo, Feng and Witten, 2005; see also Elvang–Huang ch. 3 and Schwartz ch. 27). Note the unshifted \(P_I^2\) in the propagator, which comes from \(z_I\asb{i}{P_I}{j}=-P_I^2\).</p>
+
+<div class="box example" id="eg-10-6"><p class="box-title">Example 10.6 <span class="tag">A₄(1⁻2⁻3⁺4⁺) as a function of z</span></p>
+<p>Shift \(i=1\), \(j=4\): \(\sbra{\hat1}=\sbra{1}+z\sbra{4}\) and \(\aket{\hat4}=\aket{4}-z\aket{1}\). In the Parke–Taylor form \(A_4=i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\), only \(\aket{4}\) moves: \(\ang{3}{\hat4}=\ang{3}{4}-z\ang{3}{1}\) and \(\ang{\hat4}{1}=\ang{4}{1}-z\ang{1}{1}=\ang{4}{1}\). So</p>
+\[A(z)=\frac{i\ang{1}{2}^3}{\ang{2}{3}\ang{4}{1}\,\big(\ang{3}{4}-z\ang{3}{1}\big)}.\]
+<p><b>Poles.</b> One simple pole, at \(z_{12}=\ang{3}{4}/\ang{3}{1}\). This agrees with (10.12) for the only channel that separates 1 from 4, \(I=\{1,2\}\). There \(z_{12}=-s_{12}/\asb{1}{1+2}{4}=-\ang{1}{2}\sq{2}{1}/(\ang{1}{2}\sq{2}{4})=\sq{1}{2}/\sq{2}{4}\), and momentum conservation \(\ang{3}{1}\sq{1}{2}+\ang{3}{4}\sq{4}{2}=0\) turns this into \(\ang{3}{4}/\ang{3}{1}\).</p>
+<p><b>Infinity.</b> \(A(z)\sim1/z\), so \(B=0\).</p>
+<p><b>Residue.</b> Write \(A(z)=C/(\ang{3}{4}-z\ang{3}{1})\) with \(C=i\ang{1}{2}^3/(\ang{2}{3}\ang{4}{1})\). Then \(\Res_{z_{12}}A(z)/z=C/(z_{12}\cdot(-\ang{3}{1}))=-C/\ang{3}{4}\), and (10.10) gives \(A(0)=C/\ang{3}{4}\), which is \(A_4\).</p>
+<p><b>The residue is a product of three-point amplitudes.</b> At \(z_{12}\), \(\sq{\hat1}{2}=0\) and Example 10.1 applies at the shifted momenta. By (10.13), \(A_4=\frac{1}{s_{12}}\cdot i\ang{\hat1}{2}\sq{3}{\hat4}^3/(\sq{\hat1}{3}\sq{2}{\hat4})\). Here \(\aket{\hat1}=\aket{1}\) and \(\sket{\hat4}=\sket{4}\) are unshifted, and \(\sq{\hat1}{3}=\sq{1}{3}+z_{12}\sq{4}{3}=\sq{1}{4}\sq{2}{3}/\sq{2}{4}\) by Schouten. So</p>
+\[A_4=\frac{i\ang{1}{2}\sq{3}{4}^3}{\ang{1}{2}\sq{2}{1}\,\sq{1}{4}\sq{2}{3}}=\frac{i\sq{3}{4}^3}{\sq{1}{2}\sq{2}{3}\sq{4}{1}},\]
+<p>which is the anti-MHV form of the same amplitude. A four-point amplitude has been built from two three-point amplitudes and nothing else. Unit 11 develops this into a method.</p>
+</div>
+
+<div class="exercise" id="ex-10-19">
+<p class="box-title">Exercise 10.19 <span class="tag">a shift of the alternating amplitude</span></p>
+<p>Apply \(\sbra{\hat1}=\sbra{1}+z\sbra{2}\), \(\aket{\hat2}=\aket{2}-z\aket{1}\) to \(A_4(1^-2^+3^-4^+)=i\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\). Find \(A(z)\), its pole and the channel it belongs to, and check \(A(0)=-\Res A(z)/z\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Only \(\aket{2}\) moves: \(\ang{1}{\hat2}=\ang{1}{2}-z\ang{1}{1}=\ang{1}{2}\) and \(\ang{\hat2}{3}=\ang{2}{3}-z\ang{1}{3}\). So \(A(z)=C/(\ang{2}{3}-z\ang{1}{3})\) with \(C=i\ang{1}{3}^4/(\ang{1}{2}\ang{3}{4}\ang{4}{1})\). There is one pole, at \(z_*=\ang{2}{3}/\ang{1}{3}\), and \(A\sim1/z\), so \(B=0\). The channel must contain 1 but not 2 and be cyclically adjacent with two legs: \(I=\{4,1\}\), with \(P_{41}^2=s_{41}=s_{23}\). This is consistent with \(\ang{\hat2}{3}\to0\). Residue: \(\Res A/z=C/(z_*\cdot(-\ang{1}{3}))=-C/\ang{2}{3}\), so \(-\Res=C/\ang{2}{3}=A(0)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-10-20">
+<p class="box-title">Exercise 10.20 <span class="tag">why the poles are simple</span></p>
+<p>(a) Check that \(\hat p_i\) and \(\hat p_j\) are null and that \(\hat p_i+\hat p_j=p_i+p_j\). (b) Derive (10.12), including \(2P\cdot q=\asb{i}{P}{j}\). (c) Why can \(\hat P_I(z)^2\) never be quadratic in \(z\)? What does that imply about the poles of \(A(z)\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\hat p_i=\aket{i}(\sbra{i}+z\sbra{j})\) and \(\hat p_j=(\aket{j}-z\aket{i})\sbra{j}\) are each a single product \(\aket{\cdot}\sbra{\cdot}\), so they are null. Their sum is \(p_i+z\aket{i}\sbra{j}+p_j-z\aket{i}\sbra{j}=p_i+p_j\).</p>
+<p>(b) \(\hat P_I=P_I+zq\) with \(q=\aket{i}\sbra{j}\), so \(\hat P_I^2=P_I^2+2zP_I\cdot q+z^2q^2\). Here \(q^2=\ang{i}{i}\sq{j}{j}=0\). For a null \(p=\aket{p}\sbra{p}\), \(2p\cdot q=\ang{i}{p}\sq{p}{j}=\asb{i}{p}{j}\). This is linear in <span style="white-space:nowrap">\(p\),</span> so \(2P_I\cdot q=\asb{i}{P_I}{j}\).</p>
+<p>(c) The \(z^2\) coefficient is \(q^2=0\) for any channel. So each \(\hat P_I^2\) vanishes at exactly one point, and its zero is simple. With generic momenta the \(z_I\) are distinct. Hence \(A(z)\) has only simple poles, which is the hypothesis of Derivation 10.3.</p>
+</details>
+</div>
+
+<h2 id="s10-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>Tree amplitudes are rational in the spinors, so they continue uniquely to complex momenta. There \(\lambda\) and \(\lamt\) are independent (10.2), and \(\ang{p}{q}\), \(\sq{p}{q}\) are independent numbers.</li>
+<li>Colour-ordered amplitudes have poles only in channels of cyclically adjacent legs, and the residue factorizes: \(\lim P^2A_n=i\sum_hA_L(I,(-P)^h)A_R(P^{-h},\bar I)\) (10.3), with \(\aket{-P}=i\aket{P}\), \(\sket{-P}=i\sket{P}\).</li>
+<li>The \(i\) is the propagator's \(-i\) times the minus in \(-g_{\mu\nu}=\sum\eps\eps+\text{gauge}\). Other conventions give \(-i\) or none (Note 10.1).</li>
+<li>Two-particle poles come in two kinds, \(\ang{i}{j}\to0\) or \(\sq{i}{j}\to0\), with anti-MHV or MHV three-point amplitudes. For real momenta they merge into a \(1/\sqrt s\) collinear singularity.</li>
+<li>Helicity counting gives \(k_L+k_R=k-1\). MHV amplitudes have no multiparticle poles, and NMHV multiparticle residues are MHV × MHV.</li>
+<li>A rational function with simple poles is fixed by its poles, residues and value at infinity: \(f(0)=B-\sum\Res f(z)/z\) (10.10).</li>
+<li>Under the shift \(\sbra{\hat i}=\sbra{i}+z\sbra{j}\), \(\aket{\hat j}=\aket{j}-z\aket{i}\), the poles of \(A(z)\) are simple and their residues are factorized products, so \(A_n=B+\sum\hat A_L(i/P_I^2)\hat A_R\) (10.14). Unit 11 shows \(B=0\) and develops this into BCFW recursion.</li>
+</ul>
+
+<h2 id="s10-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1"><p>In this book's conventions, \(\lim_{P^2\to0}P^2A_n\) equals which multiple of \(\sum_hA_L(\dots,(-P)^h)A_R(P^{-h},\dots)\)?</p>
+<ol class="opts"><li>\(1\)</li><li>\(i\)</li><li>\(-i\)</li><li>\(-1\)</li></ol>
+<p class="why">\(i\): the propagator \(-ig_{\mu\nu}/P^2\) with \(-g_{\mu\nu}\to\sum\eps_h\eps_{-h}\), and \(\eps_h(-P)=\eps_h(P)\) for \(\aket{-P}=i\aket{P}\), \(\sket{-P}=i\sket{P}\).</p></div>
+<div class="q" data-answer="2"><p>Switch to \(\aket{-P}=-\aket{P}\), \(\sket{-P}=\sket{P}\), keeping everything else. The factor becomes</p>
+<ol class="opts"><li>\(i\), since little-group choices never matter</li><li>\(1\)</li><li>\(-i\)</li><li>\(i/2\)</li></ol>
+<p class="why">This continuation flips the sign of \(\eps_h(-P)\), so each \(A_L\) changes sign and the factor is \(-i\). The relative choice between \(P\) and \(-P\) is not a little-group choice for \(P\).</p></div>
+<div class="q" data-answer="0"><p>As \(\ang{4}{5}\to0\) at fixed \(\sq{4}{5}\), \(A_5(1^-2^-3^+4^+5^+)\) has a pole. As \(\sq{4}{5}\to0\) at fixed \(\ang{4}{5}\), it</p>
+<ol class="opts"><li>stays finite</li><li>has a double pole</li><li>has a pole with the opposite residue</li><li>vanishes</li></ol>
+<p class="why">On that route \(A_R(P^{-h}4^+5^+)\) would have to be MHV\(_3\), which needs two minus helicities. Both terms vanish, and the Parke–Taylor formula has no square brackets.</p></div>
+<div class="q" data-answer="3"><p>Why does \(A_6(1^-2^-3^+4^+5^+6^+)\) have no pole at \(s_{234}=0\)?</p>
+<ol class="opts"><li>\(s_{234}\) is not a planar channel</li><li>The pole cancels between \(h=+\) and \(h=-\)</li><li>Three-point amplitudes vanish for real momenta</li><li>Each side would need two minus helicities, so \(n_-\ge3\)</li></ol>
+<p class="why">\(n_-^L+n_-^R=n_-+1=3\), but two four-point sides need at least 4. Each term vanishes separately.</p></div>
+<div class="q" data-answer="1"><p>For real momenta, as two outgoing gluons become collinear, an MHV amplitude behaves like</p>
+<ol class="opts"><li>\(1/s\)</li><li>\(1/\sqrt s\) in modulus</li><li>\(\log s\)</li><li>a constant</li></ol>
+<p class="why">\(\abs{\ang{4}{5}}=\abs{\sq{4}{5}}=\sqrt s\), so \(\abs{A}\sim1/\sqrt s\) and \(\abs{A}^2\sim1/s\).</p></div>
+<div class="q" data-answer="2"><p>A rational \(f(z)\) has simple poles and \(f(z)\to1\) as \(z\to\infty\). Then \(f(0)\) equals</p>
+<ol class="opts"><li>\(-\sum\Res f(z)/z\)</li><li>\(\sum\Res f(z)/z\)</li><li>\(1-\sum\Res f(z)/z\)</li><li>\(1+\sum\Res f(z)\)</li></ol>
+<p class="why">(10.10) with \(B=1\). Dropping the boundary term is the classic way a recursion fails.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/feyn.js"></script>
+<script src="assets/tools/u10-factor.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

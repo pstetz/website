@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8 · The Parke–Taylor formula · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 8 · Part II · Amplitudes from Feynman rules</p>
+<h1>The Parke–Taylor formula</h1>
+<p class="lede">In Unit 7 the four- and five-gluon amplitudes collapsed to one line each. This unit takes that line seriously, as the Parke–Taylor formula for any number of gluons. We test it against Berends–Giele recursion up to nine gluons and check that it passes every consistency test a gauge-theory amplitude must pass. We read off its soft and collinear limits and square it into the five-gluon cross section. Quarks follow the same pattern, which gives the whole QCD \(2\to2\) table from a few brackets. At six gluons the pattern stops, and that is the motivation for Part III.</p>
+
+<details class="notation" id="notation-8"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>MHV, \(\overline{\rm MHV}\), NMHV</td><td>helicity configurations with exactly two minus, exactly two plus, and exactly three minus gluons (§8.1, §8.7)</td></tr>
+<tr><td>\(\langle12\cdots n\rangle\)</td><td>the Parke–Taylor denominator \(\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}\) (§8.1)</td></tr>
+<tr><td>\(\operatorname{OP}(\alpha,\beta)\)</td><td>ordered permutations: all merges of the lists \(\alpha\) and \(\beta\) that keep the order inside each list (§8.2)</td></tr>
+<tr><td>\(\mathrm{Soft}^\pm(a,s,b)\)</td><td>soft factor for a gluon \(s\) of helicity \(\pm\) between neighbours \(a\) and \(b\) (§8.3)</td></tr>
+<tr><td>\(z,\ P,\ \mathrm{Split}_h(a,b)\)</td><td>collinear momentum fraction (\(p_a\to zP\), \(p_b\to(1-z)P\)) and splitting amplitude; \(h\) is the helicity of \(P\) in \(A_{n-1}\) (§8.4)</td></tr>
+<tr><td>\(\hat P_{gg}(z)\)</td><td>the unregularized \(g\to gg\) splitting function (§8.4)</td></tr>
+<tr><td>\(\Pi_\sigma\)</td><td>the product of the \(n\) adjacent invariants \(s_{\sigma_1\sigma_2}s_{\sigma_2\sigma_3}\cdots s_{\sigma_n\sigma_1}\) of an ordering (§8.5)</td></tr>
+<tr><td>\(A_n(1_{\bar q},\sigma,2_q)\)</td><td>colour-ordered amplitude with antiquark 1, the gluons in the order \(\sigma\), then quark 2 (§8.6)</td></tr>
+<tr><td>\(\asb{a}{K}{b}\)</td><td>\(\sum_{k\in K}\ang{a}{k}\sq{k}{b}\) for a list of legs \(K\), e.g. \(\asb{1}{2+3}{4}\) (§8.7)</td></tr>
+</table>
+</details>
+
+<h2 id="s8-1" data-short="8.1 The formula">8.1 The formula for every \(n\)</h2>
+<p>We keep the conventions of <a href="unit-06.html">Unit 6</a> and <a href="unit-07.html">Unit 7</a>. All momenta are incoming, and \(A_n(1\,2\cdots n)\) is the colour-ordered amplitude in the trace decomposition \(i\M_n=g^{n-2}\sum_\sigma\Tr(\Tt^{a_{\sigma_1}}\cdots\Tt^{a_{\sigma_n}})A_n(\sigma)\). It includes the factor \(i\) of the Feynman rules. Unit 7 proved two selection rules by choosing reference momenta, and parity (Theorem 7.3) supplies their mirror images. For \(n\ge4\),</p>
+\[
+A_n(1^+2^+\cdots n^+)=A_n(1^-2^+\cdots n^+)=0,\qquad A_n(1^-2^-\cdots n^-)=A_n(1^+2^-\cdots n^-)=0 .
+\]
+<p>So the first non-zero amplitudes have exactly two gluons of one helicity. Read \(A_n(1^-2^-3^+\cdots n^+)\) as a process. Gluons 1 and 2 come in with helicity \(-\). An incoming \(+\) gluon with negative energy is an outgoing \(-\) gluon, so all \(n-2\) final gluons have helicity \(-\). Helicity changes by as much as the selection rules allow, which is why these amplitudes are called <b>maximally helicity violating</b> (MHV). The ones with two plus gluons are anti-MHV, written \(\overline{\rm MHV}\).</p>
+
+<div class="box theorem" id="thm-8-1"><p class="box-title">Theorem 8.1 <span class="tag">Parke–Taylor</span></p>
+<p>For \(n\ge4\), let gluons \(i\) and \(j\) have helicity \(-\) and all others \(+\). Then</p>
+\[
+A_n(1^+\cdots i^-\cdots j^-\cdots n^+)=\frac{i\,\ang{i}{j}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{n-1}{n}\ang{n}{1}} . \tag{8.1}
+\]
+<p>If instead \(i\) and \(j\) are the only plus gluons,</p>
+\[
+A_n(1^-\cdots i^+\cdots j^+\cdots n^-)=\frac{i\,(-1)^n\,\sq{i}{j}^4}{\sq{1}{2}\sq{2}{3}\cdots\sq{n-1}{n}\sq{n}{1}} . \tag{8.2}
+\]
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>At \(n=4\) this is the hand calculation of <a href="unit-07.html">Unit 7</a>. For general \(n\) there are two standard proofs. Berends and Giele solved their recursion for currents with all gluons \(+\) or one gluon \(-\), and the amplitude follows by putting the last leg on shell. The shortest proof uses BCFW recursion: <a href="unit-11.html">Unit 11</a> proves (8.1) by induction on \(n\) in a few lines. The same proof is in Elvang and Huang, ch. 3, and Dixon's TASI lectures (hep-ph/9601359) give the Berends–Giele route. This unit does not repeat either proof. Instead, the verification script checks (8.1) numerically, and §8.2–8.4 show that it passes every structural test that the true amplitude must pass. (8.2) follows from (8.1) by parity (Exercise 8.3).</p>
+</div>
+<p>At \(n=4\), (8.1) is (7.16) of Unit 7, and at \(n=3\) it agrees with the three-point amplitude (6.7) of Unit 6. Three-point kinematics need complex momenta and are the subject of <a href="unit-09.html">Unit 9</a>. The formula has four features that no individual Feynman diagram has:</p>
+<ul>
+<li>It depends only on angle brackets. There is no \(\sq{\cdot}{\cdot}\) at all, and no reference spinor, so the result is manifestly gauge invariant.</li>
+<li>The numerator only knows which two gluons have helicity \(-\). The ordering enters only through the denominator.</li>
+<li>The denominator contains only adjacent brackets \(\ang{k}{k+1}\). On real momenta \(\abs{\ang{k}{k+1}}^2=\abs{s_{k,k+1}}\), so the only poles are the planar two-particle channels.</li>
+<li>For \(n\ge6\) it has no multiparticle poles such as \(1/s_{123}\), although many Feynman diagrams do (§8.7 explains why).</li>
+</ul>
+<p>The verification script compares (8.1) and (8.2) with Berends–Giele recursion for every MHV and \(\overline{\rm MHV}\) configuration, on real and complex momenta, for \(n=4,\dots,9\). Berends–Giele recursion is equivalent to summing all colour-ordered Feynman diagrams. The tool below does the same comparison in your browser.</p>
+
+<div class="tool" id="tool-8-1"><div class="tool-head"><span>Tool 8.1 · Parke–Taylor against Feynman diagrams</span><span class="hint-text">change \(n\) and click helicities; three minus signs at \(n=6\) is NMHV</span></div><div class="tool-body" data-tool="u08-ptcheck" data-n="6"></div></div>
+<p>The tool evaluates \(A_n\) by Berends–Giele recursion and, when a one-term formula applies, by (8.1) or (8.2). Below them it tests cyclicity, reflection and \(\U(1)\) decoupling (§8.2) on the same kinematics. The first row gives the number of colour-ordered diagrams that the recursion is summing.</p>
+
+<p><b>How it was found.</b> Table 8.1 shows why nobody found (8.1) by adding up diagrams by hand.</p>
+<figure>
+<table class="center">
+<tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>colour-ordered diagrams</td><td>3</td><td>10</td><td>38</td><td>154</td><td>654</td><td>2871</td><td>12925</td></tr>
+<tr><td>full Feynman diagrams</td><td>4</td><td>25</td><td>220</td><td>2485</td><td>34300</td><td></td><td></td></tr>
+</table>
+<figcaption><b>Table 8.1</b> Tree diagrams for \(n\) gluons, with three- and four-gluon vertices. The script counts both rows by explicit enumeration.</figcaption>
+</figure>
+<p>Stephen Parke and Tomasz Taylor computed the six-gluon process \(gg\to gggg\), which has 220 Feynman diagrams (Nucl. Phys. B269 (1986) 410). Their final expressions for the MHV helicity configurations collapsed to one term. From this they guessed (8.1) for every \(n\) (Phys. Rev. Lett. 56 (1986) 2459). A guess of this kind can be tested before it is proved, and §8.2–8.4 carry out the tests. Berends and Giele proved it in 1988 with the recursion that spinor.js now uses (Nucl. Phys. B306 (1988) 759). In the same years Mangano, Parke and Xu set up the colour decomposition of Unit 6 (Nucl. Phys. B298 (1988) 653). That decomposition is what makes "the amplitude" a single kinematic function to guess.</p>
+
+<div class="box example" id="eg-8-1"><p class="box-title">Example 8.1 <span class="tag">squares are products of invariants</span></p>
+<p>On real momenta \(\abs{\ang{a}{b}}^2=\abs{\sq{a}{b}}^2=\abs{s_{ab}}\). So (8.1) and (8.2) give, for every \(n\),</p>
+\[
+\abs{A_n}^2=\frac{s_{ij}^4}{\abs{s_{12}s_{23}\cdots s_{n1}}} ,
+\]
+<p>with \(i,j\) the two minus gluons (MHV) or the two plus gluons (\(\overline{\rm MHV}\)). At four points, with \(s=s_{12}=s_{34}\) and \(u=s_{14}=s_{23}\), this is \(\abs{A_4(1^-2^-3^+4^+)}^2=s^4/(s^2u^2)=s^2/u^2\), as in (7.17).</p>
+<p>At five points take gluons 1 and 2 as the incoming beams and 3, 4, 5 outgoing. Then \(s_{12},s_{34},s_{45}\gt0\) while \(s_{23},s_{51}\lt0\), so the product is positive and</p>
+\[
+\abs{A_5(1^-2^-3^+4^+5^+)}^2=\frac{s_{12}^4}{s_{12}s_{23}s_{34}s_{45}s_{51}}=\frac{s_{12}^3}{s_{23}s_{34}s_{45}s_{51}} .
+\]
+<p>The absolute value is never needed in the physical region (Exercise 8.13).</p>
+</div>
+
+<div class="exercise" id="ex-8-1"><p class="box-title">Exercise 8.1 <span class="tag">dimension and little group</span></p>
+<p>(a) Show that (8.1) has mass dimension \(4-n\), the dimension of an \(n\)-point amplitude in four dimensions. (b) Under \(\lambda_k\to t\lambda_k\), \(\lamt_k\to t^{-1}\lamt_k\), show that (8.1) scales as \(t^{-2h_k}\) for every leg \(k\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Every bracket has dimension 1, since \(\ang{a}{b}\sq{b}{a}=s_{ab}\). The numerator has 4 brackets and the denominator \(n\), so the dimension is \(4-n\). The script checks it by scaling all spinors by \(\sqrt\mu\), which multiplies \(A_n\) by \(\mu^{4-n}\), for MHV and NMHV amplitudes. (b) A plus gluon \(k\) appears in two denominator brackets and not in the numerator, giving \(t^{-2}=t^{-2(+1)}\). A minus gluon appears four times in the numerator and twice in the denominator, giving \(t^{2}=t^{-2(-1)}\). This is the general little-group rule of <a href="unit-09.html">Unit 9</a>. The script checks it leg by leg, also for NMHV amplitudes from Berends–Giele.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-2"><p class="box-title">Exercise 8.2 <span class="tag">MHV is anti-MHV at four points</span></p>
+<p>At \(n=4\) a configuration with two minus gluons also has two plus gluons, so both (8.1) and (8.2) apply. Show that for \(1^+2^+3^-4^-\) they agree:</p>
+\[
+\frac{\ang{3}{4}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}=\frac{\sq{1}{2}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}} .
+\]
+<p>(Exercise 7.9 did the configuration \(1^-2^-3^+4^+\).) Check your answer with Tool 8.2 by editing both sides.</p>
+<details class="hint"><summary>Hint</summary><p>Cross-multiply, cancel \(\ang{1}{2}\sq{1}{2}=\ang{3}{4}\sq{3}{4}\), and use \(\sum_k\ang{3}{k}\sq{k}{1}=0\) and \(\sum_k\ang{4}{k}\sq{k}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Cross-multiplying, we need \(\ang{3}{4}^4\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}=\sq{1}{2}^4\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}\). Both \(\ang{3}{4}\sq{3}{4}\) and \(\ang{1}{2}\sq{1}{2}\) equal \(-s\), so one factor cancels on each side, then one more \(\ang{3}{4}\) and \(\sq{1}{2}\):</p>
+\[
+\big(\ang{3}{4}\sq{4}{1}\big)\big(\ang{3}{4}\sq{2}{3}\big)=\sq{1}{2}^2\ang{2}{3}\ang{4}{1} .
+\]
+<p>Momentum conservation \(\ang{3}{2}\sq{2}{1}+\ang{3}{4}\sq{4}{1}=0\) gives \(\ang{3}{4}\sq{4}{1}=-\ang{2}{3}\sq{1}{2}\). Likewise \(\ang{4}{1}\sq{1}{2}+\ang{4}{3}\sq{3}{2}=0\) gives \(\ang{3}{4}\sq{2}{3}=\ang{4}{3}\sq{3}{2}=-\ang{4}{1}\sq{1}{2}\). The left side is \((-\ang{2}{3}\sq{1}{2})(-\ang{4}{1}\sq{1}{2})\), which is the right side. The \((-1)^4\) of (8.2) is invisible here; at odd \(n\) it matters.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-3"><p class="box-title">Exercise 8.3 <span class="tag">anti-MHV from parity</span></p>
+<p>Derive (8.2), including the sign \((-1)^n\), from (8.1) and parity, \(A_n(-h)=-A_n(h)^*\) on real momenta (Theorem 7.3). Use \(\ang{a}{b}^*=-\sq{a}{b}\) if \(a,b\) have the same sign of energy and \(\ang{a}{b}^*=+\sq{a}{b}\) otherwise.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Conjugate (8.1). The numerator gives \((\ang{i}{j}^*)^4=\sq{i}{j}^4\), whatever the signs. In the denominator, let \(m\) be the number of adjacent pairs \((k,k+1)\) whose energies have opposite signs. Going once around the cycle \(1\to2\to\cdots\to n\to1\), the energy sign changes \(m\) times and returns to its start, so \(m\) is even. The other \(n-m\) brackets each give a factor \(-1\), so the conjugated denominator is \((-1)^{n-m}\sq{1}{2}\cdots\sq{n}{1}=(-1)^n\sq{1}{2}\cdots\sq{n}{1}\). Hence</p>
+\[
+A_n(-h)=-\Big(\frac{i\ang{i}{j}^4}{\ang{1}{2}\cdots\ang{n}{1}}\Big)^*=-\frac{-i\,\sq{i}{j}^4}{(-1)^n\sq{1}{2}\cdots\sq{n}{1}}=\frac{i(-1)^n\sq{i}{j}^4}{\sq{1}{2}\cdots\sq{n}{1}} .
+\]
+<p>The flipped configuration has plus gluons exactly at \(i,j\), so this is (8.2). The sign is fixed once real momenta give the formula. Both sides are rational functions of the spinors, so (8.2) then holds for complex momenta too.</p>
+</details>
+</div>
+
+<h2 id="s8-2" data-short="8.2 Consistency checks">8.2 Checks the formula passes</h2>
+<p>Before Berends and Giele's proof, the only evidence for (8.1) beyond six points was that it passes every test a colour-ordered amplitude must pass. Exercise 8.1 covered the little group and the dimension. This section covers the relations between different orderings, which Unit 6 derives from the colour-ordered Feynman rules. They hold for every helicity configuration, and Parke–Taylor must respect them.</p>
+
+<p><b>Cyclicity and reflection.</b> The trace is cyclic, so the amplitude is too. Every colour-ordered vertex is odd under reversal of its legs, which gives the reflection rule:</p>
+\[
+\begin{aligned}
+A_n(1,2,\dots,n)&=A_n(2,\dots,n,1),\\
+A_n(1,2,\dots,n)&=(-1)^n A_n(n,\dots,2,1).
+\end{aligned} \tag{8.3}
+\]
+<p>For (8.1) both are immediate. A cyclic shift permutes the denominator brackets among themselves. Reversing the order turns each \(\ang{k}{k+1}\) into \(\ang{k+1}{k}=-\ang{k}{k+1}\), which is \(n\) sign flips, while the numerator \(\ang{i}{j}^4\) does not care. For (8.2) the argument is the same with square brackets. Its explicit \((-1)^n\) plays no part, because it does not depend on the ordering. The script checks (8.3) by Berends–Giele for every helicity configuration with \(n=4,\dots,7\).</p>
+
+<p><b>\(\U(1)\) decoupling.</b> Replace the generator of gluon 1 by the identity matrix, as for a photon. Then every trace in which gluon 1 sits at a different place among the others gives the same colour factor. A photon does not couple to gluons, so the sum of the corresponding colour-ordered amplitudes must vanish (Unit 6):</p>
+\[
+\begin{aligned}
+&A_n(1,2,3,\dots,n)+A_n(2,1,3,\dots,n)+A_n(2,3,1,\dots,n)\\
+&\qquad+\cdots+A_n(2,3,\dots,n-1,1,n)=0 .
+\end{aligned} \tag{8.4}
+\]
+<p>There are \(n-1\) terms, one for each pair of cyclic neighbours \((a,b)\) of the list \(2,3,\dots,n\) between which gluon 1 can sit. To prove (8.4) for Parke–Taylor we need one identity. For any reference spinor \(\xi\) with \(\ang{\xi}{1}\neq0\),</p>
+\[
+\frac{\ang{a}{b}}{\ang{a}{1}\ang{1}{b}}=f(b)-f(a),\qquad f(x)=\frac{\ang{\xi}{x}}{\ang{\xi}{1}\ang{1}{x}} . \tag{8.5}
+\]
+<p>This is the <b>eikonal identity</b>. Its left side is the factor that inserting gluon 1 between \(a\) and \(b\) costs in a Parke–Taylor denominator. Its right side is a difference, so it telescopes.</p>
+
+<div class="box derive" id="der-8-1"><p class="box-title">Derivation 8.1 · fill in the blanks <span class="tag">\(\U(1)\) decoupling for Parke–Taylor</span></p>
+<p>Let the minus gluons be \(i\) and \(j\); either may be gluon 1. Write \(D=\ang{2}{3}\ang{3}{4}\cdots\ang{n}{2}\) for the Parke–Taylor denominator of the \(n-1\) legs \(2,\dots,n\). Inserting 1 between neighbours \(a\) and \(b\) replaces the bracket \(\ang{a}{b}\) by \(\ang{a}{1}\ang{1}{b}\), so</p>
+<p>\(A_n(\dots,a,1,b,\dots)=\dfrac{i\ang{i}{j}^4}{D}\times\) <span class="blank">\(\dfrac{\ang{a}{b}}{\ang{a}{1}\ang{1}{b}}\)</span>.</p>
+<p>The numerator does not depend on where gluon 1 sits. Now prove (8.5). Over a common denominator,</p>
+\[
+f(b)-f(a)=\frac{\ang{\xi}{b}\ang{1}{a}-\ang{\xi}{a}\ang{1}{b}}{\ang{\xi}{1}\ang{1}{a}\ang{1}{b}} .
+\]
+<p>The Schouten identity \(\ang{\xi}{b}\ang{1}{a}+\ang{\xi}{1}\ang{a}{b}+\ang{\xi}{a}\ang{b}{1}=0\) gives \(\ang{\xi}{b}\ang{1}{a}-\ang{\xi}{a}\ang{1}{b}=\) <span class="blank">\(-\ang{\xi}{1}\ang{a}{b}\)</span>. The factor \(\ang{\xi}{1}\) cancels, and \(f(b)-f(a)=-\ang{a}{b}/(\ang{1}{a}\ang{1}{b})=\ang{a}{b}/(\ang{a}{1}\ang{1}{b})\). The sum (8.4) runs over the pairs \((a,b)=(2,3),(3,4),\dots,(n-1,n),(n,2)\), so it is \(i\ang{i}{j}^4/D\) times</p>
+<p><span class="blank">\(\big[f(3)-f(2)\big]+\big[f(4)-f(3)\big]+\cdots+\big[f(2)-f(n)\big]=0\)</span>.</p>
+</div>
+<p>The proof never used the helicity of gluon 1, so it covers both cases: gluon 1 is one of the minus gluons, or it is a plus gluon. Exercise 7.10 was the case \(n=4\) written out with Schouten. Check it here, or edit the sides to test another identity:</p>
+
+<div class="tool" id="tool-8-2"><div class="tool-head"><span>Tool 8.2 · \(\U(1)\) decoupling at four points</span><span class="hint-text">the common numerator \(i\ang{i}{j}^4\) is dropped; the three terms are gluon 1 in its three positions</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="complex" data-lhs="1/(&lt;12&gt;&lt;23&gt;&lt;34&gt;&lt;41&gt;)+1/(&lt;13&gt;&lt;34&gt;&lt;42&gt;&lt;21&gt;)" data-rhs="-1/(&lt;14&gt;&lt;42&gt;&lt;23&gt;&lt;31&gt;)"></div></div>
+
+<p>Tool 8.1 tests (8.4) for any helicities, including NMHV configurations that have no one-term formula. The verification script does the same with Berends–Giele for \(n=4,\dots,7\).</p>
+
+<p><b>Kleiss–Kuijf relations.</b> Fix gluons 1 and \(n\), and split the other legs into two lists \(\alpha\) and \(\beta\). Then</p>
+\[
+A_n(1,\alpha,n,\beta)=(-1)^{\abs{\beta}}\sum_{\sigma\in\operatorname{OP}(\alpha,\beta^T)}A_n(1,\sigma,n) , \tag{8.6}
+\]
+<p>where \(\abs{\beta}\) is the number of legs in \(\beta\) and \(\beta^T\) is \(\beta\) reversed. \(\operatorname{OP}(\alpha,\beta^T)\) is the set of all merges of the two lists that keep the order inside each, so it has \(\binom{n-2}{\abs{\beta}}\) elements. These are the relations of Kleiss and Kuijf (Nucl. Phys. B312 (1989) 616). With one leg in \(\beta\), (8.6) is \(\U(1)\) decoupling for that leg (Exercise 8.5). They hold for every helicity, and the script checks every split at \(n=5\) and \(6\), including NMHV configurations.</p>
+<p>The useful consequence: the \((n-2)!\) amplitudes \(A_n(1,\sigma,n)\), with 1 and \(n\) adjacent, form a basis. Every other ordering is a combination of them with coefficients \(\pm1\). Relations with kinematic coefficients, the BCJ relations of <a href="unit-12.html">Unit 12</a>, cut the count further to \((n-3)!\). The four-point case \(u\,A_4(1234)=t\,A_4(1342)\) appeared in Unit 7.</p>
+
+<div class="exercise" id="ex-8-4"><p class="box-title">Exercise 8.4 <span class="tag">a five-point Kleiss–Kuijf relation</span></p>
+<p>(a) Write out (8.6) for \(n=5\), \(\alpha=(2)\), \(\beta=(3,4)\). (b) Derive the result from \(\U(1)\) decoupling (8.4), applied to gluons 4 and 5, and reflection (8.3).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\beta^T=(4,3)\), and the merges of \((2)\) with \((4,3)\) are \((2,4,3)\), \((4,2,3)\), \((4,3,2)\). With \((-1)^2=1\):</p>
+\[
+A_5(1,2,5,3,4)=A_5(1,2,4,3,5)+A_5(1,4,2,3,5)+A_5(1,4,3,2,5) .
+\]
+<p>(b) Decoupling of gluon 4 from the cycle \((1,2,3,5)\) gives \(A(14235)+A(12435)=-A(12345)-A(12354)\). Reflection gives \(A(14325)=(-1)^5A(52341)=-A(15234)\). So the right side of (a) is \(-A(12345)-A(12354)-A(15234)\). Decoupling of gluon 5 from the cycle \((1,2,3,4)\) reads \(A(15234)+A(12534)+A(12354)+A(12345)=0\), which says the left side equals the same three terms. The script checks (a) with Berends–Giele for all 32 helicity configurations. It also counts ranks: at five and six points, \(\U(1)\) decoupling and reflection imply every Kleiss–Kuijf relation, but at seven points they leave 121 independent orderings instead of 120.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-5"><p class="box-title">Exercise 8.5 <span class="tag">counting orderings</span></p>
+<p>(a) Show that (8.6) with \(\beta=(b)\) a single leg is \(\U(1)\) decoupling for gluon \(b\). (b) How many orderings are left at \(n=4,5,6\) after cyclicity, after reflection, and after Kleiss–Kuijf?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) With \(\beta=(b)\), \(\operatorname{OP}(\alpha,(b))\) puts \(b\) in each of the \(n-2\) slots of the list \((1,\alpha,n)\) between 1 and \(n\). Moving the left side of (8.6) to the right, the sign \((-1)^1\) turns it into a sum of \(n-1\) terms with \(b\) in every slot of the cycle \((1,\alpha,n)\), equal to zero. That is (8.4) for gluon \(b\). (b) Cyclicity leaves \((n-1)!\): 6, 24, 120. Reflection pairs them: 3, 12, 60. Kleiss–Kuijf leaves \((n-2)!\): 2, 6, 24. At four points the 2 matches the two independent orderings found in Unit 7.</p>
+</details>
+</div>
+
+<h2 id="s8-3" data-short="8.3 Soft limits">8.3 Soft limits</h2>
+<p>Let gluon \(s\), which sits between \(a\) and \(b\) in the ordering, become soft: \(p_s=\delta\,q\) with \(\delta\to0\). The other momenta adjust slightly so that momentum stays conserved. On real momenta \(\lambda_s\) and \(\lamt_s\) both scale like \(\sqrt\delta\), so every bracket containing \(s\) is \(\Ord(\sqrt\delta)\).</p>
+<p>Parke–Taylor makes the soft behaviour visible at once. Take (8.1) at \(n+1\) points with a plus gluon \(s\) between \(a\) and \(b\), and (8.1) at \(n\) points without it. The numerators are the same. The denominators differ only in \(\ang{a}{s}\ang{s}{b}\) versus \(\ang{a}{b}\). For (8.2) with a minus gluon \(s\), the same holds with square brackets, and the sign \((-1)^{n+1}/(-1)^n=-1\) is new. So, as an identity between the formulas evaluated on the same spinors,</p>
+\[
+\begin{gathered}
+\frac{A^{\rm PT}_{n+1}(\dots a,s^\pm,b\dots)}{A^{\rm PT}_n(\dots a,b\dots)}=\mathrm{Soft}^\pm(a,s,b),\\[4pt]
+\mathrm{Soft}^+(a,s,b)=\frac{\ang{a}{b}}{\ang{a}{s}\ang{s}{b}},\qquad
+\mathrm{Soft}^-(a,s,b)=-\frac{\sq{a}{b}}{\sq{a}{s}\sq{s}{b}} .
+\end{gathered} \tag{8.7}
+\]
+<p>The soft factor is \(\Ord(1/\delta)\). The \(n\) hard momenta of an \((n+1)\)-point configuration add up to \(-p_s\), not zero. So \(A_n\) has to be evaluated on nearby momentum-conserving kinematics, and that costs a relative correction of order \(\delta\). The general statement is the <b>soft theorem</b> for colour-ordered amplitudes:</p>
+\[
+A_{n+1}(\dots,a,s^\pm,b,\dots)=\mathrm{Soft}^\pm(a,s,b)\,A_n(\dots,a,b,\dots)\,\big[1+\Ord(\delta)\big] . \tag{8.8}
+\]
+<p>Parke–Taylor shows (8.8) only for MHV and \(\overline{\rm MHV}\) amplitudes. The statement is true for every helicity configuration of the hard gluons. A soft gluon is emitted from an external line, and in a colour-ordered amplitude only the two neighbours \(a\) and \(b\) contribute (Exercise 8.6). The verification script checks (8.8) with Berends–Giele, using NMHV hard amplitudes, in two ways:</p>
+<ul>
+<li>On real momenta, the soft gluon is a final-state gluon of energy \(\delta\sqrt s\). The hard final state is rescaled and boosted so that momentum is conserved exactly.</li>
+<li>On complex momenta, \(\lamt_s\to\delta\lamt_s\) with \(\lambda_s\) fixed. Two hard \(\lamt\)'s are shifted to restore momentum conservation.</li>
+</ul>
+<p>In both cases the error falls by a factor of about 10 for every factor of 10 in \(\delta\).</p>
+
+<div class="box example" id="eg-8-2"><p class="box-title">Example 8.2 <span class="tag">soft gluons in five-point amplitudes</span></p>
+<p>(a) Let gluon 5 of \(A_5(1^-2^-3^+4^+5^+)\) become soft. Its neighbours are 4 and 1, so</p>
+\[
+A_5(1^-2^-3^+4^+5^+)\to\frac{\ang{4}{1}}{\ang{4}{5}\ang{5}{1}}\,A_4(1^-2^-3^+4^+) .
+\]
+<p>From (8.1) this is visible at once: \(\ang{1}{2}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\) is the four-point denominator with \(\ang{4}{1}\) replaced by \(\ang{4}{5}\ang{5}{1}\).</p>
+<p>(b) Now let gluon 5 of the \(\overline{\rm MHV}\) amplitude \(A_5(1^-2^-3^+4^+5^-)\) become soft. By (8.2),</p>
+\[
+\frac{A_5(1^-2^-3^+4^+5^-)}{A_4(1^-2^-3^+4^+)}=\frac{(-1)^5\sq{3}{4}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{5}\sq{5}{1})}{\sq{3}{4}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1})}=-\frac{\sq{4}{1}}{\sq{4}{5}\sq{5}{1}}=\mathrm{Soft}^-(4,5,1) .
+\]
+<p>The same \(A_4\) is the soft limit of an MHV and of an \(\overline{\rm MHV}\) amplitude. That is consistent, because at four points the two are the same function (Exercise 8.2).</p>
+<p>(c) Let gluon 1 of \(A_5(1^-2^-3^+4^+5^+)\) become soft. Then (8.8) gives \(\mathrm{Soft}^-(5,1,2)\,A_4(2^-3^+4^+5^+)=0\), because a four-point amplitude with one minus gluon vanishes. The amplitude must vanish faster than \(1/\delta\), and Exercise 8.8 shows that it does.</p>
+</div>
+
+<div class="tool" id="tool-8-3"><div class="tool-head"><span>Tool 8.3 · Soft limit</span><span class="hint-text">the last gluon becomes soft between \(n-1\) and 1; flip helicities, including NMHV ones</span></div><div class="tool-body" data-tool="u08-limits" data-mode="soft"></div></div>
+<p>The tool evaluates both sides of (8.8) by Berends–Giele, for real momenta, at \(\delta=10^{-1},\dots,10^{-5}\). When the hard amplitude vanishes, the right side is zero and the tool shows how fast the left side goes to zero.</p>
+
+<div class="exercise" id="ex-8-6"><p class="box-title">Exercise 8.6 <span class="tag">the soft factors as eikonal factors</span></p>
+<p>(a) Derive \(\mathrm{Soft}^-\) in (8.7) from (8.2), and say where its minus sign comes from. (b) Using the products (7.2), show that for any reference \(r\) of the soft gluon,</p>
+\[
+\mathrm{Soft}^\pm(a,s,b)=\frac{1}{\sqrt2}\left[\frac{\eps^\pm_s\cdot p_b}{p_s\cdot p_b}-\frac{\eps^\pm_s\cdot p_a}{p_s\cdot p_a}\right] .
+\]
+<p>Do the \(+\) case; the \(-\) case is the same with square brackets.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The numerator \(\sq{i}{j}^4\) does not involve \(s\). The denominator gains \(\sq{a}{s}\sq{s}{b}\) and loses \(\sq{a}{b}\). The prefactor goes from \((-1)^n\) to \((-1)^{n+1}\), and that is the minus sign. (b) From (7.2), \(\eps^+_s\cdot p_a=\ang{r}{a}\sq{a}{s}/(\sqrt2\ang{r}{s})\), and \(2p_s\cdot p_a=s_{as}=\ang{a}{s}\sq{s}{a}\). So</p>
+\[
+\frac{\eps^+_s\cdot p_a}{p_s\cdot p_a}=\frac{2\ang{r}{a}\sq{a}{s}}{\sqrt2\ang{r}{s}\ang{a}{s}\sq{s}{a}}=-\frac{\sqrt2\ang{r}{a}}{\ang{r}{s}\ang{a}{s}},\qquad
+\frac{\eps^+_s\cdot p_b}{p_s\cdot p_b}=-\frac{\sqrt2\ang{r}{b}}{\ang{r}{s}\ang{b}{s}}=\frac{\sqrt2\ang{r}{b}}{\ang{r}{s}\ang{s}{b}} .
+\]
+<p>The bracket is \(\sqrt2\big(\ang{r}{b}\ang{a}{s}+\ang{r}{a}\ang{s}{b}\big)/(\ang{r}{s}\ang{a}{s}\ang{s}{b})\). Schouten, \(\ang{r}{a}\ang{s}{b}+\ang{r}{s}\ang{b}{a}+\ang{r}{b}\ang{a}{s}=0\), turns the numerator into \(\sqrt2\ang{r}{s}\ang{a}{b}\). The reference cancels, leaving \(\sqrt2\ang{a}{b}/(\ang{a}{s}\ang{s}{b})\). This is the eikonal factor of classical soft radiation from the lines \(a\) and \(b\). In a colour-ordered amplitude the two lines enter with opposite signs. The script checks both helicities with random references.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-7"><p class="box-title">Exercise 8.7 <span class="tag">the square of the soft factor</span></p>
+<p>Show that on real momenta, for either helicity,</p>
+\[
+\abs{\mathrm{Soft}^\pm(a,s,b)}^2=\frac{s_{ab}}{s_{as}\,s_{sb}}=\frac{p_a\cdot p_b}{2\,(p_a\cdot k)(p_b\cdot k)},\qquad k=p_s ,
+\]
+<p>with no absolute values needed, whatever the signs of the energies.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\abs{\ang{x}{y}}^2=\abs{\sq{x}{y}}^2=\abs{s_{xy}}\) on real momenta. With \(\eta_x=\pm1\) the sign of the energy of \(x\), \(s_{xy}=2p_x\cdot p_y\) has sign \(\eta_x\eta_y\). So the sign of \(s_{ab}/(s_{as}s_{sb})\) is \(\eta_a\eta_b/(\eta_a\eta_s\eta_s\eta_b)=+1\). Finally \(s_{ab}/(s_{as}s_{sb})=2p_a\cdot p_b/(4(p_a\cdot k)(p_b\cdot k))\). This is the classical antenna pattern: it peaks when \(k\) is collinear with \(a\) or \(b\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-8"><p class="box-title">Exercise 8.8 <span class="tag">a soft minus gluon in an MHV amplitude</span></p>
+<p>In \(A_{n+1}(\dots a,s^-,b\dots)\), let \(s\) be one of the two minus gluons and \(j\) the other. Show from (8.1) that the amplitude vanishes like \(\delta\) on real momenta, two powers of \(\delta\) faster than a generic soft limit. Why does (8.8) require this?</p>
+<details class="solution"><summary>Solution</summary>
+<p>The numerator \(\ang{s}{j}^4\) is \(\Ord(\delta^2)\), and the denominator factor \(\ang{a}{s}\ang{s}{b}\) is \(\Ord(\delta)\). Everything else is \(\Ord(1)\), so \(A_{n+1}=\Ord(\delta)\), against the generic \(\Ord(1/\delta)\). In (8.8) the soft factor multiplies \(A_n(\dots a,b\dots)\), which has a single minus gluon \(j\) and vanishes. So the \(1/\delta\) term must be absent. Parke–Taylor goes further and kills the \(\delta^0\) term too. Example 8.2(c) is the case \(n+1=5\). On real momenta, the script finds that the amplitude falls by a factor of 10 between \(\delta=10^{-3}\) and \(10^{-4}\).</p>
+</details>
+</div>
+
+<h2 id="s8-4" data-short="8.4 Collinear limits">8.4 Collinear limits and splitting amplitudes</h2>
+<p>Now let two adjacent gluons \(a\) and \(b\) become collinear: \(p_a\to zP\), \(p_b\to(1-z)P\), with \(P^2\to0\). For final-state gluons on real momenta \(0\lt z\lt1\) is the momentum fraction. With suitable phases the spinors become</p>
+\[
+\lambda_a\to\sqrt z\,\lambda_P,\quad \lamt_a\to\sqrt z\,\lamt_P,\qquad \lambda_b\to\sqrt{1-z}\,\lambda_P,\quad \lamt_b\to\sqrt{1-z}\,\lamt_P ,
+\]
+<p>while \(\ang{a}{b}\) and \(\sq{a}{b}\) go to zero. The amplitude develops a \(1/\sqrt{s_{ab}}\) singularity, and the coefficient is again an amplitude with one gluon fewer:</p>
+\[
+A_n(\dots,a^{h_a},b^{h_b},\dots)\ \to\ \sum_{h=\pm}\mathrm{Split}_h(a^{h_a},b^{h_b})\,A_{n-1}(\dots,P^{h},\dots) . \tag{8.9}
+\]
+<p>Here \(h\) is the helicity that \(P\) carries in \(A_{n-1}\). The splitting amplitudes depend only on \(z\), on the two helicities and on \(\ang{a}{b}\) or \(\sq{a}{b}\):</p>
+<figure>
+<table class="center">
+<tr><th>\((h_a,h_b)\)</th><th>\(\mathrm{Split}_+\) (\(P^+\) in \(A_{n-1}\))</th><th>\(\mathrm{Split}_-\) (\(P^-\) in \(A_{n-1}\))</th></tr>
+<tr><td>\((+,+)\)</td><td>\(\dfrac{1}{\sqrt{z(1-z)}\,\ang{a}{b}}\)</td><td>\(0\)</td></tr>
+<tr><td>\((-,+)\)</td><td>\(-\dfrac{(1-z)^2}{\sqrt{z(1-z)}\,\sq{a}{b}}\)</td><td>\(\dfrac{z^2}{\sqrt{z(1-z)}\,\ang{a}{b}}\)</td></tr>
+<tr><td>\((+,-)\)</td><td>\(-\dfrac{z^2}{\sqrt{z(1-z)}\,\sq{a}{b}}\)</td><td>\(\dfrac{(1-z)^2}{\sqrt{z(1-z)}\,\ang{a}{b}}\)</td></tr>
+<tr><td>\((-,-)\)</td><td>\(0\)</td><td>\(-\dfrac{1}{\sqrt{z(1-z)}\,\sq{a}{b}}\)</td></tr>
+</table>
+<figcaption><b>Table 8.2</b> Gluon splitting amplitudes in this book's conventions. The script checks all eight entries against Berends–Giele, for \(n=5,6\) including NMHV amplitudes, at \(z=0.3\) and \(0.75\).</figcaption>
+</figure>
+<p>Many references label a splitting amplitude by the helicity of \(P\) as an outgoing leg of the splitting, which is \(-h\). Their phases also depend on their spinor conventions. Compare tables by the pattern of zeros and by \(\abs{\mathrm{Split}}^2\), not by signs.</p>
+
+<div class="box derive" id="der-8-2"><p class="box-title">Derivation 8.2 · fill in the blanks <span class="tag">two splitting amplitudes from Parke–Taylor</span></p>
+<p>Take an MHV amplitude with minus gluons \(i,j\) and adjacent plus gluons \(a,b\), with neighbours \(x\) before \(a\) and \(y\) after \(b\). The \(a,b\) part of the denominator of (8.1) is \(\ang{x}{a}\ang{a}{b}\ang{b}{y}\). In the collinear limit \(\ang{x}{a}\to\sqrt z\,\ang{x}{P}\) and \(\ang{b}{y}\to\sqrt{1-z}\,\ang{P}{y}\). What is left is the \((n-1)\)-point Parke–Taylor denominator with \(P^+\) in place of \(a,b\), times \(\sqrt{z(1-z)}\,\ang{a}{b}\). So</p>
+<p>\(\mathrm{Split}_+(a^+,b^+)=\) <span class="blank">\(\dfrac{1}{\sqrt{z(1-z)}\,\ang{a}{b}}\)</span>.</p>
+<p>Now let \(a=i\) be a minus gluon instead. The denominator behaves the same way, and the numerator becomes \(\ang{a}{j}^4\to\) <span class="blank">\(z^2\ang{P}{j}^4\)</span>. This is the numerator of an \((n-1)\)-point MHV amplitude whose minus gluons are \(P\) and \(j\). Hence</p>
+<p>\(\mathrm{Split}_-(a^-,b^+)=\) <span class="blank">\(\dfrac{z^2}{\sqrt{z(1-z)}\,\ang{a}{b}}\)</span>.</p>
+<p>The \([ab]\) column cannot come from an MHV amplitude, whose only brackets are angles. For \(a^-b^+\) it multiplies \(A_{n-1}(\dots P^+\dots)\), which has a single minus gluon \(j\) and is <span class="blank">\(0\)</span>.</p>
+</div>
+
+<div class="box example" id="eg-8-3"><p class="box-title">Example 8.3 <span class="tag">three collinear pairs of \(A_5(1^-2^-3^+4^+5^+)\)</span></p>
+<p><b>\(4\parallel5\)</b>, helicities \((+,+)\). Only \(\mathrm{Split}_+\) contributes:</p>
+\[
+\begin{aligned}
+A_5(1^-2^-3^+4^+5^+)&\to\frac{1}{\sqrt{z(1-z)}\,\ang{4}{5}}\cdot\frac{i\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{P}\ang{P}{1}}\\
+&=\mathrm{Split}_+(4^+,5^+)\,A_4(1^-2^-3^+P^+) .
+\end{aligned}
+\]
+<p><b>\(2\parallel3\)</b>, helicities \((-,+)\). The \(\ang{2}{3}\) pole multiplies \(A_4(1^-P^-4^+5^+)\) with \(\mathrm{Split}_-=z^2/(\sqrt{z(1-z)}\ang{2}{3})\). The \(\sq{2}{3}\) term multiplies \(A_4(1^-P^+4^+5^+)=0\).</p>
+<p><b>\(1\parallel2\)</b>, helicities \((-,-)\). \(\mathrm{Split}_+(a^-,b^-)=0\), and \(\mathrm{Split}_-\) multiplies \(A_4(P^-3^+4^+5^+)=0\). So there is no singularity at all. Indeed (8.1) gives \(A_5\propto\ang{1}{2}^3\to0\). (Two incoming beams are never collinear on real momenta, but (8.9) is a statement about the function, and it holds on complex momenta.)</p>
+</div>
+
+<div class="tool" id="tool-8-4"><div class="tool-head"><span>Tool 8.4 · Collinear limit</span><span class="hint-text">the last two gluons become collinear; move \(z\), flip helicities, try an NMHV point at \(n=6\)</span></div><div class="tool-body" data-tool="u08-limits" data-mode="coll"></div></div>
+<p>The tool uses complex momenta. It splits the last leg \(P\) of a random \((n-1)\)-point configuration into \(a\) and \(b\) with a small parameter \(\delta\), so that \(\ang{a}{b}\) and \(\sq{a}{b}\) are both of order \(\delta\). It then compares both sides of (8.9) using Table 8.2.</p>
+
+<p><b>Squaring.</b> On real momenta \(\abs{\ang{a}{b}}^2=\abs{\sq{a}{b}}^2=s_{ab}\), so for each \(h\) the sum of the squares of a column of Table 8.2 is</p>
+\[
+\begin{aligned}
+\sum_{h_a,h_b}\abs{\mathrm{Split}_h(a,b)}^2&=\frac{1+z^4+(1-z)^4}{z(1-z)\,s_{ab}}\\
+&=\frac{2}{s_{ab}}\left[\frac{z}{1-z}+\frac{1-z}{z}+z(1-z)\right].
+\end{aligned} \tag{8.10}
+\]
+<p>The same function appears for \(h=+\) and \(h=-\). There are also cross terms between \(A_{n-1}(P^+)\) and \(A_{n-1}(P^-)\). They are proportional to \(\ang{a}{b}/\sq{a}{b}\), a phase that rotates with the azimuthal angle of the splitting plane around \(\vec P\), and they average to zero over that angle. After the average,</p>
+\[
+\sum_{\rm hel}\abs{A_n}^2\ \to\ \frac{2}{s_{ab}}\left[\frac{z}{1-z}+\frac{1-z}{z}+z(1-z)\right]\sum_{\rm hel}\abs{A_{n-1}}^2 .
+\]
+<p>The script checks this for \(6\to5\) on real momenta. At a single azimuth the two sides differ at the per-mille level. The average over eight equally spaced azimuths agrees to \(10^{-5}\), the size of the \(O(\delta)\) corrections. With full colour, (8.11) below turns this into</p>
+\[
+\sum\abs{\M_n}^2\ \to\ \frac{2g^2}{s_{ab}}\,\hat P_{gg}(z)\sum\abs{\M_{n-1}}^2,\qquad \hat P_{gg}(z)=2N\left[\frac{z}{1-z}+\frac{1-z}{z}+z(1-z)\right],
+\]
+<p>where the sums run over all colours and helicities. \(\hat P_{gg}\) is the Altarelli–Parisi \(g\to gg\) splitting function, with \(C_A=N\). At \(n=5\), 12 of the 24 orderings have \(a\) and \(b\) adjacent: two (\(ab\) and \(ba\)) for each of the six four-point orderings. That supplies the 2, and the extra power of \(N\) in (8.11) supplies the \(N\). At \(n=5\) the cross terms vanish identically, because \(A_4(P^+)\) and \(A_4(P^-)\) cannot both be non-zero. The script checks the full-colour statement there.</p>
+
+<div class="exercise" id="ex-8-9"><p class="box-title">Exercise 8.9 <span class="tag">a square-bracket splitting amplitude</span></p>
+<p>Derive \(\mathrm{Split}_+(a^-,b^+)\) from the \(\overline{\rm MHV}\) formula (8.2). Take \(b\) and \(j\) to be its two plus gluons, and keep track of \((-1)^n\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>The numerator is \(\sq{b}{j}^4\to(1-z)^2\sq{P}{j}^4\). The denominator \(\sq{x}{a}\sq{a}{b}\sq{b}{y}\to\sqrt{z(1-z)}\,\sq{a}{b}\,\sq{x}{P}\sq{P}{y}\). What remains is the \((n-1)\)-point \(\overline{\rm MHV}\) amplitude with plus gluons \(P\) and \(j\), except that its prefactor is \((-1)^{n-1}\), not \((-1)^n\). So</p>
+\[
+\begin{gathered}
+A_n\to\frac{(-1)^n}{(-1)^{n-1}}\frac{(1-z)^2}{\sqrt{z(1-z)}\,\sq{a}{b}}A_{n-1}(\dots P^+\dots),\\[4pt]
+\mathrm{Split}_+(a^-,b^+)=-\frac{(1-z)^2}{\sqrt{z(1-z)}\,\sq{a}{b}} .
+\end{gathered}
+\]
+<p>It has \((1-z)^2\), not \(z^2\), because the plus gluon \(b\) carries the momentum fraction \(1-z\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-10"><p class="box-title">Exercise 8.10 <span class="tag">the splitting function</span></p>
+<p>Prove both equalities in (8.10).</p>
+<details class="solution"><summary>Solution</summary>
+<p>For \(h=+\) the column contains \(1\), \((1-z)^4\) and \(z^4\), each over \(z(1-z)s_{ab}\). For \(h=-\) it contains \(z^4\), \((1-z)^4\) and \(1\), the same three. For the second equality put \(w=z(1-z)\). Then \(z^2+(1-z)^2=1-2w\), so \(z^4+(1-z)^4=(1-2w)^2-2w^2\) and \(1+z^4+(1-z)^4=2(1-w)^2\). On the other side, \(w\,[z/(1-z)+(1-z)/z+w]=z^2+(1-z)^2+w^2=(1-w)^2\). Both sides equal \(2(1-w)^2/(w\,s_{ab})\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-11"><p class="box-title">Exercise 8.11 <span class="tag">the pattern of Table 8.2</span></p>
+<p>(a) Show that the entry in row \((-h_a,-h_b)\), column \(-h\) follows from the entry in row \((h_a,h_b)\), column \(h\) by \(\ang{a}{b}\to-\sq{a}{b}\). (b) Anticipating <a href="unit-10.html">Unit 10</a>: near the pole, \(\mathrm{Split}_h(a,b)\) is, up to a phase and a \(z\)-dependent factor, a three-point amplitude \(A_3(a^{h_a},b^{h_b},(-P)^{-h})\) divided by \(s_{ab}\). Use this to explain the two zeros, and why the non-zero entries sit in the columns they do.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Compare row by row: \(1/\ang{a}{b}\) becomes \(-1/\sq{a}{b}\) between \((+,+)\) and \((-,-)\), and \(z^2/\ang{a}{b}\) becomes \(-z^2/\sq{a}{b}\) between \((-,+)\) and \((+,-)\). The minus sign is the ratio \((-1)^n/(-1)^{n-1}\) of the prefactors of (8.2) (Exercise 8.9). On real momenta it is also parity: conjugating \(\ang{a}{b}\) gives \(-\sq{a}{b}\) for two final-state gluons.</p>
+<p>(b) A three-point amplitude is non-zero only with two minus and one plus helicity, which makes it a function of angle brackets, or with one minus and two plus, which makes it a function of square brackets (<a href="unit-09.html">Unit 9</a>). \(\mathrm{Split}_-(a^+,b^+)\) would need \(A_3(+,+,+)\) and \(\mathrm{Split}_+(a^-,b^-)\) would need \(A_3(-,-,-)\), so both vanish. For \(\mathrm{Split}_+(a^+,b^+)\) the helicities are \((+,+,-)\), so \(A_3\) is built from square brackets and is of order \(\sq{a}{b}\). Dividing by \(s_{ab}=\ang{a}{b}\sq{b}{a}\) leaves a \(1/\ang{a}{b}\) pole. In the same way every \((+,+,-)\)-type triple lands in the \(\ang{a}{b}\) column and every \((-,-,+)\)-type triple in the \(\sq{a}{b}\) column.</p>
+</details>
+</div>
+
+<h2 id="s8-5" data-short="8.5 Five gluons">8.5 Squaring: five gluons</h2>
+<p>Parke–Taylor makes the squared amplitude for \(gg\to ggg\) a one-line formula. Two facts go in. The first is the colour sum (6.16) of <a href="unit-06.html">Unit 6</a>, which is exact for five gluons:</p>
+\[
+\sum_{\rm colours}\abs{\M_5}^2=g^6N^3(N^2-1)\sum_{\sigma\in S_4}\abs{A_5(1,\sigma_2,\sigma_3,\sigma_4,\sigma_5)}^2 . \tag{8.11}
+\]
+<p>The sum runs over all 24 orderings with leg 1 first. Reflection pairs them, so it is twice the sum over 12 reflection-inequivalent orderings. One way to choose the 12 is to keep the orderings in which 2 comes before 3, since reflection reverses the order of every pair. The script checks (8.11) twice, with explicit \(\SU(3)\) generators. It builds the \(24\times24\) colour matrix and also sums the full-colour Feynman rules over all \(8^5\) colour labels.</p>
+<p>The second fact is that Parke–Taylor fixes every helicity amplitude. Of the \(2^5=32\) configurations, 12 vanish: all \(+\), all \(-\), and the ten with a single \(+\) or a single \(-\). The other 20 are 10 MHV and 10 \(\overline{\rm MHV}\). By Example 8.1, for an ordering \(\sigma\)</p>
+\[
+\abs{A_5(\sigma)}^2=\frac{s_{ij}^4}{\abs{\Pi_\sigma}},\qquad \Pi_\sigma=s_{\sigma_1\sigma_2}s_{\sigma_2\sigma_3}s_{\sigma_3\sigma_4}s_{\sigma_4\sigma_5}s_{\sigma_5\sigma_1},
+\]
+<p>where \(i,j\) are the two minus gluons for MHV and the two plus gluons for \(\overline{\rm MHV}\). In the physical region \(\Pi_\sigma\gt0\) for every ordering (Exercise 8.13), so the absolute value can be dropped. Each unordered pair \(\{i,j\}\) occurs once as MHV and once as \(\overline{\rm MHV}\), so</p>
+\[
+\sum_{\rm hel}\abs{A_5(\sigma)}^2=\frac{2\sum_{i\lt j}s_{ij}^4}{\Pi_\sigma} .
+\]
+<p>The numerator is the same for every ordering and is fully symmetric. Combining with (8.11) and averaging over the \(2\cdot2\cdot8\cdot8=256\) initial helicities and colours gives \(N^3(N^2-1)\cdot2\cdot2/256=864/256=27/8\) for \(N=3\), and</p>
+\[
+\big\langle\abs{\M(gg\to ggg)}^2\big\rangle=\frac{27}{8}\,g^6\sum_{i\lt j}s_{ij}^4\sum_{\sigma\in S_4/\mathbb Z_2}\frac{1}{s_{\sigma_1\sigma_2}s_{\sigma_2\sigma_3}s_{\sigma_3\sigma_4}s_{\sigma_4\sigma_5}s_{\sigma_5\sigma_1}} . \tag{8.12}
+\]
+<p>The second sum runs over the 12 reflection-inequivalent orderings with \(\sigma_1=1\). No identical-particle factor for the three final gluons is included; it belongs to the phase-space integral. The script checks (8.12) against the explicit colour sum at three phase-space points. This result was first obtained from Feynman diagrams in the early 1980s, before the colour decomposition existed. With the decomposition it is a homework problem, of the kind set in Schwartz's Problem 27.6.</p>
+
+<div class="box example" id="eg-8-4"><p class="box-title">Example 8.4 <span class="tag">counting the 27/8</span></p>
+<p>Start from the colour- and helicity-summed square and follow the factors:</p>
+<ul>
+<li>Colour: \(N^3(N^2-1)=27\cdot8=216\) for \(\SU(3)\).</li>
+<li>Orderings: \(\sum_{24}=2\sum_{12}\), a factor 2.</li>
+<li>Helicities: MHV plus \(\overline{\rm MHV}\) give \(2\sum_{i\lt j}s_{ij}^4\), another factor 2.</li>
+<li>Average: two gluon helicities and eight colours for each beam, \(1/256\).</li>
+</ul>
+<p>Altogether \(216\cdot2\cdot2/256=864/256=27/8\). For general \(N\) the coefficient is \(4N^3(N^2-1)/(4(N^2-1)^2)=N^3/(N^2-1)\). The same counting at four points, with three orderings and the six non-vanishing helicity configurations, gives the \(gg\to gg\) result (7.23) of <a href="unit-07.html">Unit 7</a>. There every configuration is both MHV and \(\overline{\rm MHV}\), so the factor 2 from helicities is not there.</p>
+</div>
+
+<div class="exercise" id="ex-8-12"><p class="box-title">Exercise 8.12 <span class="tag">the Mercedes configuration</span></p>
+<p>Take \(\sqrt s=2\) (so \(s=4\)). Choose an event in which the three final gluons have equal energies and lie in the plane perpendicular to the beam, at \(120^\circ\) to each other. (a) Show that \(s_{1j}=s_{2j}=-s/3\) and \(s_{jk}=s/3\) for final gluons \(j,k\). (b) Show that \(\sum_{i\lt j}s_{ij}^4=\frac{10}{9}s^4=2560/9\). (c) Show that the 12 orderings split into 6 with 1 and 2 adjacent and 6 without, and that \(\sum_{12}1/\Pi_\sigma=243/128\). (d) Evaluate (8.12).</p>
+<details class="hint"><summary>Hint</summary><p>Each of the ten edges of the complete graph on five vertices lies in 6 of the 12 cyclic orderings.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Each final gluon has energy \(2/3\). With all momenta incoming, the final gluons have \(p_j=-(\tfrac23,\vec k_j)\) and \(\abs{\vec k_j}=\tfrac23\perp\hat z\). Then \(s_{1j}=2p_1\cdot p_j=-2(1\cdot\tfrac23-0)=-\tfrac43=-s/3\), and the same for \(s_{2j}\). Also \(s_{jk}=2(\tfrac23)^2(1-\cos120^\circ)=\tfrac43=s/3\).</p>
+<p>(b) \(s_{12}^4=s^4\). The six invariants \(s_{1j},s_{2j}\) and the three \(s_{jk}\) all have \(s_{ab}^4=s^4/81\). The sum is \(s^4(1+9/81)=\frac{10}{9}s^4=\frac{10}{9}\cdot256=\frac{2560}{9}\).</p>
+<p>(c) By the hint, the edge \(\{1,2\}\) is in 6 orderings. In those, \(\Pi_\sigma=s_{12}\,s_{2x}\,s_{xy}\,s_{yz}\,s_{z1}=s\cdot(-\tfrac s3)^2(\tfrac s3)^2=s^5/81\). In the other 6, 1 and 2 are separated, as in \((1,x,2,y,z)\), and \(\Pi_\sigma=s_{1x}s_{x2}s_{2y}s_{yz}s_{z1}=(-\tfrac s3)^4\tfrac s3=s^5/243\). So \(\sum_{12}1/\Pi_\sigma=(6\cdot81+6\cdot243)/s^5=1944/s^5=1944/1024=243/128\).</p>
+<p>(d) \(\langle\abs{\M}^2\rangle=\frac{27}{8}\cdot\frac{10}{9}s^4\cdot\frac{1944}{s^5}\,g^6=\frac{7290\,g^6}{s}\), which is \(1822.5\,g^6\) at \(s=4\). The script checks every number in this exercise.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-13"><p class="box-title">Exercise 8.13 <span class="tag">signs and counting</span></p>
+<p>(a) With all momenta incoming, \(s_{ab}\gt0\) if \(a\) and \(b\) are both initial or both final, and \(s_{ab}\lt0\) otherwise. Show that \(\Pi_\sigma\gt0\) for every ordering of a \(2\to3\) process. Does it hold for \(2\to n-2\) in general? (b) Count the non-vanishing helicity configurations for \(n\) gluons at tree level, for \(n=4,5,6\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Write \(\eta_a=+1\) for initial and \(-1\) for final legs. Then \(\operatorname{sign}s_{ab}=\eta_a\eta_b\), and \(\operatorname{sign}\Pi_\sigma=\prod_k\eta_{\sigma_k}\eta_{\sigma_{k+1}}=\prod_a\eta_a^2=1\), because each leg appears in exactly two adjacent pairs. This works for any number of legs and any ordering, so \(\Pi_\sigma\gt0\) always holds in the physical region.</p>
+<p>(b) Exclude the configurations with zero or one gluon of either helicity, \(2(1+n)\) of them. That leaves \(2^n-2n-2\) non-vanishing configurations. For \(n=4\) this gives \(16-10=6\), all MHV and \(\overline{\rm MHV}\) at once. For \(n=5\) it gives \(32-12=20\) (10 + 10). For \(n=6\) it gives \(64-14=50=15+15+20\), and the 20 NMHV amplitudes are not Parke–Taylor (§8.7). The script confirms the six-gluon count.</p>
+</details>
+</div>
+
+<div class="box note" id="note-8-1"><p class="box-title">Note <span class="tag">leading colour stops being exact at six gluons</span></p>
+<p>For \(n\ge6\) the colour sum (6.15) has genuine \(1/N^2\) corrections. For example, \(\sum_{\rm col}\abs{\M_6}^2=g^8N^4(N^2-1)\big[\sum_{120}\abs{A_6}^2+O(1/N^2)\big]\), and the relations of §8.2 do not remove the correction. The script computes the exact six-gluon colour matrix from the Fierz identity. At \(N=3\) the helicity-summed leading-colour formula is off by between \(10^{-5}\) and \(10^{-2}\), depending on the phase-space point, and the deviation falls like \(1/N^2\) as \(N\) grows. So the leading-colour formula is not an identity at six points: it is an approximation that is good to about a percent. Five points is the last place where (8.11) is exact.</p>
+</div>
+
+<h2 id="s8-6" data-short="8.6 Quarks">8.6 Amplitudes with quarks</h2>
+<p><a href="unit-06.html">Unit 6</a> set up the colour decomposition for one quark line. Leg 1 is the antiquark and leg 2 the quark, both incoming, with colour indices \(i_1\) and \(j_2\). Then</p>
+\[
+\begin{aligned}
+i\M_n(1_{\bar q},2_q,3,\dots,n)&=g^{n-2}\sum_{\rho\in S_{n-2}}\big(\Tt^{a_{\rho_1}}\cdots\Tt^{a_{\rho_{n-2}}}\big)_{i_1}{}^{j_2}\\
+&\qquad\times A_n(1_{\bar q},\rho_1,\dots,\rho_{n-2},2_q) .
+\end{aligned} \tag{8.13}
+\]
+<p>This is (6.17). The antiquark 1 of helicity \(\mp\) contributes \(\abra{1}\) or \(\sbra{1}\), and the quark 2 of helicity \(\mp\) contributes \(\aket{2}\) or \(\sket{2}\). Two classes of amplitude vanish:</p>
+<ul>
+<li><b>Equal helicities on the line.</b> A massless line connects \(\abra{\cdot}\) to \(\sket{\cdot}\) through an odd number of \(\gamma\) matrices (<a href="unit-03.html">Unit 3</a>). So the amplitude vanishes unless \(h_1=-h_2\). For a physical \(q\bar q\) pair in the final state, this means that the two fermions have opposite helicities, which is helicity conservation.</li>
+<li><b>All gluons \(+\).</b> Say the antiquark has helicity \(-\), and choose every reference spinor equal to \(\lambda_1\). Then each \(\eps_j^+\propto\aket{1}\sbra{j}\) carries an undotted \(\lambda_1\), and so does \(\abra{1}\): \(n-1\) copies in all. The numerator of a diagram contains at most \(n-3\) momenta, one for each three-gluon vertex and each quark propagator, and each momentum supplies one undotted spinor. So at least two copies of \(\lambda_1\) must be contracted with each other, and every diagram vanishes. This is the counting argument of <a href="unit-07.html">Unit 7</a>, done with spinors. If instead the quark has helicity \(-\), use \(\lambda_2\).</li>
+</ul>
+<p>The first non-zero amplitudes therefore have exactly one gluon \(j\) of helicity \(-\):</p>
+\[
+\begin{aligned}
+A_n(1_{\bar q}^-,\rho,2_q^+)&=\frac{-i\ang{1}{j}^3\ang{2}{j}}{\ang{1}{\rho_1}\ang{\rho_1}{\rho_2}\cdots\ang{\rho_{n-2}}{2}\ang{2}{1}},\\[10pt]
+A_n(1_{\bar q}^+,\rho,2_q^-)&=\frac{+i\ang{2}{j}^3\ang{1}{j}}{\ang{1}{\rho_1}\ang{\rho_1}{\rho_2}\cdots\ang{\rho_{n-2}}{2}\ang{2}{1}} .
+\end{aligned} \tag{8.14}
+\]
+<p>Unit 6 quoted these as (6.19). The denominator is the Parke–Taylor factor of the cyclic order \((1,\rho,2)\). The script checks (8.14) against the full-colour Feynman rules, with Dirac spinors and explicit \(\SU(3)\) matrices, for \(n=4,5,6\) and two choices of colours per helicity. It also checks that the vanishing amplitudes vanish.</p>
+<p><b>Why the formula has this form.</b> Little-group scaling (<a href="unit-09.html">Unit 9</a>) requires \(A\) to carry weight \(-2h\) in each leg's angle spinor. Compare (8.14) with the gluon amplitude \(A_n(1^-,\rho,2^+)\) for the same ordering, which has \(\ang{1}{j}^4\) on top. The ratio \(\ang{2}{j}/\ang{1}{j}\) lowers the weight of leg 1 from 2 (helicity \(-1\)) to 1 (helicity \(-\frac12\)). It also raises the weight of leg 2 from \(-2\) to \(-1\), and leaves leg \(j\) alone. In a supersymmetric theory this is exact: the supersymmetric Ward identities give \(A(1_{\bar\Lambda}^-,\rho,2_\Lambda^+)=(\ang{2}{j}/\ang{1}{j})\,A(1^-,\rho,2^+)\) for a gluino \(\Lambda\), up to a convention-dependent sign. At tree level a single fermion line never closes into a loop, so its colour representation enters only through the colour factors. The colour-ordered amplitudes for a quark are therefore those of a gluino, and (8.14) follows. The overall sign is fixed by comparison with the Feynman rules. Proofs are in Dixon's TASI lectures (hep-ph/9601359) and in Elvang and Huang, ch. 4. <a href="unit-11.html">Unit 11</a> also derives (8.14) by recursion.</p>
+
+<div class="box note" id="note-8-2"><p class="box-title">Note <span class="tag">ordering conventions for a quark line</span></p>
+<p>We put the gluons between the antiquark and the quark, as in \((1_{\bar q},\rho,2_q)\). Much of the literature, and <a href="unit-12.html">Unit 12</a>, uses the order \((1_{\bar q},2_q,3,\dots,n)\) instead, with the quarks adjacent. The two are related by the reflection identity of Unit 6, \(A(1_{\bar q},2_q,\rho^T)=(-1)^nA(1_{\bar q},\rho,2_q)\). In that order the first formula of (8.14) becomes</p>
+\[
+A(1_{\bar q}^-,2_q^+,3,\dots,n)=(-1)^nA(1_{\bar q}^-,n,\dots,3,2_q^+)=\frac{-i\ang{1}{j}^3\ang{2}{j}}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}} .
+\]
+<p>Reversing the \(n\) brackets of the denominator gives a second \((-1)^n\), so the two signs cancel. The script checks the relation for \(n=5,6\). Other books also differ in the sign of the quark–gluon vertex and in the phases of the external spinors. Compare quark amplitudes between references through \(\abs{A}^2\), or through ratios such as the one in the last paragraph.</p>
+</div>
+
+<h3>Two quark lines</h3>
+<p>With two quark lines \((1_{\bar q},2_q)\) and \((3_{\bar Q},4_Q)\) of different flavours, there is one diagram at order \(g^2\): a gluon exchanged in the \(s_{12}\) channel. Its colour factor is \(\sum_x\Tt^x{}_{i_1}{}^{j_2}\,\Tt^x{}_{i_3}{}^{j_4}\), and</p>
+\[
+i\M=g^2\,\Tt^x{}_{i_1}{}^{j_2}\,\Tt^x{}_{i_3}{}^{j_4}\,A(1_{\bar q},2_q;3_{\bar Q},4_Q),\qquad A=\pm\frac{i\ang{m}{m'}^2}{\ang{1}{2}\ang{3}{4}} . \tag{8.15}
+\]
+<p>Here \(m,m'\) are the two fermions with helicity \(-\). It requires \(h_1=-h_2\) and \(h_3=-h_4\). The sign is \(+\) if the two antiquarks have opposite helicities and \(-\) if they are equal (Exercise 8.14). For identical quarks, a second diagram pairs \((1,4)\) and \((3,2)\). Fermi statistics gives it a relative minus sign: \(\M=\M_t-\M_u\) in an obvious notation. The script checks (8.15) and its sign against the Feynman rules for every helicity and several colour assignments.</p>
+<p>The colour algebra rests on the Fierz identity of Unit 6, which the script checks entry by entry:</p>
+\[
+\sum_x\Tt^x{}_i{}^j\,\Tt^x{}_k{}^l=\delta_i{}^l\delta_k{}^j-\frac1N\,\delta_i{}^j\delta_k{}^l .
+\]
+
+<div class="box derive" id="der-8-3"><p class="box-title">Derivation 8.3 · fill in the blanks <span class="tag">four-quark colour sums</span></p>
+<p>Write \(C_t=\sum_x\Tt^x{}_{i_1}{}^{j_2}\Tt^x{}_{i_3}{}^{j_4}\) and \(C_u=\sum_x\Tt^x{}_{i_1}{}^{j_4}\Tt^x{}_{i_3}{}^{j_2}\). By Fierz,</p>
+\[
+C_t=\delta_{i_1}{}^{j_4}\delta_{i_3}{}^{j_2}-\tfrac1N\delta_{i_1}{}^{j_2}\delta_{i_3}{}^{j_4},\qquad C_u=\delta_{i_1}{}^{j_2}\delta_{i_3}{}^{j_4}-\tfrac1N\delta_{i_1}{}^{j_4}\delta_{i_3}{}^{j_2} .
+\]
+<p>Sum over the four indices, counting a free index as \(N\) and a closed chain of deltas as \(N\). The square of the first term of \(C_t\) gives \(N^2\). The cross term gives \(-\frac2N\cdot\) <span class="blank">\(N\)</span>. The square of the second term gives \(\frac{1}{N^2}N^2=1\). So</p>
+<p>\(\sum_{\rm col}\abs{C_t}^2=N^2-2+1=\) <span class="blank">\(N^2-1\)</span>, which is 8 for \(\SU(3)\). For the interference, the four products give \(N-\frac{N^2}{N}-\frac{N^2}{N}+\frac{N}{N^2}\), so</p>
+<p>\(\sum_{\rm col}C_tC_u^*=\) <span class="blank">\(-\dfrac{N^2-1}{N}\)</span>, which is \(-8/3\) for \(\SU(3)\).</p>
+<p>Hence, for identical quarks with \(\M=g^2(C_tA_t-C_uA_u)\),</p>
+\[
+\sum_{\rm col}\abs{\M}^2=g^4(N^2-1)\Big[\abs{A_t}^2+\abs{A_u}^2+\frac2N\operatorname{Re}\big(A_tA_u^*\big)\Big] . \tag{8.16}
+\]
+<p>For different flavours only \(\abs{A_t}^2\) survives. The interference term is suppressed by \(1/N\) relative to the leading terms. The script checks (8.16) against an explicit sum over the 81 colour assignments, and it checks the \(\bar qqgg\) colour factors behind (6.21) the same way.</p>
+</div>
+
+<div class="box example" id="eg-8-5"><p class="box-title">Example 8.5 <span class="tag">\(q\bar q\to gg\), from amplitudes to the table</span></p>
+<p>Example 6.7 of Unit 6 computed the amplitudes for \(1_{\bar q}^-2_q^+3^-4^+\), with \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\):</p>
+\[
+\abs{A(1_{\bar q}^-,3^-,4^+,2_q^+)}^2=\frac{tu}{s^2},\qquad \abs{A(1_{\bar q}^-,4^+,3^-,2_q^+)}^2=\frac{t^3}{us^2},\qquad \abs{A_{34}+A_{43}}^2=\frac tu .
+\]
+<p>The sum \(A_{34}+A_{43}=-i\ang{1}{3}^2/(\ang{1}{4}\ang{4}{2})\) has only one gluon pole: it is the amplitude with both gluons replaced by photons. Insert these into the colour sum (6.21):</p>
+\[
+\frac{N^2-1}{N}\Big[N^2\Big(\frac{tu}{s^2}+\frac{t^3}{us^2}\Big)-\frac tu\Big]=\frac{N^2-1}{N}\,\frac tu\Big[N^2\frac{t^2+u^2}{s^2}-1\Big].
+\]
+<p>The gluon helicities \(3^+4^-\) give the same with \(t\leftrightarrow u\), and \(t/u+u/t=(t^2+u^2)/(tu)\). Flipping both quark helicities doubles the result. The initial-state average is \(1/(2\cdot2\cdot3\cdot3)=1/36\), and \(2\cdot\frac83/36=\frac4{27}\). So</p>
+\[
+\begin{aligned}
+\big\langle\abs{\M(q\bar q\to gg)}^2\big\rangle&=\frac{4}{27}\,g^4\,\frac{t^2+u^2}{tu}\Big[\frac{9(t^2+u^2)}{s^2}-1\Big]\\
+&=g^4\Big[\frac{32}{27}\frac{t^2+u^2}{tu}-\frac83\frac{t^2+u^2}{s^2}\Big] .
+\end{aligned} \tag{8.17}
+\]
+<p>For the second form, use \(s+t+u=0\), so \(s^2=t^2+u^2+2tu\). Then \(\frac{(t^2+u^2)^2}{tus^2}=\frac{t^2+u^2}{tu}-\frac{2(t^2+u^2)}{s^2}\), and \(\frac43-\frac4{27}=\frac{32}{27}\). At \(90^\circ\), \(t=u=-s/2\), and (8.17) gives \(\frac{64}{27}-\frac43=\frac{28}{27}\approx1.04\) in units of \(g^4\). The script checks every step, including (6.21) against an explicit colour sum.</p>
+</div>
+
+<p><b>The \(2\to2\) table.</b> Every QCD \(2\to2\) process follows from (8.14), (8.15) and the gluon amplitudes, by colour sums and crossing. Table 8.3 collects the results in the form of Ellis, Stirling and Webber, <i>QCD and Collider Physics</i>, Table 7.1, which is also the form in the PDG review of cross-section formulae. We use \(s=(p_1+p_2)^2\), \(t=(p_1-p_3)^2\), \(u=(p_1-p_4)^2\) with physical momenta. Legs 1 and 2 are the beams, and leg 3 is the first final-state particle named. In the all-incoming language these are \(s_{12}\), \(s_{13}\), \(s_{14}\).</p>
+<figure>
+<table class="center">
+<tr><th>process</th><th>\(\langle\abs{\M}^2\rangle/g^4\)</th></tr>
+<tr><td>\(qq'\to qq'\)</td><td>\(\displaystyle \frac49\,\frac{s^2+u^2}{t^2}\)</td></tr>
+<tr><td>\(qq\to qq\)</td><td>\(\displaystyle \frac49\Big(\frac{s^2+u^2}{t^2}+\frac{s^2+t^2}{u^2}\Big)-\frac{8}{27}\,\frac{s^2}{ut}\)</td></tr>
+<tr><td>\(q\bar q\to q'\bar q'\)</td><td>\(\displaystyle \frac49\,\frac{t^2+u^2}{s^2}\)</td></tr>
+<tr><td>\(q\bar q\to q\bar q\)</td><td>\(\displaystyle \frac49\Big(\frac{s^2+u^2}{t^2}+\frac{t^2+u^2}{s^2}\Big)-\frac{8}{27}\,\frac{u^2}{st}\)</td></tr>
+<tr><td>\(q\bar q\to gg\)</td><td>\(\displaystyle \frac{32}{27}\,\frac{t^2+u^2}{tu}-\frac83\,\frac{t^2+u^2}{s^2}\)</td></tr>
+<tr><td>\(gg\to q\bar q\)</td><td>\(\displaystyle \frac16\,\frac{t^2+u^2}{tu}-\frac38\,\frac{t^2+u^2}{s^2}\)</td></tr>
+<tr><td>\(qg\to qg\)</td><td>\(\displaystyle -\frac49\,\frac{s^2+u^2}{su}+\frac{u^2+s^2}{t^2}\)</td></tr>
+<tr><td>\(gg\to gg\)</td><td>\(\displaystyle \frac92\Big(3-\frac{tu}{s^2}-\frac{su}{t^2}-\frac{st}{u^2}\Big)\)</td></tr>
+</table>
+<figcaption><b>Table 8.3</b> Spin- and colour-averaged squared matrix elements for massless QCD \(2\to2\) scattering. Final-state symmetry factors are not included. For every row, the script compares the full-colour Feynman rules (Dirac spinors, explicit \(\SU(3)\)), the colour-ordered formulas of this unit, and the table entry, at two angles.</figcaption>
+</figure>
+
+<div class="tool" id="tool-8-5"><div class="tool-head"><span>Tool 8.5 · The QCD \(2\to2\) table</span><span class="hint-text">click a row to plot it against \(\cos\theta\); move the angle</span></div><div class="tool-body" data-tool="u08-qcd"></div></div>
+<p>The tool evaluates each row twice at the chosen scattering angle. One value is the table formula. The other is built from the colour-ordered amplitudes (8.14), (8.15) and Parke–Taylor, squared and summed over helicities and colours. In the plot, the line is the table formula and the dots are the colour-ordered computation.</p>
+
+<div class="exercise" id="ex-8-14"><p class="box-title">Exercise 8.14 <span class="tag">four quarks from one diagram</span></p>
+<p>Derive (8.15) for \(1_{\bar q}^-2_q^+3_{\bar Q}^-4_Q^+\) from the single Feynman diagram. Use the colour-ordered vertex \(-\frac{i}{\sqrt2}\gamma^\mu\) of Unit 6, the propagator \(-ig_{\mu\nu}/s_{12}\) and the Fierz identity \(\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=2\ang{1}{3}\sq{4}{2}\) of Unit 3. Then do \(3_{\bar Q}^+4_Q^-\).</p>
+<details class="hint"><summary>Hint</summary><p>Momentum conservation sandwiched between \(\abra{3}\) and \(\sket{2}\) gives \(\ang{3}{1}\sq{1}{2}+\ang{3}{4}\sq{4}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>The couplings and the propagator give \((-\frac{i}{\sqrt2})^2(-\frac{i}{s_{12}})=\frac{i}{2s_{12}}\). With Fierz,</p>
+\[
+A=\frac{i}{2s_{12}}\asb{1}{\gamma^\mu}{2}\asb{3}{\gamma_\mu}{4}=\frac{i\ang{1}{3}\sq{4}{2}}{s_{12}} .
+\]
+<p>The hint gives \(\sq{4}{2}=\ang{1}{3}\sq{1}{2}/\ang{3}{4}\), and \(s_{12}=\ang{1}{2}\sq{2}{1}=-\ang{1}{2}\sq{1}{2}\). So \(A=-i\ang{1}{3}^2/(\ang{1}{2}\ang{3}{4})\). This is (8.15) with \(m,m'=1,3\), and the sign is \(-\) because the antiquarks 1 and 3 have equal helicity.</p>
+<p>For \(3^+4^-\), the second line is \(\sba{3}{\gamma_\mu}{4}=\asb{4}{\gamma_\mu}{3}\) by (3.3). Fierz now gives \(2\ang{1}{4}\sq{3}{2}\). Momentum conservation between \(\abra{4}\) and \(\sket{2}\) gives \(\sq{3}{2}=\ang{1}{4}\sq{1}{2}/\ang{4}{3}\). Hence \(A=\frac{i\ang{1}{4}^2\sq{1}{2}}{\ang{4}{3}\,s_{12}}=+\frac{i\ang{1}{4}^2}{\ang{1}{2}\ang{3}{4}}\), with \(+\) for opposite antiquark helicities.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-15"><p class="box-title">Exercise 8.15 <span class="tag">\(q\bar q\to q'\bar q'\)</span></p>
+<p>Use (8.15) to derive the third row of Table 8.3. The two lines are the incoming pair and the outgoing pair, and the exchanged gluon is in the \(s\) channel.</p>
+<details class="solution"><summary>Solution</summary>
+<p>On real momenta \(\abs{A}^2=s_{mm'}^2/s^2\), since \(\abs{\ang{a}{b}}^2=\abs{s_{ab}}\) and the gluon carries \(s_{12}=s_{34}=s\). Of the four helicity configurations allowed on the two lines, two have the minus fermions in a pair with invariant \(t\) and two in a pair with invariant \(u\). So \(\sum_{\rm hel}\abs{A}^2=2(t^2+u^2)/s^2\). The colour sum is \(N^2-1=8\) by Derivation 8.3, and the average is \(1/36\). The result is \(8\cdot2(t^2+u^2)/(36s^2)=\frac49(t^2+u^2)/s^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-8-16"><p class="box-title">Exercise 8.16 <span class="tag">crossing</span></p>
+<p>The colour- and spin-summed \(\sum\abs{\M}^2\), written in the all-incoming language, is one function for all processes with the same particles. Crossing a fermion between the initial and final state gives an overall factor \(-1\). Derive the \(gg\to q\bar q\) and \(qg\to qg\) rows from (8.17).</p>
+<details class="solution"><summary>Solution</summary>
+<p>For \(gg\to q\bar q\) nothing is crossed relative to \(q\bar q\to gg\), but the average is over gluons: \(1/(2\cdot2\cdot8\cdot8)=1/256\) instead of \(1/36\). Multiply (8.17) by \(36/256\): \(\frac{32}{27}\cdot\frac{36}{256}=\frac16\) and \(\frac83\cdot\frac{36}{256}=\frac38\). This is the sixth row.</p>
+<p>For \(qg\to qg\), exchange the incoming antiquark of \(q\bar q\to gg\) with an outgoing gluon. In the all-incoming language this swaps legs 2 and 3, so \(s\leftrightarrow t\). One fermion is crossed, giving \(-1\), and the average becomes \(1/(2\cdot2\cdot3\cdot8)=1/96\). So \(\langle\abs{\M}^2\rangle_{qg\to qg}(s,t,u)=-\frac{36}{96}\langle\abs{\M}^2\rangle_{q\bar q\to gg}(t,s,u)\). The coefficients are \(-\frac38\cdot\frac{32}{27}=-\frac49\) and \(+\frac38\cdot\frac83=1\), which give \(-\frac49\frac{s^2+u^2}{su}+\frac{s^2+u^2}{t^2}\), the seventh row. The script checks both crossings.</p>
+</details>
+</div>
+
+<h2 id="s8-7" data-short="8.7 Beyond MHV">8.7 Beyond MHV: six gluons</h2>
+<p>At six points Parke–Taylor no longer covers everything. Of the \(2^6=64\) helicity configurations, 14 vanish, 15 are MHV and 15 are \(\overline{\rm MHV}\). The remaining 20 have three gluons of each helicity. They are called <b>next-to-MHV</b> (NMHV), and none of them is a single Parke–Taylor term. Up to cyclic relabelling and reflection there are three distinct NMHV configurations: \(A_6(1^-2^-3^-4^+5^+6^+)\), \(A_6(1^-2^-3^+4^-5^+6^+)\) and \(A_6(1^-2^+3^-4^+5^-6^+)\). The first, with adjacent minus gluons, is</p>
+\[
+\begin{aligned}
+A_6(1^-2^-3^-4^+5^+6^+)={}&\frac{i\,\asb{1}{2+3}{4}^3}{\sq{2}{3}\sq{3}{4}\ang{5}{6}\ang{6}{1}\,s_{234}\,\asb{5}{3+4}{2}}\\
+&+\frac{i\,\asb{3}{4+5}{6}^3}{\sq{6}{1}\sq{1}{2}\ang{3}{4}\ang{4}{5}\,s_{345}\,\asb{5}{3+4}{2}} .
+\end{aligned} \tag{8.18}
+\]
+<p>The script checks (8.18) against Berends–Giele, which sums 38 colour-ordered diagrams. The full amplitude has 220 Feynman diagrams. Three features of (8.18) point to Part III.</p>
+<ul>
+<li><b>Multiparticle poles.</b> The terms have the three-particle poles \(1/s_{234}\) and \(1/s_{345}\). On such a pole the amplitude factorises into two four-point amplitudes, for example \(A_4(1^-,2^-,3^-,P^{\pm})\times A_4(-P^{\mp},4^+,5^+,6^+)\) on \(s_{123}\). Here one factor always vanishes: \(A_4(1^-2^-3^-P^+)\) has a single plus gluon, and \(A_4(1^-2^-3^-P^-)\) has none. So there is no \(1/s_{123}\) pole, while \(s_{234}\) splits the minus gluons as \(\{2,3\}\) and \(\{1\}\), both MHV. The same counting explains why MHV amplitudes have no multiparticle poles at all. On a multiparticle pole each factor has at least four legs, so each needs at least two minus gluons. The two external minus gluons and the one internal line supply only three.</li>
+<li><b>Spurious poles.</b> Both terms contain \(1/\asb{5}{3+4}{2}\). This is not a physical singularity, since no propagator of any diagram vanishes when \(\asb{5}{3+4}{2}=0\). The poles of the two terms cancel in the sum. The script approaches \(\asb{5}{3+4}{2}=0\) along a complex deformation of the momenta. Each term grows by a factor of more than \(10^3\), while their sum stays equal to Berends–Giele.</li>
+<li><b>Where it comes from.</b> Nobody would find (8.18) by simplifying 220 diagrams. It is what BCFW recursion produces directly, two terms for two factorisation channels (<a href="unit-11.html">Unit 11</a>). The other two NMHV classes come out of the same recursion.</li>
+</ul>
+
+<div class="tool" id="tool-8-6"><div class="tool-head"><span>Tool 8.6 · The six-gluon NMHV amplitude</span><span class="hint-text">left: Berends–Giele; right: the two terms of (8.18); try new points and real or complex momenta</span></div><div class="tool-body" data-tool="calc" data-n="6" data-kin="complex" data-lhs="A(---+++)" data-rhs="i*(&lt;1|2+3|4]^3/([23][34]&lt;56&gt;&lt;61&gt;s234&lt;5|3+4|2]) + &lt;3|4+5|6]^3/([61][12]&lt;34&gt;&lt;45&gt;s345&lt;5|3+4|2]))"></div></div>
+
+<p>The plan for Part III follows from this. <a href="unit-09.html">Unit 9</a> shows that three-point amplitudes are fixed by little-group scaling alone. <a href="unit-10.html">Unit 10</a> shows how amplitudes factorise on their poles, which is where the soft and collinear limits of §8.3–8.4 come from. <a href="unit-11.html">Unit 11</a> combines the two into BCFW recursion, which proves Parke–Taylor in a few lines and produces (8.18).</p>
+
+<div class="exercise" id="ex-8-17"><p class="box-title">Exercise 8.17 <span class="tag">six-gluon helicity bookkeeping</span></p>
+<p>(a) Verify the count \(64=14+15+15+20\). (b) Show that, up to cyclic relabelling and reflection, the 20 NMHV configurations of a fixed ordering \((123456)\) fall into the three classes listed above, of sizes 6, 12 and 2. (c) Use (8.18) to check the little-group weights of legs 1 and 4.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Configurations with \(k\) minus gluons number \(\binom6k\). The zeros are \(k=0,1,5,6\): \(1+6+6+1=14\). MHV is \(k=2\), \(\binom62=15\). \(\overline{\rm MHV}\) is \(k=4\), 15. NMHV is \(k=3\), \(\binom63=20\).</p>
+<p>(b) Classify the three minus positions on the hexagon by their gaps. Three in a row, \(\{i,i+1,i+2\}\), occur at 6 positions. Two adjacent and one separate (\(--+-++\) and its mirror \(-+--++\)) occur 6 times each, so 12 in all. Alternating, \(-+-+-+\), occurs twice. \(6+12+2=20\).</p>
+<p>(c) Under \(\lambda_i\to t\lambda_i\), \(\tilde\lambda_i\to t^{-1}\tilde\lambda_i\) the amplitude must scale as \(t^{-2h_i}\): \(t^2\) for leg 1 and \(t^{-2}\) for leg 4. Momenta are invariant, so \(s_{234}\), \(s_{345}\), \(\asb{5}{3+4}{2}\) and \(\asb{3}{4+5}{6}\) do not scale. Leg 1: the first term has \(\asb{1}{2+3}{4}^3\sim t^3\) over \(\ang{6}{1}\sim t\), giving \(t^2\). The second term has \(1/(\sq{6}{1}\sq{1}{2})\sim t^2\). Leg 4: the first term has \(\asb{1}{2+3}{4}^3\sim t^{-3}\) over \(\sq{3}{4}\sim t^{-1}\), giving \(t^{-2}\). The second term has \(1/(\ang{3}{4}\ang{4}{5})\sim t^{-2}\). Both terms scale correctly, as they must, since each is separately a residue of the amplitude (Unit 11).</p>
+</details>
+</div>
+
+<h2 id="s8-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>The Parke–Taylor formula (8.1) gives every MHV colour-ordered amplitude as one term, \(i\ang{i}{j}^4/(\ang{1}{2}\cdots\ang{n}{1})\), and (8.2) gives the \(\overline{\rm MHV}\) amplitudes. The script checks both against Feynman diagrams up to \(n=9\).</li>
+<li>Colour-ordered amplitudes obey cyclicity, reflection \((-1)^n\), \(\U(1)\) decoupling and the Kleiss–Kuijf relations. Parke–Taylor obeys them through the eikonal identity, which is Schouten.</li>
+<li>Soft and collinear limits: \(A_{n+1}\to\mathrm{Soft}\times A_n\) with \(\mathrm{Soft}^+=\ang{a}{b}/(\ang{a}{s}\ang{s}{b})\), and \(A_n\to\mathrm{Split}\times A_{n-1}\) with the splitting amplitudes of Table 8.2. Squared and summed, they give the Altarelli–Parisi function \(\hat P_{gg}\).</li>
+<li>For five gluons, colour sum and Parke–Taylor give \(\langle\abs{\M}^2\rangle=\frac{27}{8}g^6\sum s_{ij}^4\sum_{12}1/\Pi_\sigma\). Leading colour is exact for \(n\le5\) and only approximate from \(n=6\).</li>
+<li>With a quark line the MHV amplitudes are (8.14), related to Parke–Taylor by the factor \(\ang{2}{j}/\ang{1}{j}\). Four-quark amplitudes are one term, (8.15). With the Fierz colour sums these reproduce the whole QCD \(2\to2\) table.</li>
+<li>From six points on, NMHV amplitudes such as (8.18) have several terms, multiparticle poles and spurious poles. Computing them efficiently is the job of Part III.</li>
+</ul>
+
+<h2 id="s8-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2"><p>1. What is \(A_6(1^+2^-3^+4^+5^-6^+)\)?</p>
+<ol class="opts">
+<li>\(\dfrac{i\sq{2}{5}^4}{\sq{1}{2}\sq{2}{3}\cdots\sq{6}{1}}\)</li>
+<li>\(\dfrac{i\ang{2}{5}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{6}{1}}\)</li>
+<li>\(\dfrac{i\ang{2}{5}^4}{\ang{2}{5}\ang{5}{2}}\)</li>
+<li>\(0\), because the minus gluons are not adjacent</li>
+</ol>
+<p class="why">Parke–Taylor needs only the positions of the two minus gluons in the numerator. The denominator is the cyclic chain for the ordering, wherever the minus gluons sit.</p></div>
+
+<div class="q" data-answer="3"><p>2. A soft gluon \(s^+\) sits between \(a\) and \(b\) in the colour order. What multiplies \(A_n\)?</p>
+<ol class="opts">
+<li>\(\dfrac{\sq{a}{b}}{\sq{a}{s}\sq{s}{b}}\)</li>
+<li>\(\dfrac{\ang{a}{s}\ang{s}{b}}{\ang{a}{b}}\)</li>
+<li>\(\dfrac{\ang{a}{b}}{\ang{a}{s}\ang{s}{b}}\)</li>
+<li>\(\dfrac{1}{\ang{a}{s}}\)</li>
+</ol>
+<p class="why">Removing \(s\) from the Parke–Taylor denominator replaces \(\ang{a}{s}\ang{s}{b}\) by \(\ang{a}{b}\). The ratio is (8.7), exact for MHV and the leading soft behaviour for any helicities.</p></div>
+
+<div class="q" data-answer="1"><p>3. Which splitting amplitude vanishes?</p>
+<ol class="opts">
+<li>\(\mathrm{Split}_-(a^+,b^+)\)</li>
+<li>\(\mathrm{Split}_+(a^+,b^+)\)</li>
+<li>\(\mathrm{Split}_-(a^-,b^+)\)</li>
+<li>\(\mathrm{Split}_+(a^-,b^+)\)</li>
+</ol>
+<p class="why">It would need a three-point amplitude with three plus helicities, which vanishes. In Parke–Taylor language: when two plus gluons of an MHV amplitude become collinear, the result only ever contains \(P^+\) (Derivation 8.2).</p></div>
+
+<div class="q" data-answer="4"><p>4. For five gluons in \(\SU(N)\), the exact colour sum \(\sum_{\rm col}\abs{\M_5}^2\) is</p>
+<ol class="opts">
+<li>\(g^6N^3(N^2-1)\sum_{12}\abs{A_5}^2\), over reflection-inequivalent orderings</li>
+<li>\(g^6N^3(N^2-1)\big[\sum_{24}\abs{A_5}^2+O(1/N^2)\big]\), with a non-zero correction</li>
+<li>\(g^6N^5\sum_{24}\abs{A_5}^2\)</li>
+<li>\(g^6N^3(N^2-1)\sum_{24}\abs{A_5}^2\), over all orderings with leg 1 fixed</li>
+</ol>
+<p class="why">This is (8.11). The sum is over all 24 orderings, which is twice the sum over the 12 inequivalent ones. The \(1/N^2\) corrections first appear at six gluons.</p></div>
+
+<div class="q" data-answer="2"><p>5. What is \(A_4(1_{\bar q}^-,3^+,4^-,2_q^+)\)?</p>
+<ol class="opts">
+<li>\(\dfrac{-i\ang{1}{4}^4}{\ang{1}{3}\ang{3}{4}\ang{4}{2}\ang{2}{1}}\)</li>
+<li>\(\dfrac{-i\ang{1}{4}^3\ang{2}{4}}{\ang{1}{3}\ang{3}{4}\ang{4}{2}\ang{2}{1}}\)</li>
+<li>\(\dfrac{-i\ang{1}{4}^3\ang{2}{4}}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}\)</li>
+<li>\(0\), because only one gluon has helicity \(-\)</li>
+</ol>
+<p class="why">(8.14) with \(j=4\) and \(\rho=(3,4)\). The denominator follows the colour order \((1,3,4,2)\). Option 3 is the amplitude for the other gluon order, \(A_4(1_{\bar q},4,3,2_q)\), written in the quark-adjacent form of the note in §8.6.</p></div>
+
+<div class="q" data-answer="3"><p>6. How many of the 64 six-gluon helicity configurations are NMHV?</p>
+<ol class="opts">
+<li>14</li>
+<li>15</li>
+<li>20</li>
+<li>30</li>
+</ol>
+<p class="why">Three minus gluons out of six: \(\binom63=20\). The 14 are the vanishing ones and each 15 is the MHV or \(\overline{\rm MHV}\) count.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/u08-ptcheck.js"></script>
+<script src="assets/tools/u08-limits.js"></script>
+<script src="assets/tools/u08-qcd.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

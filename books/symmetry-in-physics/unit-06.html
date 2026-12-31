@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 · Adding angular momentum · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 6 · Part II · Lie groups and angular momentum</p>
+<h1>Adding angular momentum</h1>
+<p class="lede">An atom is never just one angular momentum. Its electron has an orbit and a spin, and its nucleus has a spin of its own. Put two of them together and the pair carries a representation of SU(2) that splits into irreducible pieces. Working out that splitting explains the 21 centimetre line of hydrogen, the yellow doublet of sodium, and why some spectral lines are missing altogether.</p>
+
+<details class="notation" id="notation-6">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(\ket{j\,m}\)</td><td>a state of angular momentum \(j\) with \(J_z = m\) (Unit 5); \(\ket{\uparrow},\ket{\downarrow}\) are \(\ket{\tfrac12,\pm\tfrac12}\)</td></tr>
+<tr><td>\(j_1\otimes j_2\)</td><td>the tensor product representation \(D^{(j_1)}\otimes D^{(j_2)}\) of \(\SU(2)\) on the pair</td></tr>
+<tr><td>\(\vec J = \vec J_1+\vec J_2\)</td><td>total angular momentum, short for \(\vec J_1\otimes\id+\id\otimes\vec J_2\); \(J^2 = \vec J\cdot\vec J\)</td></tr>
+<tr><td>\(\ket{j_1 m_1}\ket{j_2 m_2}\)</td><td>uncoupled (product) basis, often shortened to \(\ket{m_1}\ket{m_2}\) or \(\ket{\uparrow\downarrow}\)</td></tr>
+<tr><td>\(\ket{J\,M}\)</td><td>coupled basis: eigenstates of \(J^2\) and \(J_z\) inside \(j_1\otimes j_2\)</td></tr>
+<tr><td>\(n(M)\)</td><td>the number of product states with \(m_1+m_2 = M\)</td></tr>
+<tr><td>\(\braket{j_1 m_1\, j_2 m_2|J M}\)</td><td>Clebsch–Gordan coefficient: the overlap of a product state with a coupled state</td></tr>
+<tr><td>\(\chi_j(\theta)\)</td><td>character of \(D^{(j)}\) for a rotation by \(\theta\) (Unit 5)</td></tr>
+<tr><td>\(P_{12}\)</td><td>exchange operator: swaps the states of particles 1 and 2</td></tr>
+<tr><td>\(\vec S,\ \vec I,\ \vec F\)</td><td>electron spin, nuclear spin, and their sum \(\vec F = \vec I+\vec S\) (hyperfine levels are labelled by \(F\))</td></tr>
+<tr><td>\(A\)</td><td>hyperfine constant: the strength of \(A\,\vec I\cdot\vec S\)</td></tr>
+<tr><td>\(\xi\)</td><td>spin–orbit constant: the strength of \(\xi\,\vec L\cdot\vec S\)</td></tr>
+<tr><td>\(n\ell_j\)</td><td>a one-electron level, e.g. \(3p_{3/2}\): \(n = 3\), \(\ell = 1\), \(j = \tfrac32\)</td></tr>
+<tr><td>\({}^{2S+1}L_J\)</td><td>term symbol of a many-electron level: total spin \(S\), total orbital \(L\) (written \(S,P,D,\dots\) for \(0,1,2,\dots\)), total \(J\)</td></tr>
+<tr><td>\(\mathrm{cm^{-1}}\)</td><td>wavenumber \(1/\lambda\) used as an energy: \(1\ \mathrm{cm^{-1}} = 0.124\ \text{meV} = 29.98\ \text{GHz}\)</td></tr>
+<tr><td>\(T^{(k)}_q\)</td><td>component \(q = -k,\dots,k\) of a spherical tensor operator of rank \(k\)</td></tr>
+<tr><td>\(V_{\pm1},\ V_0\)</td><td>spherical components of a vector operator: \(\mp(V_x\pm iV_y)/\sqrt2\) and \(V_z\)</td></tr>
+<tr><td>\(\langle j'\,\|\,T^{(k)}\,\|\,j\rangle\)</td><td>reduced matrix element in the Wigner–Eckart theorem</td></tr>
+<tr><td>E1, M1</td><td>electric dipole and magnetic dipole transitions</td></tr>
+<tr><td>\(\mu_B,\ g_J\)</td><td>Bohr magneton \(e\hbar/2m_e\), and the Landé \(g\)-factor of a level</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s6-1" data-short="6.1 Two systems, one representation">6.1 Two systems, one representation</h2>
+
+<p>Unit 5 found every irreducible representation of the rotation algebra: for each \(j = 0,\tfrac12,1,\dots\) there is a multiplet of \(2j+1\) states \(\ket{j\,m}\), \(m = -j,\dots,j\), on which \(J_z\ket{j\,m} = m\ket{j\,m}\) and the ladder operators act as \(J_\pm\ket{j\,m}=\sqrt{j(j+1)-m(m\pm1)}\,\ket{j\,m\pm1}\) (<a href="unit-05.html#s5-1">§5.1</a>, <a href="unit-05.html#s5-2">§5.2</a>). Real systems usually have two sources of angular momentum: an electron and a proton in hydrogen, or an electron's orbit and its spin. If the first part has states \(\ket{j_1 m_1}\) and the second \(\ket{j_2 m_2}\), the pair lives in the tensor product (<a href="unit-02.html#s2-9">§2.9</a>), spanned by the \((2j_1+1)(2j_2+1)\) products \(\ket{j_1 m_1}\ket{j_2 m_2}\).</p>
+
+<p>A rotation \(U\) turns both parts at once, so it acts on the pair by \(D^{(j_1)}(U)\otimes D^{(j_2)}(U)\). This is a representation of \(\SU(2)\), because \((A\otimes B)(C\otimes D) = AC\otimes BD\). What are its generators? Take a rotation by \(\theta\) about \(\hat n\), \(e^{-i\theta\,\hat n\cdot\vec J_1}\otimes e^{-i\theta\,\hat n\cdot\vec J_2}\), and differentiate at \(\theta = 0\). The product rule gives one term from each factor:</p>
+
+<div class="box definition" id="def-total-j">
+<p class="box-title">Definition 6.1 <span class="tag">product representation and total angular momentum</span></p>
+<p>The <dfn>product representation</dfn> \(j_1\otimes j_2\) is \(D^{(j_1)}\otimes D^{(j_2)}\) on the space spanned by \(\ket{j_1 m_1}\ket{j_2 m_2}\). Its generators are the components of the <dfn>total angular momentum</dfn>
+\[ \vec J = \vec J_1\otimes\id + \id\otimes\vec J_2, \qquad\text{written}\quad \vec J = \vec J_1+\vec J_2. \tag{6.1}\]
+The product states form the <dfn>uncoupled basis</dfn>. Eigenstates \(\ket{J\,M}\) of \(J^2\) and \(J_z\) form the <dfn>coupled basis</dfn>.</p>
+</div>
+
+<p>Each \(\vec J_1\) component acts on the first factor only and each \(\vec J_2\) component on the second, so every component of \(\vec J_1\) commutes with every component of \(\vec J_2\). Two facts follow, and we use them throughout the unit. First, \(\vec J\) satisfies the same algebra \([J_a,J_b] = i\varepsilon_{abc}J_c\) as its parts, so everything in Unit 5 applies to it: the pair carries a representation of \(\SU(2)\), and it must split into multiplets \(\ket{J\,M}\). Second, squaring (6.1) gives \(J^2 = J_1^2+J_2^2+2\vec J_1\cdot\vec J_2\), that is,</p>
+\[ \vec J_1\cdot\vec J_2 = \tfrac12\big(J^2-J_1^2-J_2^2\big). \tag{6.2}\]
+
+<p>So there are two natural bases. The uncoupled basis diagonalises \(J_1^2, J_{1z}, J_2^2, J_{2z}\). The coupled basis diagonalises \(J_1^2, J_2^2, J^2, J_z\). (\(J_1^2\) commutes with every component of \(\vec J_1\), and trivially with \(\vec J_2\), so it commutes with \(J^2\) and \(J_z\).) We cannot have both, because \(J^2\) does not commute with \(J_{1z}\) (Exercise 6.2). Which basis is the right one is physics. An interaction like \(\vec J_1\cdot\vec J_2\) commutes with \(\vec J\) but not with \(J_{1z}\), so its eigenstates are coupled states, and by (6.2) its eigenvalues are known as soon as we know which \(J\) occur. More generally, if \(H\) commutes with \(\vec J\), Schur's lemma (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>) makes \(H\) a single number on every irreducible piece that occurs once. The splitting of \(j_1\otimes j_2\) into irreps is then the pattern of energy levels. That is the plan of the unit: find which \(J\) occur (§6.2), find the states (§6.3), and use them (§6.4–6.7).</p>
+
+<div class="exercise" id="ex-6-1">
+<p class="box-title">Exercise 6.1 <span class="tag">the total is an angular momentum</span></p>
+<p>(a) Using \([J_{1a},J_{2b}] = 0\), show that \([J_a,J_b] = i\varepsilon_{abc}J_c\) for \(\vec J = \vec J_1+\vec J_2\). (b) Show that \(J_\pm = J_{1\pm}+J_{2\pm}\) and \(J^2 = J_1^2+J_2^2+2J_{1z}J_{2z}+J_{1+}J_{2-}+J_{1-}J_{2+}\). (c) Show that \(\vec J_1\cdot\vec J_2\) commutes with every component of \(\vec J\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \([J_a,J_b] = [J_{1a},J_{1b}]+[J_{2a},J_{2b}]+[J_{1a},J_{2b}]+[J_{2a},J_{1b}] = i\varepsilon_{abc}J_{1c}+i\varepsilon_{abc}J_{2c}+0+0 = i\varepsilon_{abc}J_c\).</p>
+<p>(b) \(J_\pm = J_x\pm iJ_y = (J_{1x}\pm iJ_{1y})+(J_{2x}\pm iJ_{2y})\). For \(J^2\), expand \(\vec J\cdot\vec J\) with the two parts commuting: \(J^2 = J_1^2+J_2^2+2(J_{1x}J_{2x}+J_{1y}J_{2y}+J_{1z}J_{2z})\). Multiply out \(J_{1+}J_{2-}+J_{1-}J_{2+} = (J_{1x}+iJ_{1y})(J_{2x}-iJ_{2y})+(J_{1x}-iJ_{1y})(J_{2x}+iJ_{2y})\); the cross terms cancel and we are left with \(2(J_{1x}J_{2x}+J_{1y}J_{2y})\).</p>
+<p>(c) By (6.2), \(\vec J_1\cdot\vec J_2\) is a combination of \(J^2\), \(J_1^2\) and \(J_2^2\). \(J^2\) commutes with \(\vec J\) because it is the Casimir operator of the algebra in (a) (Unit 5). \(J_1^2\) commutes with \(\vec J_1\) for the same reason, and with \(\vec J_2\) because they act on different factors; likewise \(J_2^2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-2">
+<p class="box-title">Exercise 6.2 <span class="tag">two spins as 4 × 4 matrices</span></p>
+<p>For two spin-\(\tfrac12\) particles, use (b) of Exercise 6.1 to write \(J^2\) as a \(4\times4\) matrix in the basis \(\ket{\uparrow\uparrow},\ket{\uparrow\downarrow},\ket{\downarrow\uparrow},\ket{\downarrow\downarrow}\) (first arrow for particle 1). Find its eigenvalues and eigenvectors. Then compute \([J^2,J_{1z}]\) and show that it equals \(2i(\vec J_1\times\vec J_2)_z\), so that it is not zero.</p>
+<details class="hint"><summary>Hint</summary><p>For spin \(\tfrac12\), \(J_+\ket{\downarrow} = \ket{\uparrow}\), \(J_-\ket{\uparrow} = \ket{\downarrow}\), and \(J_z = \pm\tfrac12\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(J_1^2 = J_2^2 = \tfrac34\). On \(\ket{\uparrow\uparrow}\) and \(\ket{\downarrow\downarrow}\), \(2J_{1z}J_{2z} = \tfrac12\) and the flip terms vanish, so \(J^2 = \tfrac32+\tfrac12 = 2\). On \(\ket{\uparrow\downarrow}\), \(2J_{1z}J_{2z} = -\tfrac12\) and \(J_{1-}J_{2+}\ket{\uparrow\downarrow} = \ket{\downarrow\uparrow}\). So</p>
+\[ J^2 = \begin{pmatrix}2&amp;0&amp;0&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;0&amp;0&amp;2\end{pmatrix}. \]
+<p>The middle block \(\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}\) has eigenvalues \(2\) and \(0\), with eigenvectors \((\ket{\uparrow\downarrow}\pm\ket{\downarrow\uparrow})/\sqrt2\). So \(J^2\) has eigenvalue \(2 = 1\cdot2\) three times (\(J = 1\)) and \(0\) once (\(J = 0\)).</p>
+<p>\(J_{1z} = \diag(\tfrac12,\tfrac12,-\tfrac12,-\tfrac12)\). Only the middle block contributes: \([J^2,J_{1z}]_{ij} = (J^2)_{ij}(d_j-d_i)\) with \(d = (\tfrac12,-\tfrac12)\) there, giving \(\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\) on \((\ket{\uparrow\downarrow},\ket{\downarrow\uparrow})\). On the other side, \(J_{1x}J_{2y}-J_{1y}J_{2x} = \tfrac i2(J_{1+}J_{2-}-J_{1-}J_{2+})\) (multiply out as in Exercise 6.1), so \(2i(\vec J_1\times\vec J_2)_z = J_{1-}J_{2+}-J_{1+}J_{2-}\). That maps \(\ket{\uparrow\downarrow}\mapsto\ket{\downarrow\uparrow}\) and \(\ket{\downarrow\uparrow}\mapsto-\ket{\uparrow\downarrow}\): the same matrix. In general \([J^2,J_{1z}] = 2[\vec J_1\cdot\vec J_2,J_{1z}] = 2i(\vec J_1\times\vec J_2)_z\), using \([J_{1x},J_{1z}] = -iJ_{1y}\) and \([J_{1y},J_{1z}] = iJ_{1x}\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-2" data-short="6.2 The Clebsch–Gordan series">6.2 The Clebsch–Gordan series</h2>
+
+<p>Which multiplets does \(j_1\otimes j_2\) contain? The answer is one of the most used formulas in physics.</p>
+
+<div class="box theorem" id="thm-cg-series">
+<p class="box-title">Theorem 6.1 <span class="tag">Clebsch–Gordan series</span></p>
+<p>For any \(j_1, j_2\),
+\[ j_1\otimes j_2 = |j_1-j_2|\ \oplus\ (|j_1-j_2|+1)\ \oplus\ \cdots\ \oplus\ (j_1+j_2), \tag{6.3}\]
+with each \(J\) from \(|j_1-j_2|\) to \(j_1+j_2\), in integer steps, occurring exactly once. The dimensions agree:
+\[ \sum_{J=|j_1-j_2|}^{j_1+j_2}(2J+1) = (2j_1+1)(2j_2+1). \tag{6.4}\]</p>
+</div>
+
+<div class="proof"><p class="box-title">Proof by counting states</p>
+<p>Take \(j_1\ge j_2\). The product state \(\ket{j_1 m_1}\ket{j_2 m_2}\) has \(J_z = J_{1z}+J_{2z}\) equal to \(M = m_1+m_2\). Let \(n(M)\) be the number of pairs \((m_1,m_2)\) with that sum. In the grid of Figure 6.1 these pairs lie on a diagonal, and reading off the diagonals gives</p>
+\[ n(M) = \begin{cases} j_1+j_2-|M|+1, &amp; j_1-j_2\le |M|\le j_1+j_2,\\ 2j_2+1, &amp; |M|\le j_1-j_2.\end{cases} \]
+<p>Now count the same states the other way. The representation is a direct sum of irreps (it is a finite-dimensional representation of a compact group; <a href="unit-03.html#s3-7">§3.7</a>), and each irrep \(J\) has exactly one state at each \(M\) with \(|M|\le J\). If \(J\) occurs \(n_J\) times, then \(n(M) = \sum_{J\ge|M|}n_J\), so</p>
+\[ n_J = n(J)-n(J+1). \]
+<p>For \(j_1-j_2\le J\le j_1+j_2\) this is \(1\); below \(j_1-j_2\) the count is flat, so \(n_J = 0\); above \(j_1+j_2\) there are no states. In words: the single state with \(M = j_1+j_2\) is the top of a multiplet \(J = j_1+j_2\), which takes one state from every \(M\) level. The one state left over at \(M = j_1+j_2-1\) must be the top of a multiplet \(J = j_1+j_2-1\), and so on, until the counts stop growing.</p>
+</div>
+
+<figure class="fig" id="fig-6-1">
+<svg viewBox="0 0 700 250" width="700" role="img" aria-label="Product states of 2 times 1 grouped by M and sorted into J = 3, 2, 1">
+<g font-size="13" text-anchor="middle" style="fill: var(--ink-2)"><text x="150" y="16">product states ∣m₁⟩∣m₂⟩: 5 × 3 = 15</text><text x="470" y="16">the same states sorted into multiplets</text></g>
+<g style="stroke: var(--ink-3)" stroke-width="1.2" stroke-dasharray="4 4">
+<line x1="40.5" y1="156.5" x2="75.5" y2="191.5"></line>
+<line x1="40.5" y1="110.5" x2="121.5" y2="191.5"></line>
+<line x1="40.5" y1="64.5" x2="167.5" y2="191.5"></line>
+<line x1="86.5" y1="64.5" x2="213.5" y2="191.5"></line>
+<line x1="132.5" y1="64.5" x2="259.5" y2="191.5"></line>
+<line x1="178.5" y1="64.5" x2="259.5" y2="145.5"></line>
+<line x1="224.5" y1="64.5" x2="259.5" y2="99.5"></line>
+</g>
+<g font-size="11.5" text-anchor="middle" style="fill: var(--accent)">
+<text x="88.4" y="208.4">M=−3</text>
+<text x="134.4" y="208.4">M=−2</text>
+<text x="180.4" y="208.4">M=−1</text>
+<text x="226.4" y="208.4">M=0</text>
+<text x="272.4" y="208.4">M=1</text>
+<text x="272.4" y="162.4">M=2</text>
+<text x="272.4" y="116.4">M=3</text>
+</g>
+<g style="fill: var(--ink)"><circle cx="58" cy="174" r="5.5"></circle><circle cx="58" cy="128" r="5.5"></circle><circle cx="58" cy="82" r="5.5"></circle><circle cx="104" cy="174" r="5.5"></circle><circle cx="104" cy="128" r="5.5"></circle><circle cx="104" cy="82" r="5.5"></circle><circle cx="150" cy="174" r="5.5"></circle><circle cx="150" cy="128" r="5.5"></circle><circle cx="150" cy="82" r="5.5"></circle><circle cx="196" cy="174" r="5.5"></circle><circle cx="196" cy="128" r="5.5"></circle><circle cx="196" cy="82" r="5.5"></circle><circle cx="242" cy="174" r="5.5"></circle><circle cx="242" cy="128" r="5.5"></circle><circle cx="242" cy="82" r="5.5"></circle></g>
+<g font-size="12" text-anchor="middle" style="fill: var(--ink-3)"><text x="58" y="62">−2</text><text x="104" y="62">−1</text><text x="150" y="62">0</text><text x="196" y="62">1</text><text x="242" y="62">2</text><text class="serif" x="150" y="42" font-size="14">m₁</text></g>
+<g font-size="12" text-anchor="end" style="fill: var(--ink-3)"><text x="44" y="178">−1</text><text x="44" y="132">0</text><text x="44" y="86">1</text><text class="serif" x="22" y="133" font-size="14">m₂</text></g>
+<text x="318" y="137" font-size="26" text-anchor="middle" style="fill: var(--ink-3)">⇒</text>
+<g style="fill: var(--c1); fill-opacity: 0.28; stroke: var(--c1)" stroke-width="1.3"><rect x="350" y="172" width="30" height="26" rx="4"></rect><rect x="384" y="172" width="30" height="26" rx="4"></rect><rect x="418" y="172" width="30" height="26" rx="4"></rect><rect x="452" y="172" width="30" height="26" rx="4"></rect><rect x="486" y="172" width="30" height="26" rx="4"></rect><rect x="520" y="172" width="30" height="26" rx="4"></rect><rect x="554" y="172" width="30" height="26" rx="4"></rect></g>
+<text x="596" y="189.5" font-size="13" style="fill: var(--c1)">J = 3 (7 states)</text>
+<g style="fill: var(--c2); fill-opacity: 0.28; stroke: var(--c2)" stroke-width="1.3"><rect x="384" y="144" width="30" height="26" rx="4"></rect><rect x="418" y="144" width="30" height="26" rx="4"></rect><rect x="452" y="144" width="30" height="26" rx="4"></rect><rect x="486" y="144" width="30" height="26" rx="4"></rect><rect x="520" y="144" width="30" height="26" rx="4"></rect></g>
+<text x="596" y="161.5" font-size="13" style="fill: var(--c2)">J = 2 (5 states)</text>
+<g style="fill: var(--c4); fill-opacity: 0.28; stroke: var(--c4)" stroke-width="1.3"><rect x="418" y="116" width="30" height="26" rx="4"></rect><rect x="452" y="116" width="30" height="26" rx="4"></rect><rect x="486" y="116" width="30" height="26" rx="4"></rect></g>
+<text x="596" y="133.5" font-size="13" style="fill: var(--c4)">J = 1 (3 states)</text>
+<g font-size="12" text-anchor="middle" style="fill: var(--ink-2)"><text x="365.0" y="166">1</text><text x="399.0" y="138">2</text><text x="433.0" y="110">3</text><text x="467.0" y="110">3</text><text x="501.0" y="110">3</text><text x="535.0" y="138">2</text><text x="569.0" y="166">1</text></g>
+<g font-size="12" text-anchor="middle" style="fill: var(--ink-3)"><text x="365.0" y="215">−3</text><text x="399.0" y="215">−2</text><text x="433.0" y="215">−1</text><text x="467.0" y="215">0</text><text x="501.0" y="215">1</text><text x="535.0" y="215">2</text><text x="569.0" y="215">3</text><text class="serif" x="467.0" y="235" font-size="14">M</text></g>
+</svg>
+<figcaption><b>Figure 6.1</b> Counting states for \(2\otimes1\). Left: the 15 product states \(\ket{m_1}\ket{m_2}\); each dashed diagonal is one value of \(M = m_1+m_2\), and it holds \(1,2,3,3,3,2,1\) states for \(M = 3,\dots,-3\). Right: the same counts, stacked. Peeling off rows from the bottom up uses one state from every column each time: a 7-state multiplet \(J = 3\), a 5-state \(J = 2\) and a 3-state \(J = 1\). So \(2\otimes1 = 1\oplus2\oplus3\) and \(15 = 3+5+7\).</figcaption>
+</figure>
+
+<div class="proof"><p class="box-title">Proof by characters</p>
+<p>Characters of a product are products of characters (equation (2.13) in <a href="unit-02.html#s2-9">§2.9</a>), and a representation of a compact group is fixed by its character (<a href="unit-05.html#s5-4">§5.4</a>). Every rotation is conjugate to a rotation by some \(\theta\) about \(z\), on which \(D^{(j)}\) is diagonal with entries \(e^{-im\theta}\). With \(x = e^{i\theta/2}\), and using that the \(m\) values are symmetric about zero, we recover (5.16):</p>
+\[ \chi_j(\theta) = \sum_{m=-j}^{j}x^{2m} = \frac{x^{2j+1}-x^{-(2j+1)}}{x-x^{-1}} = \frac{\sin\big((2j+1)\theta/2\big)}{\sin(\theta/2)}. \]
+<p>Multiply by \(\chi_{j_2} = \sum_{m_2}x^{2m_2}\) and take \(j_1\ge j_2\):</p>
+\[ \chi_{j_1}\chi_{j_2} = \sum_{m_2=-j_2}^{j_2}\frac{x^{2(j_1+m_2)+1}-x^{-2(j_1-m_2)-1}}{x-x^{-1}} = \sum_{m_2=-j_2}^{j_2}\chi_{j_1+m_2}, \]
+<p>where in the second term we renamed \(m_2\to-m_2\), which does not change the sum. As \(m_2\) runs from \(-j_2\) to \(j_2\), \(J = j_1+m_2\) runs from \(j_1-j_2\) to \(j_1+j_2\). So the characters of the two sides of (6.3) agree, and so do the representations.</p>
+</div>
+
+<p>Two half-integers give integer \(J\); an integer and a half-integer give half-integers. The everyday cases are \(\tfrac12\otimes\tfrac12 = 0\oplus1\) (\(4 = 1+3\)), \(1\otimes\tfrac12 = \tfrac12\oplus\tfrac32\) (\(6 = 2+4\)), \(\ell\otimes\tfrac12 = (\ell-\tfrac12)\oplus(\ell+\tfrac12)\) for \(\ell\ge1\), and \(1\otimes1 = 0\oplus1\oplus2\) (\(9 = 1+3+5\)). The dimension check (6.4) is the habit recommended in the front matter (<a href="index.html#habit">tip</a>), and it catches most slips. For three or more angular momenta, couple two and then the third; \(\otimes\) distributes over \(\oplus\). Then an irrep can occur more than once (Exercise 6.4), and Schur's lemma alone no longer fixes the energies inside the repeated copies. That case returns with the quark model in <a href="unit-09.html#s9-6">§9.6</a>.</p>
+
+<div class="exercise" id="ex-6-3">
+<p class="box-title">Exercise 6.3 <span class="tag">the dimensions add up</span></p>
+<p>Prove (6.4) directly.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Take \(j_1\ge j_2\). The sum has \(2j_2+1\) terms, \(2J+1\) for \(J = j_1-j_2,\dots,j_1+j_2\). These are in arithmetic progression, so the sum is the number of terms times the average of the first and last: \((2j_2+1)\cdot\tfrac12\big[(2j_1-2j_2+1)+(2j_1+2j_2+1)\big] = (2j_2+1)(2j_1+1)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-4">
+<p class="box-title">Exercise 6.4 <span class="tag">three spins</span></p>
+<p>Decompose \(\tfrac12\otimes\tfrac12\otimes\tfrac12\) and check the dimensions. Which \(J\) occurs twice? Explain why the two copies are not distinguished by \(J^2\) and \(J_z\) alone, and name an extra label that does distinguish them.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((\tfrac12\otimes\tfrac12)\otimes\tfrac12 = (0\oplus1)\otimes\tfrac12 = (0\otimes\tfrac12)\oplus(1\otimes\tfrac12) = \tfrac12\oplus\tfrac12\oplus\tfrac32\). Dimensions: \(8 = 2+2+4\). \(J = \tfrac12\) occurs twice, so each value \(M = \pm\tfrac12\) has a two-dimensional space of states with \(J = \tfrac12\), and \(J^2, J_z\) are constant on it. The intermediate spin \(S_{12}\) of particles 1 and 2 (\(0\) or \(1\)) labels the two copies; \(S_{12}^2\) commutes with \(\vec J\) and with \(J^2\). A different pairing, for instance \(S_{23}\), gives a different basis of the same two-dimensional space. This is the root of the "mixed symmetry" states of three quarks.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-5">
+<p class="box-title">Exercise 6.5 <span class="tag">multiplicities by integration</span></p>
+<p>Character orthogonality for \(\SU(2)\), with the Haar measure (5.17) of <a href="unit-05.html#s5-4">§5.4</a>, gives the multiplicity of \(J\) in a representation with character \(\chi\) as \(n_J = \frac1\pi\int_0^{2\pi}\sin^2(\theta/2)\,\chi_J(\theta)\,\chi(\theta)\,d\theta\). For \(\chi = \chi_{1/2}^2\), compute \(n_0\), \(n_1\) and \(n_2\), and explain without integrating why \(n_{1/2} = 0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\chi_{1/2} = 2\cos(\theta/2)\), so \(\sin^2(\theta/2)\chi_{1/2}^2 = 4\sin^2(\theta/2)\cos^2(\theta/2) = \sin^2\theta\). With \(\chi_0 = 1\), \(\chi_1 = 1+2\cos\theta\), \(\chi_2 = 1+2\cos\theta+2\cos2\theta\), and \(\int_0^{2\pi}\sin^2\theta\,d\theta = \pi\), \(\int_0^{2\pi}\sin^2\theta\cos\theta\,d\theta = 0\), \(\int_0^{2\pi}\sin^2\theta\cos2\theta\,d\theta = -\tfrac\pi2\):</p>
+\[ n_0 = 1,\qquad n_1 = 1+0 = 1,\qquad n_2 = 1+0+\tfrac2\pi\big(-\tfrac\pi2\big) = 0. \]
+<p>For half-integer \(J\), \(\chi_J(2\pi-\theta) = -\chi_J(\theta)\) (a rotation by \(2\pi\) is \(-\id\) on half-integer spins), while \(\chi_{1/2}^2\) and \(\sin^2(\theta/2)\) are unchanged, so the integrand is odd about \(\theta = \pi\) and integrates to zero. Two spin-\(\tfrac12\) states can only make integer \(J\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-3" data-short="6.3 Clebsch–Gordan coefficients">6.3 Clebsch–Gordan coefficients</h2>
+
+<p>Knowing which multiplets occur, we want the states themselves, written in the product basis.</p>
+
+<div class="box definition" id="def-cg">
+<p class="box-title">Definition 6.2 <span class="tag">Clebsch–Gordan coefficients</span></p>
+<p>Inside \(j_1\otimes j_2\), let \(\ket{J\,M}\) be orthonormal states that form, for each \(J\), a standard multiplet (\(J_z\) and \(J_\pm\) act on them as in Unit 5). The <dfn>Clebsch–Gordan coefficients</dfn> are their components in the product basis:
+\[ \ket{J\,M} = \sum_{m_1+m_2=M}\braket{j_1 m_1\, j_2 m_2|J M}\,\ket{j_1 m_1}\ket{j_2 m_2}. \tag{6.5}\]
+The phase of each multiplet is fixed by the <dfn>Condon–Shortley convention</dfn>: \(\braket{j_1 j_1\, j_2\, (J-j_1)|J J}&gt;0\). With it, all the coefficients are real.</p>
+</div>
+
+<p>A coefficient vanishes unless \(M = m_1+m_2\) (both sides have that \(J_z\)) and \(|j_1-j_2|\le J\le j_1+j_2\) (Theorem 6.1). Since both bases are orthonormal, the coefficients form a real orthogonal matrix, block by block in \(M\). Its rows and its columns are orthonormal:</p>
+\[ \sum_{m_1,m_2}\braket{j_1 m_1\, j_2 m_2|J M}\braket{j_1 m_1\, j_2 m_2|J' M'} = \delta_{JJ'}\delta_{MM'},\qquad \sum_{J,M}\braket{j_1 m_1\, j_2 m_2|J M}\braket{j_1 m_1'\, j_2 m_2'|J M} = \delta_{m_1m_1'}\delta_{m_2m_2'}, \tag{6.6}\]
+<p>and the inverse of (6.5) uses the same numbers:</p>
+\[ \ket{j_1 m_1}\ket{j_2 m_2} = \sum_J\braket{j_1 m_1\, j_2 m_2|J\,M}\,\ket{J\,M},\qquad M = m_1+m_2. \tag{6.7}\]
+<p>So \(|\braket{j_1 m_1\, j_2 m_2|J M}|^2\) is a probability, read in either direction: of finding \(m_1, m_2\) in the state \(\ket{J\,M}\), or of finding \(J\) in the product state. No Hamiltonian enters anywhere. The coefficients are properties of \(\SU(2)\) alone, which is why one table serves all of physics, and they reach experiment as relative intensities of spectral lines, branching ratios of decays, and ratios of cross-sections (the pion–nucleon ratio of <a href="unit-07.html#s7-6">§7.6</a>).</p>
+
+<h3>Building them with the ladder</h3>
+<p>The recipe is the ladder of Unit 5, applied to \(J_- = J_{1-}+J_{2-}\).</p>
+<ol>
+<li><b>Top.</b> The only product state with \(M = j_1+j_2\) is \(\ket{j_1 j_1}\ket{j_2 j_2}\). It must be \(\ket{j_1+j_2,\ j_1+j_2}\), with coefficient \(+1\) by Condon–Shortley.</li>
+<li><b>Down the first multiplet.</b> Apply \(J_-\) on both sides. On the left it gives \(\sqrt{J(J+1)-M(M-1)}\,\ket{J,M-1}\); on the right it acts on each factor separately.</li>
+<li><b>The next top.</b> At \(M = j_1+j_2-1\) there are two product states. One combination is \(\ket{j_1+j_2,\ j_1+j_2-1}\). Let \(\psi\) be the combination orthogonal to it. Then \(J_+\psi\) has \(M = j_1+j_2\), so it is a multiple \(c\) of the top state, and
+\(c = \bra{\text{top}}J_+\ket{\psi} = \braket{J_-\text{top}|\psi} \propto \braket{j_1+j_2,\ j_1+j_2-1|\psi} = 0\). A state with \(J_+\psi = 0\) and \(J_z = M\) is the top of a multiplet with \(J = M\) (<a href="unit-05.html#s5-2">§5.2</a>), so \(\psi = \ket{j_1+j_2-1,\ j_1+j_2-1}\) up to sign, and Condon–Shortley picks the sign.</li>
+<li><b>Repeat.</b> At each \(M\), the state orthogonal to all the multiplets found so far is the top of the next one.</li>
+</ol>
+
+<div class="box example" id="example-1-half">
+<p class="box-title">Example · a \(p\) electron with spin, \(1\otimes\tfrac12 = \tfrac32\oplus\tfrac12\)</p>
+<p>Write \(\ket{m_\ell}\ket{m_s}\) with \(m_\ell\in\{+1,0,-1\}\) and \(m_s\in\{\uparrow,\downarrow\}\). The top state is \(\ket{\tfrac32,\tfrac32} = \ket{+1}\ket{\uparrow}\). Lowering, the left side gives \(\sqrt{\tfrac{15}4-\tfrac34}\,\ket{\tfrac32,\tfrac12} = \sqrt3\,\ket{\tfrac32,\tfrac12}\). On the right, \(J_{1-}\ket{+1} = \sqrt2\ket{0}\) and \(J_{2-}\ket{\uparrow} = \ket{\downarrow}\), so</p>
+\[ \ket{\tfrac32,\tfrac12} = \sqrt{\tfrac23}\,\ket{0}\ket{\uparrow}+\sqrt{\tfrac13}\,\ket{+1}\ket{\downarrow}. \]
+<p>The orthogonal combination, with a positive coefficient for \(m_\ell = j_1 = 1\), is \(\ket{\tfrac12,\tfrac12} = \sqrt{\tfrac23}\,\ket{+1}\ket{\downarrow}-\sqrt{\tfrac13}\,\ket{0}\ket{\uparrow}\). Lowering both once more gives the \(M = -\tfrac12\) rows (Exercise 6.7). The result is Table 6.1.</p>
+</div>
+
+<table class="center u06-cg" id="table-cg-1-half">
+<caption><b>Table 6.1</b> Clebsch–Gordan coefficients for \(1\otimes\tfrac12\). Each column is a coupled state, each row a product state \(\ket{m_\ell}\ket{m_s}\).</caption>
+<tbody><tr><th class="u06-m">\(M\)</th><th>product state</th><th>\(\ket{\tfrac32,M}\)</th><th>\(\ket{\tfrac12,M}\)</th></tr>
+<tr><td class="u06-m">\(+\tfrac32\)</td><td>\(\ket{+1}\ket{\uparrow}\)</td><td>\(1\)</td><td></td></tr>
+<tr class="u06-gap"><td class="u06-m">\(+\tfrac12\)</td><td>\(\ket{+1}\ket{\downarrow}\)</td><td>\(\sqrt{1/3}\)</td><td>\(\sqrt{2/3}\)</td></tr>
+<tr><td class="u06-m"></td><td>\(\ket{0}\ket{\uparrow}\)</td><td>\(\sqrt{2/3}\)</td><td>\(-\sqrt{1/3}\)</td></tr>
+<tr class="u06-gap"><td class="u06-m">\(-\tfrac12\)</td><td>\(\ket{0}\ket{\downarrow}\)</td><td>\(\sqrt{2/3}\)</td><td>\(\sqrt{1/3}\)</td></tr>
+<tr><td class="u06-m"></td><td>\(\ket{-1}\ket{\uparrow}\)</td><td>\(\sqrt{1/3}\)</td><td>\(-\sqrt{2/3}\)</td></tr>
+<tr class="u06-gap"><td class="u06-m">\(-\tfrac32\)</td><td>\(\ket{-1}\ket{\downarrow}\)</td><td>\(1\)</td><td></td></tr>
+</tbody></table>
+
+<p>The ladder always works, but by hand it is slow for large \(j\). A closed formula was found by Racah. With every factorial argument a non-negative integer and the sum over all integers \(k\) for which that holds,</p>
+\[ \begin{aligned} \braket{j_1 m_1\, j_2 m_2|J M} ={}&amp; \delta_{M,m_1+m_2}\sqrt{\frac{(2J+1)\,(J+j_1-j_2)!\,(J-j_1+j_2)!\,(j_1+j_2-J)!}{(j_1+j_2+J+1)!}}\\ &amp;\times\sqrt{(J+M)!\,(J-M)!\,(j_1-m_1)!\,(j_1+m_1)!\,(j_2-m_2)!\,(j_2+m_2)!}\\ &amp;\times\sum_k\frac{(-1)^k}{k!\,(j_1+j_2-J-k)!\,(j_1-m_1-k)!\,(j_2+m_2-k)!\,(J-j_2+m_1+k)!\,(J-j_1-m_2+k)!}. \end{aligned} \tag{6.8}\]
+<p>Source: G. Racah, <i>Phys. Rev.</i> 62, 438 (1942); a derivation is in A. R. Edmonds, <i>Angular Momentum in Quantum Mechanics</i> (1957), §3.6. We do not derive it: the proof is a long exercise in solving the ladder recursion, and every coefficient this book uses is derived by the ladder instead. Tool 6.1 evaluates (6.8) exactly, with integer arithmetic. One consequence is easy to read off. Replacing \(k\) by \(j_1+j_2-J-k\) in the sum swaps the roles of the two angular momenta, so</p>
+\[ \braket{j_2 m_2\, j_1 m_1|J M} = (-1)^{j_1+j_2-J}\braket{j_1 m_1\, j_2 m_2|J M} = \braket{j_1,-m_1\, j_2,-m_2|J,-M}. \tag{6.9}\]
+<p>The second equality (flipping every \(m\)) follows the same way from (6.8). Check both against Table 6.1.</p>
+
+<div class="tool" id="tool-6-1">
+<div class="tool-head"><span>Tool 6.1 · Clebsch–Gordan coefficients, exactly</span><span class="hint-text">choose j₁, j₂, J, M; click a row of the table</span></div>
+<div class="tool-body" data-tool="u06-cg" data-j1="1" data-j2="0.5" data-j="1.5" data-m="0.5"></div>
+</div>
+
+<div class="exercise" id="ex-6-6">
+<p class="box-title">Exercise 6.6 <span class="tag">the triplet and singlet by ladder</span></p>
+<p>Start from \(\ket{1,1} = \ket{\uparrow\uparrow}\) in \(\tfrac12\otimes\tfrac12\) and apply \(J_- = J_{1-}+J_{2-}\) to find \(\ket{1,0}\) and \(\ket{1,-1}\). Then find \(\ket{0,0}\) as the state with \(M = 0\) orthogonal to \(\ket{1,0}\), with the Condon–Shortley sign.</p>
+<details class="solution"><summary>Solution</summary>
+<p>For spin \(\tfrac12\), \(J_-\ket\uparrow = \sqrt{\tfrac34+\tfrac14}\,\ket\downarrow = \ket\downarrow\). So \(J_-\ket{\uparrow\uparrow} = \ket{\downarrow\uparrow}+\ket{\uparrow\downarrow}\). On the left, \(J_-\ket{1,1} = \sqrt{2-0}\,\ket{1,0}\). Hence \(\ket{1,0} = \tfrac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})\). Lowering again: \(J_-\ket{1,0} = \tfrac1{\sqrt2}(\ket{\downarrow\downarrow}+\ket{\downarrow\downarrow}) = \sqrt2\ket{\downarrow\downarrow}\), and the left side is \(\sqrt{2-0}\,\ket{1,-1}\), so \(\ket{1,-1} = \ket{\downarrow\downarrow}\).</p>
+<p>The only \(M = 0\) state orthogonal to \(\ket{1,0}\) is \(\pm\tfrac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})\). It cannot be in \(J = 1\), so it is \(\ket{0,0}\). Condon–Shortley requires a positive coefficient for \(m_1 = j_1 = +\tfrac12\): \(\ket{0,0} = \tfrac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})\). The three \(J = 1\) states are the <dfn>triplet</dfn> and \(\ket{0,0}\) is the <dfn>singlet</dfn>.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-7">
+<p class="box-title">Exercise 6.7 <span class="tag">finishing Table 6.1</span></p>
+<p>Lower \(\ket{\tfrac32,\tfrac12}\) and \(\ket{\tfrac12,\tfrac12}\) from the Example to find the \(M = -\tfrac12\) rows of Table 6.1. Then check the flip symmetry in (6.9) on two entries.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(J_{1-}\ket0 = \sqrt2\ket{-1}\), \(J_{1-}\ket{+1} = \sqrt2\ket0\), \(J_{2-}\ket\uparrow = \ket\downarrow\), \(J_{2-}\ket\downarrow = 0\). For \(J = \tfrac32\) the left side is \(\sqrt{\tfrac{15}4+\tfrac14}\ket{\tfrac32,-\tfrac12} = 2\ket{\tfrac32,-\tfrac12}\), and the right side is</p>
+\[ \sqrt{\tfrac23}\big(\sqrt2\ket{-1}\ket\uparrow+\ket0\ket\downarrow\big)+\sqrt{\tfrac13}\sqrt2\,\ket0\ket\downarrow = \tfrac2{\sqrt3}\ket{-1}\ket\uparrow+2\sqrt{\tfrac23}\,\ket0\ket\downarrow, \]
+<p>so \(\ket{\tfrac32,-\tfrac12} = \sqrt{\tfrac23}\ket0\ket\downarrow+\sqrt{\tfrac13}\ket{-1}\ket\uparrow\). For \(J = \tfrac12\) the left side is \(\sqrt{\tfrac34+\tfrac14}\ket{\tfrac12,-\tfrac12} = \ket{\tfrac12,-\tfrac12}\), and the right side is \(\sqrt{\tfrac23}\sqrt2\ket0\ket\downarrow-\sqrt{\tfrac13}(\sqrt2\ket{-1}\ket\uparrow+\ket0\ket\downarrow) = \sqrt{\tfrac13}\ket0\ket\downarrow-\sqrt{\tfrac23}\ket{-1}\ket\uparrow\). Both agree with the table, and the second is automatically orthogonal to the first.</p>
+<p>Flip symmetry: \((-1)^{j_1+j_2-J}\) is \(+1\) for \(J = \tfrac32\) and \(-1\) for \(J = \tfrac12\). Indeed \(\braket{1,-1\ \tfrac12,\tfrac12|\tfrac32,-\tfrac12} = \sqrt{1/3} = \braket{1,1\ \tfrac12,-\tfrac12|\tfrac32,\tfrac12}\), and \(\braket{1,-1\ \tfrac12,\tfrac12|\tfrac12,-\tfrac12} = -\sqrt{2/3} = -\braket{1,1\ \tfrac12,-\tfrac12|\tfrac12,\tfrac12}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-8">
+<p class="box-title">Exercise 6.8 <span class="tag">two spin-1 particles</span></p>
+<p>In \(1\otimes1 = 2\oplus1\oplus0\), write \(\ket{a,b}\) for \(\ket{m_1 = a}\ket{m_2 = b}\). Find \(\ket{2,1}\), \(\ket{2,0}\), \(\ket{1,1}\), \(\ket{1,0}\) and \(\ket{0,0}\). Check your answers with Tool 6.1.</p>
+<details class="solution"><summary>Solution</summary>
+<p>For \(j = 1\), \(J_-\ket{1} = \sqrt2\ket0\) and \(J_-\ket0 = \sqrt2\ket{-1}\). From \(\ket{2,2} = \ket{1,1}\): \(2\ket{2,1} = \sqrt2(\ket{0,1}+\ket{1,0})\), so \(\ket{2,1} = \tfrac1{\sqrt2}(\ket{1,0}+\ket{0,1})\). Again: \(\sqrt6\ket{2,0} = \ket{1,-1}+2\ket{0,0}+\ket{-1,1}\), so \(\ket{2,0} = \tfrac1{\sqrt6}(\ket{1,-1}+2\ket{0,0}+\ket{-1,1})\).</p>
+<p>Orthogonal to \(\ket{2,1}\), with a positive \(m_1 = 1\) coefficient: \(\ket{1,1} = \tfrac1{\sqrt2}(\ket{1,0}-\ket{0,1})\). Lowering: \(\sqrt2\ket{1,0} = \ket{1,-1}+\ket{0,0}-\ket{0,0}-\ket{-1,1}\), so \(\ket{1,0} = \tfrac1{\sqrt2}(\ket{1,-1}-\ket{-1,1})\).</p>
+<p>\(\ket{0,0} = a\ket{1,-1}+b\ket{0,0}+c\ket{-1,1}\) must be orthogonal to both: \(a+2b+c = 0\) and \(a-c = 0\). So \(c = a\), \(b = -a\), and with \(a&gt;0\): \(\ket{0,0} = \tfrac1{\sqrt3}(\ket{1,-1}-\ket{0,0}+\ket{-1,1})\). The \(M = 0\) block is the orthogonal matrix with rows \((\tfrac1{\sqrt6},\sqrt{\tfrac23},\tfrac1{\sqrt6})\), \((\tfrac1{\sqrt2},0,-\tfrac1{\sqrt2})\), \((\tfrac1{\sqrt3},-\tfrac1{\sqrt3},\tfrac1{\sqrt3})\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-9">
+<p class="box-title">Exercise 6.9 <span class="tag">the stretched multiplet in closed form</span></p>
+<p>(a) Show by induction that
+\[ J_-^{\,n}\ket{j\,j} = \sqrt{\frac{n!\,(2j)!}{(2j-n)!}}\,\ket{j,\,j-n}. \]
+(b) For \(J = j_1+j_2\), expand \(J_-^{\,n} = (J_{1-}+J_{2-})^n\) by the binomial theorem and show
+\[ \braket{j_1 m_1\, j_2 m_2|j_1+j_2,\ M} = \sqrt{\binom{2j_1}{j_1-m_1}\binom{2j_2}{j_2-m_2}\Big/\binom{2J}{J-M}}. \]
+Check it on \(\ket{2,0}\) of Exercise 6.8.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Since \(j(j+1)-(j-n)(j-n-1) = (n+1)(2j-n)\), we have \(J_-\ket{j,j-n} = \sqrt{(n+1)(2j-n)}\,\ket{j,j-n-1}\). Multiplying the factors for \(0,1,\dots,n-1\) gives \(\sqrt{n!\,(2j)(2j-1)\cdots(2j-n+1)} = \sqrt{n!\,(2j)!/(2j-n)!}\).</p>
+<p>(b) \(J_{1-}\) and \(J_{2-}\) commute, so \(J_-^{\,n} = \sum_{n_1+n_2=n}\binom{n}{n_1}J_{1-}^{\,n_1}J_{2-}^{\,n_2}\). Apply both sides to the top state, use (a) on each factor with \(n_i = j_i-m_i\) and on the left with \(n = J-M\), and compare coefficients:</p>
+\[ \braket{j_1m_1\,j_2m_2|J M} = \frac{n!}{n_1!\,n_2!}\sqrt{\frac{n_1!(2j_1)!}{(2j_1-n_1)!}\,\frac{n_2!(2j_2)!}{(2j_2-n_2)!}\,\frac{(2J-n)!}{n!\,(2J)!}} = \sqrt{\binom{2j_1}{n_1}\binom{2j_2}{n_2}\Big/\binom{2J}{n}}. \]
+<p>For \(1\otimes1\to\ket{2,0}\) with \(m_1 = m_2 = 0\): \(\binom21\binom21/\binom42 = 4/6\), so the coefficient is \(\sqrt{2/3}\), as found before. The squares form a hypergeometric distribution: think of \(j_i\) as \(2j_i\) spin-\(\tfrac12\) constituents and the stretched state as the fully symmetric state of all \(2J\) of them, with \(J-M\) spins down distributed at random.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-4" data-short="6.4 Identical particles">6.4 Identical particles and exchange symmetry</h2>
+
+<p>The two triplet states \(\ket{\uparrow\uparrow}\) and \(\tfrac1{\sqrt2}(\ket{\uparrow\downarrow}+\ket{\downarrow\uparrow})\) are unchanged if we swap the two spins, and the singlet changes sign. This is not a coincidence, and for identical particles it decides which states exist at all.</p>
+
+<div class="box definition" id="def-exchange">
+<p class="box-title">Definition 6.3 <span class="tag">exchange operator</span></p>
+<p>On \(V\otimes V\) the <dfn>exchange operator</dfn> is the linear map with \(P_{12}\ket a\ket b = \ket b\ket a\). Since \(P_{12}^2 = \id\), its eigenvalues are \(\pm1\): <dfn>symmetric</dfn> and <dfn>antisymmetric</dfn> states. For identical particles the <dfn>spin–statistics rule</dfn> holds: states of identical bosons (integer spin) are symmetric under exchanging all the labels of two particles, and states of identical fermions (half-integer spin) are antisymmetric.</p>
+</div>
+
+<p>(The rule is a postulate in non-relativistic quantum mechanics and a theorem of relativistic quantum field theory.) \(P_{12}\) commutes with \(D(U)\otimes D(U)\), since \(P_{12}(A\otimes A) = (A\otimes A)P_{12}\), and so with \(\vec J\). In \(j\otimes j\) every \(J\) occurs once, so by Schur's lemma \(P_{12}\) is a number on each multiplet, \(+1\) or \(-1\). Which one?</p>
+
+<div class="box theorem" id="thm-exchange">
+<p class="box-title">Theorem 6.2 <span class="tag">exchange symmetry alternates</span></p>
+<p>In \(j\otimes j\), the multiplet with total \(J\) has exchange symmetry
+\[ P_{12}\ket{J\,M} = (-1)^{2j-J}\ket{J\,M}. \tag{6.10}\]
+The top multiplet \(J = 2j\) is symmetric, \(J = 2j-1\) antisymmetric, and so on alternately down to \(J = 0\).</p>
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p>Let \(\varepsilon_J = \pm1\) be the eigenvalue on multiplet \(J\), and compute the trace of \(P_{12}\) on the space of states with a fixed \(M\ge0\) in two ways. In the product basis, \(P_{12}\) permutes the states \(\ket{m_1}\ket{m_2}\) with \(m_1+m_2 = M\), and the trace of a permutation matrix counts the states it fixes. Only \(m_1 = m_2 = M/2\) is fixed, and that is an allowed value of \(m\) exactly when \(j-M/2\) is an integer, that is, when \(2j-M\) is even. So the trace is \(1\) if \(2j-M\) is even and \(0\) if it is odd. In the coupled basis the same space is spanned by \(\ket{J\,M}\) with \(J\ge M\), so the trace is \(\sum_{J\ge M}\varepsilon_J\). Subtracting the traces at \(M\) and \(M+1\) leaves \(\varepsilon_M = (-1)^{2j-M}\).</p>
+</div>
+
+<p>The same result follows from (6.9) with \(j_1 = j_2\): swapping the two factors in (6.5) is the same as swapping the labels of the coefficient. For two spin-\(\tfrac12\) particles the triplet is symmetric and the singlet antisymmetric, as we found. For two electrons, which are identical fermions, the full state (space times spin) must be antisymmetric, so a symmetric spatial state goes with the spin singlet and an antisymmetric spatial state with the triplet. This is how a force that does not involve spin at all can still depend on it.</p>
+
+<div class="box physics" id="phys-helium">
+<p class="box-title">Physics · the two spectra of helium</p>
+<p>Helium has two electrons. In the ground state both are in \(1s\), the spatial state \(1s(r_1)\,1s(r_2)\) is symmetric, and the spins must form the singlet: there is no triplet \(1s^2\) level. In the excited configuration \(1s\,2s\) both are possible. The antisymmetric spatial combination \(\tfrac1{\sqrt2}[1s(r_1)2s(r_2)-2s(r_1)1s(r_2)]\) vanishes when \(r_1 = r_2\), so the electrons repel each other less and the triplet lies lower: \(2\,{}^3S\) is \(19.82\) eV above the ground state and \(2\,{}^1S\) is \(20.62\) eV. The \(0.80\) eV gap is electrostatic, the <dfn>exchange energy</dfn>; the same mechanism aligns spins in a ferromagnet. Light barely couples singlets to triplets, because the electric dipole operator acts on positions and not on spins. So helium shows two almost separate spectra, which were once thought to come from two kinds of helium, "parhelium" and "orthohelium", until Heisenberg explained them in 1926. The lowest triplet, \(2\,{}^3S\), cannot decay to the singlet ground state by a dipole transition and lives for about two hours.</p>
+</div>
+
+<div class="exercise" id="ex-6-10">
+<p class="box-title">Exercise 6.10 <span class="tag">two spin-1 particles and the \(\rho^0\) meson</span></p>
+<p>(a) Using your states from Exercise 6.8, check Theorem 6.2 for \(1\otimes1\): which of \(J = 2,1,0\) are symmetric? (b) The \(\pi^0\) meson has spin \(0\), so two \(\pi^0\) are identical bosons with only orbital angular momentum \(\ell\) between them. Show that their state is symmetric only for even \(\ell\). (c) The \(\rho^0\) meson has spin 1. Explain why \(\rho^0\to\pi^0\pi^0\) never happens, although \(\rho^0\to\pi^+\pi^-\) accounts for almost all its decays.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\ket{2,1}\), \(\ket{2,0}\) and \(\ket{0,0}\) are unchanged by \(\ket{a,b}\to\ket{b,a}\); \(\ket{1,1}\) and \(\ket{1,0}\) change sign. So \(J = 2\) and \(J = 0\) are symmetric and \(J = 1\) is antisymmetric: \((-1)^{2-J}\). Dimensions: symmetric \(5+1 = 6 = 3\cdot4/2\), antisymmetric \(3 = 3\cdot2/2\).</p>
+<p>(b) Swapping the particles reverses their relative position, \(\vec r\to-\vec r\), and \(Y_\ell^m(-\hat r) = (-1)^\ell Y_\ell^m(\hat r)\). With no spin part, the exchange sign is \((-1)^\ell\), and bosons need \(+1\).</p>
+<p>(c) The pair from a \(\rho^0\) at rest carries total angular momentum 1, all of it orbital, so \(\ell = 1\), which is odd and forbidden for two identical bosons. \(\pi^+\) and \(\pi^-\) are different particles, so no symmetry is required and \(\ell = 1\) is fine.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-11">
+<p class="box-title">Exercise 6.11 <span class="tag">a second proof with characters</span></p>
+<p>The symmetric part of \(V\otimes V\) has character \(\chi_S(g) = \tfrac12[\chi(g)^2+\chi(g^2)]\) (equation (2.14) in <a href="unit-02.html#s2-9">§2.9</a>). For \(V = D^{(j)}\) and \(g\) a rotation by \(\theta\), \(\chi(g^2) = \chi_j(2\theta)\). Show that \(\chi_j(2\theta) = \sum_{J=0}^{2j}(-1)^{2j-J}\chi_J(\theta)\), and deduce Theorem 6.2. Check that the symmetric part has dimension \((2j+1)(2j+2)/2\) for \(j = 1\) and \(j = \tfrac32\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(x = e^{i\theta/2}\), \(\chi_J(\theta) = \sum_{M=-J}^{J}x^{2M}\). The coefficient of \(x^{2M}\) in \(\sum_J(-1)^{2j-J}\chi_J\) is \(\sum_{J=|M|}^{2j}(-1)^{2j-J}\), an alternating sum of \(2j-|M|+1\) terms that ends with \(+1\); it is \(1\) if \(2j-|M|\) is even and \(0\) if odd. On the other side, \(\chi_j(2\theta) = \sum_m x^{4m}\), so \(x^{2M}\) appears (once) exactly when \(M = 2m\) for an allowed \(m\), that is, \(|M|\le2j\) with \(2j-M\) even. The two agree. Then</p>
+\[ \chi_S = \tfrac12\Big[\sum_{J}\chi_J+\sum_J(-1)^{2j-J}\chi_J\Big] = \sum_{2j-J\ \text{even}}\chi_J, \]
+<p>so the symmetric part is \(J = 2j, 2j-2,\dots\): Theorem 6.2. Dimensions: \(j = 1\): \(5+1 = 6 = 3\cdot4/2\). \(j = \tfrac32\): \(7+3 = 10 = 4\cdot5/2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-12">
+<p class="box-title">Exercise 6.12 <span class="tag">helium and the Pauli principle</span></p>
+<p>(a) Both electrons of ground-state helium are in \(1s\). What is the total spin? (b) In \(1s\,2s\), which total spin has the lower energy, and why? (c) The \(2\,{}^3S\) and \(2\,{}^1S\) levels lie \(19.82\) and \(20.62\) eV above the ground state. If the Coulomb repulsion contributes \(J_{\text{dir}}\pm K\) for the spatially symmetric (upper sign) and antisymmetric states, find the exchange integral \(K\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The spatial state \(1s(r_1)1s(r_2)\) is symmetric, so the spin state must be antisymmetric: the singlet, \(S = 0\).</p>
+<p>(b) In \(1s\,2s\) the spatial part can be symmetric (with the singlet) or antisymmetric (with the triplet). The antisymmetric one vanishes at \(r_1 = r_2\), so the electrons avoid each other, the repulsion is smaller, and the triplet lies lower. No spin-dependent force is involved: spin only selects the spatial symmetry.</p>
+<p>(c) The two levels differ by \(2K = 20.62-19.82 = 0.80\) eV, so \(K\approx0.40\) eV.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-13">
+<p class="box-title">Exercise 6.13 <span class="tag">ortho- and parahydrogen</span></p>
+<p>In \(\mathrm{H_2}\) the two protons are identical spin-\(\tfrac12\) fermions. In the electronic and vibrational ground state, swapping the protons acts on the rotational state \(Y_N^{M}\) of the molecular axis as \(\hat r\to-\hat r\). (a) Which rotational levels \(N\) go with nuclear spin \(I = 1\) (orthohydrogen) and which with \(I = 0\) (parahydrogen)? (b) Why is the ortho to para ratio \(3:1\) in hydrogen gas at room temperature?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The total must be antisymmetric. \(Y_N^M(-\hat r) = (-1)^NY_N^M(\hat r)\). \(I = 1\) is symmetric (Theorem 6.2), so it needs odd \(N\); \(I = 0\) is antisymmetric and needs even \(N\). The ground state \(N = 0\) is para.</p>
+<p>(b) At room temperature many rotational levels are populated, and odd and even \(N\) are about equally represented, so the ratio is the ratio of nuclear-spin degeneracies, \(3:1\). At low temperature everything would like to be in \(N = 0\) (the \(N = 1\) level lies \(14.7\) meV, about \(170\) K, higher), but converting ortho to para needs a nuclear spin flip and is very slow without a catalyst. Liquid hydrogen made without one releases the conversion heat slowly, and that heat exceeds the heat of vaporisation, so the liquid boils away.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-5" data-short="6.5 The 21 cm line">6.5 The 21 centimetre line</h2>
+
+<p>The ground state of hydrogen has the electron in \(1s\), with \(\ell = 0\). Its only angular momenta are two spins: the electron's \(\vec S\) and the proton's \(\vec I\), both spin \(\tfrac12\). Each carries a magnetic moment, and the moments interact. For an \(s\) electron, whose cloud is spherical, the interaction reduces to the Fermi contact term</p>
+\[ H_{\text{hf}} = A\,\vec I\cdot\vec S, \]
+<p>with a constant \(A\) proportional to the electron density at the proton (Exercise 6.15). Even without that calculation, symmetry fixes the form: the only rotational scalar that is linear in each of two vector operators is their dot product. \(H_{\text{hf}}\) commutes with the total \(\vec F = \vec I+\vec S\) but not with \(S_z\) or \(I_z\) alone. Its eigenstates are therefore the coupled states of \(\tfrac12\otimes\tfrac12 = 0\oplus1\), the singlet and triplet of Exercise 6.6, whatever the value of \(A\). By (6.2),</p>
+\[ \vec I\cdot\vec S = \tfrac12\big[F(F+1)-\tfrac34-\tfrac34\big] = \begin{cases}+\tfrac14, &amp; F = 1,\\ -\tfrac34, &amp; F = 0.\end{cases} \tag{6.11}\]
+<p>So the \(1s\) level splits into a triplet at \(+A/4\) and a singlet at \(-3A/4\), exactly \(A\) apart (Figure 6.2). Group theory supplied the pattern (three states above one), the factor that converts \(A\) into a splitting, and a check: the centre of gravity does not move, \(3\cdot\tfrac14+1\cdot(-\tfrac34) = 0\), because \(\vec I\cdot\vec S\) is traceless. The measured splitting is one of the best-known numbers in physics, \(\nu = 1\,420\,405\,751.768\) Hz, an energy of \(5.87\ \mu\)eV and a wavelength of \(21.1\) cm.</p>
+
+<figure class="fig" id="fig-6-2">
+<svg viewBox="0 0 600 250" width="600" role="img" aria-label="Hyperfine splitting of the hydrogen ground state into F = 1 and F = 0">
+<g style="stroke: var(--ink)" stroke-width="2.2"><line x1="40" y1="120" x2="170" y2="120"></line><line x1="250" y1="90" x2="380" y2="90"></line><line x1="250" y1="210" x2="380" y2="210"></line></g>
+<g style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="4 4"><line x1="170" y1="120" x2="250" y2="90"></line><line x1="170" y1="120" x2="250" y2="210"></line><line x1="250" y1="120" x2="380" y2="120"></line></g>
+<g style="fill: var(--accent)"><circle cx="70" cy="114" r="4.5"></circle><circle cx="95" cy="114" r="4.5"></circle><circle cx="120" cy="114" r="4.5"></circle><circle cx="145" cy="114" r="4.5"></circle><circle cx="266" cy="84" r="4.5"></circle><circle cx="286" cy="84" r="4.5"></circle><circle cx="306" cy="84" r="4.5"></circle><circle cx="286" cy="204" r="4.5"></circle></g>
+<path d="M362,96 L365.3,97.4 L367,98.7 L366.2,100.1 L363.4,101.5 L359.9,102.8 L357.4,104.2 L357.2,105.6 L359.3,106.9 L362.7,108.3 L365.8,109.6 L367,111 L365.8,112.4 L362.7,113.7 L359.3,115.1 L357.2,116.5 L357.5,117.8 L360,119.2 L363.5,120.6 L366.2,121.9 L366.9,123.3 L365.2,124.7 L361.9,126 L358.7,127.4 L357,128.8 L357.8,130.1 L360.7,131.5 L364.2,132.9 L366.6,134.2 L366.8,135.6 L364.6,136.9 L361.2,138.3 L358.2,139.7 L357,141 L358.3,142.4 L361.4,143.8 L364.8,145.1 L366.8,146.5 L366.5,147.9 L364,149.2 L360.5,150.6 L357.7,152 L357.1,153.3 L358.8,154.7 L362.1,156.1 L365.4,157.4 L367,158.8 L366.1,160.1 L363.3,161.5 L359.8,162.9 L357.4,164.2 L357.3,165.6 L359.4,167 L362.9,168.3 L365.9,169.7 L367,171.1 L365.7,172.4 L362.5,173.8 L359.1,175.2 L357.2,176.5 L357.5,177.9 L360.1,179.3 L363.6,180.6 L366.3,182 L366.9,183.4 L365.1,184.7 L361.8,186.1 L358.6,187.4 L357,188.8 L357.9,190.2 L360.8,191.5 L364.3,192.9 L366.6,194.3 L366.7,195.6 L364.5,197" style="fill: none; stroke: var(--c2)" stroke-width="1.8"></path>
+<path d="M356,196.0 L362,207.0 L368,196.0 Z" style="fill: var(--c2)"></path>
+<g font-size="13" style="fill: var(--ink)"><text x="105" y="98" text-anchor="middle">1s: 2 × 2 = 4 states</text><text x="105" y="142" text-anchor="middle" style="fill: var(--ink-3)">before adding A I·S</text><text x="392" y="86">F = 1, triplet (3 states)</text><text x="392" y="103" style="fill: var(--ink-2)">I·S = +¼, &nbsp;E = +A/4</text><text x="392" y="206">F = 0, singlet (1 state)</text><text x="392" y="223" style="fill: var(--ink-2)">I·S = −¾, &nbsp;E = −3A/4</text><text x="392" y="144" style="fill: var(--c2)">ΔE = A = 5.87 μeV</text><text x="392" y="161" style="fill: var(--c2)">ν = 1420.406 MHz, λ = 21.1 cm</text><text x="256" y="115" font-size="11" style="fill: var(--ink-3)">centre of gravity</text></g>
+</svg>
+<figcaption><b>Figure 6.2</b> The hyperfine splitting of the hydrogen ground state, to scale within the figure. The four states of \(1s\) (two electron spin states times two proton spin states) split into the \(F = 1\) triplet and the \(F = 0\) singlet, with degeneracies \(3\) and \(1\) fixed by \(\tfrac12\otimes\tfrac12 = 1\oplus0\). The weighted mean, \(3\cdot\tfrac A4-\tfrac{3A}4 = 0\), stays at the unsplit level. A flip from \(F = 1\) to \(F = 0\) emits a 21 cm photon, but only about once in eleven million years per atom (Exercise 6.17).</figcaption>
+</figure>
+
+<div class="box physics" id="phys-21cm">
+<p class="box-title">Physics · mapping the galaxy with one spin flip</p>
+<p>H. C. van de Hulst predicted in 1944 that interstellar hydrogen should glow at 21 cm, and Ewen and Purcell detected the line in 1951. An undisturbed atom emits only once in about \(10^7\) years, but there is so much hydrogen that the line is bright. Its wavelength is far longer than the size of interstellar dust grains, so it passes through the dust that hides the galactic centre at visible wavelengths. Its Doppler shifts gave the first maps of the Milky Way's spiral arms. Measured in other galaxies, they give rotation curves that stay flat far beyond the visible stars, one of the strongest pieces of evidence for dark matter. Because the splitting is so precisely known, the Pioneer plaques and the Voyager records use it as the unit of length and time.</p>
+</div>
+
+<div class="exercise" id="ex-6-14">
+<p class="box-title">Exercise 6.14 <span class="tag">hydrogen's hyperfine numbers</span></p>
+<p>From \(\nu = 1420.405\,751\,768\) MHz, find the energy in \(\mu\)eV, the wavelength, and the temperature \(E/k_B\). Find the ratio of the populations of \(F = 1\) and \(F = 0\) in interstellar gas at 100 K, and explain why it is almost exactly 3.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(E = h\nu = 4.1357\times10^{-15}\ \text{eV s}\times1.4204\times10^{9}\ \text{s}^{-1} = 5.874\times10^{-6}\) eV \(= 5.874\ \mu\)eV. \(\lambda = c/\nu = 0.2111\) m. \(E/k_B = 0.068\) K.</p>
+<p>At 100 K, \(k_BT = 8.62\) meV, about 1470 times \(E\), so \(e^{-E/k_BT} = 0.9993\). The ratio is \(\tfrac31\times0.9993 = 2.998\): just the ratio of degeneracies, \(2F+1\). Three quarters of the atoms are always in the upper level, so the brightness of the line measures the amount of hydrogen with almost no dependence on its temperature.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-15">
+<p class="box-title">Exercise 6.15 <span class="tag">estimating \(A\)</span></p>
+<p>The Fermi contact interaction of an electron moment \(\vec\mu_e = -g_e\mu_B\vec S\) with a proton moment \(\vec\mu_p = g_p\mu_N\vec I\) is \(H = -\tfrac{2\mu_0}{3}\,\vec\mu_e\cdot\vec\mu_p\,\delta^3(\vec r)\), where \(\mu_N = e\hbar/2m_p\) is the nuclear magneton, \(g_e = 2.0023\) and \(g_p = 5.5857\). Using \(|\psi_{1s}(0)|^2 = 1/(\pi a_0^3)\) with Bohr radius \(a_0 = 0.529\times10^{-10}\) m, find \(A/h\) in MHz.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\vec\mu_e\cdot\vec\mu_p = -g_eg_p\mu_B\mu_N\,\vec S\cdot\vec I\), so \(H = \tfrac{2\mu_0}{3}g_eg_p\mu_B\mu_N\,\delta^3(\vec r)\,\vec I\cdot\vec S\), and averaging over the \(1s\) state gives</p>
+\[ A = \frac{2\mu_0}{3}\,g_eg_p\,\mu_B\mu_N\,\frac{1}{\pi a_0^3}. \]
+<p>With \(\mu_0 = 1.2566\times10^{-6}\) T m/A, \(\mu_B = 9.274\times10^{-24}\) J/T, \(\mu_N = 5.051\times10^{-27}\) J/T, this is \(A = 9.43\times10^{-25}\) J, so \(A/h = 1423\) MHz. Replacing \(a_0\) by its reduced-mass value multiplies by \((1+m_e/m_p)^{-3}\) and gives \(1420.5\) MHz, within 0.01% of experiment; the rest is relativistic, QED and proton-structure corrections (D. J. Griffiths, <i>Am. J. Phys.</i> 50, 698 (1982)).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-16">
+<p class="box-title">Exercise 6.16 <span class="tag">any nuclear spin, and the definition of the second</span></p>
+<p>An alkali atom in its ground state has one \(s\) electron (\(s = \tfrac12\)) and a nucleus of spin \(I\). (a) Which \(F\) occur? Find \(\vec I\cdot\vec S\) on each, the splitting, and check the centre of gravity. (b) Caesium-133 has \(I = \tfrac72\), and its ground-state splitting defines the SI second: exactly \(9\,192\,631\,770\) Hz. Find \(A/h\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(I\otimes\tfrac12 = (I-\tfrac12)\oplus(I+\tfrac12)\). By (6.2), \(\vec I\cdot\vec S = \tfrac12[F(F+1)-I(I+1)-\tfrac34]\), which is \(\tfrac I2\) for \(F = I+\tfrac12\) and \(-\tfrac{I+1}2\) for \(F = I-\tfrac12\). The splitting is \(A(I+\tfrac12)\). Centre of gravity: \((2I+2)\tfrac I2+2I\big(-\tfrac{I+1}{2}\big) = I(I+1)-I(I+1) = 0\).</p>
+<p>(b) \(F = 4\) and \(F = 3\), split by \(4A\). So \(A/h = 9\,192\,631\,770/4\) Hz \(= 2.298\) GHz.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-17">
+<p class="box-title">Exercise 6.17 <span class="tag">eleven million years</span></p>
+<p>The rate of spontaneous magnetic dipole emission is \(\Gamma = \dfrac{\mu_0\,\omega^3}{3\pi\hbar c^3}\sum_{a=x,y,z}|\bra f\mu_a\ket i|^2\). For the 21 cm line, the electron's moment dominates: \(\vec\mu\approx-g_e\mu_B\vec S\). (a) Show that \(\sum_a|\bra{0,0}S_a\ket{1,M}|^2 = \tfrac14\) for each \(M\). (b) Find \(\Gamma\) and the lifetime.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(M = 0\): \(S_z\ket{1,0} = \tfrac12\cdot\tfrac1{\sqrt2}(\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow}) = \tfrac12\ket{0,0}\), and \(S_x, S_y\) change \(M\) by \(\pm1\), so the sum is \(\tfrac14\). \(M = 1\): \(S_x\ket{\uparrow\uparrow} = \tfrac12\ket{\downarrow\uparrow}\) and \(S_y\ket{\uparrow\uparrow} = \tfrac i2\ket{\downarrow\uparrow}\), with \(\braket{0,0|\downarrow\uparrow} = -\tfrac1{\sqrt2}\); the sum is \(\tfrac18+\tfrac18 = \tfrac14\). \(M = -1\) is the mirror image. (That the answer does not depend on \(M\) is rotational invariance, made precise in §6.7.)</p>
+<p>(b) \(\Gamma = \mu_0\omega^3(g_e\mu_B)^2/(12\pi\hbar c^3)\) with \(\omega = 2\pi\times1.4204\times10^9\) s\(^{-1}\) gives \(\Gamma = 2.9\times10^{-15}\) s\(^{-1}\), a lifetime of \(3.5\times10^{14}\) s, or \(1.1\times10^7\) years. (Including the proton's moment raises \(\Gamma\) by 0.3%.) Compare Lyman \(\alpha\), an electric dipole line, at \(6\times10^8\) s\(^{-1}\): magnetic transitions at radio frequencies are slow on two counts, \(\omega^3\) and the small size of \(\mu_B/c\) compared with \(ea_0\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-6" data-short="6.6 Spin–orbit and the sodium doublet">6.6 Spin–orbit coupling and the sodium doublet</h2>
+
+<p>An electron moving through the electric field of the nucleus sees, in its own rest frame, a magnetic field proportional to \(\vec v\times\vec E\), and its spin moment couples to that field. For a central potential \(V(r)\) the result, including the relativistic Thomas factor of \(\tfrac12\), is</p>
+\[ H_{\text{so}} = \xi(r)\,\vec L\cdot\vec S,\qquad \xi(r) = \frac{1}{2m_e^2c^2}\,\frac1r\frac{dV}{dr}. \]
+<p>Within one level \(n\ell\), the radial average \(\xi = \langle\xi(r)\rangle_{n\ell}\) is a constant, positive for an attractive potential. As with the hyperfine interaction, symmetry alone fixes the form: \(\vec L\cdot\vec S\) is the only scalar linear in both. It commutes with \(\vec J = \vec L+\vec S\) but not with \(L_z\) or \(S_z\). So the \(2(2\ell+1)\) states of \(\ell\otimes\tfrac12 = (\ell-\tfrac12)\oplus(\ell+\tfrac12)\) split into two levels labelled by \(j\), and (6.2) gives their energies:</p>
+\[ E_j = \xi\,\vec L\cdot\vec S = \frac\xi2\big[j(j+1)-\ell(\ell+1)-s(s+1)\big] = \begin{cases} +\tfrac12\xi\ell, &amp; j = \ell+\tfrac12,\\ -\tfrac12\xi(\ell+1), &amp; j = \ell-\tfrac12.\end{cases} \tag{6.12}\]
+
+<div class="box theorem" id="thm-interval">
+<p class="box-title">Theorem 6.3 <span class="tag">Landé interval rule and centre of gravity</span></p>
+<p>Let \(H = \xi\,\vec L\cdot\vec S\) act on the states of fixed \(L\) and \(S\) (one electron, or the total \(L\) and \(S\) of several). The level \(J\) lies at \(\tfrac\xi2[J(J+1)-L(L+1)-S(S+1)]\), so adjacent levels are spaced by
+\[ E(J)-E(J-1) = \xi J, \tag{6.13}\]
+and the levels weighted by their degeneracies average to zero: \(\sum_J(2J+1)E(J) = 0\).</p>
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p>The spacing is \(\tfrac\xi2[J(J+1)-(J-1)J] = \xi J\). The weighted sum is the trace of \(H\) over all \((2L+1)(2S+1)\) states. In the uncoupled basis, \(\Tr(\vec L\cdot\vec S) = \sum_a\Tr(L_a)\Tr(S_a)\), and every component of an angular momentum is traceless on a multiplet (\(L_z\) has eigenvalues \(-L,\dots,L\), and \(L_x\), \(L_y\) are rotations of \(L_z\)). So the trace is zero, whatever the basis.</p>
+</div>
+
+<p>Sodium has eleven electrons: a closed neon-like core and one valence electron in \(3s\). Its first excited configuration puts that electron in \(3p\), with \(\ell = 1\). Spin–orbit coupling splits the six states of \(3p\) into \(3p_{3/2}\) (four states, at \(+\xi/2\)) and \(3p_{1/2}\) (two states, at \(-\xi\)), and the decays to \(3s_{1/2}\) give two lines instead of one: D₂ at 588.995 nm from \(3p_{3/2}\) and D₁ at 589.592 nm from \(3p_{1/2}\) (wavelengths in air). They are the yellow of low-pressure sodium street lamps, and the dark D lines that Fraunhofer catalogued in sunlight. In a hot vapour the upper levels are almost equally populated per state, and every \(3p\) state decays at essentially the same rate (Exercise 6.21), so D₂ is twice as bright as D₁: the ratio \(4:2\) is a ratio of dimensions.</p>
+
+<figure class="fig" id="fig-6-3">
+<svg viewBox="0 0 620 300" width="620" role="img" aria-label="Sodium 3p level split by spin-orbit coupling into 3p3/2 and 3p1/2, giving the D2 and D1 lines">
+<g style="stroke: var(--ink)" stroke-width="2.2"><line x1="50" y1="92" x2="160" y2="92"></line><line x1="240" y1="74" x2="400" y2="74"></line><line x1="240" y1="128" x2="400" y2="128"></line><line x1="50" y1="268" x2="400" y2="268"></line></g>
+<g style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="4 4"><line x1="160" y1="92" x2="240" y2="74"></line><line x1="160" y1="92" x2="240" y2="128"></line><line x1="240" y1="92" x2="400" y2="92"></line></g>
+<g style="fill: var(--accent)"><circle cx="62" cy="86" r="4"></circle><circle cx="79" cy="86" r="4"></circle><circle cx="96" cy="86" r="4"></circle><circle cx="113" cy="86" r="4"></circle><circle cx="130" cy="86" r="4"></circle><circle cx="147" cy="86" r="4"></circle><circle cx="256" cy="68" r="4"></circle><circle cx="272" cy="68" r="4"></circle><circle cx="288" cy="68" r="4"></circle><circle cx="304" cy="68" r="4"></circle><circle cx="264" cy="122" r="4"></circle><circle cx="280" cy="122" r="4"></circle><circle cx="62" cy="262" r="4"></circle><circle cx="79" cy="262" r="4"></circle></g>
+<line x1="352" y1="77" x2="352" y2="256" style="stroke: var(--c3)" stroke-width="2.4"></line>
+<path d="M346,254 L352,266 L358,254 Z" style="fill: var(--c3)"></path>
+<text x="343" y="205" text-anchor="end" font-size="14" style="fill: var(--ink)">D₂</text><text x="343" y="222" text-anchor="end" font-size="12" style="fill: var(--ink-2)">588.995 nm</text>
+<line x1="386" y1="131" x2="386" y2="256" style="stroke: var(--c3)" stroke-width="2.4"></line>
+<path d="M380,254 L386,266 L392,254 Z" style="fill: var(--c3)"></path>
+<text x="395" y="205" text-anchor="start" font-size="14" style="fill: var(--ink)">D₁</text><text x="395" y="222" text-anchor="start" font-size="12" style="fill: var(--ink-2)">589.592 nm</text>
+<g font-size="13" style="fill: var(--ink)"><text x="105" y="76" text-anchor="middle">3p: 3 × 2 = 6 states</text><text x="105" y="112" text-anchor="middle" style="fill: var(--ink-3)">before adding ξ L·S</text><text x="412" y="72">3p<tspan baseline-shift="sub" font-size="10">3/2</tspan>  (j = 3/2, 4 states)</text><text x="412" y="91" style="fill: var(--ink-2)">L·S = +½, &nbsp;E = +ξ/2</text><text x="412" y="126">3p<tspan baseline-shift="sub" font-size="10">1/2</tspan>  (j = 1/2, 2 states)</text><text x="412" y="145" style="fill: var(--ink-2)">L·S = −1, &nbsp;E = −ξ</text><text x="412" y="166" style="fill: var(--ink-3)">gap 3ξ/2 = 17.2 cm⁻¹ = 2.13 meV</text><text x="412" y="272">3s<tspan baseline-shift="sub" font-size="10">1/2</tspan>  (2 states)</text><text x="246" y="87" font-size="11" style="fill: var(--ink-3)">centre of gravity</text></g>
+<g style="stroke: var(--ink-3)" stroke-width="1.2"><line x1="26" y1="276" x2="26" y2="186"></line><line x1="26" y1="176" x2="26" y2="40"></line><line x1="20" y1="190" x2="32" y2="184"></line><line x1="20" y1="180" x2="32" y2="174"></line></g><path d="M21,48 L26,36 L31,48 Z" style="fill: var(--ink-3)"></path><text x="34" y="182" font-size="11.5" style="fill: var(--ink-3)">2.10 eV (axis broken)</text>
+</svg>
+<figcaption><b>Figure 6.3</b> The sodium D lines. Spin–orbit coupling splits the six \(3p\) states into \(3p_{3/2}\) (four states, \(\vec L\cdot\vec S = +\tfrac12\)) and \(3p_{1/2}\) (two states, \(-1\)). The weighted mean stays at the unsplit level, \(4\cdot\tfrac12+2\cdot(-1) = 0\) (Theorem 6.3). The fine-structure gap is drawn about 300 times larger than it would be on the scale of the \(3s\)–\(3p\) gap, and the energy axis is broken. Dots count states.</figcaption>
+</figure>
+
+<p>Tool 6.2 shows the classical picture behind these formulas, the <dfn>vector model</dfn>. Since \(\vec L\cdot\vec S\), \(L^2\), \(S^2\) and \(J^2\) all have fixed values in a level \(\ket{\ell\,s\,j\,m_j}\), we can draw \(\vec L\) and \(\vec S\) as vectors of lengths \(\sqrt{\ell(\ell+1)}\) and \(\sqrt{s(s+1)}\) at a fixed angle, adding to a \(\vec J\) of length \(\sqrt{j(j+1)}\). Their components perpendicular to \(\vec J\) are undetermined; in the picture they precess around \(\vec J\), and only the components along \(\vec J\) survive on average. That average is exact quantum mechanics, as §6.7 proves.</p>
+
+<div class="tool" id="tool-6-2">
+<div class="tool-head"><span>Tool 6.2 · The vector model of \(\vec L+\vec S = \vec J\)</span><span class="hint-text">choose ℓ, s, j, mⱼ; drag to turn</span></div>
+<div class="tool-body" data-tool="u06-vector" data-l="1" data-s="0.5" data-j="1.5" data-m="0.5"></div>
+</div>
+
+<div class="box note" id="try-vector">
+<p class="box-title">Try this with Tool 6.2</p>
+<ul>
+<li>With \(\ell = 1\), \(s = \tfrac12\), compare \(j = \tfrac32\) and \(j = \tfrac12\). \(\vec L\cdot\vec S\) changes sign: roughly parallel and roughly antiparallel. The angle is never \(0^\circ\) or \(180^\circ\), because \(|\vec J|\lt|\vec L|+|\vec S|\).</li>
+<li>Choose \(m_j = j\). \(\vec J\) still tilts away from the \(z\) axis, by \(\arccos\big(j/\sqrt{j(j+1)}\big)\): an angular momentum can never point exactly along an axis.</li>
+<li>Show \(\vec L+2\vec S\), the direction of the magnetic moment. It is not along \(\vec J\), and it precesses with \(\vec L\) and \(\vec S\). Its average along \(\vec J\) gives the Landé factor \(g_J\) of §6.7.</li>
+<li>Try \(\ell = 1\), \(s = 1\), \(j = 0\): \(\vec L\) and \(\vec S\) cancel, and a weak field does nothing.</li>
+</ul>
+</div>
+
+<div class="box physics" id="phys-interval">
+<p class="box-title">Physics · testing the interval rule</p>
+<p>The interval rule holds whenever spin–orbit coupling is small compared with the electrostatic splittings between terms, so that \(L\) and \(S\) stay good quantum numbers. The lowest excited triplet of calcium, \(4s4p\,{}^3P_{0,1,2}\) (\(L = 1\), \(S = 1\), so \(J = 0,1,2\)), lies at \(15\,157.9\), \(15\,210.1\) and \(15\,315.9\ \mathrm{cm^{-1}}\). The intervals are \(52.2\) and \(105.9\ \mathrm{cm^{-1}}\), in ratio \(2.03\); (6.13) predicts \(2/1\). The fine structure grows quickly with nuclear charge, because the valence electron penetrates the core where \(dV/dr\) is large: the \(2p\) splitting is \(0.37\ \mathrm{cm^{-1}}\) in hydrogen, \(17.2\) in sodium and \(554\) in caesium, whose D lines are at 852 and 894 nm.</p>
+</div>
+
+<div class="exercise" id="ex-6-18">
+<p class="box-title">Exercise 6.18 <span class="tag">spin–orbit for any \(\ell\)</span></p>
+<p>Derive the two cases of (6.12) and the splitting \(\xi(\ell+\tfrac12)\). Check the centre of gravity for general \(\ell\), and evaluate \(\vec L\cdot\vec S\) for \(d_{5/2}\) and \(d_{3/2}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(s(s+1) = \tfrac34\): for \(j = \ell+\tfrac12\), \(j(j+1) = \ell^2+2\ell+\tfrac34\), so \(\vec L\cdot\vec S = \tfrac12[\ell^2+2\ell+\tfrac34-\ell^2-\ell-\tfrac34] = \tfrac\ell2\). For \(j = \ell-\tfrac12\), \(j(j+1) = \ell^2-\tfrac14\), so \(\vec L\cdot\vec S = \tfrac12[-\ell-1] = -\tfrac{\ell+1}2\). The difference is \(\ell+\tfrac12\). Centre of gravity: \((2\ell+2)\tfrac\ell2+2\ell\cdot\big(-\tfrac{\ell+1}2\big) = 0\). For \(\ell = 2\): \(d_{5/2}\) has \(+1\) and \(d_{3/2}\) has \(-\tfrac32\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-19">
+<p class="box-title">Exercise 6.19 <span class="tag">the sodium doublet</span></p>
+<p>From the wavelengths 588.995 nm and 589.592 nm, find the splitting of \(3p\) in \(\mathrm{cm^{-1}}\), meV and GHz. Then find \(\xi\) for sodium \(3p\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(1/(588.995\ \text{nm}) - 1/(589.592\ \text{nm}) = 16\,978.1-16\,960.9 = 17.2\ \mathrm{cm^{-1}}\). (Converting the air wavelengths to vacuum changes this by 0.1%.) That is \(17.2\times0.124 = 2.13\) meV, or \(17.2\times29.98 = 515\) GHz. \(\vec L\cdot\vec S\) differs by \(\tfrac12-(-1) = \tfrac32\) between the levels, so \(\tfrac32\xi = 17.2\ \mathrm{cm^{-1}}\) and \(\xi = 11.5\ \mathrm{cm^{-1}}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-20">
+<p class="box-title">Exercise 6.20 <span class="tag">the fine structure of hydrogen \(2p\)</span></p>
+<p>For hydrogen, \(V = -e^2/(4\pi\varepsilon_0 r)\) and \(\langle r^{-3}\rangle_{2p} = 1/(24a_0^3)\). Show that \(\xi_{2p} = \alpha^2\,\mathrm{Ry}/24\), where \(\alpha = e^2/(4\pi\varepsilon_0\hbar c)\approx1/137.036\) is the fine-structure constant and \(\mathrm{Ry} = 13.606\) eV the Rydberg energy. Find the \(2p_{3/2}\)–\(2p_{1/2}\) splitting in GHz.</p>
+<details class="hint"><summary>Hint</summary><p>Restore \(\hbar\): \(\vec L\cdot\vec S\) carries \(\hbar^2\). Use \(a_0 = \hbar/(m_ec\alpha)\) and \(\mathrm{Ry} = \tfrac12\alpha^2m_ec^2\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(\tfrac1r\tfrac{dV}{dr} = \tfrac{e^2}{4\pi\varepsilon_0r^3}\), so \(\xi = \tfrac{\hbar^2}{2m_e^2c^2}\tfrac{e^2}{4\pi\varepsilon_0}\tfrac1{24a_0^3}\). Write \(\tfrac{e^2}{4\pi\varepsilon_0a_0} = \alpha^2m_ec^2 = 2\,\mathrm{Ry}\) and \(\tfrac{\hbar^2}{m_e^2c^2a_0^2} = \alpha^2\). Then \(\xi = \tfrac12\cdot2\,\mathrm{Ry}\cdot\alpha^2/24 = \alpha^2\mathrm{Ry}/24\). The splitting is \(\tfrac32\xi = \alpha^2\mathrm{Ry}/16 = 4.53\times10^{-5}\) eV, which is \(10.95\) GHz or \(0.365\ \mathrm{cm^{-1}}\). The measured value is \(10.97\) GHz. (The relativistic correction to the kinetic energy shifts both \(2p\) levels equally, so the splitting is all spin–orbit.)</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-21">
+<p class="box-title">Exercise 6.21 <span class="tag">why D₂ is twice D₁</span></p>
+<p>The dipole operator \(\vec r\) acts on the orbital part only. Show that the total decay rate of \(\ket{3p\,j\,m_j}\) to all \(3s\) states, \(\sum_{m_s'}\sum_q|\bra{3s\,m_s'}r_q\ket{3p\,j\,m_j}|^2\) times a common factor, is the same for all six \(3p\) states. Use only that \(K = \sum_q|\bra{3s}r_q\ket{3p\,m_\ell}|^2\) does not depend on \(m_\ell\) (a consequence of rotational invariance, shown in §6.7) and that each row of CG coefficients is normalised.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Write \(\ket{3p\,j\,m_j} = \sum_{m_s}c_{m_s}\ket{m_\ell = m_j-m_s}\ket{m_s}\) with \(\sum|c_{m_s}|^2 = 1\) (a column of Table 6.1). Since \(r_q\) does not touch spin, \(\bra{3s\,m_s'}r_q\ket{m_\ell}\ket{m_s} = \delta_{m_sm_s'}\bra{3s}r_q\ket{3p\,m_\ell}\). For each \(m_s'\) only one term survives, so</p>
+\[ \sum_{m_s'}\sum_q\Big|c_{m_s'}\bra{3s}r_q\ket{3p,\,m_j-m_s'}\Big|^2 = \sum_{m_s'}|c_{m_s'}|^2K = K. \]
+<p>Every \(3p\) state decays at the same rate, apart from the \(\omega^3\) factor, which differs by 0.3% between D₁ and D₂. The measured lifetimes of \(3p_{1/2}\) and \(3p_{3/2}\) are both \(16.3\) ns and differ by just that 0.3%. With equal populations per state, the line strengths are in the ratio of the numbers of states, \(4:2\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-7" data-short="6.7 Selection rules, Wigner–Eckart">6.7 Selection rules and the Wigner–Eckart theorem</h2>
+
+<p>An atom radiates when the operator that couples it to light has a non-zero matrix element between the initial and final states. For electric dipole (E1) radiation the operator is \(\vec d = -e\vec r\), and the rate is proportional to \(\omega^3|\bra f\vec r\ket i|^2\). <a href="unit-02.html#thm-2-8">Theorem 2.8</a> (§2.10) already tells us when such a matrix element must vanish: \(\vec r\ket i\) transforms like \(1\otimes j\), which contains only \(j-1\), \(j\) and \(j+1\), and \(\ket f\) must be one of those. The Wigner–Eckart theorem goes further and gives every non-zero matrix element as one number times a Clebsch–Gordan coefficient. First we need the operators that carry an irrep.</p>
+
+<div class="box definition" id="def-tensor-op">
+<p class="box-title">Definition 6.4 <span class="tag">spherical tensor operator</span></p>
+<p>A <dfn>spherical tensor operator</dfn> of rank \(k\) is a set of \(2k+1\) operators \(T^{(k)}_q\), \(q = -k,\dots,k\), that transform under rotations like the states \(\ket{k\,q}\): \(U\,T^{(k)}_q\,U^\dagger = \sum_{q'}D^{(k)}_{q'q}(U)\,T^{(k)}_{q'}\). Equivalently, for the generators,
+\[ [J_z,T^{(k)}_q] = q\,T^{(k)}_q,\qquad [J_\pm,T^{(k)}_q] = \sqrt{k(k+1)-q(q\pm1)}\;T^{(k)}_{q\pm1}. \tag{6.14}\]</p>
+</div>
+
+<p>Rank 0 is a <dfn>scalar operator</dfn>, one that commutes with \(\vec J\): a rotation-invariant Hamiltonian, \(\vec L\cdot\vec S\), \(\vec I\cdot\vec S\). Rank 1 is a <dfn>vector operator</dfn> \(\vec V\), defined by \([J_a,V_b] = i\varepsilon_{abc}V_c\), with spherical components</p>
+\[ V_{+1} = -\tfrac1{\sqrt2}(V_x+iV_y),\qquad V_0 = V_z,\qquad V_{-1} = \tfrac1{\sqrt2}(V_x-iV_y). \]
+<p>Examples are \(\vec r\), \(\vec p\), \(\vec L\), \(\vec S\), \(\vec J\) itself, and the magnetic moment. For position, \(r_q = \sqrt{4\pi/3}\;r\,Y_1^q(\theta,\varphi)\): the components of \(\vec r\) are the \(\ell = 1\) spherical harmonics (<a href="unit-05.html#s5-5">§5.5</a>), including the Condon–Shortley sign in \(r_{+1}\). Products of two vector components give rank 2, such as the electric quadrupole moment.</p>
+
+<div class="exercise" id="ex-6-22">
+<p class="box-title">Exercise 6.22 <span class="tag">vector operators are rank 1</span></p>
+<p>From \([J_a,V_b] = i\varepsilon_{abc}V_c\), verify (6.14) with \(k = 1\) for \([J_z,V_{\pm1}]\), \([J_+,V_0]\), \([J_+,V_{+1}]\) and \([J_+,V_{-1}]\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>We need \([J_z,V_x] = iV_y\), \([J_z,V_y] = -iV_x\), \([J_x,V_y] = iV_z\), \([J_y,V_x] = -iV_z\), \([J_x,V_z] = -iV_y\), \([J_y,V_z] = iV_x\), and \([J_a,V_a] = 0\).</p>
+<p>\([J_z,V_x\pm iV_y] = iV_y\pm V_x = \pm(V_x\pm iV_y)\), so \([J_z,V_{\pm1}] = \pm V_{\pm1}\). \([J_+,V_z] = [J_x,V_z]+i[J_y,V_z] = -iV_y-V_x = \sqrt2\,V_{+1}\), matching \(\sqrt{2-0}\). \([J_+,V_x+iV_y] = [J_x,V_x]+i[J_x,V_y]+i[J_y,V_x]-[J_y,V_y] = -V_z+V_z = 0\), matching \(\sqrt{2-2} = 0\). \([J_+,V_x-iV_y] = -i[J_x,V_y]+i[J_y,V_x] = V_z+V_z = 2V_z\), so \([J_+,V_{-1}] = \sqrt2\,V_0\), matching \(\sqrt{2-0}\). The \(J_-\) relations follow by taking adjoints, since \(V_q^\dagger = (-1)^qV_{-q}\) for Hermitian \(\vec V\).</p>
+</details>
+</div>
+
+<div class="box theorem" id="thm-wigner-eckart">
+<p class="box-title">Theorem 6.4 <span class="tag">Wigner–Eckart</span></p>
+<p>Let \(T^{(k)}_q\) be a spherical tensor operator, and let \(\ket{\alpha\,j\,m}\) and \(\ket{\alpha'\,j'\,m'}\) be standard multiplets, where \(\alpha,\alpha'\) are any other labels. Then
+\[ \bra{\alpha'\,j'\,m'}\,T^{(k)}_q\,\ket{\alpha\,j\,m} = \braket{j\,m\,\,k\,q|j'\,m'}\;\langle\alpha'\,j'\,\|\,T^{(k)}\,\|\,\alpha\,j\rangle, \tag{6.15}\]
+where the <dfn>reduced matrix element</dfn> \(\langle\alpha'\,j'\,\|\,T^{(k)}\,\|\,\alpha\,j\rangle\) does not depend on \(m\), \(m'\) or \(q\). All \((2j'+1)(2k+1)(2j+1)\) matrix elements are fixed by one number.</p>
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>An intertwiner.</b> Define the linear map \(W\) from \(j\otimes k\) to the state space by \(W(\ket{j\,m}\ket{k\,q}) = T_q\ket{\alpha\,j\,m}\). Then \(J_a W = W(J_{1a}+J_{2a})\): indeed \(J_aT_q\ket{\alpha jm} = [J_a,T_q]\ket{\alpha jm}+T_qJ_a\ket{\alpha jm}\), and by (6.14) the commutator acts on the label \(q\) exactly as \(J_{2a}\) acts on \(\ket{k\,q}\), while the second term acts on \(m\) as \(J_{1a}\) does.</p>
+<p><b>Coupled operator states.</b> Apply \(W\) to the coupled states (6.5) of \(j\otimes k\): \(\ket{\Phi_{JM}} = W\ket{J\,M} = \sum_{m,q}\braket{j\,m\,k\,q|J\,M}\,T_q\ket{\alpha\,j\,m}\). Because \(W\) intertwines, \(J_z\) and \(J_\pm\) act on the \(\ket{\Phi_{JM}}\) with the standard coefficients. (They need not be normalised, and may vanish.)</p>
+<p><b>A lemma on overlaps.</b> If \(\ket{a_M}\) and \(\ket{b_{M'}}\) are two sets of states on which \(J_z, J_\pm\) act with standard coefficients for \(J\) and \(J'\), then \(\braket{b_{M'}|a_M} = \delta_{JJ'}\delta_{MM'}\,c\) with \(c\) independent of \(M\). Different \(M\): \(J_z\) is Hermitian. Different \(J\): the standard action gives \(J^2 = J_-J_++J_z^2+J_z\) the eigenvalue \(J(J+1)\) on \(\ket{a_M}\), and \(J^2\) is Hermitian. Same \(J\), and \(M\lt J\): with \(\lambda = \sqrt{J(J+1)-M(M+1)}\ne0\), the standard action gives \(J_+a_M = \lambda a_{M+1}\), \(J_+b_M = \lambda b_{M+1}\) and \(J_-J_+a_M = \lambda^2a_M\), so \(\braket{b_{M+1}|a_{M+1}} = \braket{J_+b_M|J_+a_M}/\lambda^2 = \bra{b_M}J_-J_+\ket{a_M}/\lambda^2 = \braket{b_M|a_M}\).</p>
+<p><b>Assemble.</b> By the lemma, \(\braket{\alpha'\,j'\,m'|\Phi_{JM}} = \delta_{j'J}\delta_{m'M}\,R\), with \(R\) independent of \(m'\). Invert with (6.7): \(T_q\ket{\alpha\,j\,m} = W\ket{j\,m}\ket{k\,q} = \sum_{J}\braket{j\,m\,k\,q|J,\,m+q}\ket{\Phi_{J,m+q}}\). Taking the inner product with \(\bra{\alpha'\,j'\,m'}\) leaves only \(J = j'\), \(m+q = m'\), which is (6.15) with \(R = \langle\alpha'\,j'\,\|\,T^{(k)}\,\|\,\alpha\,j\rangle\).</p>
+</div>
+
+<p>Books differ in conventions here. Some put a factor \(1/\sqrt{2j'+1}\) in front, some couple in the order \(\braket{k\,q\,j\,m|j'\,m'}\) (which changes a sign by (6.9)), and many use Wigner's \(3j\) symbols. The physics is the same, because the reduced matrix element absorbs the difference. Here are the consequences.</p>
+<ul>
+<li><b>Selection rules.</b> A matrix element vanishes unless \(m' = m+q\) and \(|j-k|\le j'\le j+k\). For a vector (\(k = 1\)): \(\Delta m = 0,\pm1\), \(\Delta j = 0,\pm1\), and never \(j = 0\to j' = 0\), because \(0\otimes1\) contains only \(1\).</li>
+<li><b>Parity.</b> Under spatial inversion \(\vec r\to-\vec r\), so E1 matrix elements need states of opposite parity. A one-electron state has parity \((-1)^\ell\). Applying the theorem to the orbital part, where \(\vec r\) is a vector under \(\vec L\), gives \(\ell'\in\{\ell-1,\ell,\ell+1\}\); parity removes \(\ell' = \ell\). So \(\Delta\ell = \pm1\).</li>
+<li><b>Ratios.</b> Within a pair of multiplets every relative intensity is a ratio of squared CG coefficients: Zeeman components, the D₂ : D₁ ratio of Exercise 6.21, and the \(m\)-independence of the 21 cm rate in Exercise 6.17.</li>
+<li><b>Magnetic dipole (M1).</b> \(\vec\mu\) is also a vector, but it does not change sign under inversion, so M1 transitions connect states of the same parity, with \(\Delta F = 0,\pm1\), not \(0\to0\). The 21 cm line, \(F = 1\to0\) within \(1s\), is of this kind.</li>
+</ul>
+
+<figure class="fig" id="fig-6-4">
+<svg viewBox="0 0 620 300" width="620" role="img" aria-label="Hydrogen levels n = 1 to 3 by orbital angular momentum, with the allowed electric dipole transitions">
+<g style="stroke: var(--ink)" stroke-width="2.2"><line x1="194" y1="270.1" x2="270" y2="270.1"></line><line x1="194" y1="78.8" x2="270" y2="78.8"></line><line x1="330" y1="78.8" x2="406" y2="78.8"></line><line x1="194" y1="43.3" x2="270" y2="43.3"></line><line x1="330" y1="43.3" x2="406" y2="43.3"></line><line x1="456" y1="43.3" x2="532" y2="43.3"></line></g>
+<g font-size="12.5" style="fill: var(--ink)"><text x="275" y="274.1">1s</text><text x="275" y="82.8">2s</text><text x="411" y="82.8">2p <tspan font-size="11" style="fill: var(--ink-3)"> τ = 1.6 ns</tspan></text><text x="275" y="47.3">3s</text><text x="411" y="47.3">3p</text><text x="537" y="47.3">3d</text></g>
+<g font-size="13" text-anchor="middle" style="fill: var(--ink-2)"><text x="232" y="16">ℓ = 0 (s)</text><text x="368" y="16">ℓ = 1 (p)</text><text x="494" y="16">ℓ = 2 (d)</text></g>
+<g style="stroke: var(--ink-3)" stroke-width="1.2"><line x1="78" y1="280.1" x2="78" y2="26"></line><line x1="74" y1="270.1" x2="82" y2="270.1"></line><line x1="74" y1="78.8" x2="82" y2="78.8"></line><line x1="74" y1="43.3" x2="82" y2="43.3"></line></g>
+<g font-size="11.5" text-anchor="end" style="fill: var(--ink-3)"><text x="70" y="274.1">−13.6 eV</text><text x="70" y="82.8">−3.4 eV</text><text x="70" y="47.3">−1.5 eV</text></g>
+<line x1="348" y1="80.8" x2="248.9" y2="259.4" style="stroke: var(--c2)" stroke-width="1.8"></line><path d="M244,268.1 L252.8,261.5 L244.9,257.2 Z" style="fill: var(--c2)"></path>
+<line x1="376" y1="45.3" x2="266.6" y2="259.2" style="stroke: var(--c5)" stroke-width="1.8"></line><path d="M262,268.1 L270.6,261.3 L262.5,257.2 Z" style="fill: var(--c5)"></path>
+<line x1="242" y1="45.3" x2="328.5" y2="73.7" style="stroke: var(--c1)" stroke-width="1.8"></line><path d="M338,76.8 L329.9,69.4 L327.1,77.9 Z" style="fill: var(--c1)"></path>
+<line x1="360" y1="45.3" x2="265.6" y2="73.9" style="stroke: var(--c1)" stroke-width="1.8"></line><path d="M256,76.8 L266.9,78.2 L264.3,69.6 Z" style="fill: var(--c1)"></path>
+<line x1="474" y1="45.3" x2="397.4" y2="73.3" style="stroke: var(--c1)" stroke-width="1.8"></line><path d="M388,76.8 L398.9,77.6 L395.8,69.1 Z" style="fill: var(--c1)"></path>
+<line x1="207" y1="80.8" x2="207" y2="258.1" style="stroke: var(--ink-3)" stroke-width="1.4" stroke-dasharray="5 4"></line><path d="M207,268.1 L211.5,258.1 L202.5,258.1 Z" style="fill: var(--ink-3)"></path>
+<g font-size="11.5" text-anchor="end" style="fill: var(--ink-3)"><text x="198" y="144.4">2s → 1s:</text><text x="198" y="159.4">no dipole route;</text><text x="198" y="174.4">two photons,</text><text x="198" y="189.4">τ = 0.12 s</text></g>
+<g font-size="12.5"><text x="290.8" y="171.5" text-anchor="middle" transform="rotate(-61 290.8 171.5)" style="fill: var(--c2)">Lyman α, 121.6 nm</text><text x="332.4" y="163.6" text-anchor="middle" transform="rotate(-62.9 332.4 163.6)" style="fill: var(--c5)">Lyman β, 102.6 nm</text><text x="464" y="100.8" style="fill: var(--c1)">Balmer α, 656 nm:</text><text x="464" y="116.8" style="fill: var(--c1)">3s→2p, 3p→2s, 3d→2p</text></g>
+</svg>
+<figcaption><b>Figure 6.4</b> The hydrogen levels \(n = 1,2,3\), sorted by \(\ell\) and placed at their true energies \(-13.6\ \text{eV}/n^2\) (fine structure is far too small to show). Solid arrows are the allowed electric dipole transitions, all with \(\Delta\ell = \pm1\). The three \(n = 3\to2\) lines together make up Balmer \(\alpha\). \(2s\) has no allowed route down: \(2s\to1s\) has \(\Delta\ell = 0\), and the magnetic dipole operator cannot connect the orthogonal radial functions. It decays by emitting two photons at once, with a lifetime of \(0.12\) s, about \(7.6\times10^7\) times longer than \(2p\).</figcaption>
+</figure>
+
+<div class="exercise" id="ex-6-23">
+<p class="box-title">Exercise 6.23 <span class="tag">checking Wigner–Eckart by integration</span></p>
+<p>With \(Y_0^0 = 1/\sqrt{4\pi}\), \(Y_1^0 = \sqrt{3/4\pi}\cos\theta\) and \(Y_1^1 = -\sqrt{3/8\pi}\sin\theta\,e^{i\varphi}\), compute the angular integrals \(\bra{Y_1^0}\cos\theta\ket{Y_0^0}\) and \(\bra{Y_1^1}\sin\theta\,e^{i\varphi}\ket{Y_0^0}\), so as to compare \(\bra{1\,0}z\ket{0\,0}\) with \(\bra{1\,1}(x+iy)\ket{0\,0}\). Show that the ratio is what (6.15) predicts.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\int\cos^2\theta\,d\Omega = 4\pi/3\) and \(\int\sin^2\theta\,d\Omega = 2\pi\int_0^\pi\sin^3\theta\,d\theta = 8\pi/3\). So \(\bra{Y_1^0}\cos\theta\ket{Y_0^0} = \tfrac{\sqrt3}{4\pi}\cdot\tfrac{4\pi}3 = \tfrac1{\sqrt3}\) and \(\bra{Y_1^1}\sin\theta e^{i\varphi}\ket{Y_0^0} = -\tfrac{\sqrt3}{4\sqrt2\pi}\cdot\tfrac{8\pi}3 = -\sqrt{\tfrac23}\). The radial factor is common, so \(\bra{1\,1}(x+iy)\ket{0\,0}/\bra{1\,0}z\ket{0\,0} = -\sqrt{2/3}\cdot\sqrt3 = -\sqrt2\).</p>
+<p>Wigner–Eckart: \(x+iy = -\sqrt2\,r_{+1}\) and \(z = r_0\). Both coefficients \(\braket{0\,0\,1\,q|1\,q}\) equal \(1\) (coupling to \(j = 0\) changes nothing), so \(\bra{1\,1}r_{+1}\ket{0\,0} = \bra{1\,0}r_0\ket{0\,0} = R\), and the ratio is \(-\sqrt2\). One integral would have been enough.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-6-24">
+<p class="box-title">Exercise 6.24 <span class="tag">allowed or forbidden</span></p>
+<p>Using \(\Delta\ell = \pm1\) and \(\Delta j = 0,\pm1\), decide which hydrogen E1 transitions are allowed: (a) \(2p\to1s\), (b) \(3d\to1s\), (c) \(3s\to2s\), (d) \(3d\to2p\), (e) \(3p\to2s\). For (d), which of the fine-structure components \(3d_{5/2}\to2p_{3/2}\), \(3d_{5/2}\to2p_{1/2}\), \(3d_{3/2}\to2p_{3/2}\), \(3d_{3/2}\to2p_{1/2}\) are allowed?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\ell: 1\to0\), allowed: Lyman \(\alpha\), 121.6 nm. (b) \(\ell: 2\to0\), forbidden. (c) \(\ell: 0\to0\), forbidden. (d) \(\ell: 2\to1\), allowed: part of Balmer \(\alpha\), 656 nm. (e) \(\ell: 1\to0\), allowed: also part of Balmer \(\alpha\). A \(3d\) atom therefore reaches the ground state only through \(2p\).</p>
+<p>Fine structure of (d): \(\tfrac52\to\tfrac32\) (\(\Delta j = -1\)), \(\tfrac32\to\tfrac32\) (\(0\)) and \(\tfrac32\to\tfrac12\) (\(-1\)) are allowed; \(\tfrac52\to\tfrac12\) has \(\Delta j = -2\) and is forbidden. So the \(3d\to2p\) line has three components, not four.</p>
+</details>
+</div>
+
+<p>The theorem has a second, very practical corollary. Inside a single multiplet, any vector operator is proportional to \(\vec J\).</p>
+
+<div class="box theorem" id="thm-projection">
+<p class="box-title">Theorem 6.5 <span class="tag">projection theorem</span></p>
+<p>For a vector operator \(\vec V\) and a multiplet \(\ket{\alpha\,j\,m}\) with \(j&gt;0\),
+\[ \bra{\alpha\,j\,m'}\,\vec V\,\ket{\alpha\,j\,m} = \frac{\bra{\alpha\,j\,m}\,\vec J\cdot\vec V\,\ket{\alpha\,j\,m}}{j(j+1)}\;\bra{\alpha\,j\,m'}\,\vec J\,\ket{\alpha\,j\,m}, \tag{6.16}\]
+and the expectation value in the numerator is the same for every \(m\).</p>
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p>By (6.15), the matrix elements of \(V_q\) and of \(J_q\) inside the multiplet are both the same CG coefficient times a reduced matrix element, so \(V_q = c\,J_q\) there, for all \(q\) and hence for the Cartesian components. To find \(c\), note that \(J_a\) maps the multiplet into itself, so we may insert a sum over its states:</p>
+\[ \bra{\alpha jm}\vec J\cdot\vec V\ket{\alpha jm} = \sum_a\sum_{m''}\bra{\alpha jm}J_a\ket{\alpha jm''}\bra{\alpha jm''}V_a\ket{\alpha jm} = c\bra{\alpha jm}J^2\ket{\alpha jm} = c\,j(j+1). \]
+</div>
+
+<p>This is the vector model made exact: only the projection of \(\vec V\) on \(\vec J\) survives. Its most famous use is the magnetic moment of an atomic level. The electron's moment is \(\vec\mu = -\mu_B(\vec L+g_s\vec S)\) with \(g_s\approx2\) (<a href="unit-05.html#s5-6">§5.6</a>). Since \(\vec L = \vec J-\vec S\), we have \(L^2 = J^2+S^2-2\vec J\cdot\vec S\) and \(\vec J\cdot(\vec L+2\vec S) = J^2+\vec J\cdot\vec S\). Within a level \(\ket{\ell\,s\,j\,m_j}\), therefore, \(\vec\mu = -g_J\mu_B\vec J\) with the <dfn>Landé \(g\)-factor</dfn></p>
+\[ g_J = 1+\frac{j(j+1)+s(s+1)-\ell(\ell+1)}{2j(j+1)}. \tag{6.17}\]
+<p>In a weak magnetic field \(B\) along \(z\) (weak compared with the fine structure), each level splits into \(2j+1\) equally spaced sublevels, \(E = g_J\mu_B B\,m_j\). The same projection idea gives the magnetic moments of the proton and neutron from their quarks in <a href="unit-09.html#s9-6">§9.6</a>.</p>
+
+<div class="box physics" id="phys-zeeman">
+<p class="box-title">Physics · the "anomalous" Zeeman effect</p>
+<p>Without spin, every level would have \(g = 1\), and every line in a magnetic field would split into the "normal" Zeeman triplet: shifts of \(0\) and \(\pm\mu_BB\). Sodium's D lines refused. D₁ splits into four components and D₂ into six (Exercise 6.25). Landé found formula (6.17) from the spectra in the early 1920s, with \(\ell\), \(s\) and \(j\) as empirical labels, before anyone knew that the electron has spin. The "anomaly" was the factor \(g_s = 2\), explained by Uhlenbeck and Goudsmit's spin in 1925 and by Dirac's equation in 1928.</p>
+</div>
+
+<div class="exercise" id="ex-6-25">
+<p class="box-title">Exercise 6.25 <span class="tag">Landé factors and the sodium D lines in a field</span></p>
+<p>(a) Find \(g_J\) for \(3s_{1/2}\), \(3p_{1/2}\) and \(3p_{3/2}\). (b) A photon from upper sublevel \(m_u\) to lower sublevel \(m_l\) (with \(\Delta m = 0,\pm1\)) is shifted by \((g_um_u-g_lm_l)\,\mu_BB\). List the shifts for D₁ and D₂ in units of \(\mu_BB\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(3s_{1/2}\): \(\ell = 0\), \(g = 1+\tfrac{3/4+3/4}{3/2} = 2\). \(3p_{1/2}\): \(g = 1+\tfrac{3/4+3/4-2}{3/2} = \tfrac23\). \(3p_{3/2}\): \(g = 1+\tfrac{15/4+3/4-2}{15/2} = \tfrac43\).</p>
+<p>(b) D₁: \(\tfrac23m_u-2m_l\) with \(m_u,m_l = \pm\tfrac12\) gives \(\pm\tfrac23\) and \(\pm\tfrac43\): four lines. D₂: \(\tfrac43m_u-2m_l\) with \(|m_u-m_l|\le1\) gives \((m_u,m_l) = (\tfrac32,\tfrac12)\to1\), \((\tfrac12,\tfrac12)\to-\tfrac13\), \((\tfrac12,-\tfrac12)\to\tfrac53\), and the mirror images: \(\pm\tfrac13,\pm1,\pm\tfrac53\), six lines. Neither is the normal triplet \(0,\pm1\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>Two angular momenta combine in the <b>product representation</b> \(j_1\otimes j_2\), generated by \(\vec J = \vec J_1+\vec J_2\). Interactions like \(\vec J_1\cdot\vec J_2 = \tfrac12(J^2-J_1^2-J_2^2)\) are diagonal in the <b>coupled basis</b> \(\ket{J\,M}\).</li>
+<li><b>Clebsch–Gordan series</b>: \(j_1\otimes j_2 = |j_1-j_2|\oplus\cdots\oplus(j_1+j_2)\), each \(J\) once, proved by counting \(M\) states or by characters. Check with \((2j_1+1)(2j_2+1) = \sum(2J+1)\).</li>
+<li><b>Clebsch–Gordan coefficients</b> \(\braket{j_1m_1\,j_2m_2|JM}\) come from the ladder plus orthogonality, with the Condon–Shortley sign. They form orthogonal matrices, depend only on the group, and their squares are probabilities.</li>
+<li>In \(j\otimes j\) the multiplet \(J\) has <b>exchange symmetry</b> \((-1)^{2j-J}\). With spin–statistics this gives helium's singlet ground state and its triplet–singlet exchange splitting, ortho- and parahydrogen, and the absence of \(\rho^0\to\pi^0\pi^0\).</li>
+<li><b>Hyperfine</b>: \(A\,\vec I\cdot\vec S\) splits hydrogen's \(1s\) into \(F = 1\) (three states, \(+A/4\)) and \(F = 0\) (one, \(-3A/4\)): the 21 cm line at 1420.406 MHz.</li>
+<li><b>Spin–orbit</b>: \(\xi\,\vec L\cdot\vec S\) splits \(np\) into \(p_{3/2}\) (\(+\xi/2\)) and \(p_{1/2}\) (\(-\xi\)): the sodium D lines, 17.2 cm⁻¹ apart, in intensity ratio \(2:1\). Landé interval rule \(E(J)-E(J-1) = \xi J\); centres of gravity never move.</li>
+<li><b>Wigner–Eckart</b>: \(\bra{j'm'}T^{(k)}_q\ket{jm} = \braket{jm\,kq|j'm'}\langle j'\|T^{(k)}\|j\rangle\). It gives the dipole rules \(\Delta j = 0,\pm1\) (not \(0\to0\)), \(\Delta m = 0,\pm1\), and with parity \(\Delta\ell = \pm1\); and, through the projection theorem, the Landé factor \(g_J\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s6-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2">
+<p>1. How does \(\tfrac32\otimes1\) decompose?</p>
+<ol class="opts"><li>\(\tfrac32\oplus\tfrac52\)</li><li>\(1\oplus2\oplus3\)</li><li>\(\tfrac12\oplus\tfrac32\oplus\tfrac52\)</li><li>\(\tfrac12\oplus1\oplus\tfrac32\oplus2\oplus\tfrac52\)</li></ol>
+<p class="why">\(J\) runs from \(|\tfrac32-1| = \tfrac12\) to \(\tfrac32+1 = \tfrac52\) in integer steps. Check: \(4\times3 = 2+4+6\). A half-integer times an integer gives only half-integers.</p>
+</div>
+<div class="q" data-answer="0">
+<p>2. Why are the eigenstates of \(A\,\vec I\cdot\vec S\) in hydrogen the triplet and singlet, whatever the value of \(A\)?</p>
+<ol class="opts"><li>\(\vec I\cdot\vec S\) commutes with \(\vec F = \vec I+\vec S\), each of \(F = 1\) and \(F = 0\) occurs once in \(\tfrac12\otimes\tfrac12\), so by Schur's lemma it is a number on each.</li><li>Because \(A\) is small compared with the Bohr energies.</li><li>Because \(\vec I\cdot\vec S\) commutes with \(S_z\) and \(I_z\) separately.</li><li>Because the proton is much heavier than the electron.</li></ol>
+<p class="why">\(\vec I\cdot\vec S = \tfrac12(F^2-I^2-S^2)\) is a scalar under rotations generated by \(\vec F\). It does not commute with \(S_z\) alone, which is why the uncoupled states \(\ket{\uparrow\downarrow}\) are not eigenstates. Smallness of \(A\) matters for neglecting other levels, not for the form of the eigenstates.</p>
+</div>
+<div class="q" data-answer="3">
+<p>3. Two identical spin-1 bosons are in a symmetric spatial state (for example, both in the same orbital). Which total spins are allowed?</p>
+<ol class="opts"><li>Only \(S = 1\)</li><li>\(S = 0,1,2\)</li><li>\(S = 1\) and \(S = 2\)</li><li>\(S = 0\) and \(S = 2\)</li></ol>
+<p class="why">Bosons need a symmetric total state, so the spin part must be symmetric. In \(1\otimes1\) the symmetry is \((-1)^{2-S}\): \(S = 2\) and \(S = 0\) are symmetric, \(S = 1\) antisymmetric.</p>
+</div>
+<div class="q" data-answer="1">
+<p>4. How many independent numbers determine all \(27\) matrix elements \(\bra{\alpha'\,1\,m'}r_q\ket{\alpha\,1\,m}\) between two \(j = 1\) multiplets?</p>
+<ol class="opts"><li>27</li><li>1</li><li>3</li><li>9</li></ol>
+<p class="why">By the Wigner–Eckart theorem each is \(\braket{1\,m\,1\,q|1\,m'}\) times a single reduced matrix element. Most of the 27 vanish because \(m'\ne m+q\); the rest are fixed by Clebsch–Gordan coefficients.</p>
+</div>
+<div class="q" data-answer="2">
+<p>5. A \({}^3P\) term (\(L = 1\), \(S = 1\)) splits by spin–orbit coupling into \(J = 0,1,2\). If the splitting between \(J = 0\) and \(J = 1\) is \(\Delta\), what is the splitting between \(J = 1\) and \(J = 2\)?</p>
+<ol class="opts"><li>\(\Delta\)</li><li>\(\Delta/2\)</li><li>\(2\Delta\)</li><li>\(3\Delta\)</li></ol>
+<p class="why">The Landé interval rule (6.13), \(E(J)-E(J-1) = \xi J\), gives intervals \(\xi\) and \(2\xi\). Calcium's \(4s4p\,{}^3P\) term shows the ratio \(2.03\).</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

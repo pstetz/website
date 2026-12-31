@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 11 · Hidden symmetries · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 11 · Part III · Internal symmetries</p>
+<h1>Hidden symmetries</h1>
+<p class="lede">Some degeneracies are larger than any visible symmetry explains, and some symmetries of the laws are invisible in the world they describe. This unit finds the hidden \(\SU(3)\) of the oscillator and the hidden \(\SO(4)\) of hydrogen, then the \(\SU(2)\times\U(1)\) of the weak force, concealed by the Higgs field and revealed by counting.</p>
+
+<p>Unit 2 (§2.3) called a degeneracy <em>accidental</em> when the known symmetry group does not force it, and suggested that such accidents are clues to a larger symmetry. Here we follow two kinds of clue. In the first, a Hamiltonian is symmetric under transformations that mix positions with momenta, so the symmetry is invisible in the shape of the potential: the isotropic oscillator has \(\SU(3)\) and hydrogen has \(\SO(4)\). In the second, the laws have a symmetry that the ground state lacks. The weak force is built on \(\SU(2)\times\U(1)\), but the vacuum is filled with a Higgs field that respects only electromagnetism, and the larger symmetry survives as exact relations between masses. We end with the symmetries the Standard Model has only by accident or approximately, and with the counting that holds its pieces together.</p>
+
+<details class="notation" id="notation-11">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(a_i,\ a_i^\dagger\)</td><td>oscillator lowering and raising operators for direction \(i\in\{x,y,z\}\); \([a_i,a_j^\dagger]=\delta_{ij}\)</td></tr>
+<tr><td>\(N,\ \hat N\)</td><td>number of oscillator quanta, and the operator \(\sum_i a_i^\dagger a_i\) that counts them</td></tr>
+<tr><td>\(E_{ij}\)</td><td>the operator \(a_i^\dagger a_j\): moves one quantum from direction \(j\) to direction \(i\)</td></tr>
+<tr><td>\(\hat h\)</td><td>the operator \(\sum_{ij}a_i^\dagger h_{ij}a_j\) built from a \(3\times3\) matrix \(h\)</td></tr>
+<tr><td>\(\mathcal Q\)</td><td>Elliott's quadrupole operator, \(4C_2-\hat L^2\)</td></tr>
+<tr><td>\(\kappa,\ \mu\)</td><td>strengths of the spin–orbit and \(\ell^2\) terms in the nuclear shell model (Tool 11.1)</td></tr>
+<tr><td>\(k\)</td><td>strength of an attractive \(1/r\) potential, \(V=-k/r\); \(k=\alpha\approx1/137\) for hydrogen</td></tr>
+<tr><td>\(\vec A,\ \vec K\)</td><td>the Runge–Lenz vector, and its rescaled form \(\vec A/\sqrt{-2mE}\)</td></tr>
+<tr><td>\(e\)</td><td>orbital eccentricity in §11.2; elsewhere the proton's charge</td></tr>
+<tr><td>\(\vec J^{(1)},\ \vec J^{(2)}\)</td><td>the two commuting angular momenta \(\tfrac12(\vec L\pm\vec K)\) inside hydrogen's \(\SO(4)\)</td></tr>
+<tr><td>\((j_1,j_2)\)</td><td>irrep of \(\SU(2)\times\SU(2)\), of dimension \((2j_1+1)(2j_2+1)\)</td></tr>
+<tr><td>\(\psi_L,\ \psi_R\)</td><td>left- and right-handed (chiral) halves of a spin-½ field</td></tr>
+<tr><td>\(T_a,\ T_3\)</td><td>weak isospin generators \(\sigma_a/2\) acting on left-handed doublets, and the third component</td></tr>
+<tr><td>\(Y\)</td><td>weak hypercharge, defined by \(Q=T_3+Y/2\) (not the strong hypercharge of Unit 9)</td></tr>
+<tr><td>\(W^a_\mu,\ B_\mu;\ g,\ g'\)</td><td>gauge fields of \(\SU(2)_L\) and \(\U(1)_Y\), and their coupling constants</td></tr>
+<tr><td>\(\phi,\ v\)</td><td>the Higgs doublet \((\phi^+,\phi^0)\), and its vacuum value \(v\approx246\ \mathrm{GeV}\)</td></tr>
+<tr><td>\(W^\pm,\ Z,\ A\)</td><td>the massive charged and neutral weak bosons, and the photon field</td></tr>
+<tr><td>\(\theta_W\)</td><td>the Weinberg (weak mixing) angle, \(\tan\theta_W=g'/g\)</td></tr>
+<tr><td>\(G,\ G_0\)</td><td>a symmetry group, and the unbroken subgroup that leaves the ground state invariant</td></tr>
+<tr><td>\(G_F\)</td><td>the Fermi constant of weak decays, \(1.1664\times10^{-5}\ \mathrm{GeV^{-2}}\)</td></tr>
+<tr><td>\(\rho\)</td><td>the ratio \(m_W^2/(m_Z^2\cos^2\theta_W)\)</td></tr>
+<tr><td>\(f_\pi,\ \langle\bar qq\rangle\)</td><td>pion decay constant (\(\approx92\ \mathrm{MeV}\)) and quark condensate of the QCD vacuum</td></tr>
+<tr><td>\(\hat m\)</td><td>average light-quark mass \(\tfrac12(m_u+m_d)\)</td></tr>
+<tr><td>\(B,\ L\)</td><td>baryon number (\(\tfrac13\) per quark) and lepton number</td></tr>
+<tr><td>\((\mathbf 3,\mathbf 2)_{1/3}\)</td><td>a field's irreps under \(\SU(3)_c\) and \(\SU(2)_L\), with its hypercharge as subscript</td></tr>
+</tbody></table>
+</details>
+
+<div class="box definition" id="def-hidden-symmetry">
+<p class="box-title">Definition 11.1 <span class="tag">dynamical and spontaneously broken symmetry</span></p>
+<p>Let a group \(G\) act unitarily on the states of a system, with \([H,U(g)]=0\) for all \(g\in G\). The symmetry is <dfn>dynamical</dfn> if its generators are conserved quantities that do not come from transformations of position space alone: they act on phase space, mixing \(\vec x\) with \(\vec p\). It is <dfn>spontaneously broken</dfn> if the ground state is invariant only under a proper subgroup \(G_0\subset G\), the <dfn>unbroken subgroup</dfn>. Both kinds are called <dfn>hidden</dfn>.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-1" data-short="11.1 The oscillator's SU(3)">11.1 The oscillator's SU(3)</h2>
+
+<p>A particle of mass \(m\) in the potential \(\tfrac12m\omega^2r^2\) is three independent one-dimensional oscillators. With \(n_x,n_y,n_z\) quanta in the three directions (and \(\hbar=1\)),</p>
+\[ E = \omega\big(n_x+n_y+n_z+\tfrac32\big) = \omega\big(N+\tfrac32\big),\qquad N = 0,1,2,\dots \tag{11.1}\]
+<p>The level \(N\) has one state for each way of writing \(N=n_x+n_y+n_z\): 1, 3, 6, 10, 15, … states. Rotations cannot account for this. Rotation irreps have odd dimension \(2\ell+1\), so the six states of \(N=2\) must be \(5+1\), a \(d\) level (\(\ell=2\)) and an \(s\) level (\(\ell=0\)), and nothing in \(\SO(3)\) makes those two coincide. Every level above \(N=1\) is degenerate in this way.</p>
+
+<div class="exercise" id="ex-11-1">
+<p class="box-title">Exercise 11.1 <span class="tag">counting the states of a level</span></p>
+<p>Show that \(n_x+n_y+n_z=N\) has \(\tfrac12(N+1)(N+2)\) solutions in non-negative integers. Compare with the dimension \(\tfrac12(p+1)(q+1)(p+q+2)\) of the \(\SU(3)\) irrep \((p,q)\) (Unit 8).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Fix \(n_z=k\). Then \(n_x\) can be \(0,\dots,N-k\) and \(n_y\) is determined, giving \(N-k+1\) solutions. Summing, \(\sum_{k=0}^{N}(N-k+1) = 1+2+\dots+(N+1) = \tfrac12(N+1)(N+2)\). The formula with \(p=N\), \(q=0\) gives \(\tfrac12(N+1)\cdot1\cdot(N+2)\), the same number. With the two spin states of a nucleon or an electron, each level holds \((N+1)(N+2)\) = 2, 6, 12, 20, 30, … particles of one kind.</p>
+</details>
+</div>
+
+<h3>Moving quanta between directions</h3>
+<p>Write \(s=\sqrt{m\omega}\) and define, for each direction \(i\), the <dfn>lowering operator</dfn> \(a_i\) and its adjoint, the <dfn>raising operator</dfn> \(a_i^\dagger\):</p>
+\[ a_i = \frac1{\sqrt2}\Big(s\,x_i + \frac{i\,p_i}{s}\Big),\qquad a_i^\dagger = \frac1{\sqrt2}\Big(s\,x_i - \frac{i\,p_i}{s}\Big),\qquad [a_i,a_j^\dagger] = \delta_{ij}. \tag{11.2}\]
+<p>Then \(H=\omega(\hat N+\tfrac32)\) with \(\hat N=\sum_i a_i^\dagger a_i\), and the states are \(\ket{n_xn_yn_z}\propto(a_x^\dagger)^{n_x}(a_y^\dagger)^{n_y}(a_z^\dagger)^{n_z}\ket0\). The nine operators \(E_{ij}=a_i^\dagger a_j\) remove a quantum from direction \(j\) and add one in direction \(i\). They do not change \(N\), so each commutes with \(H\). Their commutators are</p>
+\[ [E_{ij},E_{kl}] = \delta_{jk}E_{il} - \delta_{il}E_{kj}. \tag{11.3}\]
+<p>These are exactly the commutators of the \(3\times3\) matrix units \(e_{ij}\) (a 1 in row \(i\), column \(j\)), since \(e_{ij}e_{kl}=\delta_{jk}e_{il}\). So for any \(3\times3\) matrix \(h\), the operator \(\hat h=\sum_{ij}a_i^\dagger h_{ij}a_j\) satisfies</p>
+\[ [\hat h,\hat h'] = \widehat{[h,h']}. \tag{11.4}\]
+<p>The map \(h\mapsto\hat h\) preserves commutators: it is a representation of a Lie algebra on the oscillator's states. Hermitian \(h\) give Hermitian \(\hat h\), and Hermitian \(3\times3\) matrices form the Lie algebra of \(\U(3)\) (Unit 3, <a href="unit-03.html#s3-6">§3.6</a>). The identity matrix gives \(\hat N\), which is \(H\) up to constants. The eight traceless generators</p>
+\[ \hat T_a = \sum_{i,j} a_i^\dagger\,\frac{(\lambda_a)_{ij}}{2}\,a_j ,\qquad a=1,\dots,8, \tag{11.5}\]
+<p>built from the Gell-Mann matrices \(\lambda_a\) of Unit 8, obey \([\hat T_a,\hat T_b]=if_{abc}\hat T_c\) and commute with \(H\). The oscillator has an \(\SU(3)\) symmetry.</p>
+
+<p>What do these symmetries do? From \([\hat h,a_k^\dagger]=\sum_i h_{ik}a_i^\dagger\) it follows that \(e^{i\hat h}a_k^\dagger e^{-i\hat h}=\sum_i U_{ik}a_i^\dagger\) with \(U=e^{ih}\): the three raising operators transform as the triplet \(\mathbf 3\). A real rotation matrix \(U\) is an ordinary rotation of space. A complex one is not. For example \(U=\diag(i,1,1)\) sends \(a_x^\dagger\to ia_x^\dagger\), which is \(s\,x\to p_x/s\) and \(p_x/s\to-s\,x\): a quarter-period of the \(x\) motion, applied to \(x\) alone. The symmetry rotates <em>phase space</em>, preserving \(\sum_i(s^2x_i^2+p_i^2/s^2)\) and Hamilton's equations together. Unit 12 (<a href="unit-12.html#s12-2">§12.2</a>) identifies this group as \(\U(3)=\Sp(6,\R)\cap\Or(6)\).</p>
+
+<div class="exercise" id="ex-11-2">
+<p class="box-title">Exercise 11.2 <span class="tag">the algebra of moving quanta</span></p>
+<p>Derive (11.3) from \([a_i,a_j^\dagger]=\delta_{ij}\). Deduce \([\hat N,E_{ij}]=0\) and (11.4), and show that \(\hat h^\dagger=\widehat{h^\dagger}\).</p>
+<details class="hint"><summary>Hint</summary><p>Use \([AB,C]=A[B,C]+[A,C]B\) twice.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\([a_i^\dagger a_j,a_k^\dagger a_l] = a_i^\dagger[a_j,a_k^\dagger a_l] + [a_i^\dagger,a_k^\dagger a_l]a_j = a_i^\dagger\delta_{jk}a_l + a_k^\dagger[a_i^\dagger,a_l]a_j = \delta_{jk}E_{il}-\delta_{il}E_{kj}\), using \([a_j,a_k^\dagger a_l]=[a_j,a_k^\dagger]a_l\) and \([a_i^\dagger,a_l]=-\delta_{il}\). Then \([\hat N,E_{ij}]=\sum_k[E_{kk},E_{ij}]=\sum_k(\delta_{ki}E_{kj}-\delta_{kj}E_{ik})=E_{ij}-E_{ij}=0\). For (11.4), \([\hat h,\hat h']=\sum h_{ij}h'_{kl}[E_{ij},E_{kl}]=\sum_{ijl}h_{ij}h'_{jl}E_{il}-\sum_{ijk}h_{ij}h'_{ki}E_{kj}=\sum(hh')_{il}E_{il}-\sum(h'h)_{kj}E_{kj}\), which is \(\widehat{hh'-h'h}\). Finally \(\hat h^\dagger=\sum_{ij}a_j^\dagger h_{ij}^*a_i=\sum_{ij}a_i^\dagger(h^\dagger)_{ij}a_j\) after renaming indices.</p>
+</details>
+</div>
+
+<div class="box theorem" id="thm-oscillator-su3">
+<p class="box-title">Theorem 11.1 <span class="tag">each oscillator level is one SU(3) irrep</span></p>
+<p>The \(\tfrac12(N+1)(N+2)\) states of level \(N\) carry the irreducible representation \((N,0)\) of \(\SU(3)\), the totally symmetric tensors of rank \(N\). The whole degeneracy of the level is therefore forced by symmetry.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>Which representation.</b> The ground state is invariant, since \(\hat h\ket0=0\). Each \(a^\dagger\) transforms as the \(\mathbf3\), so the level \(N\) transforms as the homogeneous polynomials of degree \(N\) in three variables, that is, as symmetric tensors of rank \(N\). Unit 8 (<a href="unit-08.html#s8-4">§8.4</a>) identifies these as \((N,0)\): \(p=N\) symmetric upper indices and no lower ones, so there is no trace to remove.</p>
+<p><b>Irreducible.</b> The Cartan generators are diagonal on the states: \(\hat T_3=\tfrac12(n_x-n_y)\) and \(\hat T_8=\tfrac1{2\sqrt3}(n_x+n_y-2n_z)\). Given \(N\), these two numbers fix \(n_x,n_y,n_z\), so every weight space is one-dimensional. A non-zero invariant subspace \(W\) is invariant under \(\hat T_3\) and \(\hat T_8\), so it is a sum of weight spaces and contains some basis state \(\ket{n_xn_yn_z}\). Applying \(E_{zx}\) \(n_x\) times and \(E_{zy}\) \(n_y\) times gives a non-zero multiple of \(\ket{0\,0\,N}\), so \(W\) contains it. Applying \(E_{xz}\) and \(E_{yz}\) to \(\ket{0\,0\,N}\) reaches every state of the level. So \(W\) is the whole level.</p></div>
+
+<figure class="fig" id="fig-11-1">
+<!--SVG:fig-11-1-->
+<svg viewBox="0 0 590 194" width="590" role="img" aria-label="Weight triangles of the oscillator levels N = 0 to 4">
+<g style="fill: var(--shade); stroke: var(--ink-3)" stroke-width="1"><polygon points="126.5,73.9 105.5,73.9 116,92.1"></polygon><polygon points="235,67.9 193,67.9 214,104.2"></polygon><polygon points="365.5,61.8 302.5,61.8 334,116.4"></polygon><polygon points="520,55.8 436,55.8 478,128.5"></polygon></g>
+<g style="fill: var(--c2)"><circle cx="40" cy="80" r="4"></circle><circle cx="105.5" cy="73.9" r="4"></circle><circle cx="126.5" cy="73.9" r="4"></circle><circle cx="116" cy="92.1" r="4"></circle><circle cx="193" cy="67.9" r="4"></circle><circle cx="214" cy="67.9" r="4"></circle><circle cx="235" cy="67.9" r="4"></circle><circle cx="203.5" cy="86.1" r="4"></circle><circle cx="224.5" cy="86.1" r="4"></circle><circle cx="214" cy="104.2" r="4"></circle><circle cx="302.5" cy="61.8" r="4"></circle><circle cx="323.5" cy="61.8" r="4"></circle><circle cx="344.5" cy="61.8" r="4"></circle><circle cx="365.5" cy="61.8" r="4"></circle><circle cx="313" cy="80" r="4"></circle><circle cx="334" cy="80" r="4"></circle><circle cx="355" cy="80" r="4"></circle><circle cx="323.5" cy="98.2" r="4"></circle><circle cx="344.5" cy="98.2" r="4"></circle><circle cx="334" cy="116.4" r="4"></circle><circle cx="436" cy="55.8" r="4"></circle><circle cx="457" cy="55.8" r="4"></circle><circle cx="478" cy="55.8" r="4"></circle><circle cx="499" cy="55.8" r="4"></circle><circle cx="520" cy="55.8" r="4"></circle><circle cx="446.5" cy="73.9" r="4"></circle><circle cx="467.5" cy="73.9" r="4"></circle><circle cx="488.5" cy="73.9" r="4"></circle><circle cx="509.5" cy="73.9" r="4"></circle><circle cx="457" cy="92.1" r="4"></circle><circle cx="478" cy="92.1" r="4"></circle><circle cx="499" cy="92.1" r="4"></circle><circle cx="467.5" cy="110.3" r="4"></circle><circle cx="488.5" cy="110.3" r="4"></circle><circle cx="478" cy="128.5" r="4"></circle></g>
+<g font-size="12" text-anchor="middle" style="fill: var(--ink-2)"><text x="40" y="152" style="fill: var(--ink)" font-weight="600">N = 0</text><text x="40" y="168">1 state</text><text x="40" y="184">ℓ = 0</text><text x="116" y="152" style="fill: var(--ink)" font-weight="600">N = 1</text><text x="116" y="168">3 states</text><text x="116" y="184">ℓ = 1</text><text x="214" y="152" style="fill: var(--ink)" font-weight="600">N = 2</text><text x="214" y="168">6 states</text><text x="214" y="184">ℓ = 2, 0</text><text x="334" y="152" style="fill: var(--ink)" font-weight="600">N = 3</text><text x="334" y="168">10 states</text><text x="334" y="184">ℓ = 3, 1</text><text x="478" y="152" style="fill: var(--ink)" font-weight="600">N = 4</text><text x="478" y="168">15 states</text><text x="478" y="184">ℓ = 4, 2, 0</text></g>
+<g font-size="12" font-style="italic" style="fill: var(--ink-2)"><text x="528" y="51.8" text-anchor="start">x⁴</text><text x="428" y="51.8" text-anchor="end">y⁴</text><text x="487" y="133.5" text-anchor="start">z⁴</text></g>
+<g style="stroke: var(--ink-3)" stroke-width="1.2"><line x1="548" y1="120" x2="574" y2="120"></line><line x1="548" y1="120" x2="548" y2="94"></line></g><g style="fill: var(--ink-3)"><polygon points="578,120 572,117 572,123"></polygon><polygon points="548,90 545,96 551,96"></polygon></g><g font-size="11" style="fill: var(--ink-2)"><text x="564" y="134">T₃</text><text x="553" y="96">T₈</text></g>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 11.1</b> The oscillator levels \(N=0,\dots,4\) as \(\SU(3)\) weight diagrams. Each dot is one state \(\ket{n_xn_yn_z},\) placed at \(T_3=\tfrac12(n_x-n_y)\), \(T_8=\tfrac{1}{2\surd3}(n_x+n_y-2n_z)\); the corners \(x^4\), \(y^4\), \(z^4\) of the last triangle have all four quanta in one direction. Each level is the irrep \((N,0)\), a triangle with \(N+1\) dots on a side. Below each, its rotational content (11.6): the \(\SO(3)\) irreps into which the triangle breaks when only rotations are kept.</figcaption>
+</figure>
+
+<h3>Where the rotations sit</h3>
+<p>Angular momentum is one of the \(\hat h\). Taking \(h\) to be the vector generators \((L_k)_{ij}=-i\varepsilon_{kij}\) of Unit 3 gives \(\hat L_k=\sum_{ij}a_i^\dagger(L_k)_{ij}a_j\); for instance \(\hat L_z=-i(a_x^\dagger a_y-a_y^\dagger a_x)\), which is \(xp_y-yp_x\) (Exercise 11.3). The three matrices \(L_k\) are the three imaginary Gell-Mann matrices, \(L_x=\lambda_7\), \(L_y=-\lambda_5\), \(L_z=\lambda_2\), so \(\mathfrak{so}(3)\subset\mathfrak{su}(3)\). Under rotations alone, each level breaks up as</p>
+\[ (N,0)\ \longrightarrow\ \ell = N,\ N-2,\ N-4,\ \dots,\ 1\text{ or }0 . \tag{11.6}\]
+<p>To see this, use circular quanta \(a_\pm=(a_x\mp ia_y)/\sqrt2\), for which \(\hat L_z=a_+^\dagger a_+-a_-^\dagger a_-\). A state with \(n_+,n_-,n_z\) quanta has \(m=n_+-n_-\). In level \(N\), the number of states with a given \(m\) is the number of ways to choose \(n_z\) with \(N-n_z\ge|m|\) and \(N-n_z-m\) even, which is \(c(m)=\lfloor(N-|m|)/2\rfloor+1\): one state at \(m=N\), one at \(N-1\), two at \(N-2\), two at \(N-3\), and so on. An irrep \(\ell\) contributes one state to each \(m\) with \(|m|\le\ell\), so the number of irreps with \(\ell=m\) is \(c(m)-c(m+1)\): one when \(N-m\) is even, none when it is odd. Parity agrees: every quantum is odd under \(\vec x\to-\vec x\), so level \(N\) has parity \((-1)^N=(-1)^\ell\).</p>
+
+<div class="exercise" id="ex-11-3">
+<p class="box-title">Exercise 11.3 <span class="tag">angular momentum inside SU(3)</span></p>
+<p>Show that \(-i(a_x^\dagger a_y-a_y^\dagger a_x)=xp_y-yp_x\). Then check that \((L_x)_{ij}=-i\varepsilon_{xij}\) is \(\lambda_7\), that \(L_y=-\lambda_5\) and \(L_z=\lambda_2\), so that \(\hat L_x=2\hat T_7\), \(\hat L_y=-2\hat T_5\), \(\hat L_z=2\hat T_2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(a_x^\dagger a_y=\tfrac12(sx-ip_x/s)(sy+ip_y/s)=\tfrac12(s^2xy+ixp_y-ip_xy+p_xp_y/s^2)\), and \(a_y^\dagger a_x\) is the same with \(x\leftrightarrow y\). Operators for different directions commute, so the difference is \(\tfrac12(2ixp_y-2iyp_x)=i(xp_y-yp_x)\); multiplying by \(-i\) gives \(L_z\). For the matrices: \((L_z)_{xy}=-i\varepsilon_{zxy}=-i\) and \((L_z)_{yx}=+i\), which is \(\lambda_2\). \((L_x)_{yz}=-i\), \((L_x)_{zy}=+i\): that is \(\lambda_7\). \((L_y)_{zx}=-i\varepsilon_{yzx}=-i\) and \((L_y)_{xz}=+i\), while \(\lambda_5\) has \(-i\) in position \(xz\): so \(L_y=-\lambda_5\). Since \(\hat T_a\) uses \(\lambda_a/2\), \(\hat L_x=2\hat T_7\) and so on. The other five Gell-Mann matrices are real and symmetric; they are not rotations.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-4">
+<p class="box-title">Exercise 11.4 <span class="tag">the angular momenta in a level</span></p>
+<p>Use the counting \(c(m)\) to find the \(\ell\) values in the levels \(N=3\) and \(N=4\), and check that the dimensions add up. Name the levels in nuclear notation \(n_r\ell\), where \(n_r=\tfrac12(N-\ell)+1\) counts the radial nodes plus one.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(N=3\): \(c(3)=1\), \(c(2)=1\), \(c(1)=2\), \(c(0)=2\), so there is one irrep with \(\ell=3\) (\(c(3)-c(4)=1\)), none with \(\ell=2\), one with \(\ell=1\) (\(2-1\)) and none with \(\ell=0\). Total \(7+3=10\). These are \(1f\) and \(2p\). \(N=4\): \(c(4)=1\), \(c(3)=1\), \(c(2)=2\), \(c(1)=2\), \(c(0)=3\), giving \(\ell=4,2,0\) and \(9+5+1=15\): \(1g\), \(2d\), \(3s\). In general \(\sum(2\ell+1)\) over \(\ell=N,N-2,\dots\) is \(\tfrac12(N+1)(N+2)\), as it must be.</p>
+</details>
+</div>
+
+<div class="box physics" id="box-magic">
+<p class="box-title">Physics · Magic numbers and the nuclear shell model</p>
+<p>Inside a nucleus each proton and neutron moves in the average field of all the others, and that field is close to an oscillator well, with \(\hbar\omega\approx41A^{-1/3}\ \mathrm{MeV}\) for mass number \(A\) (16 MeV for \({}^{16}\mathrm O\)). Filling the levels with \((N+1)(N+2)\) particles of each kind closes shells at 2, 8, 20, 40, 70, 112. Nuclei with a closed shell should be unusually tightly bound, and so they are: but the observed <dfn>magic numbers</dfn>, from binding energies, abundances and first excited states, are 2, 8, 20, 28, 50, 82, 126. The first three agree, and \({}^4\mathrm{He}\), \({}^{16}\mathrm O\), \({}^{40}\mathrm{Ca}\) are "doubly magic". Above 20 the oscillator fails.</p>
+<p>Mayer, and independently Haxel, Jensen and Suess, found the cure in 1949: a strong spin–orbit term \(-C\,\vec\ell\cdot\vec s\) in the nuclear potential, which favours \(j=\ell+\tfrac12\) (Nobel Prize 1963). It commutes with \(\vec J\) but not with \(\SU(3)\). It pulls the \(j=N+\tfrac12\) level of each shell, the one with the largest \(\ell\), down by an amount that grows with \(\ell\): enough to stand alone (\(1f_{7/2}\), closing \(20+8=28\)) or to join the shell below (\(1g_{9/2}\), \(1h_{11/2}\), \(1i_{13/2}\), closing 50, 82, 126). Tool 11.1 uses the modified oscillator of Nilsson (1955),</p>
+\[ \frac{E}{\hbar\omega} = N+\tfrac32 - 2\kappa\,\vec\ell\cdot\vec s - \kappa\mu\Big(\ell(\ell+1)-\tfrac12N(N+3)\Big), \]
+<p>with \(\vec\ell\cdot\vec s=\tfrac12\ell\) for \(j=\ell+\tfrac12\) and \(-\tfrac12(\ell+1)\) for \(j=\ell-\tfrac12\) (Unit 6, <a href="unit-06.html#s6-6">§6.6</a>). The \(\ell^2\) term lowers high-\(\ell\) states, mimicking the flat bottom of the real potential; \(\tfrac12N(N+3)\) is the average of \(\ell(\ell+1)\) over the shell, so it does not move the shell's centre.</p>
+</div>
+
+<div class="tool wide" id="tool-11-1">
+<div class="tool-head"><span>Tool 11.1 · From the oscillator's SU(3) to the nuclear magic numbers</span><span class="hint-text">move the sliders; click a level</span></div>
+<div class="tool-body" data-tool="u11-shells"></div>
+</div>
+
+<div class="exercise" id="ex-11-5">
+<p class="box-title">Exercise 11.5 <span class="tag">magic numbers</span></p>
+<p>(a) Show that the oscillator shells close at 2, 8, 20, 40, 70, 112. (b) Assume the spin–orbit force moves only the \(j=N+\tfrac12\) level of shell \(N\), down into the shell \(N-1\) (for \(N\ge4\)) or to sit alone above it (\(N=3\)). Derive 28, 50, 82, 126. (c) Why does the spin–orbit term change nothing for \(N\le2\) at the level of closures?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The running sums of \((N+1)(N+2)\) = 2, 6, 12, 20, 30, 42 are 2, 8, 20, 40, 70, 112. (b) The \(j=N+\tfrac12\) level holds \(2j+1=2N+2\) nucleons. \(N=3\): \(1f_{7/2}\) holds 8, and closing it alone gives \(20+8=28\). \(N=4\): \(1g_{9/2}\) holds 10 and joins the rest of \(N=3\): \(40+10=50\). \(N=5\): \(1h_{11/2}\) holds 12: \(70+12=82\). \(N=6\): \(1i_{13/2}\) holds 14: \(112+14=126\). (c) For \(N\le2\) the split levels stay inside their own shell, so the gaps between shells, and the closures 2, 8, 20, are unchanged; the splitting only reorders levels within a shell.</p>
+</details>
+</div>
+
+<h3>SU(3) returns: rotating nuclei</h3>
+<p>The five generators that are not rotations, \(\hat T_a\) for \(a=1,3,4,6,8\), come from real symmetric matrices. They are the components of a quadrupole tensor, the traceless part of \(a_i^\dagger a_j+a_j^\dagger a_i\). Elliott (1958) showed that they explain the rotational spectra of light deformed nuclei. Summing the squares of all eight generators gives the Casimir \(C_2\); the squares of \(\hat T_2,\hat T_5,\hat T_7\) give \(\tfrac14\hat L^2\). So the quadrupole operator \(\mathcal Q=4\sum_{a=1,3,4,6,8}\hat T_a^2\) is</p>
+\[ \mathcal Q = 4C_2 - \hat L^2 . \tag{11.7}\]
+<p>Take the generators summed over all nucleons, and add an attraction \(-\chi\mathcal Q\) between their quadrupoles. The energy becomes \(E_0-4\chi\,C_2(p,q)+\chi L(L+1)\): inside each \(\SU(3)\) irrep, a rotational band, with the lowest band in the irrep of largest Casimir. A rigid rotor has the same \(L(L+1)\) spectrum but no top; an \(\SU(3)\) band ends where the irrep runs out of \(L\) values.</p>
+
+<div class="exercise" id="ex-11-6">
+<p class="box-title">Exercise 11.6 <span class="tag">the ground band of neon-20</span></p>
+<p>\({}^{20}\mathrm{Ne}\) has two protons and two neutrons outside \({}^{16}\mathrm O\), in the \(N=2\) shell. (a) Their spin–isospin states (\(p\!\uparrow,p\!\downarrow,n\!\uparrow,n\!\downarrow\)) can be totally antisymmetric. Explain why this allows the spatial state to lie in \((8,0)\), and why \((8,0)\) gives the lowest band (compare \(C_2(4,2)\)). (b) Use (11.6) to list the band and say where it ends. (c) The measured levels are \(0^+\) 0, \(2^+\) 1.634, \(4^+\) 4.248, \(6^+\) 8.778, \(8^+\) 11.951 MeV. Compare the ratios \(E_L/E_2\) with the model.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Four nucleons must be antisymmetric overall. Four spin–isospin states admit exactly one totally antisymmetric combination (\(S=0\), \(T=0\)), so the spatial part can be totally symmetric: the symmetric product of four copies of \((2,0)\), whose largest irrep is \((8,0)\), the symmetric tensors of rank 8. \(C_2(8,0)=\tfrac{64}3+8=\tfrac{88}3\), larger than \(C_2(4,2)=\tfrac{16+4+8}3+6=\tfrac{46}3\), so with \(\chi&gt;0\) it lies lowest. (b) By (11.6), \((8,0)\) contains \(L=8,6,4,2,0\), each once, with positive parity: a band \(0^+,2^+,4^+,6^+,8^+\) that stops at \(8^+\). (c) The model gives \(E_L/E_2=L(L+1)/6\): 3.33, 7, 12 for \(L=4,6,8\). The data give 2.60, 5.37, 7.31. The order, the spins and the termination are right; the spacing is compressed at high \(L\), a sign of the residual forces (pairing, spin–orbit) that the pure \(\SU(3)\) model leaves out.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-2" data-short="11.2 Hydrogen's SO(4)">11.2 Hydrogen's SO(4)</h2>
+
+<p>Hydrogen's level \(n\) contains \(\ell=0,1,\dots,n-1\), and <a href="unit-02.html#ex-2-6">Exercise 2.6</a> showed that rotations explain only the \(2\ell+1\) states within each \(\ell\), not the \(n^2\) in all (count them in <a href="unit-02.html#fig-2-2">Figure 2.2</a>). We write the potential as \(V=-k/r\), with \(k=\alpha\approx1/137\) for hydrogen in units \(\hbar=c=1\) and \(m\) the reduced mass. The classical problem shows the way.</p>
+
+<p>Kepler orbits are ellipses whose long axis keeps its direction for ever. A fixed direction in the orbital plane is a conserved vector, and angular momentum does not supply it: \(\vec L\) is perpendicular to the plane.</p>
+
+<div class="box definition" id="def-runge-lenz">
+<p class="box-title">Definition 11.2 <span class="tag">Runge–Lenz vector</span></p>
+<p>For a particle of mass \(m\) in the potential \(-k/r\), with \(\vec L=\vec r\times\vec p\) and \(\hat r=\vec r/r\), the <dfn>Runge–Lenz vector</dfn> is
+\[ \vec A = \vec p\times\vec L - mk\,\hat r . \tag{11.8}\]</p>
+</div>
+
+<div class="exercise" id="ex-11-7">
+<p class="box-title">Exercise 11.7 <span class="tag">the Runge–Lenz vector is conserved</span></p>
+<p>Using \(\dot{\vec p}=-k\hat r/r^2\) and \(\dot{\vec L}=0\), show that \(\tfrac{d}{dt}(\vec p\times\vec L)=mk\,\tfrac{d\hat r}{dt}\), so \(\dot{\vec A}=0\).</p>
+<details class="hint"><summary>Hint</summary><p>\(\tfrac{d\hat r}{dt}=\big(\vec v-\hat r(\hat r\cdot\vec v)\big)/r\): the part of the velocity perpendicular to \(\hat r\), divided by \(r\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(\tfrac{d}{dt}(\vec p\times\vec L)=\dot{\vec p}\times\vec L=-\tfrac{k}{r^2}\,\hat r\times(\vec r\times\vec p)=-\tfrac k{r^2}\big(\vec r(\hat r\cdot\vec p)-\vec p\,r\big)=\tfrac kr\big(\vec p-\hat r(\hat r\cdot\vec p)\big)\), using \(\vec a\times(\vec b\times\vec c)=\vec b(\vec a\cdot\vec c)-\vec c(\vec a\cdot\vec b)\). With \(\vec p=m\vec v\), the hint gives \(mk\,\tfrac{d\hat r}{dt}=\tfrac kr\big(\vec p-\hat r(\hat r\cdot\vec p)\big)\), the same. Note that only the \(1/r^2\) force law was used: for any other force, \(\vec A\) changes.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-8">
+<p class="box-title">Exercise 11.8 <span class="tag">the orbit from the Runge–Lenz vector</span></p>
+<p>(a) Show that \(\vec A\cdot\vec L=0\) and \(\vec A\cdot\vec r=L^2-mkr\). Deduce that the orbit is the conic \(r=\dfrac{L^2/mk}{1+e\cos\varphi}\), where \(\varphi\) is the angle from \(\vec A\) and \(e=|\vec A|/mk\) is the eccentricity, so \(\vec A\) points to the perihelion. (b) Show that</p>
+\[ A^2 = m^2k^2 + 2mE\,L^2 . \tag{11.9}\]
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\vec p\times\vec L\) is perpendicular to \(\vec L\), and so is \(\hat r\); hence \(\vec A\cdot\vec L=0\). Next \(\vec r\cdot(\vec p\times\vec L)=(\vec r\times\vec p)\cdot\vec L=L^2\), so \(\vec A\cdot\vec r=L^2-mkr\). Writing \(\vec A\cdot\vec r=|\vec A|\,r\cos\varphi\) gives \(r(mk+|\vec A|\cos\varphi)=L^2\), the stated conic. \(r\) is smallest at \(\varphi=0\), so \(\vec A\) points to the perihelion. (b) \(\vec p\perp\vec L\) gives \(|\vec p\times\vec L|^2=p^2L^2\), and \((\vec p\times\vec L)\cdot\hat r=L^2/r\) from (a). So \(A^2=p^2L^2-2mkL^2/r+m^2k^2=2mL^2\big(\tfrac{p^2}{2m}-\tfrac kr\big)+m^2k^2\), which is (11.9). Bound orbits (\(E\lt 0\)) have \(e\lt1\): ellipses. At fixed \(E\), \(e=0\) (a circle) has the largest \(L^2=mk^2/(-2E)\).</p>
+</details>
+</div>
+
+<div class="tool wide" id="tool-11-2">
+<div class="tool-head"><span>Tool 11.2 · Kepler orbits of one energy, and the Runge–Lenz vector</span><span class="hint-text">drag to turn the orbit, or drag the tip of A</span></div>
+<div class="tool-body" data-tool="u11-kepler"></div>
+</div>
+
+<p>Count the conserved quantities: \(\vec L\) and \(\vec A\) are six functions on a six-dimensional phase space, tied by two relations, \(\vec A\cdot\vec L=0\) and (11.9). Five independent conditions leave a curve, so every bound orbit is closed. <dfn>Bertrand's theorem</dfn> (1873) states that among central potentials only \(-k/r\) and \(r^2\) have all bounded orbits closed (proof in Goldstein, <em>Classical Mechanics</em>, 3rd edition, §3.6 and Appendix A). They are exactly the two Hamiltonians of this unit with a hidden symmetry; for the oscillator, the extra conserved quantities are the five quadrupole components of §11.1.</p>
+
+<p>The Poisson brackets of these six quantities close (Exercise 11.9): \(\{L_i,L_j\}=\varepsilon_{ijk}L_k\), \(\{L_i,A_j\}=\varepsilon_{ijk}A_k\) and \(\{A_i,A_j\}=-2mH\,\varepsilon_{ijk}L_k\). In quantum mechanics \(\vec p\) and \(\vec L\) do not commute, and \(\vec p\times\vec L\) is not Hermitian. Pauli (1926) used the symmetrised \(\vec A=\tfrac12(\vec p\times\vec L-\vec L\times\vec p)-mk\,\hat r\) and found</p>
+\[ [L_i,A_j]=i\varepsilon_{ijk}A_k,\qquad [A_i,A_j]=-2imH\,\varepsilon_{ijk}L_k,\qquad [H,\vec A]=0,\qquad \vec A\cdot\vec L=\vec L\cdot\vec A=0,\qquad A^2=m^2k^2+2mH(L^2+1). \tag{11.10}\]
+<p>The calculation is a page of careful operator ordering, and its only new feature is the \(+1\) (that is, \(+\hbar^2\)) in the last relation. It is done in full by Bander and Itzykson, <em>Rev. Mod. Phys.</em> 38, 330 (1966), and in Greiner and Müller, <em>Quantum Mechanics: Symmetries</em>, ch. 14. We take (11.10) from there; Exercise 11.9 derives the classical brackets, which carry the whole structure.</p>
+
+<div class="exercise" id="ex-11-9">
+<p class="box-title">Exercise 11.9 <span class="tag">the brackets of the Runge–Lenz vector</span></p>
+<p>Write \(\vec A=\vec B-mk\,\hat n\) with \(\vec B=\vec p\times\vec L\) and \(\hat n=\vec r/r\), and \(u=\vec r\cdot\vec p\). (a) Show \(B_i=p^2x_i-u\,p_i\). (b) Show \(\{B_i,B_j\}=-p^2\varepsilon_{ijk}L_k\). (c) Show \(\{B_i,n_j\}-\{B_j,n_i\}=-2\varepsilon_{ijk}L_k/r\). (d) Conclude \(\{A_i,A_j\}=-2mH\,\varepsilon_{ijk}L_k\).</p>
+<details class="hint"><summary>Hint</summary><p>Use \(\{x_i,p_j\}=\delta_{ij}\), the product rule, \(\{x_i,u\}=x_i\), \(\{p_i,u\}=-p_i\) and \(\{p^2,u\}=-2p^2\). In (c), \(n_j\) depends on positions only, so \(\{B_i,n_j\}=-\sum_l\frac{\partial B_i}{\partial p_l}\frac{\partial n_j}{\partial x_l}\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\vec p\times(\vec r\times\vec p)=\vec r\,p^2-\vec p\,(\vec p\cdot\vec r)\). (b) Four brackets: \(\{p^2x_i,p^2x_j\}=p^2x_j\{x_i,p^2\}+p^2x_i\{p^2,x_j\}=2p^2(x_jp_i-x_ip_j)\); \(\{p^2x_i,u\,p_j\}=p^2(u\delta_{ij}+x_ip_j)+x_ip_j\{p^2,u\}=p^2u\delta_{ij}-p^2x_ip_j\); similarly \(\{u\,p_i,p^2x_j\}=-p^2u\delta_{ij}+p^2x_jp_i\); and \(\{u\,p_i,u\,p_j\}=up_j\{p_i,u\}+up_i\{u,p_j\}=-up_ip_j+up_ip_j=0\). So \(\{B_i,B_j\}=2p^2(x_jp_i-x_ip_j)-(p^2u\delta_{ij}-p^2x_ip_j)-(-p^2u\delta_{ij}+p^2x_jp_i)=p^2(x_jp_i-x_ip_j)=-p^2\varepsilon_{ijk}L_k\). (c) \(\partial B_i/\partial p_l=2p_lx_i-x_lp_i-u\delta_{il}\) and \(\partial n_j/\partial x_l=\delta_{jl}/r-x_jx_l/r^3\). Their contraction is \(2x_ip_j/r-x_ix_ju/r^3-u\delta_{ij}/r\) (the \(x_jp_i\) terms cancel), so \(\{B_i,n_j\}=-2x_ip_j/r+x_ix_ju/r^3+u\delta_{ij}/r\). The last two terms are symmetric in \(i,j\); the antisymmetric part gives \(-2(x_ip_j-x_jp_i)/r=-2\varepsilon_{ijk}L_k/r\). (d) \(\{n_i,n_j\}=0\), so \(\{A_i,A_j\}=\{B_i,B_j\}-mk(\{B_i,n_j\}-\{B_j,n_i\})=-\big(p^2-2mk/r\big)\varepsilon_{ijk}L_k=-2mH\,\varepsilon_{ijk}L_k\).</p>
+</details>
+</div>
+
+<h3>Two angular momenta</h3>
+<p>On the states of one bound level, \(H\) is the number \(E\lt0\), and we can rescale: \(\vec K=\vec A/\sqrt{-2mE}\). Then (11.10) becomes</p>
+\[ [L_i,L_j]=i\varepsilon_{ijk}L_k,\qquad [L_i,K_j]=i\varepsilon_{ijk}K_k,\qquad [K_i,K_j]=i\varepsilon_{ijk}L_k. \tag{11.11}\]
+<p>These are the commutators of \(\SO(4)\), the rotations of four-dimensional space: \(L_k\) rotates within the first three axes, and \(K_i\) rotates axis \(i\) into the fourth (Exercise 11.10). The algebra splits into two commuting copies of \(\mathfrak{su}(2)\):</p>
+\[ \vec J^{(1)}=\tfrac12(\vec L+\vec K),\qquad \vec J^{(2)}=\tfrac12(\vec L-\vec K),\qquad [J^{(1)}_a,J^{(1)}_b]=i\varepsilon_{abc}J^{(1)}_c,\quad [J^{(2)}_a,J^{(2)}_b]=i\varepsilon_{abc}J^{(2)}_c,\quad [J^{(1)}_a,J^{(2)}_b]=0. \tag{11.12}\]
+<p>So the irreps of \(\SO(4)\) are labelled by two angular momenta \((j_1,j_2)\), with \((2j_1+1)(2j_2+1)\) states.</p>
+
+<div class="box theorem" id="thm-pauli-hydrogen">
+<p class="box-title">Theorem 11.2 <span class="tag">Pauli, 1926</span></p>
+<p>The bound levels of \(H=p^2/2m-k/r\) are \(E_n=-\dfrac{mk^2}{2n^2}\), \(n=1,2,3,\dots\) Level \(n\) is the \(\SO(4)\) irrep \((j,j)\) with \(2j+1=n\); it has \(n^2\) states, with \(\ell=0,1,\dots,n-1\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>From (11.12), \((J^{(1)})^2-(J^{(2)})^2=\tfrac12(\vec L\cdot\vec K+\vec K\cdot\vec L)=0\) by (11.10). So \(j_1=j_2=j\) on every bound level. Next, \((J^{(1)})^2+(J^{(2)})^2=\tfrac12(L^2+K^2)=2j(j+1)\). The last relation of (11.10), divided by \(-2mE\), reads \(K^2=-\dfrac{mk^2}{2E}-L^2-1\). Hence \(L^2+K^2=-\dfrac{mk^2}{2E}-1=4j(j+1)\), that is, \(-\dfrac{mk^2}{2E}=(2j+1)^2\). Calling \(n=2j+1\) gives \(E_n\). The irrep \((j,j)\) has \((2j+1)^2=n^2\) states, and since \(\vec L=\vec J^{(1)}+\vec J^{(2)}\), the Clebsch–Gordan series (Unit 6, <a href="unit-06.html#s6-2">§6.2</a>) gives \(\ell=0,1,\dots,2j=n-1\), each once.</p></div>
+
+<p>For hydrogen, \(mk^2/2=m\alpha^2/2=13.6\ \mathrm{eV}\): the Bohr levels, from algebra alone, found in the same weeks as Schrödinger's wave equation gave them. Only the irreps \((j,j)\) occur, with \(j_1+j_2\) an integer, so the group acting is \(\SO(4)\) and not \(\SU(2)\times\SU(2)\). For \(E\gt0\) the rescaling uses \(\sqrt{2mE}\), the sign of \([K_i,K_j]\) flips, and the algebra becomes \(\mathfrak{so}(3,1)\), that of the Lorentz group: the scattering states carry its representations.</p>
+
+<p>The \(\SO(4)\) is literally a rotation group in momentum space. Fock (1935) projected momentum space stereographically onto the unit sphere \(S^3\subset\R^4\), with \(p_0=\sqrt{-2mE}\) and \(\vec p\mapsto\big((p_0^2-p^2),\,2p_0\vec p\big)/(p_0^2+p^2)\), and found that the Schrödinger equation for level \(n\) becomes the statement that the wavefunction (times a fixed factor) is a spherical harmonic of degree \(n-1\) on \(S^3\). Harmonic polynomials of degree \(d\) in four variables number \(\binom{d+3}3-\binom{d+1}3=(d+1)^2\): again \(n^2\). The classical shadow of this sphere is that the velocity of every Kepler orbit traces a circle, the <dfn>hodograph</dfn>, shown in Tool 11.2.</p>
+
+<div class="exercise" id="ex-11-10">
+<p class="box-title">Exercise 11.10 <span class="tag">so(4) as 4 × 4 matrices</span></p>
+<p>For \(a\lt b\) in \(\{1,2,3,4\}\), let \(L_{ab}\) be the \(4\times4\) matrix with \(-i\) in position \((a,b)\), \(+i\) in \((b,a)\) and zeros elsewhere: the generator of rotations in the \((a,b)\) plane. Set \(L_1=L_{23}\), \(L_2=L_{31}=-L_{13}\), \(L_3=L_{12}\) and \(K_i=L_{i4}\). Check \([K_1,K_2]=iL_3\) and \([L_1,K_2]=iK_3\) by multiplying matrices. How many generators does \(\SO(4)\) have, and why?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Write \(e_{ab}\) for the matrix unit. \(K_1=-ie_{14}+ie_{41}\) and \(K_2=-ie_{24}+ie_{42}\). Then \(K_1K_2=(-i)(i)e_{12}=e_{12}\) and \(K_2K_1=e_{21}\), so \([K_1,K_2]=e_{12}-e_{21}\), while \(iL_3=i(-ie_{12}+ie_{21})=e_{12}-e_{21}\). Likewise \(L_1=-ie_{23}+ie_{32}\) gives \(L_1K_2=(i)(-i)e_{32}e_{24}=e_{34}\) and \(K_2L_1=e_{43}\), so \([L_1,K_2]=e_{34}-e_{43}=i(-ie_{34}+ie_{43})=iK_3\). The upper-left \(3\times3\) blocks of \(L_k\) are exactly the vector generators \((L_k)_{ij}=-i\varepsilon_{kij}\). There is one generator per plane, \(\binom42=6\): three \(L\) and three \(K\), matching the six conserved \(\vec L,\vec A\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-11">
+<p class="box-title">Exercise 11.11 <span class="tag">two commuting SU(2)s</span></p>
+<p>From (11.11), derive (11.12): each \(\vec J^{(i)}\) is an angular momentum, and the two commute.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\([J^{(1)}_a,J^{(2)}_b]=\tfrac14\big([L_a,L_b]-[L_a,K_b]+[K_a,L_b]-[K_a,K_b]\big)\). With \([K_a,L_b]=-[L_b,K_a]=-i\varepsilon_{bac}K_c=i\varepsilon_{abc}K_c\), this is \(\tfrac i4\varepsilon_{abc}(L_c-K_c+K_c-L_c)=0\). Similarly \([J^{(1)}_a,J^{(1)}_b]=\tfrac i4\varepsilon_{abc}(L_c+K_c+K_c+L_c)=i\varepsilon_{abc}J^{(1)}_c\), and the same for \(J^{(2)}\) with both signs of \(K\) flipped.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-12">
+<p class="box-title">Exercise 11.12 <span class="tag">the n = 3 level</span></p>
+<p>Which \(\SO(4)\) irrep is the \(n=3\) level of hydrogen? Decompose it under rotations, count the states with and without spin, and give the energy. Why does \((1,0)\) never occur?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(2j+1=3\) gives \(j=1\): the irrep \((1,1)\), of dimension 9. Under \(\vec L=\vec J^{(1)}+\vec J^{(2)}\), \(1\otimes1=0\oplus1\oplus2\): the \(3s\), \(3p\), \(3d\) states, \(1+3+5=9\). With spin, 18. \(E_3=-13.6/9=-1.51\ \mathrm{eV}\). The irrep \((1,0)\) has \(j_1\ne j_2\), which \(\vec L\cdot\vec K=0\) forbids.</p>
+</details>
+</div>
+
+<figure class="fig" id="fig-11-2">
+<!--SVG:fig-11-2-->
+<svg viewBox="0 0 590 292" width="590" role="img" aria-label="Energy levels of hydrogen and of the sodium valence electron">
+<text x="140" y="16" text-anchor="middle" font-size="12" font-weight="600" style="fill: var(--ink)">hydrogen: SO(4)</text>
+<text x="440" y="16" text-anchor="middle" font-size="12" font-weight="600" style="fill: var(--ink)">sodium: SO(3) only</text>
+<g style="stroke: var(--ink-3)" stroke-width="1"><line x1="34" y1="34" x2="34" y2="260"></line><line x1="30" y1="34" x2="34" y2="34"></line><line x1="30" y1="260" x2="34" y2="260"></line></g>
+<g font-size="10" text-anchor="end" style="fill: var(--ink-3)"><text x="28" y="37">0</text><text x="28" y="263">−13.6</text><text x="28" y="275">eV</text></g>
+<g style="stroke: var(--ink)" stroke-width="2"><line x1="44" y1="260" x2="80" y2="260"></line><line x1="44" y1="90.5" x2="80" y2="90.5"></line><line x1="90" y1="90.5" x2="126" y2="90.5"></line><line x1="44" y1="59.1" x2="80" y2="59.1"></line><line x1="90" y1="59.1" x2="126" y2="59.1"></line><line x1="136" y1="59.1" x2="172" y2="59.1"></line><line x1="44" y1="48.1" x2="80" y2="48.1"></line><line x1="90" y1="48.1" x2="126" y2="48.1"></line><line x1="136" y1="48.1" x2="172" y2="48.1"></line><line x1="182" y1="48.1" x2="218" y2="48.1"></line></g>
+<g style="fill: var(--c2)"><circle cx="62" cy="256.8" r="1.7"></circle><circle cx="62" cy="87.3" r="1.7"></circle><circle cx="103" cy="87.3" r="1.7"></circle><circle cx="108" cy="87.3" r="1.7"></circle><circle cx="113" cy="87.3" r="1.7"></circle><circle cx="62" cy="55.9" r="1.7"></circle><circle cx="103" cy="55.9" r="1.7"></circle><circle cx="108" cy="55.9" r="1.7"></circle><circle cx="113" cy="55.9" r="1.7"></circle><circle cx="144" cy="55.9" r="1.7"></circle><circle cx="149" cy="55.9" r="1.7"></circle><circle cx="154" cy="55.9" r="1.7"></circle><circle cx="159" cy="55.9" r="1.7"></circle><circle cx="164" cy="55.9" r="1.7"></circle><circle cx="62" cy="44.9" r="1.7"></circle><circle cx="103" cy="44.9" r="1.7"></circle><circle cx="108" cy="44.9" r="1.7"></circle><circle cx="113" cy="44.9" r="1.7"></circle><circle cx="144" cy="44.9" r="1.7"></circle><circle cx="149" cy="44.9" r="1.7"></circle><circle cx="154" cy="44.9" r="1.7"></circle><circle cx="159" cy="44.9" r="1.7"></circle><circle cx="164" cy="44.9" r="1.7"></circle><circle cx="185" cy="44.9" r="1.7"></circle><circle cx="190" cy="44.9" r="1.7"></circle><circle cx="195" cy="44.9" r="1.7"></circle><circle cx="200" cy="44.9" r="1.7"></circle><circle cx="205" cy="44.9" r="1.7"></circle><circle cx="210" cy="44.9" r="1.7"></circle><circle cx="215" cy="44.9" r="1.7"></circle></g>
+<g font-size="10" style="fill: var(--ink-2)"><text x="226" y="263.5">n=1 (0,0) 1</text><text x="226" y="94">n=2 (½,½) 4</text><text x="226" y="62.6">n=3 (1,1) 9</text><text x="226" y="51.6">n=4 (³⁄₂,³⁄₂) 16</text></g>
+<g font-size="11" text-anchor="middle" style="fill: var(--ink-2)"><text x="62" y="282" font-style="italic">s</text><text x="108" y="282" font-style="italic">p</text><text x="154" y="282" font-style="italic">d</text><text x="200" y="282" font-style="italic">f</text></g>
+<g style="stroke: var(--ink-3)" stroke-width="1"><line x1="330" y1="34" x2="330" y2="247.2"></line><line x1="326" y1="34" x2="330" y2="34"></line><line x1="326" y1="76.6" x2="330" y2="76.6"></line><line x1="326" y1="119.3" x2="330" y2="119.3"></line><line x1="326" y1="161.9" x2="330" y2="161.9"></line><line x1="326" y1="204.6" x2="330" y2="204.6"></line><line x1="326" y1="247.2" x2="330" y2="247.2"></line></g>
+<g font-size="10" text-anchor="end" style="fill: var(--ink-3)"><text x="323" y="37">0</text><text x="323" y="79.6">−1</text><text x="323" y="122.3">−2</text><text x="323" y="164.9">−3</text><text x="323" y="207.6">−4</text><text x="323" y="250.2">−5</text><text x="323" y="262.2">eV</text></g>
+<g style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"><line x1="340" y1="98.4" x2="538" y2="98.4"></line><line x1="340" y1="70.2" x2="538" y2="70.2"></line><line x1="340" y1="57.2" x2="538" y2="57.2"></line><line x1="340" y1="50.1" x2="538" y2="50.1"></line></g>
+<g font-size="9.5" style="fill: var(--ink-3)"><text x="542" y="101.4">H n=3</text><text x="542" y="73.2">H n=4</text><text x="542" y="56.7">H n=5, 6</text></g>
+<g style="stroke: var(--c1)" stroke-width="2.2"><line x1="347" y1="253.1" x2="377" y2="253.1"></line><line x1="347" y1="117.1" x2="377" y2="117.1"></line><line x1="347" y1="77.6" x2="377" y2="77.6"></line><line x1="347" y1="60.8" x2="377" y2="60.8"></line><line x1="397" y1="163.4" x2="427" y2="163.4"></line><line x1="397" y1="93.1" x2="427" y2="93.1"></line><line x1="397" y1="67.9" x2="427" y2="67.9"></line><line x1="397" y1="56" x2="427" y2="56"></line><line x1="447" y1="98.9" x2="477" y2="98.9"></line><line x1="447" y1="70.5" x2="477" y2="70.5"></line><line x1="447" y1="57.3" x2="477" y2="57.3"></line><line x1="497" y1="70.3" x2="527" y2="70.3"></line><line x1="497" y1="57.2" x2="527" y2="57.2"></line></g>
+<g font-size="9" style="fill: var(--ink-2); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round"><text x="344" y="256.1" text-anchor="end">3s</text><text x="344" y="120.1" text-anchor="end">4s</text><text x="344" y="80.6" text-anchor="end">5s</text><text x="344" y="63.8" text-anchor="end">6s</text><text x="394" y="166.4" text-anchor="end">3p</text><text x="394" y="96.1" text-anchor="end">4p</text><text x="394" y="70.9" text-anchor="end">5p</text><text x="394" y="59" text-anchor="end">6p</text><text x="444" y="101.9" text-anchor="end">3d</text><text x="444" y="73.5" text-anchor="end">4d</text><text x="444" y="60.3" text-anchor="end">5d</text><text x="494" y="73.3" text-anchor="end">4f</text><text x="494" y="60.2" text-anchor="end">5f</text></g>
+<g font-size="11" text-anchor="middle" style="fill: var(--ink-2)"><text x="362" y="282" font-style="italic">s</text><text x="412" y="282" font-style="italic">p</text><text x="462" y="282" font-style="italic">d</text><text x="512" y="282" font-style="italic">f</text></g>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 11.2</b> Left: hydrogen's levels \(n=1\) to 4, drawn to scale, with one dot per state. All \(\ell\) values of a level share its energy; each level is one \(\SO(4)\) irrep \((j,j)\) of \(n^2\) states. Right: the outer electron of sodium (NIST data, levels averaged over fine structure), with hydrogen's levels \(n=3\) to 6 dashed. Sodium's core screens the nucleus, the potential is no longer \(-k/r\), the Runge–Lenz vector is not conserved, and only rotations remain: \(s\) and \(p\) states, which penetrate the core, fall far below, while \(d\) and \(f\) states, which stay outside it, lie almost on hydrogen's levels.</figcaption>
+</figure>
+
+<p>In hydrogen itself the \(\SO(4)\) is broken only by small effects. Relativity and spin–orbit coupling split \(2p_{3/2}\) from \(2p_{1/2}\) by 10.97 GHz (45 μeV), yet Dirac's equation still keeps \(2s_{1/2}\) and \(2p_{1/2}\) together, a remnant of the hidden symmetry. Quantum electrodynamics separates them by the Lamb shift, 1057.8 MHz (4.4 μeV). Both are a few parts per million of the 10.2 eV between \(n=1\) and \(n=2\).</p>
+
+<div class="box physics" id="box-mercury">
+<p class="box-title">Physics · Mercury's turning orbit</p>
+<p>In general relativity, a planet's radial motion feels an extra term \(-GML^2/(c^2m\,r^3)\) in the effective potential (\(L\) is the planet's angular momentum, \(m\) its mass). It is not \(1/r\), so \(\vec A\) is no longer conserved, and averaged over one orbit it turns forwards by</p>
+\[ \Delta\varphi = \frac{6\pi GM}{c^2a(1-e^2)} \]
+<p>per revolution, for semi-major axis \(a\) and eccentricity \(e\). Le Verrier found in 1859 that Mercury's perihelion advanced faster than the pull of the other planets (about 532″ per century) explained. Einstein's 1915 calculation accounted for the remainder exactly (Exercise 11.13). Tool 11.2 lets you add a perturbation and watch \(\vec A\) turn.</p>
+</div>
+
+<div class="exercise" id="ex-11-13">
+<p class="box-title">Exercise 11.13 <span class="tag">forty-three seconds of arc</span></p>
+<p>Mercury has \(a=5.791\times10^{10}\ \mathrm m\), \(e=0.2056\) and period 87.969 days, and \(GM_\odot=1.3271\times10^{20}\ \mathrm{m^3\,s^{-2}}\). Find \(\Delta\varphi\) per orbit and the advance per century in seconds of arc.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(c^2a(1-e^2)=(2.998\times10^8)^2\times5.791\times10^{10}\times0.9577=4.985\times10^{27}\ \mathrm{m^3s^{-2}}\), so \(\Delta\varphi=6\pi\times1.3271\times10^{20}/4.985\times10^{27}=5.02\times10^{-7}\) rad per orbit, or 0.1035″. A century is \(36525/87.969=415.2\) orbits, giving \(42.98''\) per century: the famous 43″.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-3" data-short="11.3 The weak force's SU(2)">11.3 The weak force's SU(2)</h2>
+
+<p>A free neutron lives about 15 minutes before it decays, \(n\to p\,e^-\bar\nu_e\); particles that decay by the strong force live about \(10^{-23}\) s. Fermi (1934) described the decay as four fermions meeting at a point, with a coupling now measured precisely from muon decay, \(G_F=1.1664\times10^{-5}\ \mathrm{GeV^{-2}}\). A coupling with the dimensions of an inverse mass squared is the signature of a heavy particle exchanged at short range, as we shall see in §11.4.</p>
+
+<p>The weak force also distinguishes left from right. Lee and Yang (1956) noticed that parity had never been tested in weak decays. Wu and collaborators (1957) aligned the spins of \({}^{60}\mathrm{Co}\) nuclei at 0.01 K and found the electrons emitted preferentially opposite to the spin. Parity reverses momentum but not spin (an axial vector), so the parity image of the experiment, with electrons emitted along the spin, does not happen: parity is violated, and maximally. Goldhaber, Grodzins and Sunyar (1958) measured the neutrino's helicity, the spin component along its momentum, and found \(-\tfrac12\): neutrinos are left-handed.</p>
+
+<div class="box definition" id="def-chirality">
+<p class="box-title">Definition 11.3 <span class="tag">chirality</span></p>
+<p>The Lorentz group has rotation generators \(\vec J\) and boost generators \(\vec K'\), with \([K'_i,K'_j]=-i\varepsilon_{ijk}J_k\): the algebra \(\mathfrak{so}(3,1)\) of hydrogen's scattering states. As in (11.12), the combinations \(\tfrac12(\vec J\pm i\vec K')\) form two commuting \(\mathfrak{su}(2)\) algebras, so the finite-dimensional irreps are labelled \((j_1,j_2)\). A spin-½ field has two-component pieces in \((\tfrac12,0)\) and \((0,\tfrac12)\), the <dfn>left-handed</dfn> \(\psi_L\) and <dfn>right-handed</dfn> \(\psi_R\) Weyl fields; parity exchanges them. This label is the <dfn>chirality</dfn>. For massless particles it fixes the helicity: \(\psi_L\) describes particles of helicity \(-\tfrac12\) and antiparticles of helicity \(+\tfrac12\).</p>
+</div>
+
+<p>Since \(\psi_L\) and \(\psi_R\) are different representations of the Lorentz group, nothing forces them to have the same charges under an internal symmetry. The weak force uses this freedom. Its symmetry is an \(\SU(2)\), <dfn>weak isospin</dfn>, under which the left-handed fields form doublets and the right-handed fields are singlets:</p>
+\[ \begin{pmatrix}\nu_e\\ e\end{pmatrix}_{\!L},\quad \begin{pmatrix}u\\ d'\end{pmatrix}_{\!L};\qquad e_R,\quad u_R,\quad d_R;\qquad d'=d\cos\theta_C+s\sin\theta_C . \tag{11.13}\]
+<p>The same pattern repeats for \((\nu_\mu,\mu)\), \((c,s')\) and \((\nu_\tau,\tau)\), \((t,b')\). Cabibbo (1963) saw that the lower partner of \(u\) is a mixture of \(d\) and \(s\), with \(\theta_C\approx13^\circ\); with three generations the mixing becomes the \(3\times3\) Cabibbo–Kobayashi–Maskawa matrix. The algebra is the same as the isospin of Unit 7 (<a href="unit-07.html#s7-1">§7.1</a>), applied to different doublets.</p>
+
+<p>The \(W^+\) and \(W^-\) bosons act as the ladder operators \(T_\pm\): emitting a \(W^-\) turns the lower member of a doublet into the upper one, and neutron decay is \(d\to u\,W^-\) followed by \(W^-\to e^-\bar\nu_e\). But \([T_+,T_-]=2T_3\): an algebra containing \(T_\pm\) must contain \(T_3\), and a gauge boson for it. That boson changes no charge, so it predicts <dfn>neutral currents</dfn>, such as \(\nu_\mu e^-\to\nu_\mu e^-\), which no charged \(W\) can produce. The Gargamelle bubble chamber at CERN found them in 1973.</p>
+
+<p>Weak isospin is not the electric charge: the two members of a doublet differ in charge by 1, but the lepton doublet has average charge \(-\tfrac12\) and the quark doublet \(+\tfrac16\). The difference \(Q-T_3\) is constant on each multiplet, so it commutes with all three \(T_a\), and by Schur's lemma (<a href="unit-02.html#s2-5">§2.5</a>) it can be a separate \(\U(1)\) generator. Calling it \(Y/2\) defines the <dfn>weak hypercharge</dfn> \(Y\):</p>
+\[ Q = T_3 + \frac Y2 . \tag{11.14}\]
+<p>The formula has the shape of the Gell-Mann–Nishijima relation of Unit 9 (<a href="unit-09.html#s9-1">§9.1</a>), but this \(Y\) is a different quantum number from the strong hypercharge there. The full symmetry of the electroweak force is \(\SU(2)_L\times\U(1)_Y\), and electromagnetism, generated by \(Q\), is a combination of the two.</p>
+
+<table class="center">
+<tbody><tr><th>field</th><th>\(\nu_L\)</th><th>\(e_L\)</th><th>\(u_L\)</th><th>\(d_L\)</th><th>\(\nu_R\)</th><th>\(e_R\)</th><th>\(u_R\)</th><th>\(d_R\)</th></tr>
+<tr><td>\(T\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>\(\tfrac12\)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>\(T_3\)</td><td>\(+\tfrac12\)</td><td>\(-\tfrac12\)</td><td>\(+\tfrac12\)</td><td>\(-\tfrac12\)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>\(Q\)</td><td>0</td><td>\(-1\)</td><td>\(+\tfrac23\)</td><td>\(-\tfrac13\)</td><td>0</td><td>\(-1\)</td><td>\(+\tfrac23\)</td><td>\(-\tfrac13\)</td></tr>
+</tbody></table>
+
+<div class="exercise" id="ex-11-14">
+<p class="box-title">Exercise 11.14 <span class="tag">weak hypercharges</span></p>
+<p>Use (11.14) to find \(Y\) for every field in the table. Check that both members of each doublet get the same \(Y\), as they must if \(Y\) commutes with \(\SU(2)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(Y=2(Q-T_3)\). Lepton doublet: \(2(0-\tfrac12)=-1\) and \(2(-1+\tfrac12)=-1\). Quark doublet: \(2(\tfrac23-\tfrac12)=\tfrac13\) and \(2(-\tfrac13+\tfrac12)=\tfrac13\). Singlets: \(Y=2Q\), so \(\nu_R\): 0, \(e_R\): \(-2\), \(u_R\): \(\tfrac43\), \(d_R\): \(-\tfrac23\). Each doublet has a single \(Y\), as required. Figure 11.4 plots the result.</p>
+</details>
+</div>
+
+<figure class="fig" id="fig-11-4">
+<!--SVG:fig-11-4-->
+<svg viewBox="0 0 560 290" width="560" role="img" aria-label="One generation of Standard Model fermions and the Higgs doublet in the plane of weak isospin and hypercharge">
+<g style="stroke: var(--ink-3)" stroke-width="1"><line x1="84.5" y1="150" x2="475.5" y2="150"></line><line x1="280" y1="282.6" x2="280" y2="46"></line></g>
+<g style="stroke: var(--ink-3)"><line x1="195" y1="147" x2="195" y2="153"></line><line x1="365" y1="147" x2="365" y2="153"></line><line x1="277" y1="254" x2="283" y2="254"></line><line x1="277" y1="202" x2="283" y2="202"></line><line x1="277" y1="98" x2="283" y2="98"></line></g>
+<g font-size="12" style="fill: var(--ink-2)"><text x="479.5" y="154">T₃</text><text x="286" y="50">Y</text></g>
+<g style="stroke: var(--c5)" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"><line x1="284.2" y1="48.6" x2="458.5" y2="155.2"></line><line x1="227.6" y1="48.6" x2="458.5" y2="189.9"></line><line x1="114.2" y1="48.6" x2="458.5" y2="259.2"></line><line x1="101.5" y1="75.5" x2="435.8" y2="280"></line><line x1="101.5" y1="144.8" x2="322.5" y2="280"></line></g>
+<g font-size="10" style="fill: var(--c5)"><text x="463.5" y="166.2">Q = 1</text><text x="463.5" y="200.9">Q = ⅔</text><text x="463.5" y="270.2">Q = 0</text><text x="440.8" y="283">Q = −⅓</text><text x="327.5" y="283">Q = −1</text></g>
+<line x1="195" y1="202" x2="365" y2="202" style="stroke: var(--c2)" stroke-width="2"></line><line x1="195" y1="132.7" x2="365" y2="132.7" style="stroke: var(--c1)" stroke-width="2"></line><line x1="195" y1="98" x2="365" y2="98" style="stroke: var(--c4)" stroke-width="2"></line>
+<g font-size="10" style="fill: var(--ink-3); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round"><text x="195" y="165" text-anchor="middle">−½</text><text x="365" y="165" text-anchor="middle">½</text><text x="274" y="258" text-anchor="end">−2</text><text x="274" y="206" text-anchor="end">−1</text><text x="274" y="102" text-anchor="end">1</text></g>
+<circle cx="365" cy="202" r="6" style="fill: var(--c2)"></circle><circle cx="195" cy="202" r="6" style="fill: var(--c2)"></circle><circle cx="280" cy="254" r="6" style="fill: var(--c2)"></circle><circle cx="280" cy="150" r="5.5" style="fill: var(--paper); stroke: var(--c2)" stroke-width="2"></circle><circle cx="365" cy="132.7" r="6" style="fill: var(--c1)"></circle><circle cx="195" cy="132.7" r="6" style="fill: var(--c1)"></circle><circle cx="280" cy="80.7" r="6" style="fill: var(--c1)"></circle><circle cx="280" cy="184.7" r="6" style="fill: var(--c1)"></circle><rect x="359.5" y="92.5" width="11" height="11" style="fill: var(--c4)"></rect><rect x="189.5" y="92.5" width="11" height="11" style="fill: var(--c4)"></rect>
+<g font-size="13" style="fill: var(--ink)"><text x="375" y="206" text-anchor="start">ν<tspan font-size="9" dy="3">L</tspan></text><text x="185" y="206" text-anchor="end">e<tspan font-size="9" dy="3">L</tspan></text><text x="290" y="258" text-anchor="start">e<tspan font-size="9" dy="3">R</tspan></text><text x="290" y="144" text-anchor="start">ν<tspan font-size="9" dy="3">R</tspan> ?</text><text x="375" y="136.7" text-anchor="start">u<tspan font-size="9" dy="3">L</tspan></text><text x="185" y="136.7" text-anchor="end">d<tspan font-size="9" dy="3">L</tspan></text><text x="290" y="84.7" text-anchor="start">u<tspan font-size="9" dy="3">R</tspan></text><text x="290" y="188.7" text-anchor="start">d<tspan font-size="9" dy="3">R</tspan></text><text x="375" y="102" text-anchor="start">φ⁺</text><text x="185" y="102" text-anchor="end">φ⁰</text></g>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 11.4</b> One generation of quarks and leptons in the \((T_3,Y)\) plane. Lines join the members of each left-handed doublet; right-handed singlets sit on \(T_3=0\). Dashed lines are lines of constant charge \(Q=T_3+Y/2\). A right-handed neutrino, if it exists, has \(T_3=Y=Q=0\) and feels no gauge force at all (hollow marker). The squares are the Higgs doublet of §11.4.</figcaption>
+</figure>
+
+<div class="box physics" id="box-pion-decay">
+<p class="box-title">Physics · Why the pion prefers the muon</p>
+<p>A \(\pi^+\) (spin 0) decays to \(\mu^+\nu_\mu\) 99.99% of the time and to \(e^+\nu_e\), with far more energy to spare, only once in 8000 decays. In the pion's rest frame the antilepton and the neutrino fly apart back to back. The neutrino is left-handed (helicity \(-\tfrac12\)), and the total spin along the decay axis must be zero, so the antilepton must also have helicity \(-\tfrac12\). But the \(W\) couples to right-handed antileptons, which have helicity \(+\tfrac12\) when massless. The wrong helicity is admixed only through the lepton's mass, so the amplitude is proportional to \(m_\ell\), and the light electron is strongly suppressed (Exercise 11.15). The measured ratio, \(1.2327\times10^{-4}\) (PIENU, 2015), agrees with the Standard Model's \(1.2352\times10^{-4}\) once small radiative corrections are added.</p>
+</div>
+
+<div class="exercise" id="ex-11-15">
+<p class="box-title">Exercise 11.15 <span class="tag">helicity suppression</span></p>
+<p>The rate is \(\Gamma(\pi\to\ell\nu)\propto m_\ell^2\,(m_\pi^2-m_\ell^2)^2\) times factors common to both modes. With \(m_e=0.511\), \(m_\mu=105.66\) and \(m_\pi=139.57\ \mathrm{MeV}\), find \(\Gamma(\pi\to e\nu)/\Gamma(\pi\to\mu\nu)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\dfrac{m_e^2}{m_\mu^2}\Big(\dfrac{m_\pi^2-m_e^2}{m_\pi^2-m_\mu^2}\Big)^2=\dfrac{0.261}{11164}\Big(\dfrac{19480}{8316}\Big)^2=2.34\times10^{-5}\times5.49=1.283\times10^{-4}\). The second factor favours the electron by 5.5, but the first suppresses it by \(4\times10^4\). Radiative corrections lower the value by about 4%, to the measured \(1.23\times10^{-4}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-16">
+<p class="box-title">Exercise 11.16 <span class="tag">no room for a mass</span></p>
+<p>A Dirac mass term is \(m\bar\psi\psi=m(\bar\psi_L\psi_R+\bar\psi_R\psi_L)\). Explain why \(m\,\bar e_Le_R\) is not invariant under \(\SU(2)_L\times\U(1)_Y\), using its \(T\) and its total \(Y\) (a barred field carries \(-Y\)). Then show that \(\bar L\phi\,e_R\) is invariant, where \(L=(\nu_L,e_L)\) and \(\phi\) is a doublet with \(Y=1\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(e_L\) is one member of a doublet and \(e_R\) a singlet, so \(\bar e_Le_R\) is one component of a doublet, not an invariant; its total hypercharge is \(+1+(-2)=-1\ne0\). In \(\bar L\phi\,e_R\), the conjugate doublet and the doublet combine to an \(\SU(2)\) singlet (\(\bar L\phi=\bar\nu_L\phi^++\bar e_L\phi^0\), the invariant inner product), and the hypercharges add to \(+1+1-2=0\). So every fermion mass in the Standard Model must come through a field like \(\phi\): the Higgs.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-4" data-short="11.4 The Higgs mechanism counted">11.4 Hidden by breaking: the Higgs mechanism counted</h2>
+
+<p>The \(W\) and \(Z\) weigh 80.4 and 91.2 GeV; the photon is massless. A mass term for a gauge field is not gauge invariant, and Exercise 11.16 showed that fermion masses are not invariant either. Yet the theory makes sense (is renormalisable) only if the symmetry is exact. The way out is that the laws can be symmetric while the vacuum is not.</p>
+
+<div class="box definition" id="def-ssb">
+<p class="box-title">Definition 11.4 <span class="tag">spontaneous symmetry breaking</span></p>
+<p>Let real fields \(\varphi\in\R^n\) have a potential \(V(\varphi)\) invariant under a group \(G\) acting by orthogonal matrices, with generators the real antisymmetric matrices \(X_a\) (so \(\delta\varphi=\epsilon X_a\varphi\)). Let \(\varphi_0\) be a minimum of \(V\), the vacuum. The symmetry is <dfn>spontaneously broken</dfn> if \(\varphi_0\) is not invariant; its stabiliser \(G_0=\{g:g\varphi_0=\varphi_0\}\) is the unbroken subgroup, and the vacua form the orbit \(G\varphi_0\cong G/G_0\).</p>
+</div>
+
+<div class="box theorem" id="thm-goldstone">
+<p class="box-title">Theorem 11.3 <span class="tag">Goldstone</span></p>
+<p>The mass matrix \(M^2_{ij}=\partial_i\partial_jV(\varphi_0)\) has at least \(\dim G-\dim G_0\) zero eigenvalues: one massless spin-0 particle, a <dfn>Goldstone boson</dfn>, for each broken generator.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Invariance under \(e^{\epsilon X}\) gives \(\sum_i\partial_iV(\varphi)\,(X\varphi)_i=0\) for all \(\varphi\) and every generator \(X\). Differentiating with respect to \(\varphi_j\): \(\sum_i\partial_j\partial_iV\,(X\varphi)_i+\sum_i\partial_iV\,X_{ij}=0\). At the minimum the gradient vanishes, so \(M^2(X\varphi_0)=0\). The linear map \(X\mapsto X\varphi_0\) on the Lie algebra of \(G\) has as kernel the Lie algebra of \(G_0\), so its image has dimension \(\dim G-\dim G_0\), and every vector in it is a zero mode.</p></div>
+
+<p>The zero modes point along the valley of degenerate vacua (Figure 11.3). A wave that moves the field along the valley costs only gradient energy, which vanishes at long wavelength: a massless particle. Nambu (1960) and Goldstone (1961) found this, and Goldstone, Salam and Weinberg (1962) proved it in quantum field theory. Without Lorentz invariance the count can change: a ferromagnet breaks \(\SO(3)\) to \(\SO(2)\), two broken generators, but has a single spin wave with \(\omega\propto k^2\), because the two broken generators do not commute, \([S_x,S_y]=iS_z\), and the magnetisation \(\langle S_z\rangle\ne0\) pairs them (Watanabe and Murayama, 2012).</p>
+
+<figure class="fig" id="fig-11-3">
+<!--SVG:fig-11-3-->
+<svg viewBox="0 0 520 280" width="520" role="img" aria-label="The Mexican-hat potential with the Higgs and Goldstone directions">
+<g fill="none" style="stroke: var(--rule)" stroke-width="1"><path d="M290 119.1A30 11.2 0 0 0 230 119.1"></path><path d="M320 137.1A60 22.5 0 0 0 200 137.1"></path><path d="M350 161.8A90 33.7 0 0 0 170 161.8"></path><path d="M380 185.2A120 45 0 0 0 140 185.2"></path><path d="M410 196A150 56.2 0 0 0 110 196"></path><path d="M440 179.8A180 67.4 0 0 0 80 179.8"></path><path d="M473 109.8A213 79.8 0 0 0 47 109.8"></path><path d="M260 112.6 274.3 112.3 288.6 115.4 302.9 121.4 317.2 130 331.5 140.2 345.8 151.2 360.1 161.8 374.4 170.7 388.7 176.1 403 176.4 417.3 169.6 431.6 153.3 445.9 125.1 460.2 82.5"></path><path d="M260 112.6 271.7 110.6 283.3 112 295 116.3 306.6 123.1 318.3 131.6 329.9 140.9 341.6 149.8 353.2 157 364.9 160.7 376.5 159.3 388.2 150.7 399.9 132.7 411.5 102.8 423.2 58.5"></path><path d="M260 112.6 267.6 109.3 275.2 109.4 282.8 112.5 290.4 118 298 125.3 305.6 133.3 313.2 140.9 320.9 146.8 328.5 149.3 336.1 146.6 343.7 136.7 351.3 117.4 358.9 86.3 366.5 40.7"></path><path d="M260 112.6 262.6 108.6 265.3 108.1 267.9 110.5 270.6 115.3 273.2 121.9 275.9 129.2 278.5 136.2 281.1 141.4 283.8 143.2 286.4 139.8 289.1 129.3 291.7 109.3 294.3 77.5 297 31.2"></path><path d="M260 112.6 257.4 108.6 254.7 108.1 252.1 110.5 249.4 115.3 246.8 121.9 244.1 129.2 241.5 136.2 238.9 141.4 236.2 143.2 233.6 139.8 230.9 129.3 228.3 109.3 225.7 77.5 223 31.2"></path><path d="M260 112.6 252.4 109.3 244.8 109.4 237.2 112.5 229.6 118 222 125.3 214.4 133.3 206.7 140.9 199.1 146.8 191.5 149.3 183.9 146.6 176.3 136.7 168.7 117.4 161.1 86.3 153.5 40.7"></path><path d="M260 112.6 248.3 110.6 236.7 112 225 116.3 213.4 123.1 201.7 131.6 190.1 140.9 178.4 149.8 166.8 157 155.1 160.7 143.5 159.3 131.8 150.7 120.1 132.7 108.5 102.8 96.8 58.5"></path><path d="M260 112.6 245.7 112.3 231.4 115.4 217.1 121.4 202.8 130 188.5 140.2 174.2 151.2 159.9 161.8 145.6 170.7 131.3 176.1 117 176.4 102.7 169.6 88.4 153.3 74.1 125.1 59.8 82.5"></path></g>
+<g fill="none" style="stroke: var(--ink-3)" stroke-width="1"><path d="M230 119.1A30 11.2 0 0 0 290 119.1"></path><path d="M200 137.1A60 22.5 0 0 0 320 137.1"></path><path d="M170 161.8A90 33.7 0 0 0 350 161.8"></path><path d="M140 185.2A120 45 0 0 0 380 185.2"></path><path d="M110 196A150 56.2 0 0 0 410 196"></path><path d="M80 179.8A180 67.4 0 0 0 440 179.8"></path><path d="M47 109.8A213 79.8 0 0 0 473 109.8"></path><path d="M260 112.6 275.2 114.3 290.4 119.3 305.6 127.3 320.9 137.8 336.1 150 351.3 162.9 366.5 175.5 381.7 186.3 396.9 193.7 412.1 195.9 427.4 191 442.6 176.7 457.8 150.5 473 109.8"></path><path d="M260 112.6 244.8 114.3 229.6 119.3 214.4 127.3 199.1 137.8 183.9 150 168.7 162.9 153.5 175.5 138.3 186.3 123.1 193.7 107.9 195.9 92.6 191 77.4 176.7 62.2 150.5 47 109.8"></path><path d="M260 112.6 245.7 116.2 231.4 123.2 217.1 133.1 202.8 145.6 188.5 159.7 174.2 174.6 159.9 189.1 145.6 201.9 131.3 211.2 117 215.4 102.7 212.4 88.4 200.1 74.1 175.8 59.8 137.1"></path><path d="M260 112.6 248.3 117.9 236.7 126.6 225 138.3 213.4 152.4 201.7 168.3 190.1 184.9 178.4 201.1 166.8 215.6 155.1 226.7 143.5 232.6 131.8 231.3 120.1 220.6 108.5 198.1 96.8 161.1"></path><path d="M260 112.6 252.4 119.2 244.8 129.2 237.2 142.1 229.6 157.5 222 174.6 214.4 192.5 206.8 210 199.1 225.7 191.5 238.1 183.9 245.3 176.3 245.3 168.7 235.9 161.1 214.6 153.5 178.9"></path><path d="M260 112.6 257.4 119.9 254.7 130.5 252.1 144.1 249.4 160.2 246.8 178 244.1 196.6 241.5 214.8 238.9 231.2 236.2 244.2 233.6 252.1 230.9 252.7 228.3 244 225.7 223.4 223 188.4"></path><path d="M260 112.6 262.6 119.9 265.3 130.5 267.9 144.1 270.6 160.2 273.2 178 275.9 196.6 278.5 214.8 281.1 231.2 283.8 244.2 286.4 252.1 289.1 252.7 291.7 244 294.3 223.4 297 188.4"></path><path d="M260 112.6 267.6 119.2 275.2 129.2 282.8 142.1 290.4 157.5 298 174.6 305.6 192.5 313.3 210 320.9 225.7 328.5 238.1 336.1 245.3 343.7 245.3 351.3 235.9 358.9 214.6 366.5 178.9"></path><path d="M260 112.6 271.7 117.9 283.3 126.6 295 138.3 306.6 152.4 318.3 168.3 329.9 184.9 341.6 201.1 353.2 215.6 364.9 226.7 376.5 232.6 388.2 231.3 399.9 220.6 411.5 198.1 423.2 161.1"></path><path d="M260 112.6 274.3 116.2 288.6 123.2 302.9 133.1 317.2 145.6 331.5 159.7 345.8 174.6 360.1 189.1 374.4 201.9 388.7 211.2 403 215.4 417.3 212.4 431.6 200.1 445.9 175.8 460.2 137.1"></path></g>
+<line x1="260" y1="112.6" x2="260" y2="82.6" style="stroke: var(--ink-3)" stroke-dasharray="2 3"></line><text x="266" y="90.6" font-size="11" style="fill: var(--ink-2)">V</text>
+<path d="M265.2 252.2 270.5 252.1 275.7 251.9 280.9 251.6 286 251.3 291.2 251 296.3 250.5 301.3 250 306.4 249.4 311.3 248.8 316.2 248.1 321 247.3 325.8 246.5 330.4 245.6 335 244.7 339.5 243.7 343.9 242.6 348.2 241.5 352.3 240.3 356.4 239 360.4 237.8 364.2 236.4 367.9 235 371.5 233.6 374.9 232.1 378.2 230.6 381.4 229" fill="none" style="stroke: var(--c4)" stroke-width="3"></path><path d="M303.7 195.1 306.3 201.8 309 208.3 311.7 214.7 314.4 220.7 317 226.3 319.7 231.5 322.4 236.1 325.1 240.1 327.7 243.3 330.4 245.6 333.1 247 335.8 247.3 338.4 246.4 341.1 244.2 343.8 240.6 346.5 235.4 349.2 228.5 351.8 219.8 354.5 209 357.2 196.2" fill="none" style="stroke: var(--c1)" stroke-width="3"></path><polygon points="381.4,229 372.6,229.5 375.7,235.7" style="fill: var(--c4)"></polygon><polygon points="265.2,252.2 273.3,255.5 273.2,248.5" style="fill: var(--c4)"></polygon><polygon points="357.2,196.2 352.1,203.3 359,204.8" style="fill: var(--c1)"></polygon><polygon points="303.7,195.1 303.4,203.9 309.9,201.3" style="fill: var(--c1)"></polygon>
+<circle cx="330.4" cy="245.6" r="7" style="fill: var(--accent); stroke: var(--paper)" stroke-width="1.5"></circle>
+<g font-size="12"><text x="366.2" y="200.2" style="fill: var(--c1); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round">Higgs: radial, massive</text><text x="259.2" y="272.2" text-anchor="middle" style="fill: var(--c4); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round">Goldstone: along the trough, free</text></g>
+</svg>
+<!--/SVG-->
+<figcaption><b>Figure 11.3</b> The potential \(V=\lambda\big(|\phi|^2-\tfrac12v^2\big)^2\) over the plane of one complex field. The symmetric point \(\phi=0\) is a maximum; the vacua form a circle, the orbit \(G/G_0\). Oscillations up the wall, across the trough, cost energy: a massive mode, the Higgs. Motion along the trough costs none: a Goldstone mode. In the Standard Model the trough is a 3-sphere in four real dimensions, with three Goldstone directions.</figcaption>
+</figure>
+
+<p>The <dfn>Higgs field</dfn> is a doublet \(\phi=(\phi^+,\phi^0)\) of \(\SU(2)_L\) with \(Y=1\): four real fields, with potential \(V=-\mu^2\phi^\dagger\phi+\lambda(\phi^\dagger\phi)^2\). The minimum is at \(\phi^\dagger\phi=\tfrac12v^2\) with \(v=\mu/\sqrt\lambda\), and we may rotate it to</p>
+\[ \phi_0 = \frac1{\sqrt2}\begin{pmatrix}0\\ v\end{pmatrix},\qquad Q\phi_0 = \Big(T_3+\frac Y2\Big)\phi_0 = \Big(-\frac12+\frac12\Big)\phi_0 = 0 . \tag{11.15}\]
+<p>The vacuum is neutral, so electromagnetism survives: \(G=\SU(2)\times\U(1)\), of dimension 4, breaks to \(G_0=\U(1)_{\mathrm{em}}\), of dimension 1. Three generators are broken.</p>
+
+<div class="box note" id="box-gauge-goldstone">
+<p class="box-title">Note · Where the Goldstone bosons go</p>
+<p>For a <em>gauge</em> symmetry (Unit 10, <a href="unit-10.html#s10-4">§10.4</a>), the derivative in the Higgs kinetic energy \(\abs{D_\mu\phi}^2\) is \(D_\mu=\partial_\mu-igW^a_\mu T_a-ig'\tfrac Y2B_\mu\). Along a broken direction the field can be moved by a gauge transformation, so the three Goldstone fields are not physical: a choice of gauge removes them. Their degrees of freedom reappear as the third, longitudinal polarisation of three gauge bosons, which become massive. This is the Higgs mechanism (Englert and Brout; Higgs; Guralnik, Hagen and Kibble; all 1964).</p>
+</div>
+
+<p>Putting \(\phi=\phi_0\) in \(\abs{D_\mu\phi}^2\) gives the gauge-boson mass terms (Exercise 11.18):</p>
+\[ \abs{D_\mu\phi_0}^2 = \frac{v^2}8\Big[g^2\big((W^1_\mu)^2+(W^2_\mu)^2\big)+\big(gW^3_\mu-g'B_\mu\big)^2\Big]. \tag{11.16}\]
+
+<div class="box theorem" id="thm-electroweak-masses">
+<p class="box-title">Theorem 11.4 <span class="tag">electroweak masses at tree level</span></p>
+<p>Define the <dfn>Weinberg angle</dfn> by \(\tan\theta_W=g'/g\), and \(Z=\cos\theta_W\,W^3-\sin\theta_W\,B\), \(A=\sin\theta_W\,W^3+\cos\theta_W\,B\), \(W^\pm=(W^1\mp iW^2)/\sqrt2\). Then
+\[ m_W=\frac{gv}2,\qquad m_Z=\frac{\sqrt{g^2+g'^2}\,v}2,\qquad m_A=0,\qquad \frac{m_W}{m_Z}=\cos\theta_W,\qquad e=g\sin\theta_W=g'\cos\theta_W . \]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>A real vector field of mass \(m\) has mass term \(\tfrac12m^2V_\mu V^\mu\). In (11.16), \(W^1\) and \(W^2\) each have \(\tfrac12m^2=\tfrac18g^2v^2\), so \(m_W=gv/2\). Since \(gW^3-g'B=\sqrt{g^2+g'^2}\,Z\), the last term is \(\tfrac18(g^2+g'^2)v^2Z^2\), so \(m_Z=\sqrt{g^2+g'^2}\,v/2\); the orthogonal combination \(A\) does not appear, so it is massless, and \(m_W/m_Z=g/\sqrt{g^2+g'^2}=\cos\theta_W\). A field with charges \(T_3\) and \(Y\) couples to \(gT_3W^3+g'\tfrac Y2B\). Substituting \(W^3=\cos\theta_W Z+\sin\theta_W A\) and \(B=-\sin\theta_W Z+\cos\theta_W A\), the coefficient of \(A\) is \(g\sin\theta_W T_3+g'\cos\theta_W\tfrac Y2=g\sin\theta_W\big(T_3+\tfrac Y2\big)\), using \(g'\cos\theta_W=g\sin\theta_W\). So \(A\) couples to \(Q\) with strength \(e=g\sin\theta_W\): it is the photon.</p></div>
+
+<p>Every quantity here is measured. Matching the \(W\) exchange to Fermi's theory gives \(G_F/\sqrt2=g^2/8m_W^2=1/2v^2\), so \(v=(\sqrt2G_F)^{-1/2}=246.2\ \mathrm{GeV}\). The masses \(m_W=80.37\) and \(m_Z=91.19\ \mathrm{GeV}\) give \(\cos\theta_W=0.881\) and \(\sin^2\theta_W=0.223\); neutral-current couplings give 0.231, and the difference is accounted for by radiative corrections. Now count degrees of freedom. Before breaking: four massless gauge bosons with two polarisations each, plus four real Higgs fields, \(8+4=12\). After: \(W^+\), \(W^-\), \(Z\) with three polarisations, the photon with two, and the one Higgs field left over, \(9+2+1=12\). That leftover field, oscillating up the wall of Figure 11.3, is the <dfn>Higgs boson</dfn>, of mass \(m_H=\sqrt{2\lambda}\,v\). ATLAS and CMS found it at 125 GeV in 2012, giving \(\lambda\approx0.13\).</p>
+
+<p>Glashow (1961) proposed the \(\SU(2)\times\U(1)\) structure; Weinberg (1967) and Salam (1968) added the Higgs mechanism; 't Hooft and Veltman (1971) showed that the theory is renormalisable. The \(W\) and \(Z\) were found by the UA1 and UA2 experiments at CERN in 1983, at the predicted masses. Fermion masses come from <dfn>Yukawa couplings</dfn> such as \(-y_e\big(\bar L\phi\,e_R+\text{h.c.}\big)\), which at \(\phi_0\) become \(-\tfrac{y_ev}{\sqrt2}(\bar e_Le_R+\bar e_Re_L)\): a mass \(m_e=y_ev/\sqrt2\). The symmetry fixes this form but not the values of the couplings, which run from \(3\times10^{-6}\) for the electron to about 1 for the top quark.</p>
+
+<div class="exercise" id="ex-11-17">
+<p class="box-title">Exercise 11.17 <span class="tag">counting Goldstone bosons</span></p>
+<p>Count the broken generators for (a) \(\SU(2)\times\U(1)\to\U(1)\); (b) \(\SO(4)\to\SO(3)\), the symmetry of \(V\), which depends only on \(\phi^\dagger\phi=\tfrac12\sum_{i=1}^4\varphi_i^2\); (c) \(\SU(3)\times\SU(3)\to\SU(3)\); (d) \(\SO(3)\to\SO(2)\), a magnet whose magnetisation picks a direction.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(3+1-1=3\). (b) \(6-3=3\): the same three, since the vacuum manifold is the 3-sphere \(\varphi^2=v^2\) either way. That \(V\) has the larger symmetry \(\SO(4)\) is the custodial symmetry of §11.5. (c) \(16-8=8\). (d) \(3-1=2\). For a relativistic system these are the numbers of Goldstone bosons; the ferromagnet has fewer (one), as explained above, while an antiferromagnet, with no net magnetisation, has two.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-18">
+<p class="box-title">Exercise 11.18 <span class="tag">the neutral mass matrix</span></p>
+<p>Derive (11.16). Then write the neutral part as \(\tfrac12(W^3,B)\,\mathcal M^2(W^3,B)^T\) and find the eigenvalues and eigenvectors of \(\mathcal M^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\big(gW^aT_a+g'\tfrac12B\big)\phi_0=\tfrac12\begin{pmatrix}gW^3+g'B &amp; g(W^1-iW^2)\\ g(W^1+iW^2) &amp; -gW^3+g'B\end{pmatrix}\tfrac v{\sqrt2}\begin{pmatrix}0\\1\end{pmatrix}=\tfrac v{2\sqrt2}\begin{pmatrix}g(W^1-iW^2)\\ -gW^3+g'B\end{pmatrix}\). Its squared length is (11.16). The neutral part is \(\tfrac{v^2}8(gW^3-g'B)^2\), so \(\mathcal M^2=\tfrac{v^2}4\begin{pmatrix}g^2 &amp; -gg'\\ -gg' &amp; g'^2\end{pmatrix}\). Its determinant is zero and its trace is \(\tfrac{v^2}4(g^2+g'^2)\): eigenvalues \(0\) and \(m_Z^2\). The zero mode is \((g',g)/\sqrt{g^2+g'^2}=(\sin\theta_W,\cos\theta_W)\), the photon; the other is \((\cos\theta_W,-\sin\theta_W)\), the \(Z\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-19">
+<p class="box-title">Exercise 11.19 <span class="tag">the Weinberg angle from two masses</span></p>
+<p>From \(m_W=80.37\) GeV and \(m_Z=91.19\) GeV, find \(\cos\theta_W\), \(\sin^2\theta_W\) and \(\theta_W\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\cos\theta_W=80.37/91.19=0.8814\), so \(\sin^2\theta_W=1-0.7768=0.2232\) and \(\theta_W=28.2^\circ\). The \(Z\) is heavier than the \(W\) because it contains a share of \(B\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-20">
+<p class="box-title">Exercise 11.20 <span class="tag">the couplings</span></p>
+<p>With \(v=246.2\ \mathrm{GeV}\) and the results of Exercise 11.19, find \(g\), \(g'\), \(e\) and \(\alpha=e^2/4\pi\). Compare with \(\alpha=1/137.04\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(g=2m_W/v=0.653\), \(g'=g\tan\theta_W=0.653\times0.536=0.350\), \(e=g\sin\theta_W=0.653\times0.472=0.308\), and \(\alpha=0.308^2/4\pi=1/132\). The weak coupling \(g\) is about twice \(e\): the weak force is weak at low energy only because \(m_W\) is large. The value of \(\alpha\) differs from 1/137 because couplings change with the energy at which they are measured; at \(m_Z\), \(\alpha\approx1/128\), and the remaining gap is the radiative correction noted above.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-21">
+<p class="box-title">Exercise 11.21 <span class="tag">Yukawa couplings</span></p>
+<p>(a) Find \(y_e\) and \(y_t\) from \(m_e=0.511\) MeV and \(m_t=172.7\) GeV. (b) Up-type quarks need \(\tilde\phi=i\sigma_2\phi^*\). Show that \(\tilde\phi\) has \(Y=-1\), that \(\tilde\phi_0=(v/\sqrt2,0)\), and that \(\bar Q\tilde\phi\,u_R\) has total hypercharge zero.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(y=\sqrt2m/v\): \(y_e=2.94\times10^{-6}\), \(y_t=0.99\). (b) \(\phi^*\) has \(Y=-1\), and \(i\sigma_2\) is \(\SU(2)\)-invariant in the sense \(U(i\sigma_2)U^T=i\sigma_2\) (Unit 7, the conjugate doublet), so \(\tilde\phi\) is a doublet with \(Y=-1\). \(i\sigma_2=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\) sends \((0,v/\sqrt2)\) to \((v/\sqrt2,0)\): the upper component, giving \(\bar u_Lu_R\). Hypercharges: \(-\tfrac13-1+\tfrac43=0\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-5" data-short="11.5 Accidental and approximate">11.5 Accidental and approximate symmetries in the Standard Model</h2>
+
+<p>The Standard Model is built by choosing a gauge group and a set of fields, then writing every term that the symmetry, Lorentz invariance and renormalisability allow. The result has more symmetry than was put in.</p>
+
+<div class="box definition" id="def-accidental">
+<p class="box-title">Definition 11.5 <span class="tag">accidental and approximate symmetry</span></p>
+<p>A symmetry is <dfn>accidental</dfn> if it is not imposed but holds because every term allowed by the imposed symmetries happens to respect it. It is <dfn>approximate</dfn> if it is broken only by terms with small coefficients, so that its consequences hold to a predictable accuracy.</p>
+</div>
+
+<h3>Custodial symmetry</h3>
+<p>Exercise 11.17(b) noticed that the Higgs potential depends only on \(\phi^\dagger\phi=\tfrac12(\varphi_1^2+\varphi_2^2+\varphi_3^2+\varphi_4^2)\), so it is invariant under \(\SO(4)\), not just \(\SU(2)\times\U(1)\). Locally \(\SO(4)\) is the \(\SU(2)\times\SU(2)\) of §11.2, here called \(\SU(2)_L\times\SU(2)_R\). The vacuum breaks it to the \(\SO(3)\) that fixes \(\varphi_0\), the diagonal \(\SU(2)\), called <dfn>custodial symmetry</dfn>. If \(g'=0\), the three \(W^a\) form a triplet of the custodial \(\SO(3)\), so all three have mass \(gv/2\). Switching on \(g'\) mixes \(W^3\) with \(B\) and gives exactly Theorem 11.4. The prediction is</p>
+\[ \rho \equiv \frac{m_W^2}{m_Z^2\cos^2\theta_W} = 1, \tag{11.17}\]
+<p>with \(\theta_W\) measured from the neutral-current couplings, and it holds to a few parts in a thousand. Other Higgs multiplets would not give it (Exercise 11.22). The Yukawa couplings break custodial symmetry, since \(m_t\ne m_b\), and the top-quark loop shifts \(\rho\) by \(\Delta\rho=3G_Fm_t^2/8\sqrt2\pi^2\approx0.009\). Precision measurements of the \(Z\) at LEP used this to predict the top mass, between about 150 and 200 GeV, before it was discovered at Fermilab in 1995 at 176 GeV.</p>
+
+<div class="exercise" id="ex-11-22">
+<p class="box-title">Exercise 11.22 <span class="tag">ρ for any Higgs multiplet</span></p>
+<p>Suppose the vacuum value \(v/\sqrt2\) sits in the component \(T_3\) of a multiplet of weak isospin \(T\), with \(Q=0\) (so \(Y=-2T_3\)). Show that \(m_W^2=\tfrac12g^2v^2\big(T(T+1)-T_3^2\big)\) and \(m_Z^2=(g^2+g'^2)T_3^2v^2\), so that \(\rho=\dfrac{T(T+1)-T_3^2}{2T_3^2}\). Evaluate for the doublet, for a triplet with \(Y=2\), and for a multiplet with \(T=3\), \(Y=4\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>The charged part is \(g^2\abs{(W^1T_1+W^2T_2)\phi_0}^2\). For a state of definite \(T_3\), \(\langle T_1^2\rangle=\langle T_2^2\rangle=\tfrac12\big(T(T+1)-T_3^2\big)\) and \(\langle T_1T_2+T_2T_1\rangle=0\), so the mass term of each of \(W^1,W^2\) is \(\tfrac12g^2\tfrac{v^2}2\big(T(T+1)-T_3^2\big)W^2=\tfrac12m_W^2W^2\). The neutral part is \(\big(gT_3W^3+g'\tfrac Y2B\big)\phi_0=T_3(gW^3-g'B)\phi_0\), whose squared norm is \(\tfrac{v^2}2T_3^2(g^2+g'^2)Z^2=\tfrac12m_Z^2Z^2\). Divide, using \(\cos^2\theta_W=g^2/(g^2+g'^2)\). Doublet \((\tfrac12,-\tfrac12)\): \(\rho=\tfrac{3/4-1/4}{1/2}=1\). Triplet \((1,-1)\): \(\rho=\tfrac{2-1}2=\tfrac12\). \(T=3\), \(T_3=-2\): \(\rho=\tfrac{12-4}8=1\), an accident of numbers that has no custodial symmetry behind it.</p>
+</details>
+</div>
+
+<h3>Chiral symmetry and the light pion</h3>
+<p>The strong force does not distinguish left from right: gluons couple equally to \(\psi_L\) and \(\psi_R\). If the \(u\) and \(d\) quarks were massless, QCD would therefore be invariant under separate rotations of \((u_L,d_L)\) and \((u_R,d_R)\): a <dfn>chiral symmetry</dfn> \(\SU(2)_L\times\SU(2)_R\). (These \(L\) and \(R\) are chiralities, but this \(\SU(2)_L\) acts on flavour, not weak isospin.) Hadrons do not come in pairs of opposite parity, as an unbroken chiral symmetry would require. Instead the QCD vacuum is filled with a <dfn>quark condensate</dfn> \(\langle\bar qq\rangle=\langle\bar q_Lq_R+\bar q_Rq_L\rangle\ne0\), which pairs left with right and is invariant only under equal rotations, \(U_L=U_R\): the isospin of Unit 7. By Goldstone's theorem, \(6-3=3\) massless bosons appear: the pions.</p>
+<p>The quark masses, \(m_u\approx2.2\) and \(m_d\approx4.7\) MeV, break the symmetry slightly, so the pions are <dfn>pseudo-Goldstone bosons</dfn>, with a small mass fixed by the Gell-Mann–Oakes–Renner relation,</p>
+\[ f_\pi^2\,m_\pi^2 = -(m_u+m_d)\langle\bar qq\rangle , \tag{11.18}\]
+<p>with \(\langle\bar qq\rangle=\langle\bar uu\rangle\). The squared mass is proportional to the quark mass, which is why the pion, at 140 MeV, is so much lighter than the proton at 938 MeV. With the \(s\) quark included, \(\SU(3)_L\times\SU(3)_R\to\SU(3)\) gives eight pseudo-Goldstone bosons: \(\pi\), \(K\) and \(\eta\), the pseudoscalar octet of Unit 9 (<a href="unit-09.html#s9-2">§9.2</a>), heavier because \(m_s\approx93\) MeV. A ninth, from the axial \(\U(1)\), would be expected, but that symmetry is broken by a quantum effect (an anomaly, §11.6), and the \(\eta'\) weighs 958 MeV.</p>
+
+<div class="exercise" id="ex-11-23">
+<p class="box-title">Exercise 11.23 <span class="tag">quark masses from meson masses</span></p>
+<p>(a) With \(f_\pi=92.1\) MeV, \(m_\pi=139.6\) MeV and \(m_u+m_d=6.8\) MeV, find \(\abs{\langle\bar qq\rangle}^{1/3}\). (b) Applying (11.18) to the kaon (\(u\bar s\)) gives \(f_K^2m_K^2=-(\hat m+m_s)\langle\bar qq\rangle\). Taking \(f_K\approx f_\pi\), show that \(m_s/\hat m\approx2m_K^2/m_\pi^2-1\) and evaluate it with \(m_K=495.7\) MeV and \(m_\pi=138\) MeV (the average of \(\pi^\pm\) and \(\pi^0\)).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\abs{\langle\bar qq\rangle}=92.1^2\times139.6^2/6.8=2.42\times10^7\ \mathrm{MeV^3}\), so \(\abs{\langle\bar qq\rangle}^{1/3}=289\) MeV, close to the lattice value of about 270 MeV. (b) Dividing the two relations, \(m_K^2/m_\pi^2=(\hat m+m_s)/2\hat m\), so \(m_s/\hat m=2m_K^2/m_\pi^2-1=2\times12.90-1=24.8\). Lattice QCD gives 27.4; the difference comes mostly from \(f_K/f_\pi=1.19\). The ratio of quark masses is measured far better than the masses themselves.</p>
+</details>
+</div>
+
+<h3>Baryon and lepton number</h3>
+<p>Every renormalisable term in the Standard Model conserves baryon number \(B\) (\(\tfrac13\) per quark) and the three lepton numbers \(L_e,L_\mu,L_\tau\). Nobody imposed this; there is simply no gauge-invariant term of dimension four or less that violates them. So the proton is stable, and the limit is impressive: \(\tau(p\to e^+\pi^0)\gt2.4\times10^{34}\) years (Super-Kamiokande). The separate lepton numbers are not exact: neutrino oscillations (Super-Kamiokande 1998, SNO 2001) change \(\nu_\mu\) into \(\nu_\tau\) and \(\nu_e\) into the others, and require neutrino masses. A term of dimension five, built from two lepton doublets and two Higgs doublets and divided by a large mass \(\Lambda\) (Weinberg, 1979), gives masses \(m_\nu\sim v^2/\Lambda\), tiny if \(\Lambda\) is large. Accidental symmetries are expected to fail in exactly this way, through terms suppressed by a high mass scale. Even within the Standard Model, quantum effects violate \(B+L\) while conserving \(B-L\) ('t Hooft, 1976), at a negligible rate today.</p>
+
+<!-- ============================================================ -->
+<h2 id="s11-6" data-short="11.6 The Standard Model, counted">11.6 The Standard Model, counted</h2>
+
+<p>The gauge group of the Standard Model is \(\SU(3)_c\times\SU(2)_L\times\U(1)_Y\), of dimension \(8+3+1=12\): eight gluons (Unit 10), \(W^{1,2,3}\) and \(B\). After breaking, the twelve are eight gluons, \(W^\pm\), \(Z\) and the photon. The matter content is easiest to count with left-handed Weyl fields only: a right-handed field is replaced by its conjugate, which is left-handed and carries the conjugate representation and opposite charges. One generation is then</p>
+
+<table class="center">
+<tbody><tr><th>field</th><th>\(Q\)</th><th>\(u^c\)</th><th>\(d^c\)</th><th>\(L\)</th><th>\(e^c\)</th><th>\((\nu^c)\)</th></tr>
+<tr><td>\((\SU(3),\SU(2))_Y\)</td><td>\((\mathbf3,\mathbf2)_{1/3}\)</td><td>\((\bar{\mathbf3},\mathbf1)_{-4/3}\)</td><td>\((\bar{\mathbf3},\mathbf1)_{2/3}\)</td><td>\((\mathbf1,\mathbf2)_{-1}\)</td><td>\((\mathbf1,\mathbf1)_{2}\)</td><td>\((\mathbf1,\mathbf1)_{0}\)</td></tr>
+<tr><td>components</td><td>6</td><td>3</td><td>3</td><td>2</td><td>1</td><td>1</td></tr>
+</tbody></table>
+
+<p>That is 15 Weyl fields, or 16 with a right-handed neutrino: exactly the spinor \(\mathbf{16}\) of \(\SO(10)\), a hint of unification (Unit 13, <a href="unit-13.html#s13-7">§13.7</a>). Three generations repeat the pattern with heavier masses.</p>
+
+<p>The hypercharges look arbitrary, but they are not. In a gauge theory whose left- and right-handed fields carry different charges, a loop of fermions can spoil the gauge symmetry at the quantum level: an <dfn>anomaly</dfn> (Adler; Bell and Jackiw, 1969). The theory is consistent only if, summed over all left-handed Weyl fields, \(\Tr\big(T_a\{T_b,T_c\}\big)=0\) for every triple of gauge generators. For the Standard Model this means</p>
+\[ \sum Y^3=0,\qquad \sum Y=0,\qquad \sum_{\text{colour triplets}}Y=0,\qquad \sum_{\text{weak doublets}}Y=0, \tag{11.19}\]
+<p>each sum weighted by the number of components (the second condition also keeps gravity consistent).</p>
+
+<div class="box physics" id="box-anomaly">
+<p class="box-title">Physics · Why quarks and leptons come together</p>
+<p>Neither the quarks nor the leptons of a generation satisfy (11.19) alone: the sums cancel only between them (Exercise 11.24), as Gross and Jackiw and Bouchiat, Iliopoulos and Meyer noted in 1972. When the \(\tau\) lepton and the \(b\) quark were found, the anomaly argument demanded a partner for the \(b\); the top quark completed the third generation in 1995. With \(N_c\) colours, the doublet condition reads \(N_cY_Q+Y_L=0\): the quark charges \(\tfrac23\) and \(-\tfrac13\) require \(N_c=3\), the number measured in Unit 10. A further, global anomaly found by Witten (1982) requires an even number of doublets: per generation there are four, three of quarks and one of leptons. Without \(\nu^c\), and together with the Yukawa couplings, the conditions fix the ratios of all the hypercharges: this is why the hydrogen atom is neutral to better than one part in \(10^{21}\). With \(\nu^c\) included, every field satisfies \(\tfrac Y2=T_{3R}+\tfrac12(B-L)\), with \(u^c,d^c\) and \(\nu^c,e^c\) forming doublets of an \(\SU(2)_R\): hypercharge may itself be part of a larger, broken symmetry.</p>
+</div>
+
+<div class="exercise" id="ex-11-24">
+<p class="box-title">Exercise 11.24 <span class="tag">the anomalies cancel</span></p>
+<p>(a) Check the four conditions (11.19) for one generation, keeping the quark and lepton contributions separate. (b) Check \(\tfrac Y2=T_{3R}+\tfrac12(B-L)\) for \(Q\), \(L\), \(u_R\), \(d_R\), \(e_R\), \(\nu_R\), where \(T_{3R}=\pm\tfrac12\) for the right-handed up and down types and 0 for left-handed fields.</p>
+<details class="hint"><summary>Hint</summary><p>Each colour triplet counts with weight 2 if it is also a weak doublet; each doublet counts with weight 3 if it is also a colour triplet.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\sum Y^3\): quarks \(6(\tfrac13)^3+3(-\tfrac43)^3+3(\tfrac23)^3=\tfrac29-\tfrac{64}9+\tfrac89=-6\); leptons \(2(-1)^3+2^3=6\). Total 0. \(\sum Y\): quarks \(6\cdot\tfrac13-3\cdot\tfrac43+3\cdot\tfrac23=0\); leptons \(-2+2=0\). Colour triplets: \(2\cdot\tfrac13-\tfrac43+\tfrac23=0\) (leptons do not enter). Weak doublets: quarks \(3\cdot\tfrac13=1\), leptons \(-1\), total 0. The two non-trivial cancellations, \(\sum Y^3\) and the doublet sum, need both. (b) \(Q\): \(0+\tfrac12\cdot\tfrac13=\tfrac16=\tfrac Y2\). \(L\): \(0-\tfrac12=-\tfrac12\). \(u_R\): \(\tfrac12+\tfrac16=\tfrac23\). \(d_R\): \(-\tfrac12+\tfrac16=-\tfrac13\). \(\nu_R\): \(\tfrac12-\tfrac12=0\). \(e_R\): \(-\tfrac12-\tfrac12=-1\). Each equals \(Y/2\) from Exercise 11.14.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>A <b>hidden symmetry</b> is either <b>dynamical</b>, acting on phase space rather than on space alone, or <b>spontaneously broken</b>, a symmetry of the laws that the ground state lacks.</li>
+<li>The isotropic oscillator has \(\U(3)\) symmetry, generated by \(a_i^\dagger a_j\). Level \(N\) is the \(\SU(3)\) irrep \((N,0)\), of dimension \(\tfrac12(N+1)(N+2)\), containing \(\ell=N,N-2,\dots\) Shells close at 2, 8, 20, 40; spin–orbit coupling turns these into the nuclear magic numbers 28, 50, 82, 126, and Elliott's \(\SU(3)\) explains rotational bands.</li>
+<li>The Runge–Lenz vector \(\vec A\) of the \(1/r\) potential is conserved, so orbits close. With \(\vec L\) it generates \(\SO(4)=\) two angular momenta \(\vec J^{(1)},\vec J^{(2)}\); \(\vec L\cdot\vec A=0\) forces \(j_1=j_2\), giving \(E_n=-mk^2/2n^2\) and \(n^2\) states.</li>
+<li>Left-handed fermions form <b>weak isospin</b> doublets; right-handed ones are singlets. \(Q=T_3+Y/2\) with weak hypercharge \(Y\). \([T_+,T_-]=2T_3\) predicted neutral currents.</li>
+<li><b>Goldstone's theorem</b>: one massless boson per broken generator, \(\dim G-\dim G_0\). In a gauge theory these become the longitudinal modes of massive gauge bosons. \(\SU(2)\times\U(1)\to\U(1)\) gives \(W^\pm\), \(Z\) and one Higgs boson; \(m_W=gv/2\), \(m_W/m_Z=\cos\theta_W\), \(e=g\sin\theta_W\), \(v=246\) GeV.</li>
+<li>Accidental and approximate symmetries: custodial \(\SO(3)\) gives \(\rho=1\); broken chiral symmetry makes pions light, \(m_\pi^2\propto m_q\); \(B\) and \(L\) conservation is accidental.</li>
+<li>Anomaly cancellation ties quarks to leptons, fixes the hypercharges and needs three colours.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s11-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2">
+<p>1. The \(N=2\) level of the isotropic oscillator has six states. How do they transform?</p>
+<ol class="opts"><li>As the \(\ell=2\) irrep of \(\SO(3)\) plus one accidental state</li><li>As the octet \((1,1)\) of \(\SU(3)\), minus two states</li><li>As the \(\SU(3)\) irrep \((2,0)\), which contains \(\ell=2\) and \(\ell=0\)</li><li>As three copies of the \(\ell=1\) irrep</li></ol>
+<p class="why">The six states are the symmetric tensors of rank 2, the irrep \((2,0)\) of dimension 6. Under rotations it splits as \(5+1\): \(\ell=2\) and \(\ell=0\), which rotations alone could not make degenerate.</p>
+</div>
+<div class="q" data-answer="0">
+<p>2. Why does every hydrogen level carry an irrep \((j,j)\) of \(\SO(4)\), never \((j_1,j_2)\) with \(j_1\ne j_2\)?</p>
+<ol class="opts"><li>Because \(\vec L\cdot\vec A=0\) makes \((J^{(1)})^2-(J^{(2)})^2\) vanish.</li><li>Because \(\SO(4)\) has no other irreps.</li><li>Because the electron has spin ½.</li><li>Because the energy depends only on \(\ell\).</li></ol>
+<p class="why">\((J^{(1)})^2-(J^{(2)})^2=\vec L\cdot\vec K\), which is zero since the Runge–Lenz vector lies in the orbital plane. \(\SO(4)\) has many irreps with \(j_1\ne j_2\) (the Lorentz-group analogues describe Weyl spinors), but hydrogen does not use them.</p>
+</div>
+<div class="q" data-answer="1">
+<p>3. \(\SU(2)\times\U(1)\) breaks to \(\U(1)_{\mathrm{em}}\), and the Higgs doublet has four real fields. What remains?</p>
+<ol class="opts"><li>Three massless Goldstone bosons, one photon and one Higgs boson</li><li>Three massive gauge bosons, one massless photon and one Higgs boson</li><li>Four massive gauge bosons and no Higgs boson</li><li>Two massive gauge bosons, two photons and two Higgs bosons</li></ol>
+<p class="why">\(4-1=3\) broken generators. In a gauge theory the three Goldstone modes become the longitudinal polarisations of \(W^+\), \(W^-\), \(Z\); of the four Higgs fields one is left, the Higgs boson. The count is \(8+4=9+2+1=12\).</p>
+</div>
+<div class="q" data-answer="3">
+<p>4. Given \(m_W=80.4\) GeV and \(m_Z=91.2\) GeV, what is \(\sin^2\theta_W\) at tree level?</p>
+<ol class="opts"><li>0.88</li><li>0.50</li><li>0.78</li><li>0.22</li></ol>
+<p class="why">\(\cos\theta_W=m_W/m_Z=0.881\), so \(\cos^2\theta_W=0.777\) and \(\sin^2\theta_W=0.223\). 0.88 is the cosine itself, and 0.78 its square.</p>
+</div>
+<div class="q" data-answer="0">
+<p>5. Why are pions so much lighter than protons?</p>
+<ol class="opts"><li>They are pseudo-Goldstone bosons of broken chiral symmetry, with \(m_\pi^2\) proportional to the small quark masses.</li><li>They contain only two quarks, and the proton contains three.</li><li>They are protected by the custodial symmetry of the Higgs potential.</li><li>Isospin symmetry forbids them a mass.</li></ol>
+<p class="why">The quark condensate breaks \(\SU(2)_L\times\SU(2)_R\) to isospin, leaving three Goldstone bosons; small quark masses give them the GMOR mass (11.18). Counting quarks does not explain the gap (the \(\rho\) meson, also \(q\bar q\), weighs 775 MeV), and isospin is the unbroken part of the symmetry.</p>
+</div>
+</section>
+
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

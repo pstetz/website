@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2 · A null momentum is a product of spinors · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 2 · Part I · Spinors for massless particles</p>
+<h1>A null momentum is a product of spinors</h1>
+<p class="lede">Write a four-momentum as a \(2\times2\) matrix. Its determinant is \(p^2\), so for a massless particle the matrix has rank one and factorizes into two spinors, \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\). This unit constructs those spinors explicitly, builds the Lorentz-invariant brackets \(\ang{p}{q}\) and \(\sq{p}{q}\) from them, and works out what the brackets mean: square roots of \(2p\cdot q\) carrying a phase, which records helicity.</p>
+
+<details class="notation" id="notation-2"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(p_{\alpha\dot\alpha}\)</td><td>\(p_\mu\sigma^\mu_{\alpha\dot\alpha}\), the momentum as a \(2\times2\) matrix; \(\alpha\) labels rows, \(\dot\alpha\) columns (§2.1)</td></tr>
+<tr><td>\(\bar p^{\dot\alpha\alpha}\)</td><td>\(p_\mu\bar\sigma^{\mu\dot\alpha\alpha}\), the same momentum contracted with \(\bar\sigma\) (§2.4)</td></tr>
+<tr><td>\(M\)</td><td>an \(SL(2,\C)\) matrix; \(p\to Mp\,M^\dagger\) is a Lorentz transformation, and \(M=\Lambda_L\) (§2.1)</td></tr>
+<tr><td>\(\lambda_\alpha,\ \lamt_{\dot\alpha}\)</td><td>the spinors of a null momentum, \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\); also \(\lambda_p\), \(\lamt_p\) (§2.1, §2.2)</td></tr>
+<tr><td>\(\varepsilon^{\alpha\beta},\ \varepsilon_{\alpha\beta}\)</td><td>antisymmetric tensors with \(\varepsilon^{12}=+1\), \(\varepsilon_{12}=-1\); they raise and lower indices, \(\lambda^\alpha=\varepsilon^{\alpha\beta}\lambda_\beta\) (§2.3)</td></tr>
+<tr><td>\(\ang{p}{q},\ \sq{p}{q}\)</td><td>angle and square brackets, \(\lambda_p^\alpha\lambda_{q\alpha}\) and \(\lamt_{p\dot\alpha}\lamt_q^{\dot\alpha}\) (§2.3)</td></tr>
+<tr><td>\(s_{pq}\)</td><td>\((p+q)^2=2p\cdot q\) for massless \(p,q\) (§2.3)</td></tr>
+<tr><td>\(\aket{p},\ \sket{p},\ \abra{p},\ \sbra{p}\)</td><td>four-component spinors \(u_-(p)\), \(u_+(p)\) and the bras built from the same \(\lambda\), \(\lamt\) (§2.4)</td></tr>
+<tr><td>\(\asb{p}{\gamma^\mu}{q}\)</td><td>the sandwich \(\lambda_p^\alpha\sigma^\mu_{\alpha\dot\beta}\lamt_q^{\dot\beta}\), a four-vector (§2.4)</td></tr>
+<tr><td>\(\asb{a}{K}{b}\)</td><td>\(\asb{a}{\gamma^\mu}{b}K_\mu\) (§2.4)</td></tr>
+<tr><td>\(t\)</td><td>little-group scaling \(\lambda\to t\lambda\), \(\lamt\to t^{-1}\lamt\) (§2.2, §2.6)</td></tr>
+<tr><td>\(\aket{-p}\)</td><td>the spinor of the reversed momentum, \(\aket{-p}=i\aket{p}\) (§2.7)</td></tr>
+</table></details>
+
+<h2 id="s2-1" data-short="2.1 The matrix p">2.1 A four-vector is a 2×2 matrix</h2>
+<p>Unit 1 ended with two facts about \(p\cdot\sigma\): it transforms like the four-vector \(p\), and its determinant is \(p^2\). This unit is built on them. Give the matrix its indices:</p>
+\[ p_{\alpha\dot\alpha} \equiv p_\mu\sigma^\mu_{\alpha\dot\alpha} = \begin{pmatrix} p^0-p^3 & -(p^1-ip^2)\\ -(p^1+ip^2) & p^0+p^3\end{pmatrix} . \tag{2.1} \]
+<p>The row index \(\alpha=1,2\) is undotted and the column index \(\dot\alpha=1,2\) is dotted. The dot is a reminder that the two indices transform differently, as we will see in a moment. Three properties make (2.1) useful.</p>
+<ul>
+<li><b>No information is lost.</b> The four entries determine the four components of \(p\):
+\[ p^\mu = \tfrac12\tr\!\big(\bar\sigma^\mu\,p_{\alpha\dot\alpha}\big) . \tag{2.2} \]
+For instance \(p^0=\tfrac12(p_{11}+p_{22})\) and \(p^3=\tfrac12(p_{22}-p_{11})\).</li>
+<li><b>Real means Hermitian.</b> For real \(p^\mu\) the matrix is Hermitian, and every Hermitian \(2\times2\) matrix is of the form (2.1) for exactly one real \(p\).</li>
+<li><b>The determinant is the mass.</b>
+\[ \det p_{\alpha\dot\alpha} = (p^0)^2-(p^3)^2-(p^1-ip^2)(p^1+ip^2) = p^2 . \tag{2.3} \]</li>
+</ul>
+
+<h3>Lorentz transformations as 2×2 matrices</h3>
+<p>Take any complex \(2\times2\) matrix \(M\) with \(\det M=1\), and act on \(p\) by</p>
+\[ p_{\alpha\dot\alpha}\;\to\; (M\,p\,M^\dagger)_{\alpha\dot\alpha} = M_\alpha{}^\beta\,(M^*)_{\dot\alpha}{}^{\dot\beta}\,p_{\beta\dot\beta} . \tag{2.4} \]
+<p>The result is still Hermitian, so it is still the matrix of a real four-vector \(p'\). Its determinant is \(\det M\,\det p\,\det M^\dagger=\det p\), so \(p'^2=p^2\). The map \(p\to p'\) is linear, so it is a Lorentz transformation. Every proper orthochronous Lorentz transformation arises this way, from exactly two matrices, \(M\) and \(-M\). This is the statement that \(SL(2,\C)\) is the double cover of the Lorentz group (Schwartz ch. 10).</p>
+<p>Comparing with (1.8), the matrix that does the job is \(M=\Lambda_L\), the matrix acting on left-handed Weyl spinors. Equation (2.4) also shows how the indices transform. The undotted index transforms with \(M\) and the dotted index with the complex conjugate \(M^*\). That is why they get different names.</p>
+
+<div class="box note" id="note-2-1"><p class="box-title">Which matrix goes on the right? <span class="tag">warning</span></p>
+<p>You will sometimes see the transformation written as \(p\to\Lambda_L\,p\,\Lambda_R^\dagger\). With \(\Lambda_R=(\Lambda_L^\dagger)^{-1}\) from (1.6), that would be \(\Lambda_L\,p\,\Lambda_L^{-1}\), a similarity transformation. A similarity transformation preserves the trace, which is \(2p^0\), so it could never describe a boost. The correct law, checked numerically for this book, is (2.4) with \(M=\Lambda_L\): \(p\to\Lambda_L\,p\,\Lambda_L^\dagger\). For rotations \(\Lambda_L=\Lambda_R\) is unitary and the two expressions agree. For boosts they do not. The partner statement for \(\bar p = p\cdot\bar\sigma\) is \(\bar p\to\Lambda_R\,\bar p\,\Lambda_R^\dagger\), also from (1.8).</p>
+</div>
+
+<div class="box example" id="eg-2-1"><p class="box-title">Example 2.1 <span class="tag">the running example, and a boost</span></p>
+<p>Throughout this unit we use three massless momenta with energy 3:</p>
+\[ p=(3,1,2,2),\qquad q=(3,2,-1,-2),\qquad r=(3,-2,2,1) . \]
+<p>Each is null, for instance \(p^2 = 9-1-4-4=0\). By (2.1),</p>
+\[ p_{\alpha\dot\alpha} = \begin{pmatrix} 3-2 & -(1-2i)\\ -(1+2i) & 3+2\end{pmatrix} = \begin{pmatrix} 1 & -1+2i\\ -1-2i & 5\end{pmatrix}, \]
+<p>and \(\det p_{\alpha\dot\alpha} = 1\cdot5-(-1+2i)(-1-2i) = 5-5 = 0\), as it must be.</p>
+<p>Now boost along \(+z\) with rapidity \(\eta\). The matrix is \(M=e^{-\eta\sigma_3/2}=\mathrm{diag}(e^{-\eta/2},e^{\eta/2})\), which is real and has unit determinant. Then</p>
+\[ M\,p\,M^\dagger = \begin{pmatrix} e^{-\eta} & -1+2i\\ -1-2i & 5e^{\eta}\end{pmatrix} . \]
+<p>Reading off with (2.1): \(p^0+p^3\to e^{\eta}(p^0+p^3)\) and \(p^0-p^3\to e^{-\eta}(p^0-p^3)\), while \(p^1\) and \(p^2\) are untouched. That is a boost along \(z\) in light-cone coordinates. The determinant is still \(5-5=0\).</p>
+</div>
+
+<h3>Massless means rank one</h3>
+<p>Now the key observation. If \(p^2=0\), then \(\det p_{\alpha\dot\alpha}=0\), so the two rows of the matrix are linearly dependent. If \(p\neq0\), both rows are multiples of a single row vector, which we call \(\lamt_{\dot\alpha}\). Call the two multiples \(\lambda_1\) and \(\lambda_2\). Then</p>
+\[ p_{\alpha\dot\alpha} = \lambda_\alpha\,\lamt_{\dot\alpha}\qquad(p^2=0) . \tag{2.5} \]
+<p>A massless momentum is the outer product of two two-component spinors. A massive momentum has \(\det p\neq0\), rank two, and needs a sum of two such products. Under (2.4) the factorization is preserved, with</p>
+\[ \lambda_\alpha\to M_\alpha{}^\beta\lambda_\beta,\qquad \lamt_{\dot\alpha}\to (M^*)_{\dot\alpha}{}^{\dot\beta}\lamt_{\dot\beta} . \]
+<p>So \(\lambda\) transforms exactly like the left-handed Weyl spinor \(\psi_L\) of Unit 1. Indeed it <em>is</em> the left-handed solution \(u_L\) of the massless Dirac equation, as §2.2 shows. \(\lamt\) transforms with \(M^*\). With its index raised (§2.3), it transforms like the right-handed \(\psi_R\).</p>
+
+<div class="box definition" id="def-2-1"><p class="box-title">Definition 2.1 <span class="tag">spinors of a null momentum</span></p>
+<p>For a null momentum \(p\), the spinors \(\lambda_\alpha\) ("angle spinor", also written \(\lambda_p\)) and \(\lamt_{\dot\alpha}\) ("square spinor", \(\lamt_p\)) are two-component complex vectors with \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\). This book always uses the explicit choice (2.6) below. The angle and square brackets of §2.3 are built from \(\lambda\) and \(\lamt\) respectively.</p>
+</div>
+
+<div class="exercise" id="ex-2-1">
+<p class="box-title">Exercise 2.1 <span class="tag">matrix to momentum</span></p>
+<p>Which four-vector has \(p_{\alpha\dot\alpha} = \begin{pmatrix}2 & -1+i\\ -1-i & 4\end{pmatrix}\)? Compute \(p^2\) two ways. Is \(p\) null?</p>
+<details class="hint"><summary>Hint</summary><p>\(p^0\pm p^3\) are the diagonal entries; \(p^1\pm ip^2\) are minus the off-diagonal ones.</p></details>
+<details class="solution"><summary>Solution</summary><p>From the diagonal, \(p^0-p^3=2\) and \(p^0+p^3=4\), so \(p^0=3\) and \(p^3=1\). From the off-diagonal, \(p^1-ip^2 = 1-i\) and \(p^1+ip^2=1+i\), so \(p^1=1\) and \(p^2=1\). Thus \(p=(3,1,1,1)\) and \(p^2 = 9-1-1-1=6\). The determinant is \(2\cdot4-(-1+i)(-1-i) = 8-2 = 6\), which agrees. The momentum is not null: it is massive with \(m=\sqrt6\), and the matrix has rank two.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-2">
+<p class="box-title">Exercise 2.2 <span class="tag">two-to-one</span></p>
+<p>(a) Show that \(M\) and \(-M\) give the same transformation (2.4). (b) The rotation by \(\theta\) about \(z\) is \(M=e^{-i\theta\sigma_3/2}\). What is \(M\) for \(\theta=2\pi\), and what does it do to \(p\) and to \(\lambda\)? (c) Use the trace to show that no similarity transformation \(p\to A\,p\,A^{-1}\) can describe a boost along \(z\).</p>
+<details class="solution"><summary>Solution</summary><p>(a) \((-M)p(-M)^\dagger = M p M^\dagger\), since the two signs cancel. (b) \(M(2\pi) = \mathrm{diag}(e^{-i\pi},e^{i\pi}) = -1\). It leaves every \(p\) alone, as a rotation by \(2\pi\) must, but it sends \(\lambda\to-\lambda\) and \(\lamt\to-\lamt\). Spinors change sign under a full turn. (c) \(\tr(A\,p\,A^{-1}) = \tr p = 2p^0\). A boost along \(z\) changes \(p^0\) (Example 2.1 multiplies \(p^0+p^3\) by \(e^\eta\) and \(p^0-p^3\) by \(e^{-\eta}\), changing their sum). So it cannot be a similarity transformation. This is the reason behind the warning in the note above.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-3">
+<p class="box-title">Exercise 2.3 <span class="tag">inverting (2.1)</span></p>
+<p>Using \(\bar\sigma^\mu=(1,-\vec\sigma)\), work out (2.2) component by component. In particular show \(p^1 = -\tfrac12(p_{12}+p_{21})\) and \(p^2 = \tfrac{i}{2}(p_{21}-p_{12})\). Check the result on Example 2.1.</p>
+<details class="solution"><summary>Solution</summary><p>\(\tr(\bar\sigma^0 P)=P_{11}+P_{22} = 2p^0\). \(\tr(\bar\sigma^1P) = -\tr(\sigma_1P) = -(P_{21}+P_{12})\), and with \(P_{12}+P_{21}=-2p^1\) this is \(2p^1\). \(\tr(\bar\sigma^2P) = -\tr(\sigma_2P) = -(-iP_{21}+iP_{12}) = i(P_{21}-P_{12})\). Since \(P_{21}-P_{12} = -(p^1+ip^2)+(p^1-ip^2) = -2ip^2\), this is \(2p^2\). \(\tr(\bar\sigma^3P) = -(P_{11}-P_{22}) = 2p^3\). For Example 2.1: \(p^1 = -\tfrac12\big((-1+2i)+(-1-2i)\big)=1\) and \(p^2 = \tfrac i2\big((-1-2i)-(-1+2i)\big) = \tfrac i2(-4i)=2\), as they should be.</p></details>
+</div>
+
+<h2 id="s2-2" data-short="2.2 Solving for λ, λ̃">2.2 Solving for λ and λ̃</h2>
+<p>The factorization (2.5) is only useful if we can write the spinors down. That is a short calculation.</p>
+
+<div class="box derive" id="der-2-1"><p class="box-title">Derivation 2.1 · fill in the blanks <span class="tag">p = λλ̃ explicitly</span></p>
+<p>Write \(\lambda=(a,b)\) and \(\lamt=(c,d)\), so that \(\lambda_\alpha\lamt_{\dot\alpha} = \begin{pmatrix} ac & ad\\ bc & bd\end{pmatrix}\). Compare with (2.1) entry by entry.</p>
+<p>The \((2,2)\) entry says \(bd = p^0+p^3\). Choose the symmetric split \(b=d=\sqrt{p^0+p^3}\). The \((1,2)\) entry \(ad = -(p^1-ip^2)\) then gives \(a=\) <span class="blank">\(-\dfrac{p^1-ip^2}{\sqrt{p^0+p^3}}\)</span>, and the \((2,1)\) entry gives \(c=\) <span class="blank">\(-\dfrac{p^1+ip^2}{\sqrt{p^0+p^3}}\)</span>.</p>
+<p>The \((1,1)\) entry is not an equation for anything. It is a consistency check: \(ac = \) <span class="blank">\(\dfrac{(p^1)^2+(p^2)^2}{p^0+p^3}\)</span>, which equals \(p^0-p^3\) if and only if <span class="blank">\((p^0)^2-(p^3)^2=(p^1)^2+(p^2)^2\)</span>, that is, \(p^2=0\). The factorization works precisely for null momenta.</p>
+</div>
+
+<p>So, with the principal square root,</p>
+\[ \lambda_\alpha = \begin{pmatrix} -\dfrac{p^1-ip^2}{\sqrt{p^0+p^3}}\\[2mm] \sqrt{p^0+p^3}\end{pmatrix},\qquad \lamt_{\dot\alpha} = \begin{pmatrix} -\dfrac{p^1+ip^2}{\sqrt{p^0+p^3}}\\[2mm] \sqrt{p^0+p^3}\end{pmatrix} . \tag{2.6} \]
+<p>These are the spinors used everywhere in this book, by the calculator and by the verification scripts.</p>
+
+<div class="box example" id="eg-2-2"><p class="box-title">Example 2.2 <span class="tag">spinors of the running example</span></p>
+<p>For \(p=(3,1,2,2)\), \(p^0+p^3=5\), \(p^1-ip^2=1-2i\) and \(p^1+ip^2=1+2i\). So</p>
+\[ \lambda_p = \Big(\frac{-1+2i}{\sqrt5},\ \sqrt5\Big),\qquad \lamt_p = \Big(\frac{-1-2i}{\sqrt5},\ \sqrt5\Big) . \]
+<p>Check the outer product entry by entry: \(\lambda_1\lamt_1 = (-1+2i)(-1-2i)/5 = 5/5=1\), \(\lambda_1\lamt_2 = -1+2i\), \(\lambda_2\lamt_1=-1-2i\) and \(\lambda_2\lamt_2 = 5\). That is the matrix of Example 2.1. For the other two momenta \(p^0+p^3\) is \(1\) and \(4\), and</p>
+\[ \lambda_q = (-2-i,\ 1),\quad \lamt_q = (-2+i,\ 1);\qquad \lambda_r = (1+i,\ 2),\quad \lamt_r = (1-i,\ 2) . \]
+<p>Notice that \(\lamt=\lambda^*\) in each case. That is no accident, as we see next.</p>
+</div>
+
+<h3>The angular form, and Unit 1 again</h3>
+<p>For a real momentum with \(E>0\), write \(\vec p = E(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)\). Then \(p^0+p^3 = 2E\cos^2\tfrac\theta2\) and \(p^1-ip^2 = 2E\sin\tfrac\theta2\cos\tfrac\theta2\,e^{-i\phi}\), and (2.6) becomes</p>
+\[ \lambda = \sqrt{2E}\begin{pmatrix}-\sin\frac\theta2\,e^{-i\phi}\\ \cos\frac\theta2\end{pmatrix},\qquad \lamt = \lambda^* \qquad (E>0) . \tag{2.7} \]
+<p>This is \(\sqrt{2E}\,\xi_-(\hat{\mathbf p})\) from Example 1.4: \(\lambda\) is exactly the left-handed, helicity \(-\tfrac12\) solution \(u_L\) of the massless Dirac equation, with the same phase. That is no coincidence. Unit 1 found \(u_L\) by solving \((p\cdot\bar\sigma)u_L=0\), and §2.6 shows that \(\lambda\) solves the same equation.</p>
+<p>For real momenta, \(\lamt\) is fixed by \(\lambda\):</p>
+\[ \lamt = \pm\lambda^*,\qquad \text{sign} = \sgn(p^0) . \tag{2.8} \]
+<p>For \(E>0\) the square root in (2.6) is real and \(\lamt=\lambda^*\) by inspection. For \(E\lt 0\), \(p^0+p^3\lt 0\), the principal square root is \(i\sqrt{|p^0+p^3|}\), and complex conjugation flips its sign, so \(\lamt=-\lambda^*\) (Exercise 2.6). §2.7 is about negative energies.</p>
+
+<h3>How unique are the spinors?</h3>
+<p>Not very. If \(p=\lambda\lamt\), then also</p>
+\[ p_{\alpha\dot\alpha} = (t\lambda_\alpha)(t^{-1}\lamt_{\dot\alpha})\qquad\text{for any } t\in\C,\ t\neq0 . \tag{2.9} \]
+<p>Conversely, this is the only freedom. If \(\lambda\lamt=\lambda'\lamt'\), the two rank-one matrices have the same column space, so \(\lambda'=t\lambda\), and then \(\lamt'=\lamt/t\). For real momenta we want to keep \(\lamt=\pm\lambda^*\), which requires \(|t|=1\). The freedom is then a phase, \(t=e^{i\varphi/2}\). Formula (2.6) is one choice. §2.6 shows that this phase freedom is the little group of Unit 1, and that it is how helicity enters the formalism.</p>
+
+<div class="box note" id="note-2-2"><p class="box-title">The south pole <span class="tag">convention</span></p>
+<p>Formula (2.6) divides by \(\sqrt{p^0+p^3}\), which vanishes for \(p\) along \(-z\). The angular form (2.7) does not help: at \(\theta=\pi\) it gives \(\lambda=-\sqrt{2E}\,(e^{-i\phi},0)\), which depends on the azimuth \(\phi\), and \(\phi\) is meaningless at the pole. No choice of phase is smooth over the whole sphere of directions. This is a topological fact, the same one behind the Dirac monopole. For \(p^0+p^3=0\) exactly, the library switches to the other branch, which divides by \(\sqrt{p^0-p^3}\):</p>
+\[ \lambda = \Big(\sqrt{p^0-p^3},\ -\frac{p^1+ip^2}{\sqrt{p^0-p^3}}\Big),\qquad \lamt = \Big(\sqrt{p^0-p^3},\ -\frac{p^1-ip^2}{\sqrt{p^0-p^3}}\Big) . \]
+<p>For \(p=E(1,0,0,-1)\) this gives \(\lambda=\lamt=(\sqrt{2E},0)\). By (2.9), physics does not care which branch is used, as long as every formula uses the same spinors throughout. Physical quantities are invariant under the phase change (Exercise 2.5).</p>
+</div>
+
+<div class="box example" id="eg-2-3"><p class="box-title">Example 2.3 <span class="tag">four unit-energy momenta</span></p>
+<p>Name the unit-energy null momenta along the axes \(z=(1,0,0,1)\), \(\bar z=(1,0,0,-1)\), \(x=(1,1,0,0)\) and \(y=(1,0,1,0)\). From (2.6), or the south-pole branch for \(\bar z\):</p>
+<table class="center">
+<tr><th>\(p\)</th><th>\(p^0+p^3\)</th><th>\(\lambda_p\)</th><th>\(\lamt_p\)</th></tr>
+<tr><td>\(z\)</td><td>\(2\)</td><td>\((0,\ \sqrt2)\)</td><td>\((0,\ \sqrt2)\)</td></tr>
+<tr><td>\(x\)</td><td>\(1\)</td><td>\((-1,\ 1)\)</td><td>\((-1,\ 1)\)</td></tr>
+<tr><td>\(y\)</td><td>\(1\)</td><td>\((i,\ 1)\)</td><td>\((-i,\ 1)\)</td></tr>
+<tr><td>\(\bar z\)</td><td>\(0\)</td><td>\((\sqrt2,\ 0)\)</td><td>\((\sqrt2,\ 0)\)</td></tr>
+</table>
+<p>For \(y\): \(p^1-ip^2 = -i\), so \(\lambda_1 = -(-i)/1 = i\), and \(p^1+ip^2=i\) gives \(\lamt_1=-i\). Check against (2.7) at \(\theta=\pi/2\), \(\phi=\pi/2\): \(\sqrt2(-\sin\tfrac\pi4\,e^{-i\pi/2},\cos\tfrac\pi4) = (-(-i),1) = (i,1)\). At \(E=1\) the angle spinors for \(x\) and \(y\) are exactly the \(u_L\) of Exercise 1.7, with the same phases.</p>
+</div>
+
+<div class="tool" id="tool-2-1"><div class="tool-head"><span>Tool 2.1 · From momenta to spinors and brackets</span><span class="hint-text">type two 3-momenta (E is fixed by p² = 0) or pick a preset</span></div><div class="tool-body" data-tool="u02-spinors"></div></div>
+<p>Tool 2.1 carries out (2.6) for any two momenta and shows every object of this unit: the matrix, its determinant, the spinors, the brackets of §2.3 and the four-component spinors of §2.4. Choose "E &lt; 0" to cross a momentum (§2.7). Try the preset "along −z" to see the south-pole branch.</p>
+
+<div class="exercise" id="ex-2-4">
+<p class="box-title">Exercise 2.4 <span class="tag">spinors by hand</span></p>
+<p>Find \(\lambda\) and \(\lamt\) for \(p=(5,3,0,4)\) and for \(p=(9,4,4,7)\). Check that each is null and that \(\lambda\lamt\) reproduces (2.1). Confirm with Tool 2.1.</p>
+<details class="solution"><summary>Solution</summary><p>\((5,3,0,4)\): \(25 = 9+0+16\), so it is null. \(p^0+p^3=9\), so \(\sqrt{p^0+p^3}=3\), and \(p^1\mp ip^2=3\). Then \(\lambda=\lamt=(-3/3,\ 3)=(-1,3)\), and</p>
+\[ \lambda_\alpha\lamt_{\dot\alpha} = \begin{pmatrix}1&-3\\-3&9\end{pmatrix} = \begin{pmatrix}5-4 & -3\\ -3 & 5+4\end{pmatrix}, \]
+<p>which is (2.1).</p>
+<p>\((9,4,4,7)\): \(81 = 16+16+49\), so it is null. \(\sqrt{p^0+p^3}=4\) and \(p^1-ip^2 = 4-4i\), so \(\lambda = (-(4-4i)/4,\ 4) = (-1+i,\ 4)\) and \(\lamt=(-1-i,\ 4)\). Check:</p>
+\[ \lambda_\alpha\lamt_{\dot\alpha} = \begin{pmatrix}(-1+i)(-1-i) & 4(-1+i)\\ 4(-1-i) & 16\end{pmatrix} = \begin{pmatrix}2 & -(4-4i)\\ -(4+4i) & 16\end{pmatrix} = \begin{pmatrix}p^0-p^3 & -(p^1-ip^2)\\ -(p^1+ip^2) & p^0+p^3\end{pmatrix}. \]</details>
+</div>
+
+<div class="exercise" id="ex-2-5">
+<p class="box-title">Exercise 2.5 <span class="tag">the other branch</span></p>
+<p>For \(p=(3,1,2,2)\), compute the spinors from the south-pole branch in the note above. Find the \(t\) in (2.9) that relates them to Example 2.2, and check \(|t|=1\).</p>
+<details class="solution"><summary>Solution</summary><p>\(p^0-p^3=1\), so \(\lambda' = (1,\ -(1+2i))\) and \(\lamt'=(1,\ -(1-2i))\). Compare the second components: \(\lambda'_2/\lambda_2 = -(1+2i)/\sqrt5\), so \(t = (-1-2i)/\sqrt5\), with \(|t|^2 = (1+4)/5=1\). Check the first component: \(t\lambda_1 = (-1-2i)(-1+2i)/5 = 5/5 = 1 = \lambda'_1\). And \(\lamt'=\lamt/t = t^*\lamt\), because \(|t|=1\): \(t^*\lamt_2 = (-1+2i)\), as required. The two branches differ by a little-group phase.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-6">
+<p class="box-title">Exercise 2.6 <span class="tag">negative energy: λ̃ = −λ*</span></p>
+<p>Let \(p\) be real and null with \(p^0\lt0\) and \(p^0+p^3\lt 0\). Show from (2.6) that \(\lamt=-\lambda^*\).</p>
+<details class="solution"><summary>Solution</summary><p>Write \(p^0+p^3=-a\) with \(a>0\). The principal root is \(\sqrt{-a}=i\sqrt a\), so \(\lambda_2=\lamt_2=i\sqrt a\), and \(-\lambda_2^* = -(-i\sqrt a) = i\sqrt a = \lamt_2\). Next, \(\lambda_1 = -(p^1-ip^2)/(i\sqrt a)\), so \(\lambda_1^* = -(p^1+ip^2)/(-i\sqrt a) = (p^1+ip^2)/(i\sqrt a)\). Compare \(\lamt_1 = -(p^1+ip^2)/(i\sqrt a) = -\lambda_1^*\). So \(\lamt=-\lambda^*\).</p></details>
+</div>
+
+<h2 id="s2-3" data-short="2.3 Brackets">2.3 Raising indices and the invariant brackets</h2>
+<p>To build Lorentz invariants out of spinors we need something like a metric. For \(SL(2,\C)\) it is the antisymmetric symbol. Define</p>
+\[ \varepsilon^{\alpha\beta}=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad \varepsilon_{\alpha\beta}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad \lambda^\alpha = \varepsilon^{\alpha\beta}\lambda_\beta,\qquad \lambda_\alpha=\varepsilon_{\alpha\beta}\lambda^\beta . \tag{2.10} \]
+<p>So \(\varepsilon^{12}=+1\) and \(\varepsilon_{12}=-1\), and in components</p>
+\[ \lambda^1 = \lambda_2,\qquad \lambda^2 = -\lambda_1 . \]
+<p>Lowering undoes raising: \(\lambda_1=\varepsilon_{12}\lambda^2 = -(-\lambda_1)\). Dotted indices are raised and lowered by the same rule, with \(\varepsilon^{\dot\alpha\dot\beta}\) and \(\varepsilon_{\dot\alpha\dot\beta}\). (We write \(\varepsilon\) for this symbol to keep it apart from the polarization vectors \(\eps^\mu\).)</p>
+<p>Why is this invariant? For any \(2\times2\) matrix, \(M_\alpha{}^\gamma M_\beta{}^\delta\varepsilon^{\alpha\beta} = \det M\,\varepsilon^{\gamma\delta}\). For \(M\in SL(2,\C)\) the determinant is \(1\), so \(\varepsilon\) is an invariant tensor, just as \(g_{\mu\nu}\) is for the Lorentz group. Contracting an upper index with a lower one therefore gives an invariant. The same identity in another guise is \(\varepsilon\,M^*\varepsilon^{-1} = (M^\dagger)^{-1} = \Lambda_R\). A raised dotted spinor \(\lamt^{\dot\alpha}\) transforms with \(\Lambda_R\), exactly like the right-handed \(\psi_R\) of Unit 1. This is why the right-handed four-component spinor in §2.4 contains \(\lamt^{\dot\alpha}\) with an upper index.</p>
+
+<div class="box definition" id="def-2-2"><p class="box-title">Definition 2.2 <span class="tag">angle and square brackets</span></p>
+<p>For null momenta \(p\) and \(q\),</p>
+\[ \ang{p}{q} = \lambda_p^\alpha\,\lambda_{q\alpha} = \lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2},\qquad \sq{p}{q} = \lamt_{p\dot\alpha}\,\lamt_q^{\dot\alpha} = \lamt_{p1}\lamt_{q2}-\lamt_{p2}\lamt_{q1} . \tag{2.11} \]
+<p>In terms of determinants, \(\ang{p}{q}=-\det(\lambda_p,\lambda_q)\) and \(\sq{p}{q}=+\det(\lamt_p,\lamt_q)\), where the spinors form the columns.</p>
+</div>
+<p>Notice where the indices sit: up–down for angles and down–up for squares. That asymmetry is a convention, chosen so that the central identity (2.12) below holds with a plus sign. Three properties follow at once.</p>
+<ul>
+<li><b>Antisymmetry.</b> \(\ang{p}{q}=-\ang{q}{p}\) and \(\sq{p}{q}=-\sq{q}{p}\). In particular \(\ang{p}{p}=\sq{p}{p}=0\).</li>
+<li><b>Invariance.</b> Under \(\lambda\to M\lambda\), \(\det(M\lambda_p,M\lambda_q)=\det M\det(\lambda_p,\lambda_q)\), so \(\ang{p}{q}\) is unchanged. The same holds for \(\sq{p}{q}\) under \(\lamt\to M^*\lamt\).</li>
+<li><b>Vanishing.</b> \(\ang{p}{q}=0\) exactly when \(\lambda_p\propto\lambda_q\), and likewise for squares.</li>
+</ul>
+<p>Now the most important identity in the subject.</p>
+
+<div class="box derive" id="der-2-2"><p class="box-title">Derivation 2.2 · fill in the blanks <span class="tag">⟨pq⟩[qp] = 2p·q</span></p>
+<p>Raise the indices of the \(p\) spinors with \(\varepsilon\) and collect the factors into momenta:</p>
+\[ \ang{p}{q}\sq{q}{p} = \lambda_p^\alpha\lambda_{q\alpha}\,\lamt_{q\dot\alpha}\lamt_p^{\dot\alpha} = \varepsilon^{\alpha\beta}\varepsilon^{\dot\alpha\dot\beta}\,\lambda_{p\beta}\lamt_{p\dot\beta}\,\lambda_{q\alpha}\lamt_{q\dot\alpha}. \]
+<p>So \(\ang{p}{q}\sq{q}{p} = \varepsilon^{\alpha\beta}\varepsilon^{\dot\alpha\dot\beta}\,\) <span class="blank">\(p_{\beta\dot\beta}\,q_{\alpha\dot\alpha}\)</span>.</p>
+<p>For \(2\times2\) matrices define \(B(P,Q) = \varepsilon^{\alpha\beta}\varepsilon^{\dot\alpha\dot\beta}P_{\alpha\dot\alpha}Q_{\beta\dot\beta}\). Relabelling \(\alpha\leftrightarrow\beta\), \(\dot\alpha\leftrightarrow\dot\beta\) flips two signs, so \(B\) is symmetric. Only \(\alpha\ne\beta\) and \(\dot\alpha\ne\dot\beta\) contribute to \(B(P,P)\):</p>
+<p>\(B(P,P) = P_{11}P_{22}-P_{12}P_{21}-P_{21}P_{12}+P_{22}P_{11} = \) <span class="blank">\(2\det P\)</span>.</p>
+<p>A symmetric bilinear form is fixed by its values on the diagonal: \(B(P,Q) = \tfrac12\big[B(P+Q,P+Q)-B(P,P)-B(Q,Q)\big] = \det(P+Q)-\det P-\det Q\). By (2.3) this is <span class="blank">\((p+q)^2-p^2-q^2\)</span> \(=\) <span class="blank">\(2p\cdot q\)</span>.</p>
+</div>
+
+\[ \ang{p}{q}\sq{q}{p} = 2p\cdot q = (p+q)^2 \equiv s_{pq} . \tag{2.12} \]
+<p>Mind the order. Since \(\sq{q}{p}=-\sq{p}{q}\), the same identity reads \(\ang{p}{q}\sq{p}{q} = -2p\cdot q\). The brackets are "square roots" of the Mandelstam invariants. That is why amplitudes written in brackets are so compact: \(1/s_{12}\) can be written as \(1/(\ang{1}{2}\sq{2}{1})\), and often only half of it survives.</p>
+
+<div class="box example" id="eg-2-4"><p class="box-title">Example 2.4 <span class="tag">brackets of the running example</span></p>
+<p>Take the spinors of Example 2.2. The angle bracket is</p>
+\[ \ang{p}{q} = \lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2} = \sqrt5\,(-2-i) - \frac{-1+2i}{\sqrt5}\cdot1 = \frac{-10-5i+1-2i}{\sqrt5} = \frac{-9-7i}{\sqrt5} . \]
+<p>The square bracket in the order needed for (2.12):</p>
+\[ \sq{q}{p} = \lamt_{q1}\lamt_{p2}-\lamt_{q2}\lamt_{p1} = (-2+i)\sqrt5 - 1\cdot\frac{-1-2i}{\sqrt5} = \frac{-10+5i+1+2i}{\sqrt5} = \frac{-9+7i}{\sqrt5} . \]
+<p>Their product is \((-9-7i)(-9+7i)/5 = (81+49)/5 = 26\). Directly, \(p\cdot q = 9-(2-2-4) = 13\), so \(2p\cdot q=26\). The identity checks. Note also \(\sq{p}{q}=-\sq{q}{p}=(9-7i)/\sqrt5\), and \(\ang{p}{q}\sq{p}{q} = -26\).</p>
+</div>
+
+<div class="tool" id="tool-2-2"><div class="tool-head"><span>Tool 2.2 · Calculator: brackets at random points</span><span class="hint-text">tick "show brackets" for the full table; try the exercises below</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-brackets="1" data-lhs="&lt;12&gt;[21]" data-rhs="s12"></div></div>
+<p>The calculator draws random momentum-conserving points with particles 1 and 2 incoming (positive energy) and the others outgoing, i.e. incoming with negative energy. Change the right side to <code>-&lt;12&gt;[12]</code>, or the left side to <code>&lt;13&gt;[31]</code> with right side <code>s13</code>, and see what changes sign.</p>
+
+<div class="exercise" id="ex-2-7">
+<p class="box-title">Exercise 2.7 <span class="tag">raising and lowering</span></p>
+<p>(a) Check \(\varepsilon_{\alpha\beta}\varepsilon^{\beta\gamma}=\delta_\alpha^\gamma\) as a matrix product. (b) Show that \(\lambda^\alpha\chi_\alpha = -\lambda_\alpha\chi^\alpha\), so the order of the indices matters. (c) Using (b), show \(\ang{p}{q}=-\ang{q}{p}\) without components.</p>
+<details class="solution"><summary>Solution</summary><p>(a) \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\begin{pmatrix}0&1\\-1&0\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}\). (b) In components, \(\lambda^\alpha\chi_\alpha = \lambda_2\chi_1-\lambda_1\chi_2\) and \(\lambda_\alpha\chi^\alpha = \lambda_1\chi_2-\lambda_2\chi_1\), which is minus the first. Abstractly, \(\lambda^\alpha\chi_\alpha = \varepsilon^{\alpha\beta}\lambda_\beta\chi_\alpha\) and \(\lambda_\alpha\chi^\alpha=\varepsilon^{\alpha\beta}\lambda_\alpha\chi_\beta = \varepsilon^{\beta\alpha}\lambda_\beta\chi_\alpha\), and \(\varepsilon^{\beta\alpha}=-\varepsilon^{\alpha\beta}\). (c) \(\ang{q}{p} = \lambda_q^\alpha\lambda_{p\alpha} = \lambda_{p\alpha}\lambda_q^\alpha\), since the components commute, and by (b) this is \(-\lambda_p^\alpha\lambda_{q\alpha} = -\ang{p}{q}\).</p></details>
+</div>
+
+<div class="exercise" id="ex-2-8">
+<p class="box-title">Exercise 2.8 <span class="tag">more brackets</span></p>
+<p>Using the spinors of Example 2.2, compute \(\ang{p}{r}\), \(\sq{r}{p}\), \(\ang{q}{r}\), \(\sq{r}{q}\) and \(\sq{q}{r}\). Verify (2.12) for both pairs.</p>
+<details class="solution"><summary>Solution</summary><p>From the spinors of Example 2.2 and the definitions (2.11):</p>
+\[ \begin{aligned} \ang{p}{r} &= \sqrt5(1+i)-\frac{-1+2i}{\sqrt5}\cdot2 = \frac{7+i}{\sqrt5}, & \sq{r}{p} &= (1-i)\sqrt5-2\cdot\frac{-1-2i}{\sqrt5} = \frac{7-i}{\sqrt5},\\ \ang{q}{r} &= 1\cdot(1+i)-(-2-i)\cdot2 = 5+3i, & \sq{r}{q} &= (1-i)\cdot1-2(-2+i) = 5-3i, \end{aligned} \]
+<p>and \(\sq{q}{r}=-\sq{r}{q}=-5+3i\). The products are \(\ang{p}{r}\sq{r}{p}=50/5=10\), against \(2p\cdot r = 2(9-(-2+4+2)) = 10\), and \(\ang{q}{r}\sq{r}{q} = 25+9=34\), against \(2q\cdot r = 2(9-(-4-2-2)) = 34\).</p></details>
+</div>
+
+<div class="exercise" id="ex-2-9">
+<p class="box-title">Exercise 2.9 <span class="tag">unit-energy brackets</span></p>
+<p>With the spinors of Example 2.3, compute \(\ang{z}{x}\), \(\ang{z}{y}\), \(\ang{x}{y}\), \(\sq{x}{y}\), \(\ang{z}{\bar z}\) and \(\sq{z}{\bar z}\). Check \(|\ang{a}{b}|^2 = 2a\cdot b\) for each pair.</p>
+<details class="solution"><summary>Solution</summary><p>From the table of Example 2.3 and (2.11):</p>
+\[ \begin{aligned} \ang{z}{x} &= \sqrt2\cdot(-1)-0 = -\sqrt2, & \ang{z}{y} &= \sqrt2\cdot i-0 = \sqrt2\,i,\\ \ang{x}{y} &= 1\cdot i-(-1)\cdot1 = 1+i, & \sq{x}{y} &= (-1)\cdot1-1\cdot(-i) = -1+i,\\ \ang{z}{\bar z} &= \sqrt2\cdot\sqrt2-0 = 2, & \sq{z}{\bar z} &= 0\cdot0-\sqrt2\cdot\sqrt2 = -2. \end{aligned} \]
+<p>For the dot products, \(2z\cdot x = 2z\cdot y = 2x\cdot y = 2\), matching \(|{-\sqrt2}|^2 = |\sqrt2\, i|^2 = |1+i|^2 = 2\). And \(2z\cdot\bar z = 2(1+1)=4=|2|^2\). Also \(\ang{x}{y}\sq{y}{x} = (1+i)(1-i)=2\), as (2.12) demands.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-10">
+<p class="box-title">Exercise 2.10 <span class="tag">calculator: signs</span></p>
+<p>In Tool 2.2 compare (a) <code>&lt;12&gt;[21]</code> with <code>s12</code>, (b) <code>&lt;12&gt;[12]</code> with <code>s12</code>, and (c) <code>&lt;13&gt;[31]</code> with <code>s13</code>. Explain why \(s_{12}\gt0\) and \(s_{13}\lt0\) at every point.</p>
+<details class="solution"><summary>Solution</summary><p>(a) and (c) agree, which is (2.12). (b) gives \(-s_{12}\), since \(\sq{1}{2}=-\sq{2}{1}\); the calculator reports a ratio of \(-1\). Particles 1 and 2 are both incoming with positive energy, so \(s_{12}=(p_1+p_2)^2\) is the squared centre-of-mass energy, \(4\) here. Particle 3 has \(p_3=-k_3\) with \(k_3^0\gt0\), so \(s_{13}=(p_1-k_3)^2 = -2p_1\cdot k_3\). For two physical massless momenta \(p_1\cdot k_3 = E_1E_3(1-\cos\theta)\ge0\), so \(s_{13}\le0\). It is the \(t\) of Unit 1.</p></details>
+</div>
+
+<h2 id="s2-4" data-short="2.4 Bras and kets">2.4 Bras and kets: the four-component dictionary</h2>
+<p>In Unit 1 the massless Dirac spinors were \(u_-=(u_L,0)\) and \(u_+=(0,u_R)\). We can now write them in terms of \(\lambda\) and \(\lamt\). Feynman diagrams with fermions produce strings like \(\bar u(p)\gamma^\mu u(q)\), so we also need bras. The dictionary used throughout this book, which matches Schwartz §27.1, is:</p>
+\[ \aket{p} = u_-(p) = \begin{pmatrix}\lambda_\alpha\\0\end{pmatrix},\quad \sket{p} = u_+(p) = \begin{pmatrix}0\\ \lamt^{\dot\alpha}\end{pmatrix},\quad \abra{p} = \begin{pmatrix}\lambda^\alpha & 0\end{pmatrix},\quad \sbra{p} = \begin{pmatrix}0 & \lamt_{\dot\alpha}\end{pmatrix} . \tag{2.13} \]
+<p>The top two components are left-handed and the bottom two right-handed, as in (1.9). So \(\aket{p}\) and \(\abra{p}\) are left-handed objects and \(\sket{p}\), \(\sbra{p}\) right-handed ones: \(\gamma_5\aket{p}=-\aket{p}\) and \(\gamma_5\sket{p}=+\sket{p}\). Kets carry the index that transforms correctly as a column. \(\lambda_\alpha\) goes with \(\Lambda_L\), and \(\lamt^{\dot\alpha}\) with \(\Lambda_R\) (§2.3). Multiplying a bra into a ket contracts the indices:</p>
+\[ \langle p|q\rangle = \lambda_p^\alpha\lambda_{q\alpha} = \ang{p}{q},\qquad [p|q] = \lamt_{p\dot\alpha}\lamt_q^{\dot\alpha} = \sq{p}{q},\qquad \langle p|q] = [p|q\rangle = 0 . \]
+<p>The last pair vanish because the nonzero blocks do not overlap. An angle bra cannot be contracted with a square ket. Chirality makes this rule automatic, and it is the reason many terms in a calculation vanish.</p>
+
+<div class="box note" id="note-2-3"><p class="box-title">Bras are not always Dirac conjugates <span class="tag">convention</span></p>
+<p>For \(E\gt0\) the bras in (2.13) are the Dirac conjugates, \(\abra{p} = \bar u_+(p) = u_+^\dagger\gamma^0\) and \(\sbra{p}=\bar u_-(p)\). The relation uses \(\lamt=\lambda^*\). For \(E\lt0\), (2.8) says \(\lamt=-\lambda^*\), and then \(u_\pm^\dagger\gamma^0 = -\abra{p}\) or \(-\sbra{p}\). This book always defines the bras by (2.13), never by complex conjugation. The bras are then built from the same \(\lambda\) and \(\lamt\) as the kets, with no complex conjugates, so every formula stays valid for negative energies and for the complex momenta of §2.7 and Unit 10.</p>
+</div>
+
+<div class="box example" id="eg-2-5"><p class="box-title">Example 2.5 <span class="tag">four components for p along x</span></p>
+<p>For \(x=(1,1,0,0)\), Example 2.3 gives \(\lambda=\lamt=(-1,1)\). Raising, \(\lambda^\alpha=(\lambda_2,-\lambda_1)=(1,1)\) and likewise \(\lamt^{\dot\alpha}=(1,1)\). So</p>
+\[ \aket{x} = \begin{pmatrix}-1\\1\\0\\0\end{pmatrix},\qquad \sket{x} = \begin{pmatrix}0\\0\\1\\1\end{pmatrix},\qquad \abra{x} = (1,\ 1,\ 0,\ 0),\qquad \sbra{x} = (0,\ 0,\ -1,\ 1) . \]
+<p>These are the \(u_\mp\) of Exercise 1.7 at \(E=1\). Check one Dirac conjugate: \(\gamma^0\) swaps the upper and lower blocks, so \(\sket{x}^\dagger\gamma^0 = (1,1,0,0) = \abra{x}\), as the note says for \(E\gt0\). Check the chirality rule too: \(\langle x|x] = (1,1,0,0)\cdot(0,0,1,1) = 0\).</p>
+</div>
+
+<h3>The spin sum and the sandwich</h3>
+<p>Two identities connect the spinors back to the momentum. The first is \(\lambda^\alpha\lamt^{\dot\alpha} = \bar p^{\dot\alpha\alpha}\), where \(\bar p = p\cdot\bar\sigma = p_\mu\bar\sigma^{\mu\dot\alpha\alpha}\). It is (2.5) with both indices raised, because \(\varepsilon^{\dot\alpha\dot\beta}\varepsilon^{\alpha\beta}\sigma^\mu_{\beta\dot\beta}=\bar\sigma^{\mu\dot\alpha\alpha}\). The second is \(\tr(\sigma^\mu\bar\sigma^\nu)=2g^{\mu\nu}\). With the first, the outer products of kets and bras are</p>
+\[ \aket{p}\sbra{p} = \begin{pmatrix} 0 & \lambda_\alpha\lamt_{\dot\beta}\\ 0&0\end{pmatrix} = \begin{pmatrix}0 & p\cdot\sigma\\0&0\end{pmatrix},\qquad \sket{p}\abra{p} = \begin{pmatrix}0&0\\ \lamt^{\dot\alpha}\lambda^\beta & 0\end{pmatrix} = \begin{pmatrix}0&0\\ p\cdot\bar\sigma & 0\end{pmatrix} . \]
+<p>Adding them gives the slashed momentum, the massless spin sum of Unit 1 in bracket form:</p>
+\[ \sla{p} = \aket{p}\sbra{p}+\sket{p}\abra{p} . \tag{2.14} \]
+<p>The second identity gives the most useful four-vector in the subject. Sandwich \(\gamma^\mu\) between an angle bra and a square ket:</p>
+\[ \asb{a}{\gamma^\mu}{b} = \lambda_a^\alpha\,\sigma^\mu_{\alpha\dot\beta}\,\lamt_b^{\dot\beta} = \sba{b}{\gamma^\mu}{a} . \]
+<p>(The second equality uses the \(\bar\sigma\) identity again.) It is a four-vector built from two different momenta.</p>
+
+<div class="box derive" id="der-2-3"><p class="box-title">Derivation 2.3 · fill in the blanks <span class="tag">the sandwich gives back 2p</span></p>
+<p>Set \(a=b=p\). The definition gives \(\asb{p}{\gamma^\mu}{p} = \sigma^\mu_{\alpha\dot\alpha}\,\lambda^\alpha\lamt^{\dot\alpha}\). Replace the product of raised spinors: \(\lambda^\alpha\lamt^{\dot\alpha} = \) <span class="blank">\(\bar p^{\dot\alpha\alpha}\)</span>.</p>
+<p>The double sum \(\sigma^\mu_{\alpha\dot\alpha}\bar p^{\dot\alpha\alpha}\) is a trace of a matrix product: <span class="blank">\(\tr(\sigma^\mu\bar p)\)</span>. Expand \(\bar p = p_\nu\bar\sigma^\nu\) and use \(\tr(\sigma^\mu\bar\sigma^\nu)=2g^{\mu\nu}\):</p>
+<p>\(\asb{p}{\gamma^\mu}{p} = p_\nu\,\tr(\sigma^\mu\bar\sigma^\nu) = \) <span class="blank">\(2p^\mu\)</span>.</p>
+</div>
+
+\[ \asb{p}{\gamma^\mu}{p} = 2p^\mu,\qquad \asb{a}{\sla{k}}{b} = \ang{a}{k}\sq{k}{b}\ \ (k^2=0),\qquad \asb{a}{K}{b} = \sum_k\ang{a}{k}\sq{k}{b}\ \ \Big(K=\sum_k p_k\Big) . \tag{2.15} \]
+<p>The first equation says that the spinors determine the momentum. The second follows from (2.14): \(\abra{a}\sla{k}\sket{b} = \langle a|k\rangle[k|b] + \langle a|k]\langle k|b]\), and the second term vanishes by chirality. Unit 3 uses these relations constantly. The library computes momenta from spinors with the first one.</p>
+
+<div class="box example" id="eg-2-6"><p class="box-title">Example 2.6 <span class="tag">sandwiches for the running example</span></p>
+<p>Raise the indices of Example 2.2: \(\lambda_p^\alpha = (\sqrt5,\ (1-2i)/\sqrt5)\) and \(\lamt_q^{\dot\beta} = (\lamt_{q2},-\lamt_{q1}) = (1,\ 2-i)\). The time component of \(\asb{p}{\gamma^\mu}{q}\) uses \(\sigma^0=1\):</p>
+\[ \asb{p}{\gamma^0}{q} = \sqrt5\cdot1 + \frac{1-2i}{\sqrt5}(2-i) = \sqrt5 + \frac{-5i}{\sqrt5} = \sqrt5\,(1-i) . \]
+<p>The other components work the same way with \(\sigma_{1,2,3}\), and the result is</p>
+\[ \asb{p}{\gamma^\mu}{q} = \Big(\sqrt5(1-i),\ \frac{11-7i}{\sqrt5},\ \frac{-3-9i}{\sqrt5},\ \sqrt5(1+i)\Big),\qquad \asb{p}{\gamma^\mu}{p} = (6,2,4,4) = 2p^\mu . \]
+<p>This complex vector is orthogonal to both \(p\) and \(q\), and it is null (Exercise 2.12). These are exactly the properties a polarization vector needs. Unit 4 builds the polarizations from such sandwiches.</p>
+</div>
+
+<div class="exercise" id="ex-2-11">
+<p class="box-title">Exercise 2.11 <span class="tag">p̸ along z</span></p>
+<p>For \(z=(1,0,0,1)\) write \(\aket{z}\), \(\sket{z}\), \(\abra{z}\) and \(\sbra{z}\) as four-component vectors. Check (2.14) against Exercise 1.8.</p>
+<details class="solution"><summary>Solution</summary><p>\(\lambda=\lamt=(0,\sqrt2)\), so \(\lambda^\alpha = \lamt^{\dot\alpha} = (\sqrt2,0)\). Then \(\aket{z} = (0,\sqrt2,0,0)\), \(\sket{z} = (0,0,\sqrt2,0)\), \(\abra{z} = (\sqrt2,0,0,0)\) and \(\sbra{z} = (0,0,0,\sqrt2)\). \(\aket{z}\sbra{z}\) has a single entry \(2\) at row 2, column 4. \(\sket{z}\abra{z}\) has a single entry \(2\) at row 3, column 1. That is \(\sla{p}\) for \(E=1\), as found in Exercise 1.8. Also \(\aket{z}=u_-\) and \(\sket{z}=u_+\) of Example 1.3.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-12">
+<p class="box-title">Exercise 2.12 <span class="tag">properties of the sandwich</span></p>
+<p>(a) Using (2.15), show that \(p_\mu\asb{p}{\gamma^\mu}{q}=0\) and \(q_\mu\asb{p}{\gamma^\mu}{q}=0\) for any null \(p,q\). (b) Check both numerically for Example 2.6. (c) Show that \(\asb{p}{\gamma^\mu}{q}\) is null for Example 2.6.</p>
+<details class="hint"><summary>Hint</summary><p>\(p_\mu\asb{p}{\gamma^\mu}{q} = \asb{p}{\sla{p}}{q}\).</p></details>
+<details class="solution"><summary>Solution</summary><p>(a) \(\asb{p}{\sla{p}}{q} = \ang{p}{p}\sq{p}{q}=0\) and \(\asb{p}{\sla{q}}{q} = \ang{p}{q}\sq{q}{q}=0\).</p>
+<p>(b) Write \(v=\asb{p}{\gamma}{q}\) and clear the \(\sqrt5\):</p>
+\[ \begin{aligned} \sqrt5\,p\cdot v &= 15(1-i)-(11-7i)-2(-3-9i)-10(1+i)\\ &= (15-11+6-10)+i(-15+7+18-10) = 0,\\ \sqrt5\,q\cdot v &= 15(1-i)-2(11-7i)+(-3-9i)+10(1+i)\\ &= (15-22-3+10)+i(-15+14-9+10) = 0. \end{aligned} \]
+<p>(c) \(5\,v\cdot v = 25(1-i)^2-(11-7i)^2-(-3-9i)^2-25(1+i)^2\). The four squares are \(-50i\), \(72-154i\), \(-72+54i\) and \(50i\), so</p>
+\[ 5\,v\cdot v = -50i-(72-154i)-(-72+54i)-50i = 0. \]</details>
+</div>
+
+<div class="exercise" id="ex-2-13">
+<p class="box-title">Exercise 2.13 <span class="tag">a first polarization vector</span></p>
+<p>For \(z\) and \(\bar z\) of Example 2.3, compute \(\asb{z}{\gamma^\mu}{\bar z}\) and \(\asb{\bar z}{\gamma^\mu}{z}\). Then evaluate \(\asb{\bar z}{\gamma^\mu}{z}/(\sqrt2\ang{\bar z}{z})\) and \(\asb{z}{\gamma^\mu}{\bar z}/(\sqrt2\sq{z}{\bar z})\). What do you recognize?</p>
+<details class="solution"><summary>Solution</summary><p>Raise the indices: \(\lambda_z^\alpha=(\sqrt2,0)\) and \(\lamt_{\bar z}^{\dot\beta} = (\lamt_{\bar z 2},-\lamt_{\bar z1}) = (0,-\sqrt2)\), so only the \((1,2)\) entries of \(\sigma^\mu=(1,\sigma_1,\sigma_2,\sigma_3)\) contribute, and they are \((0,1,-i,0)\). Likewise \(\lambda_{\bar z}^\alpha = (0,-\sqrt2)\) and \(\lamt_z^{\dot\beta}=(\sqrt2,0)\) pick out the \((2,1)\) entries, \((0,1,i,0)\). So</p>
+\[ \asb{z}{\gamma^\mu}{\bar z} = -2\,\sigma^\mu_{12} = (0,-2,2i,0), \qquad \asb{\bar z}{\gamma^\mu}{z} = -2\,\sigma^\mu_{21} = (0,-2,-2i,0). \]
+<p>With \(\ang{\bar z}{z}=-\ang{z}{\bar z}=-2\) and \(\sq{z}{\bar z}=-2\) from Exercise 2.9,</p>
+\[ \frac{\asb{\bar z}{\gamma^\mu}{z}}{\sqrt2\,\ang{\bar z}{z}} = \frac{(0,1,i,0)}{\sqrt2}, \qquad \frac{\asb{z}{\gamma^\mu}{\bar z}}{\sqrt2\,\sq{z}{\bar z}} = \frac{(0,1,-i,0)}{\sqrt2}. \]
+<p>These are \(\eps_+\) and \(\eps_-\) of (1.11). The spinor formulas of <a href="unit-04.html">Unit 4</a>, \(\eps_+^\mu(k;r)=\asb{r}{\gamma^\mu}{k}/(\sqrt2\ang{r}{k})\) and \(\eps_-^\mu(k;r)=\asb{k}{\gamma^\mu}{r}/(\sqrt2\sq{k}{r})\), reproduce Unit 1's polarizations for \(k=z\), \(r=\bar z\).</p></details>
+</div>
+
+<h2 id="s2-5" data-short="2.5 What brackets look like">2.5 What the brackets look like</h2>
+<p>For real momenta the brackets are complex numbers with a clear geometric meaning. This section works out their size and phase.</p>
+<h3>Size and complex conjugation</h3>
+<p>For real momenta (2.8) gives \(\lamt=\pm\lambda^*\). If \(p\) and \(q\) both have positive energy, then</p>
+\[ \sq{p}{q} = \lambda_{p1}^*\lambda_{q2}^*-\lambda_{p2}^*\lambda_{q1}^* = -\big(\lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2}\big)^* = -\ang{p}{q}^* . \]
+<p>Each negative energy brings one more sign, so</p>
+\[ \sq{p}{q} = \begin{cases} -\ang{p}{q}^* & \text{same sign of energy}\\ +\ang{p}{q}^* & \text{opposite signs}\end{cases},\qquad |\ang{p}{q}|^2 = |\sq{p}{q}|^2 = |2p\cdot q| . \tag{2.16} \]
+<p>The last equation follows from (2.12): \(|\ang{p}{q}|\,|\sq{q}{p}| = |2p\cdot q|\), and the two factors are equal. In Example 2.4, \(|\ang{p}{q}|^2 = (81+49)/5 = 26\). A bracket is a square root of a Mandelstam invariant, \(|\ang{i}{j}|=\sqrt{|s_{ij}|}\), together with a phase. For real momenta, therefore, the square brackets carry no information beyond the angle brackets. They become independent only for complex momenta (§2.7).</p>
+
+<h3>The celestial sphere</h3>
+<p>For two positive-energy momenta separated by the angle \(\theta_{pq}\), \(2p\cdot q = 2E_pE_q(1-\cos\theta_{pq}) = E_pE_q|\hat{\mathbf p}-\hat{\mathbf q}|^2\). So</p>
+\[ |\ang{p}{q}| = \sqrt{E_pE_q}\;|\hat{\mathbf p}-\hat{\mathbf q}| , \tag{2.17} \]
+<p>where \(|\hat{\mathbf p}-\hat{\mathbf q}|\) is the chord between the two directions on the unit sphere, the "celestial sphere" of directions. For the running example, \(\cos\theta_{pq} = \vec p\cdot\vec q/9 = (2-2-4)/9 = -4/9\). The chord squared is \(2(1+4/9) = 26/9\), and \(E_pE_q=9\), so \(|\ang{p}{q}|^2 = 26\) again.</p>
+<p>The phase has a picture too. Project each direction stereographically from the south pole onto the complex plane, \(z_p=\tan\tfrac{\theta_p}{2}e^{i\phi_p}\). Then (2.7) reads \(\lambda_p = \sqrt{2E_p}\cos\tfrac{\theta_p}2\,(-\bar z_p,\ 1)\), and</p>
+\[ \ang{p}{q} = 2\sqrt{E_pE_q}\,\cos\tfrac{\theta_p}{2}\cos\tfrac{\theta_q}2\,(\bar z_p-\bar z_q) . \]
+<p>Up to real positive factors, an angle bracket is the difference of the conjugate stereographic coordinates of the two directions. Its phase is the direction of the arrow from \(\bar z_q\) to \(\bar z_p\) in that plane.</p>
+
+<div class="tool" id="tool-2-3"><div class="tool-head"><span>Tool 2.3 · The celestial sphere</span><span class="hint-text">move p and q; then turn the little-group phase α</span></div><div class="tool-body" data-tool="sphere"></div></div>
+<p>The left panel shows the directions \(\hat{\mathbf p}\) and \(\hat{\mathbf q}\) on the unit sphere with the chord between them. The right panel plots \(\ang{p}{q}\) and \(\sq{q}{p}\) in the complex plane. Things to try:</p>
+<ul>
+<li>Move \(q\) toward \(p\). Both brackets shrink to zero like the chord, that is like \(\sqrt{2p\cdot q}\), not like \(2p\cdot q\).</li>
+<li>Both points always lie on the dashed circle of radius \(\sqrt{2p\cdot q}\), and with \(\alpha=0\) they are mirror images in the real axis: \(\sq{q}{p}=-\sq{p}{q}=\ang{p}{q}^*\) by (2.16).</li>
+<li>Change \(\phi_q\) while keeping \(\theta_q\) fixed. The brackets rotate in the plane but keep their length.</li>
+<li>Turn the little-group slider \(\alpha\). The spinors of \(p\) change by \(\lambda_p\to e^{i\alpha/2}\lambda_p\), \(\lamt_p\to e^{-i\alpha/2}\lamt_p\). \(\ang{p}{q}\) rotates by \(+\alpha/2\), \(\sq{q}{p}\) by \(-\alpha/2\), and their product \(2p\cdot q\) does not move (§2.6).</li>
+</ul>
+
+<h3>The collinear limit</h3>
+<p>Put \(p\) along \(z\) and let \(q\) sit at polar angle \(\theta\) and azimuth \(\phi\). With \(\lambda_p=\sqrt{2E_p}(0,1)\) and (2.7) for \(q\),</p>
+\[ \ang{p}{q} = -2\sqrt{E_pE_q}\,\sin\tfrac\theta2\,e^{-i\phi},\qquad \sq{p}{q} = 2\sqrt{E_pE_q}\,\sin\tfrac\theta2\,e^{i\phi} . \]
+<p>As \(\theta\to0\) both vanish like \(\theta\), while \(s_{pq} = 4E_pE_q\sin^2\tfrac\theta2\) vanishes like \(\theta^2\). And the phase winds once as \(q\) circles \(p\).</p>
+
+<div class="box physics" id="phys-2-1"><p class="box-title">Why square roots with a phase? <span class="tag">physics</span></p>
+<p>When two gluons become collinear, the amplitude has a singularity, because an internal propagator \(1/s_{pq}\) goes on shell. Simple counting would suggest the amplitude blows up like \(1/s_{pq}\sim1/\theta^2\). In fact helicity amplitudes blow up only like \(1/\ang{p}{q}\) or \(1/\sq{p}{q}\), that is like \(1/\theta\), with a phase \(e^{\pm i\phi}\). The phase is angular momentum conservation at work. Rotating \(q\) about \(p\) by \(\phi\) is a rotation about the collinear axis, and the amplitude must pick up the phase of the helicity mismatch between the two gluons and their parent. A bare \(1/s_{pq}\) has no phase and could never do this. Unit 10 derives the collinear limits of the Parke–Taylor formula.</p>
+</div>
+
+<div class="exercise" id="ex-2-14">
+<p class="box-title">Exercise 2.14 <span class="tag">the conjugation sign</span></p>
+<p>(a) Check \(\sq{p}{q}=-\ang{p}{q}^*\) on Example 2.4 and \(\sq{x}{y}=-\ang{x}{y}^*\) on Exercise 2.9. (b) In Tool 2.2, compare <code>[12]</code> with <code>-conj(&lt;12&gt;)</code> and <code>[13]</code> with <code>conj(&lt;13&gt;)</code>. Explain the difference.</p>
+<details class="solution"><summary>Solution</summary><p>(a) \(\ang{p}{q}^* = (-9+7i)/\sqrt5\), so \(-\ang{p}{q}^* = (9-7i)/\sqrt5 = \sq{p}{q}\). And \(-\ang{x}{y}^* = -(1-i) = -1+i = \sq{x}{y}\). (b) Both comparisons agree. Particles 1 and 2 have positive energy, so the same-sign rule applies. Particle 3 is outgoing, with negative energy, so for the pair \((1,3)\) the opposite-sign rule \(\sq{1}{3}=+\ang{1}{3}^*\) applies. Then \(\ang{1}{3}\sq{3}{1} = -\ang{1}{3}\ang{1}{3}^* = -|\ang{1}{3}|^2\lt0\), consistent with \(s_{13}\lt0\) in Exercise 2.10.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-15">
+<p class="box-title">Exercise 2.15 <span class="tag">chord and stereographic form</span></p>
+<p>(a) Verify (2.17) for \(p\) and \(r\) of Example 2.1, using \(\ang{p}{r}\) from Exercise 2.8. (b) For the unit vectors \(x\) and \(y\), compute \(z_x\) and \(z_y\) and check the stereographic formula for \(\ang{x}{y}\).</p>
+<details class="solution"><summary>Solution</summary><p>(a) \(\vec p\cdot\vec r = -2+4+2=4\), so \(\cos\theta_{pr}=4/9\) and the chord squared is \(2(1-4/9)=10/9\). With \(E_pE_r=9\), \(|\ang{p}{r}|^2 = 9\cdot10/9 = 10\). Directly, \(|7+i|^2/5 = 50/5=10\). (b) Both lie on the equator, \(\theta=\pi/2\), so \(\tan\tfrac\theta2=1\) and \(\cos\tfrac\theta2 = 1/\sqrt2\). Hence \(z_x=1\) and \(z_y=e^{i\pi/2}=i\). The formula gives \(\ang{x}{y} = 2\cdot1\cdot\tfrac12\,(\bar z_x-\bar z_y) = 1-(-i) = 1+i\), matching Exercise 2.9.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-16">
+<p class="box-title">Exercise 2.16 <span class="tag">collinear brackets</span></p>
+<p>(a) Derive the collinear formulas for \(\ang{p}{q}\) and \(\sq{p}{q}\) above, and check that their product is \(-s_{pq}\). (b) For \(E_p=E_q=1\) and \(\theta=0.1\), how big are \(|\ang{p}{q}|\) and \(s_{pq}\)? The "nearly collinear" preset of Tool 2.1 has \(\theta\approx0.05\). Predict its \(|\ang{p}{q}|\) and \(s_{pq}\) before you press it.</p>
+<details class="solution"><summary>Solution</summary><p>(a) \(\lambda_p=\sqrt{2E_p}(0,1)\) and \(\lambda_q = \sqrt{2E_q}(-\sin\tfrac\theta2e^{-i\phi},\cos\tfrac\theta2)\), with \(\lamt=\lambda^*\) for both. Then</p>
+\[ \begin{aligned} \ang{p}{q} &= \lambda_{p2}\lambda_{q1}-\lambda_{p1}\lambda_{q2} = -2\sqrt{E_pE_q}\,\sin\tfrac\theta2\,e^{-i\phi},\\ \sq{p}{q} &= \lamt_{p1}\lamt_{q2}-\lamt_{p2}\lamt_{q1} = 2\sqrt{E_pE_q}\,\sin\tfrac\theta2\,e^{i\phi}. \end{aligned} \]
+<p>The product is \(-4E_pE_q\sin^2\tfrac\theta2 = -2E_pE_q(1-\cos\theta) = -2p\cdot q\), as (2.12) requires for \(\ang{p}{q}\sq{p}{q}\).</p>
+<p>(b) \(|\ang{p}{q}| = 2\sin0.05\approx0.100\) while \(s_{pq} = 4\sin^20.05\approx0.0100\). The bracket is the square root of the small invariant. Halving the angle halves the bracket and quarters the invariant, so the preset shows \(|\ang{p}{q}|\approx0.050\) and \(s_{pq}\approx0.0025\).</p></details>
+</div>
+
+<h2 id="s2-6" data-short="2.6 Little group">2.6 The little group and helicity weights</h2>
+<p>Return to the ambiguity (2.9), \(\lambda\to t\lambda\) and \(\lamt\to t^{-1}\lamt\), which leaves \(p\) unchanged. For real momenta \(t=e^{i\varphi/2}\) is a phase. Unit 1 met a transformation that leaves \(p\) unchanged and acts on states by a phase: a rotation about \(\hat{\mathbf p}\), part of the little group. They are the same thing.</p>
+
+<div class="box derive" id="der-2-4"><p class="box-title">Derivation 2.4 · fill in the blanks <span class="tag">rotations about the momentum rescale the spinors</span></p>
+<p>First, \(\lambda\) is an eigenvector of \(\hat{\mathbf p}\cdot\vec\sigma\). Contract \(\bar p^{\dot\alpha\alpha} = \lamt^{\dot\alpha}\lambda^\alpha\) with \(\lambda_\alpha\): \((\bar p\lambda)^{\dot\alpha} = \lamt^{\dot\alpha}\,\lambda^\alpha\lambda_\alpha = \) <span class="blank">\(0\)</span>, because \(\lambda^\alpha\lambda_\alpha = \ang{p}{p}=0\).</p>
+<p>For \(E\gt0\), \(\bar p = E(1+\hat{\mathbf p}\cdot\vec\sigma)\), so \((\hat{\mathbf p}\cdot\vec\sigma)\lambda = \) <span class="blank">\(-\lambda\)</span>. This is the helicity \(-\tfrac12\) condition of Derivation 1.1.</p>
+<p>A rotation by \(\theta\) about \(\hat{\mathbf p}\) is \(M=e^{-i\theta\,\hat{\mathbf p}\cdot\vec\sigma/2}\). On this eigenvector, \(M\lambda = \) <span class="blank">\(e^{i\theta/2}\lambda\)</span>. The square spinor transforms with \(M^*\), and \(\lamt=\lambda^*\), so \(M^*\lamt = (M\lambda)^* = \) <span class="blank">\(e^{-i\theta/2}\lamt\)</span>.</p>
+<p>So the rotation is the rescaling (2.9) with \(t = \) <span class="blank">\(e^{i\theta/2}\)</span>. By (1.3) a state of helicity \(h\) picks up \(e^{-ih\theta}\), which in terms of \(t\) is <span class="blank">\(t^{-2h}\)</span>.</p>
+</div>
+
+<p>Now count how the external wavefunctions scale. \(\aket{p}=u_-\) describes helicity \(-\tfrac12\) and scales as \(t = t^{-2(-1/2)}\). \(\sket{p}=u_+\) has helicity \(+\tfrac12\) and scales as \(t^{-1}\). Each one picks up \(t^{-2h}\). Unit 4 shows that \(\eps_-\propto\lambda\lambda\) scales as \(t^{2}\) and \(\eps_+\) as \(t^{-2}\), again \(t^{-2h}\) with \(h=\mp1\). An amplitude is linear in each external wavefunction, so</p>
+\[ A\big(\ldots,\{t_i\lambda_i,\,t_i^{-1}\lamt_i,\,h_i\},\ldots\big) = t_i^{-2h_i}\,A\big(\ldots,\{\lambda_i,\lamt_i,h_i\},\ldots\big) . \tag{2.18} \]
+<p>This is a powerful constraint. Count the powers of \(\lambda_i\) minus the powers of \(\lamt_i\) in any term of an amplitude, and you get \(-2h_i\). In bracket language, each \(\ang{i}{\cdot}\) contributes \(+1\) and each \(\sq{i}{\cdot}\) contributes \(-1\). The rescaling also works for complex \(t\), where it is no longer a rotation but is still a symmetry of the bracket expressions. <a href="unit-09.html">Unit 9</a> uses it to fix all three-point amplitudes.</p>
+
+<div class="box example" id="eg-2-7"><p class="box-title">Example 2.7 <span class="tag">reading helicities off a formula</span></p>
+<p>Take the Parke–Taylor expression of Unit 1,</p>
+\[ \frac{\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}} . \]
+<p>Rescale particle 1, \(\lambda_1\to t\lambda_1\). The numerator gains \(t^4\), and the denominator gains \(t^2\), from \(\ang{1}{2}\) and \(\ang{4}{1}\). The net weight is \(t^2 = t^{-2h_1}\), so \(h_1=-1\). Particle 2 is the same: \(h_2=-1\). Particle 3 appears only in the denominator, twice, so its weight is \(t^{-2}\) and \(h_3=+1\), and likewise \(h_4=+1\). The formula knows it describes \(A_4(1^-2^-3^+4^+)\). The verification script checks (2.18) for the Feynman-diagram amplitude \(A_5(1^-2^-3^+4^+5^+)\) computed by the Berends–Giele recursion.</p>
+</div>
+
+<div class="exercise" id="ex-2-17">
+<p class="box-title">Exercise 2.17 <span class="tag">helicity weights</span></p>
+<p>Find the helicities that each expression describes. In (c), \(s_{ij}\) has weight zero.</p>
+\[ \text{(a)}\ \ \frac{\ang{1}{2}^3}{\ang{2}{3}\ang{3}{1}},\qquad \text{(b)}\ \ \frac{\sq{1}{2}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}},\qquad \text{(c)}\ \ \frac{\ang{1}{3}^2\sq{2}{4}^2}{s_{12}\,s_{14}} . \]
+<details class="solution"><summary>Solution</summary><p>(a) Particle 1: \(t^3\) up, \(t^1\) down (from \(\ang{3}{1}\)), net \(t^2\), so \(h_1=-1\). Particle 2: \(t^{3-1}=t^2\), so \(h_2=-1\). Particle 3: \(t^{-2}\), so \(h_3=+1\). This is the three-point amplitude \(A_3(1^-2^-3^+)\) of Unit 9. (b) Each square bracket gives \(t^{-1}\). Particle 1: \(t^{-4}/t^{-2}=t^{-2}\), so \(h_1=+1\), and the same for 2. Particles 3 and 4: \(t^{+2}\), so \(h=-1\). This is the anti-MHV form of \(A_4(1^+2^+3^-4^-)\). (c) Particles 1 and 3 have weight \(t^2\), so \(h=-1\). Particles 2 and 4 have weight \(t^{-2}\), so \(h=+1\). This is the helicity content of \(A_4(1^-2^+3^-4^+)\).</p></details>
+</div>
+
+<div class="exercise" id="ex-2-18">
+<p class="box-title">Exercise 2.18 <span class="tag">a full turn</span></p>
+<p>Set \(\theta=2\pi\) in Derivation 2.4. What happens to \(\lambda\), to \(\eps_\pm\) and to an amplitude with \(n_f\) external fermions? Check with the α slider of Tool 2.3: what does \(\alpha=\pm180^\circ\) do to \(\ang{p}{q}\)?</p>
+<details class="solution"><summary>Solution</summary><p>\(t=e^{i\pi}=-1\), so \(\lambda\to-\lambda\) and \(\lamt\to-\lamt\). Polarization vectors are quadratic in spinors and are unchanged: \(t^{\pm2}=1\). An amplitude changes by \(\prod_i t^{-2h_i}=\prod_i(-1)^{2h_i}=(-1)^{n_f}\), a sign for every fermion. A rotation by \(2\pi\) is the identity on momenta but \(-1\) on spinors, as in Exercise 2.2. In the tool, \(\alpha\) is the rotation angle \(\theta\), so \(\alpha=180^\circ\) rotates \(\ang{p}{q}\) by \(90^\circ\) and \(\sq{q}{p}\) by \(-90^\circ\). A full turn would need \(\alpha=360^\circ\) and would flip the sign of both brackets.</p></details>
+</div>
+
+<h2 id="s2-7" data-short="2.7 Crossing and complex momenta">2.7 Negative energies, crossing and complex momenta</h2>
+<p>With all momenta incoming (§1.5), every outgoing particle has \(p^0\lt0\). Formula (2.6) then takes square roots of negative numbers. The principal root makes the result simple.</p>
+
+<div class="box derive" id="der-2-5"><p class="box-title">Derivation 2.5 · fill in the blanks <span class="tag">|−p⟩ = i|p⟩</span></p>
+<p>Let \(p\) have \(p^0+p^3\gt0\). For \(-p\) the \((2,2)\) entry of (2.1) is \(-(p^0+p^3)\lt0\), whose principal square root is <span class="blank">\(i\sqrt{p^0+p^3}\)</span>. So \(\lambda_2(-p) = i\lambda_2(p)\).</p>
+<p>The first component is \(\lambda_1(-p) = -\dfrac{(-p^1)-i(-p^2)}{i\sqrt{p^0+p^3}} = \dfrac{p^1-ip^2}{i\sqrt{p^0+p^3}}\). Since \(1/i=-i\), this is <span class="blank">\(i\lambda_1(p)\)</span>. The square spinor works the same way.</p>
+<p>Check: \(\lambda(-p)\lamt(-p) = i^2\lambda(p)\lamt(p) = \) <span class="blank">\(-p_{\alpha\dot\alpha}\)</span>, as it must be.</p>
+</div>
+
+\[ \aket{-p} = i\aket{p},\qquad \sket{-p} = i\sket{p}\qquad(p^0\gt0) . \tag{2.19} \]
+<p>(The verification script checks this on the south-pole branch too.) With these conventions, crossing a particle costs one factor of \(i\) per spinor:</p>
+\[ \ang{p,}{-q} = i\ang{p}{q},\qquad \sq{p,}{-q}=i\sq{p}{q},\qquad \ang{-p,}{-q} = -\ang{p}{q} . \]
+<p>All of these are consistent with (2.12). For example \(\ang{p,}{-q}\sq{-q,}{p} = i^2\ang{p}{q}\sq{q}{p} = -2p\cdot q = 2p\cdot(-q)\). They are also consistent with (2.8): \(\lamt(-p) = i\lambda(p)^* = -\big(i\lambda(p)\big)^* = -\lambda(-p)^*\).</p>
+
+<div class="box example" id="eg-2-8"><p class="box-title">Example 2.8 <span class="tag">crossing q</span></p>
+<p>Make \(q\) outgoing: the incoming momentum is \(-q=(-3,-2,1,2)\). By (2.19) and Example 2.2,</p>
+\[ \lambda_{-q} = i(-2-i,\ 1) = (1-2i,\ i),\qquad \lamt_{-q} = i(-2+i,\ 1) = (-1-2i,\ i) . \]
+<p>Directly from (2.6): \((-q)^0+(-q)^3 = -1\), whose principal root is \(i\). Also \((-q)^1-i(-q)^2 = -2-i\), so \(\lambda_1 = -(-2-i)/i = (2+i)/i = 1-2i\). It agrees. The brackets with \(p\) are then</p>
+\[ \ang{p,}{-q} = i\,\frac{-9-7i}{\sqrt5} = \frac{7-9i}{\sqrt5},\qquad \sq{p,}{-q} = i\,\frac{9-7i}{\sqrt5} = \frac{7+9i}{\sqrt5} = +\ang{p,}{-q}^* . \]
+<p>The relative sign is now \(+\), because \(p\) and \(-q\) have opposite energies (2.16). And \(\ang{p,}{-q}\sq{-q,}{p} = -(7-9i)(7+9i)/5 = -26 = 2p\cdot(-q)\). Physically, \((p-q)^2=-26\) is a momentum transfer, negative like \(t\).</p>
+</div>
+
+<h3>Crossing polarizations</h3>
+<p>Unit 4's polarization vectors are ratios with one spinor of \(k\) in the numerator and one in the denominator: \(\eps_+^\mu(k;r) = \asb{r}{\gamma^\mu}{k}/(\sqrt2\ang{r}{k})\). The factors of \(i\) cancel, so \(\eps_\pm(-k;r)=\eps_\pm(k;r)\). For real momenta \(\eps_-=\eps_+^*\), hence</p>
+\[ \eps_{-h}(-k;r) = \eps_h(k;r)^* . \]
+<p>An incoming gluon with momentum \(-k\) and label \(-h\) enters the amplitude with exactly the polarization \(\eps_h^*\) that the textbook rules prescribe for an outgoing gluon of momentum \(k\) and helicity \(h\). This is Definition 1.1 at work, and it is why one formula covers every crossing of a process.</p>
+
+<h3>Complex momenta</h3>
+<p>Everything so far used real momenta, where \(\lamt=\pm\lambda^*\). But nothing in (2.5), (2.11) or (2.12) needs that. Allow \(p^\mu\) to be complex. Then the matrix (2.1) is not Hermitian, but a null \(p\) still has \(\det p=0\) and \(p=\lambda\lamt\), now with \(\lambda\) and \(\lamt\) <em>independent</em> complex spinors. Conversely, any pair \((\lambda,\lamt)\) defines a complex null momentum by (2.15), \(p^\mu=\tfrac12\asb{p}{\gamma^\mu}{p}\). The Lorentz group is complexified as well: \(\lambda\to M\lambda\) and \(\lamt\to N\lamt\) with independent \(M,N\in SL(2,\C)\) preserve every bracket and every dot product.</p>
+
+<div class="box example" id="eg-2-9"><p class="box-title">Example 2.9 <span class="tag">⟨pq⟩ = 0 but [pq] ≠ 0</span></p>
+<p>Take \(\lambda_p=\lamt_p=(0,1)\), \(\lambda_q=(0,2)\) and \(\lamt_q=(1,1)\). Then</p>
+\[ p_{\alpha\dot\alpha} = \begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad q_{\alpha\dot\alpha} = \begin{pmatrix}0&0\\2&2\end{pmatrix} . \]
+<p>Read off with (2.1). For \(p\): \(p^0-p^3=0\) and \(p^0+p^3=1\), so \(p=(\tfrac12,0,0,\tfrac12)\), a real momentum. For \(q\): \(q^0=q^3=1\), \(q^1-iq^2=0\) and \(q^1+iq^2=-2\), so \(q^1=-1\) and \(q^2=i\), giving \(q=(1,-1,i,1)\). Check: \(q^2 = 1-1-i^2-1 = 0\). The brackets are</p>
+\[ \ang{p}{q} = 1\cdot0-0\cdot2 = 0,\qquad \sq{p}{q} = 0\cdot1-1\cdot1 = -1,\qquad p\cdot q = \tfrac12-\tfrac12 = 0 . \]
+<p>So \(2p\cdot q = \ang{p}{q}\sq{q}{p}=0\) because the angle bracket vanishes, while the square bracket does not. For real momenta this is impossible, since \(|\ang{p}{q}|=|\sq{p}{q}|\).</p>
+</div>
+
+<p>This freedom matters for three particles. For real massless momenta with \(p_1+p_2+p_3=0\), squaring \(p_1+p_2=-p_3\) gives \(2p_1\cdot p_2=0\), and similarly for every pair. By (2.16) every bracket then vanishes, so every three-point amplitude built from brackets would be zero or ill-defined. With complex momenta there is a way out: all square brackets can vanish while the angle brackets do not, or the other way round (Exercise 2.21). Three-point amplitudes then make sense, and they are the seeds of the BCFW recursion (<a href="unit-09.html">Unit 9</a>, <a href="unit-10.html">Unit 10</a>, <a href="unit-11.html">Unit 11</a>).</p>
+
+<div class="tool" id="tool-2-4"><div class="tool-head"><span>Tool 2.4 · Calculator: three-point complex kinematics</span><span class="hint-text">read the bracket table; press "New random point"</span></div><div class="tool-body" data-tool="calc" data-n="3" data-kin="complex" data-brackets="1" data-lhs="&lt;12&gt;[21]" data-rhs="s12"></div></div>
+<p>The calculator's three-point complex points have every \(\sq{i}{j}=0\) to rounding error, while the angle brackets are generic complex numbers. The products \(\ang{i}{j}\sq{j}{i}=s_{ij}\) all vanish.</p>
+
+<div class="exercise" id="ex-2-19">
+<p class="box-title">Exercise 2.19 <span class="tag">crossing by hand</span></p>
+<p>Compute \(\lambda_{-r}\) and \(\lamt_{-r}\) for \(r=(3,-2,2,1)\) directly from (2.6) and check (2.19). Then find \(\ang{q,}{-r}\) and \(\sq{q,}{-r}\) from Exercise 2.8 and verify the conjugation rule for opposite energies.</p>
+<details class="solution"><summary>Solution</summary><p>\(-r=(-3,2,-2,-1)\), so \((-r)^0+(-r)^3 = -4\), with principal root \(2i\). Also \((-r)^1-i(-r)^2 = 2+2i\) and \((-r)^1+i(-r)^2 = 2-2i\). Then (2.6) gives</p>
+\[ \begin{aligned} \lambda_{-r} &= \Big(-\frac{2+2i}{2i},\ 2i\Big) = (-1+i,\ 2i) = i\,(1+i,\ 2) = i\lambda_r,\\ \lamt_{-r} &= \Big(-\frac{2-2i}{2i},\ 2i\Big) = (1+i,\ 2i) = i\,(1-i,\ 2) = i\lamt_r, \end{aligned} \]
+<p>as (2.19) says. Then \(\ang{q,}{-r} = i\ang{q}{r} = i(5+3i) = -3+5i\) and \(\sq{q,}{-r} = i\sq{q}{r} = i(-5+3i) = -3-5i\). The conjugate of \(\ang{q,}{-r}\) is \(-3-5i = +\sq{q,}{-r}\): the \(+\) sign for opposite energies.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-20">
+<p class="box-title">Exercise 2.20 <span class="tag">complexified Lorentz group</span></p>
+<p>Let \(N=\begin{pmatrix}1&0\\c&1\end{pmatrix}\) with \(c\) real and nonzero, and consider the transformation \(\lambda\to\lambda\), \(\lamt\to N\lamt\) applied to every particle. (a) Apply it to Example 2.9. Show that \(\sq{p}{q}\) is unchanged and find the new \(p\) and \(q\). (b) Apply it to \(x=(1,1,0,0)\) of Example 2.3 and show that the image is a complex momentum. So the pair \((1,N)\) preserves every bracket but is not a real Lorentz transformation, which would need \(N=M^*\). (c) Find a real Lorentz transformation that has the same effect as \((1,N)\) on the two particles of Example 2.9.</p>
+<details class="solution"><summary>Solution</summary><p>(a) \(N\lamt_p = (0,1)\) is unchanged, and \(N\lamt_q = (1,\ c+1)\). Then \(\sq{p}{q} = 0\cdot(c+1)-1\cdot1 = -1\), unchanged because \(\det N=1\). Since \(\lamt_p\) did not move, \(p\) is unchanged too, while</p>
+\[ q_{\alpha\dot\alpha} = \begin{pmatrix}0&0\\2&2c+2\end{pmatrix}, \qquad q = (1+c,\ -1,\ i,\ 1+c). \]
+<p>(b) \(N\lamt_x = N(-1,1) = (-1,\ 1-c)\), so</p>
+\[ x_{\alpha\dot\alpha} = \begin{pmatrix}1 & -(1-c)\\ -1 & 1-c\end{pmatrix}, \qquad x = \big(1-\tfrac c2,\ 1-\tfrac c2,\ -\tfrac{ic}2,\ -\tfrac c2\big). \]
+<p>The component \(x^2=-\tfrac{ic}{2}\) is imaginary, while \(x\cdot x=0\) still, so the image is a complex null momentum.</p>
+<p>(c) Both \(\lambda_p\) and \(\lambda_q\) are multiples of \((0,1)\), and \(M=N\) fixes \((0,1)\). Since \(M\) is real, \(M^*=N\). So the real Lorentz transformation \(M=N\) leaves both \(\lambda\)'s alone and acts on both \(\lamt\)'s by \(N\). (It is a null rotation, like (1.12).) A special configuration can hide the difference, and a generic momentum such as \(x\) exposes it.</p></details>
+</div>
+
+<div class="exercise" id="ex-2-21">
+<p class="box-title">Exercise 2.21 <span class="tag">three-point kinematics</span></p>
+<p>Let \(p_1+p_2+p_3=0\) with all \(p_i^2=0\), and suppose \(\ang{1}{2}\ne0\). Show that all three square brackets vanish.</p>
+<details class="hint"><summary>Hint</summary><p>Use the last identity in (2.15) on \(\asb{1}{p_2}{3}\) with \(p_2=-p_1-p_3\).</p></details>
+<details class="solution"><summary>Solution</summary><p>First, \(2p_1\cdot p_2 = (p_1+p_2)^2 = p_3^2=0\), so \(\ang{1}{2}\sq{2}{1}=0\) and hence \(\sq{1}{2}=0\). Next, evaluate \(\asb{1}{p_2}{3}\) in two ways, using (2.15) and then momentum conservation:</p>
+\[ \ang{1}{2}\sq{2}{3} = \asb{1}{p_2}{3} = -\asb{1}{p_1}{3}-\asb{1}{p_3}{3} = -\ang{1}{1}\sq{1}{3}-\ang{1}{3}\sq{3}{3} = 0 . \]
+<p>So \(\sq{2}{3}=0\). In the same way \(\ang{2}{1}\sq{1}{3} = \asb{2}{p_1}{3} = -\asb{2}{p_2+p_3}{3} = 0\) gives \(\sq{1}{3}=0\). All the \(\lamt_i\) are proportional, while the \(\lambda_i\) are not. This is the kinematics in Tool 2.4.</p></details>
+</div>
+
+<h2 id="s2-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>A four-vector is a \(2\times2\) matrix \(p_{\alpha\dot\alpha}=p_\mu\sigma^\mu_{\alpha\dot\alpha}\) with \(\det=p^2\), (2.1) and (2.3). Lorentz transformations act as \(p\to Mp\,M^\dagger\) with \(M=\Lambda_L\in SL(2,\C)\), not \(\Lambda_L p\Lambda_R^\dagger\).</li>
+<li>For \(p^2=0\) the matrix has rank one: \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\), with the explicit spinors (2.6). For real \(p\), \(\lamt=\sgn(p^0)\,\lambda^*\), and \(\lambda\) is Unit 1's \(u_L\).</li>
+<li>The spinors are unique up to \(\lambda\to t\lambda\), \(\lamt\to t^{-1}\lamt\). This little-group scaling is a rotation about \(\hat{\mathbf p}\), and amplitudes scale as \(t^{-2h}\), (2.18).</li>
+<li>Indices are raised with \(\varepsilon^{12}=+1\): \(\lambda^1=\lambda_2\), \(\lambda^2=-\lambda_1\). The invariants are \(\ang{p}{q}=\lambda_p^\alpha\lambda_{q\alpha}\) and \(\sq{p}{q}=\lamt_{p\dot\alpha}\lamt_q^{\dot\alpha}\). Both are antisymmetric, and \(\ang{p}{q}\sq{q}{p}=2p\cdot q\), (2.12).</li>
+<li>Four-component dictionary (2.13): \(\aket{p}=u_-\), \(\sket{p}=u_+\), \(\abra{p}=(\lambda^\alpha,0)\), \(\sbra{p}=(0,\lamt_{\dot\alpha})\). Also \(\sla{p}=\aket{p}\sbra{p}+\sket{p}\abra{p}\), \(\asb{p}{\gamma^\mu}{p}=2p^\mu\), and \(\asb{a}{k}{b}=\ang{a}{k}\sq{k}{b}\).</li>
+<li>For real momenta, \(|\ang{p}{q}|=|\sq{p}{q}|=\sqrt{|s_{pq}|}=\sqrt{E_pE_q}\times\text{chord}\), and \(\sq{p}{q}=\mp\ang{p}{q}^*\) for equal or opposite energy signs. Collinear brackets vanish like the angle, with a phase that winds.</li>
+<li>Crossing: \(\aket{-p}=i\aket{p}\) and \(\sket{-p}=i\sket{p}\). For complex momenta \(\lambda\) and \(\lamt\) are independent, so \(\ang{p}{q}=0\) need not imply \(\sq{p}{q}=0\). This is what makes three-point amplitudes possible.</li>
+</ul>
+
+<h2 id="s2-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="1"><p>For \(p=(5,3,0,4)\), what is \(\det p_{\alpha\dot\alpha}\), and what is the rank of the matrix?</p>
+<ol class="opts"><li>\(25\), rank 2</li><li>\(0\), rank 1</li><li>\(0\), rank 0</li><li>\(-25\), rank 2</li></ol>
+<p class="why">\(\det = p^2 = 25-9-16=0\). The matrix is nonzero, so its rank is one, and \(p=\lambda\lamt\) with \(\lambda=\lamt=(-1,3)\) (Exercise 2.4).</p></div>
+<div class="q" data-answer="2"><p>Which identity holds in this book's conventions?</p>
+<ol class="opts"><li>\(\ang{p}{q}\sq{p}{q}=2p\cdot q\)</li><li>\(\ang{p}{q}\sq{q}{p}=-2p\cdot q\)</li><li>\(\ang{p}{q}\sq{q}{p}=2p\cdot q\)</li><li>\(\ang{p}{q}=\sq{p}{q}^*\) always</li></ol>
+<p class="why">(2.12), derived in Derivation 2.2. Mind the order: \(\ang{p}{q}\sq{p}{q}=-2p\cdot q\).</p></div>
+<div class="q" data-answer="0"><p>Two real momenta both have positive energy. Then \(\sq{p}{q}\) equals</p>
+<ol class="opts"><li>\(-\ang{p}{q}^*\)</li><li>\(+\ang{p}{q}^*\)</li><li>\(\ang{q}{p}\)</li><li>\(i\ang{p}{q}\)</li></ol>
+<p class="why">With \(\lamt=\lambda^*\) for both, \(\sq{p}{q}=\det(\lamt_p,\lamt_q)\) is the conjugate of \(\det(\lambda_p,\lambda_q)=-\ang{p}{q}\). With opposite energies the sign flips (2.16).</p></div>
+<div class="q" data-answer="3"><p>Under \(\lambda_3\to t\lambda_3\), \(\lamt_3\to t^{-1}\lamt_3\), the expression \(\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\) scales as</p>
+<ol class="opts"><li>\(t^2\), so \(h_3=-1\)</li><li>\(t^{0}\), so \(h_3=0\)</li><li>\(t^{-1}\), so \(h_3=+\tfrac12\)</li><li>\(t^{-2}\), so \(h_3=+1\)</li></ol>
+<p class="why">Particle 3 appears twice in the denominator, giving \(t^{-2}=t^{-2h_3}\), so \(h_3=+1\) (Exercise 2.17).</p></div>
+<div class="q" data-answer="1"><p>With this book's principal square root, if \(p^0\gt0\) then \(\aket{-p}\) is</p>
+<ol class="opts"><li>\(-\aket{p}\)</li><li>\(i\aket{p}\)</li><li>\(\aket{p}^*\)</li><li>\(\sket{p}\)</li></ol>
+<p class="why">\(\sqrt{-(p^0+p^3)}=i\sqrt{p^0+p^3}\), and the first component picks up the same \(i\) (Derivation 2.5).</p></div>
+<div class="q" data-answer="2"><p>For complex null momenta with \(\ang{p}{q}=0\), which is true?</p>
+<ol class="opts"><li>\(\sq{p}{q}\) must vanish too</li><li>\(p\) and \(q\) must be parallel</li><li>\(p\cdot q=0\), but \(\sq{p}{q}\) can be nonzero</li><li>\(p\cdot q\) can be nonzero</li></ol>
+<p class="why">\(2p\cdot q=\ang{p}{q}\sq{q}{p}=0\) always, but \(\lambda\) and \(\lamt\) are independent for complex momenta (Example 2.9). Only for real momenta does \(|\ang{p}{q}|=|\sq{p}{q}|\) force both to vanish.</p></div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/sphere.js"></script>
+<script src="assets/tools/u02-spinors.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

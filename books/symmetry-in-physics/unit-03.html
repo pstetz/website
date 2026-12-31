@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3 · Continuous groups and Lie algebras · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 3 · Part II · Lie groups and angular momentum</p>
+<h1>Continuous groups and Lie algebras</h1>
+<p class="lede">Rotations, phase changes and translations come in a continuum, one for every setting of a dial. This unit shows that such a group is decided, near the identity, by a few matrices called generators and by their commutators. That is why angular momentum, which generates rotations, obeys \([L_x,L_y]=iL_z\), and why the rest of this book can work with the algebra of a handful of matrices.</p>
+
+<details class="notation" id="notation-3">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(\U(1)\)</td><td>the complex numbers \(e^{i\theta}\) of modulus 1 under multiplication: the group of phases</td></tr>
+<tr><td>\(R(\theta)\)</td><td>the \(2\times2\) rotation matrix by angle \(\theta\); these form \(\SO(2)\)</td></tr>
+<tr><td>\(\GL(n,\R),\ \GL(n,\C)\)</td><td>invertible real or complex \(n\times n\) matrices; \(\SL(n,\cdot)\) those with determinant 1</td></tr>
+<tr><td>\(\dim G\)</td><td>the dimension of a Lie group: its number of real parameters (Definition 3.1)</td></tr>
+<tr><td>\(O(\varepsilon^k)\)</td><td>terms at most a constant times \(\varepsilon^k\) as \(\varepsilon\to0\)</td></tr>
+<tr><td>\(e^{A}\)</td><td>the matrix exponential \(\sum_k A^k/k!\) (3.2)</td></tr>
+<tr><td>\(X,\ T_a\)</td><td>generators: Hermitian matrices with \(U(\theta)=e^{-i\theta X}\); \(T_1,\dots,T_d\) is a basis of them</td></tr>
+<tr><td>\(R_x(\theta), R_y(\theta), R_z(\theta)\)</td><td>rotations of space by \(\theta\) about the \(x\), \(y\), \(z\) axes, right-hand rule</td></tr>
+<tr><td>\(L_x, L_y, L_z\)</td><td>the generators of rotations of vectors, \((L_k)_{ij}=-i\varepsilon_{kij}\) (3.5); \(\vec L=(L_x,L_y,L_z)\)</td></tr>
+<tr><td>\(\hat n,\ \hat n\cdot\vec L\)</td><td>a unit vector (rotation axis), and the generator \(n_xL_x+n_yL_y+n_zL_z\) of rotations about it</td></tr>
+<tr><td>\(R(\theta,\hat n)\)</td><td>the rotation by \(\theta\) about \(\hat n\), \(e^{-i\theta\,\hat n\cdot\vec L}\)</td></tr>
+<tr><td>\(\varepsilon_{ijk}\)</td><td>Levi-Civita symbol: \(+1\) if \(ijk\) is an even permutation of \(123\) (or \(xyz\)), \(-1\) if odd, \(0\) if an index repeats</td></tr>
+<tr><td>\(a_ib_i\)</td><td>summation convention: a repeated index is summed over its values</td></tr>
+<tr><td>\(\mathfrak g,\ \mathfrak{so}(3),\ \mathfrak{su}(n),\dots\)</td><td>the Lie algebra of a group, written in lower-case Fraktur letters (Definition 3.3)</td></tr>
+<tr><td>\(f_{abc}\)</td><td>structure constants: \([T_a,T_b]=if_{abc}T_c\) (3.13)</td></tr>
+<tr><td>\(T_a^{\text{adj}}\)</td><td>generators of the adjoint representation, \((T_a^{\text{adj}})_{bc}=-if_{abc}\) (3.15)</td></tr>
+<tr><td>\(\vec L^2\)</td><td>the Casimir operator \(L_x^2+L_y^2+L_z^2\)</td></tr>
+<tr><td>\(\sigma_x,\sigma_y,\sigma_z\)</td><td>the Pauli matrices; \(\vec S=\vec\sigma/2\) are the spin-\(\tfrac12\) generators</td></tr>
+<tr><td>\(\Or(n),\SO(n),\U(n),\SU(n)\)</td><td>orthogonal, special orthogonal, unitary and special unitary groups (Definition 3.6)</td></tr>
+<tr><td>\(\Lambda(\eta),\ \eta\)</td><td>a Lorentz boost and its rapidity, \(v/c=\tanh\eta\)</td></tr>
+<tr><td>\(\int_G f(g)\,\dd g\)</td><td>the average of \(f\) over a compact group with its normalised invariant (Haar) measure (Definition 3.8)</td></tr>
+<tr><td>\(\dd\Omega\)</td><td>the element of solid angle, \(\sin\vartheta\,\dd\vartheta\,\dd\varphi\), for the direction of an axis</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s3-1" data-short="3.1 Groups with a dial">3.1 Groups with a dial</h2>
+
+<p>Every group in Units 1 and 2 was finite. A circle has more symmetry than that: it is unchanged by a rotation through any angle \(\theta\), so it has a symmetry for every setting of a dial. The rotations of the plane are the matrices
+\[ R(\theta)=\begin{pmatrix}\cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\cos\theta\end{pmatrix},\qquad R(\theta_1)R(\theta_2)=R(\theta_1+\theta_2),\qquad R(\theta+2\pi)=R(\theta), \]
+and they form the group \(\SO(2)\). Quantum mechanics has the same group in another guise. Multiplying a wavefunction by a constant phase \(e^{i\theta}\) changes no probability, and the phases form the group \(\U(1)=\{e^{i\theta}:\theta\in\R\}\) under multiplication. Exercise 3.1 shows that \(\U(1)\) and \(\SO(2)\) are isomorphic.</p>
+
+<p>What is new is that the elements depend <em>smoothly</em> on real numbers, and so does the product: the angle of \(R(\theta_1)R(\theta_2)\) is a smooth function of \(\theta_1\) and \(\theta_2\). That lets us use calculus on the group, and calculus is what makes continuous groups tractable.</p>
+
+<div class="box definition" id="def-lie-group">
+<p class="box-title">Definition 3.1 <span class="tag">Lie group, dimension, matrix Lie group</span></p>
+<p>A <dfn>Lie group</dfn> is a group \(G\) that is also a smooth manifold, such that multiplication \((g,h)\mapsto gh\) and inversion \(g\mapsto g^{-1}\) are smooth maps. A <dfn>smooth manifold</dfn> of dimension \(d\) is a space that looks, near each of its points, like a piece of \(\R^d\): the points near any given one are labelled by \(d\) real coordinates, and where two labellings overlap, each set of coordinates is a smooth function of the other. The <dfn>dimension</dfn> \(\dim G=d\) is the number of independent real parameters.</p>
+<p>A <dfn>matrix Lie group</dfn> is a subgroup \(G\) of \(\GL(n,\C)\), the invertible complex \(n\times n\) matrices, that is <dfn>closed</dfn>: if a sequence of elements of \(G\) converges to an invertible matrix, the limit is in \(G\).</p>
+</div>
+
+<p>The surface of a sphere is the standard example of a manifold. Near any point, latitude and longitude label it like a patch of the plane, but no single pair of coordinates covers the whole sphere smoothly: longitude is undefined at the poles. Groups behave the same way. The three Euler angles of a rotation fail where two of the turns are about the same axis; for a three-gimbal mount this is the "gimbal lock" that navigation platforms must avoid.</p>
+
+<p>Every matrix Lie group is a Lie group, a theorem of von Neumann and Cartan (a proof is in B. Hall, <em>Lie Groups, Lie Algebras, and Representations</em>, 2nd ed., 2015, ch. 3). A few Lie groups have no faithful representation by finite matrices at all, but we will not meet them. From now on "group" in this unit means a matrix Lie group, so every element is a matrix and every statement can be checked by multiplying matrices.</p>
+
+<div class="box example" id="examples-lie-groups">
+<p class="box-title">Examples · Lie groups and their dimensions</p>
+<table class="u03-table">
+<tbody><tr><th>Group</th><th>Its elements</th><th>\(\dim\)</th></tr>
+<tr><td>\(\U(1)\cong\SO(2)\)</td><td>phases \(e^{i\theta}\); rotations \(R(\theta)\) of a plane</td><td>1</td></tr>
+<tr><td>\((\R,+)\)</td><td>translations \(x\mapsto x+a\) of a line, as the matrices \(\begin{pmatrix}1&amp;a\\0&amp;1\end{pmatrix}\)</td><td>1</td></tr>
+<tr><td>\(\SO(3)\)</td><td>rotations of space (§3.3)</td><td>3</td></tr>
+<tr><td>rigid motions of space</td><td>\(\vec x\mapsto R\vec x+\vec a\), \(R\in\SO(3)\)</td><td>6</td></tr>
+<tr><td>\(\GL(n,\R)\), \(\GL(n,\C)\)</td><td>invertible real, complex \(n\times n\) matrices</td><td>\(n^2\), \(2n^2\)</td></tr>
+<tr><td>\(\SL(n,\R)\)</td><td>real \(n\times n\) matrices with determinant 1</td><td>\(n^2-1\)</td></tr>
+<tr><td>Lorentz group</td><td>rotations and boosts of spacetime (§3.6)</td><td>6</td></tr>
+<tr><td>Poincaré group</td><td>Lorentz transformations and spacetime translations</td><td>10</td></tr>
+<tr><td>a finite group</td><td>isolated points</td><td>0</td></tr>
+</tbody></table>
+<p>\(\GL(n,\R)\) has dimension \(n^2\) because a matrix near an invertible one is still invertible, so all \(n^2\) entries can vary freely. A complex entry counts as two real parameters. The single equation \(\det M=1\) removes one parameter.</p>
+</div>
+
+<p>The <em>global</em> shape of the group matters as much as its dimension. \(\U(1)\) is a circle: turning the dial through \(2\pi\) brings us back. \((\R,+)\) is a line, and no translation except \(a=0\) is the identity. A Lie group need not even be in one piece. The group \(\Or(2)\) of all real orthogonal \(2\times2\) matrices consists of the rotations and the reflections, two separate circles (Exercise 3.2); the piece containing the identity, \(\SO(2)\), is a subgroup. A finite group is a zero-dimensional Lie group: a set of isolated points.</p>
+
+<div class="exercise" id="ex-3-1">
+<p class="box-title">Exercise 3.1 <span class="tag">two names for one group</span></p>
+<p>Show that \(\phi(e^{i\theta}) = R(\theta)\) is a well-defined isomorphism from \(\U(1)\) to \(\SO(2)\). Then explain it geometrically: identify the complex number \(z=x+iy\) with the vector \((x,y)\), and work out what multiplication by \(e^{i\theta}\) does to it.</p>
+<details class="solution"><summary>Solution</summary>
+<p><b>Well defined.</b> \(e^{i\theta}=e^{i\theta'}\) exactly when \(\theta-\theta'\in2\pi\Z\), and then \(R(\theta)=R(\theta')\) because cosine and sine have period \(2\pi\). <b>Homomorphism.</b> \(e^{i\theta_1}e^{i\theta_2}=e^{i(\theta_1+\theta_2)}\), and \(R(\theta_1)R(\theta_2) = R(\theta_1+\theta_2)\) by the angle-addition formulas: the top-left entry of the product is \(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2=\cos(\theta_1+\theta_2)\), and similarly for the others. <b>Bijective.</b> Every \(R(\theta)\) is hit, and \(R(\theta)=\id\) only if \(\theta\in2\pi\Z\), that is, only if \(e^{i\theta}=1\); so the kernel is trivial.</p>
+<p><b>Geometry.</b> \(e^{i\theta}(x+iy) = (x\cos\theta-y\sin\theta)+i(x\sin\theta+y\cos\theta)\), which is the vector \(R(\theta)\binom{x}{y}\). Multiplying by a phase <em>is</em> rotating the complex plane.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-2">
+<p class="box-title">Exercise 3.2 <span class="tag">all of \(\Or(2)\)</span></p>
+<p>Show that every real \(2\times2\) matrix with \(M^{\mathsf T}M=\id\) is either a rotation \(R(\theta)\) (if \(\det M = 1\)) or a reflection \(\Sigma(\varphi)\) of equation (2.2) (if \(\det M=-1\)). Why can no continuous path of orthogonal matrices lead from one kind to the other?</p>
+<details class="hint"><summary>Hint</summary><p>\(M^{\mathsf T}M=\id\) says that the columns are orthonormal.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>The first column is a unit vector, so it is \((\cos\theta,\sin\theta)\) for some \(\theta\). The second is a unit vector orthogonal to it, so it is \(\pm(-\sin\theta,\cos\theta)\). The plus sign gives \(R(\theta)\), with determinant \(\cos^2\theta+\sin^2\theta=1\). The minus sign gives \(\begin{pmatrix}\cos\theta&amp;\sin\theta\\ \sin\theta&amp;-\cos\theta\end{pmatrix}\), with determinant \(-1\); this is \(\Sigma(\theta/2)\), the reflection in the line at angle \(\theta/2\).</p>
+<p>The determinant is a continuous function of the entries, and on \(\Or(2)\) it takes only the values \(\pm1\) (since \(\det(M^{\mathsf T}M)=(\det M)^2=1\)). A continuous path from \(\det=1\) to \(\det=-1\) would have to pass through values in between. So \(\Or(2)\) is two circles, the rotations and the reflections, each one-dimensional.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-2" data-short="3.2 Generators">3.2 Generators and the exponential map</h2>
+
+<p>A large rotation can be built from many small ones, and a small rotation differs from doing nothing by an amount proportional to the angle. The coefficient of proportionality is the most important object in this unit.</p>
+
+<div class="box definition" id="def-generator">
+<p class="box-title">Definition 3.2 <span class="tag">one-parameter subgroup, generator</span></p>
+<p>A <dfn>one-parameter subgroup</dfn> of a matrix group \(G\) is a differentiable map \(\theta\mapsto U(\theta)\) from \(\R\) to \(G\) with
+\[ U(\theta_1)\,U(\theta_2)=U(\theta_1+\theta_2)\qquad\text{for all }\theta_1,\theta_2, \]
+so that \(U(0)=\id\). Its <dfn>generator</dfn> is the matrix \(X = i\,U'(0)\), where the prime is \(\dd/\dd\theta\). By Taylor's theorem, for a small angle \(\delta\theta\)
+\[ U(\delta\theta)=\id-i\,\delta\theta\,X+O(\delta\theta^2). \tag{3.1}\]
+Here \(O(\delta\theta^2)\) stands for terms whose size is at most a constant times \(\delta\theta^2\).</p>
+</div>
+
+<p>To rebuild \(U(\theta)\) from \(X\) we need the exponential of a matrix. For any square matrix \(A\),
+\[ e^{A} = \sum_{k=0}^{\infty}\frac{A^k}{k!} = \id + A + \frac{A^2}{2} + \frac{A^3}{6} + \cdots \tag{3.2}\]
+</p>
+
+<div class="box theorem" id="thm-3-1">
+<p class="box-title">Theorem 3.1 <span class="tag">the matrix exponential</span></p>
+<p>The series (3.2) converges for every square matrix \(A\), and</p>
+<ol>
+<li>\(\dfrac{\dd}{\dd\theta}e^{\theta A} = A\,e^{\theta A} = e^{\theta A}A\);</li>
+<li>if \(AB=BA\), then \(e^{A+B}=e^Ae^B\); in particular \(e^{\theta A}e^{\varphi A}=e^{(\theta+\varphi)A}\) and \((e^{A})^{-1}=e^{-A}\), so \(e^A\) is always invertible;</li>
+<li>\(Se^AS^{-1}=e^{SAS^{-1}}\) for invertible \(S\), and \((e^A)^\dagger=e^{A^\dagger}\);</li>
+<li>\(e^{A}=\lim_{N\to\infty}\left(\id+A/N\right)^N\).</li>
+</ol>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>Convergence.</b> Use the norm \(\|A\|=(\sum_{ij}|A_{ij}|^2)^{1/2}\). The Cauchy–Schwarz inequality applied to each entry \(\sum_k A_{ik}B_{kj}\) gives \(\|AB\|\le\|A\|\,\|B\|\), so \(\|A^k/k!\|\le\|A\|^k/k!\). These numbers sum to \(e^{\|A\|}\), so the series converges absolutely, entry by entry.</p>
+<p><b>1.</b> A power series may be differentiated term by term inside its range of convergence: \(\frac{\dd}{\dd\theta}\sum_k\theta^kA^k/k! = \sum_{k\ge1}\theta^{k-1}A^k/(k-1)! = A\,e^{\theta A}\), and \(A\) can equally be taken out on the right. <b>2.</b> When \(AB=BA\) the binomial theorem holds, \((A+B)^n=\sum_k\binom nk A^kB^{n-k}\), so \(e^{A+B}=\sum_n\sum_{k}\frac{A^k}{k!}\frac{B^{n-k}}{(n-k)!}\), which is the product of the two series (absolute convergence allows the rearrangement). \(A\) and \(-A\) commute, so \(e^Ae^{-A}=e^{0}=\id\). <b>3.</b> \((SAS^{-1})^k=SA^kS^{-1}\) and \((A^k)^\dagger=(A^\dagger)^k\), term by term. <b>4.</b> By the binomial theorem \((\id+A/N)^N=\sum_{k=0}^N c_{N,k}A^k\) with \(c_{N,k}=\binom Nk N^{-k}=\frac1{k!}(1-\frac1N)(1-\frac2N)\cdots(1-\frac{k-1}N)\). Each \(c_{N,k}\) lies between \(0\) and \(1/k!\) and tends to \(1/k!\), so the difference from (3.2) is bounded by \(\sum_k(1/k!-c_{N,k})\|A\|^k\), which tends to zero.</p></div>
+
+<div class="box theorem" id="thm-3-2">
+<p class="box-title">Theorem 3.2 <span class="tag">one-parameter subgroups are exponentials</span></p>
+<p>If \(U(\theta)\) is a one-parameter subgroup with generator \(X\), then
+\[ U(\theta)=e^{-i\theta X}\qquad\text{for all }\theta. \tag{3.3}\]
+Conversely, for any matrix \(X\), \(\theta\mapsto e^{-i\theta X}\) is a one-parameter subgroup of \(\GL(n,\C)\) with generator \(X\). As a consequence,
+\[ e^{-i\theta X}=\lim_{N\to\infty}\Bigl(\id-\frac{i\theta}{N}X\Bigr)^N : \tag{3.4}\]
+a finite transformation is the product of \(N\) small ones, each of the form (3.1).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Differentiate \(U(\theta+\delta)=U(\delta)U(\theta)\) with respect to \(\delta\) at \(\delta=0\): \(U'(\theta) = U'(0)\,U(\theta)=-iX\,U(\theta)\). Now let \(V(\theta)=e^{i\theta X}U(\theta)\). By Theorem 3.1, \(V'(\theta) = e^{i\theta X}(iX)U(\theta)+e^{i\theta X}(-iX)U(\theta)=0\), so \(V(\theta)=V(0)=\id\) and \(U(\theta)=(e^{i\theta X})^{-1}=e^{-i\theta X}\). The converse is Theorem 3.1(2) and (1), and (3.4) is Theorem 3.1(4) with \(A=-i\theta X\).</p></div>
+
+<p>Figure 3.1 shows both ideas in the simplest case. The tangent line to the circle at \(1\) is \(\{1+i\theta\}\), and the exponential wraps it round the circle, \(1+i\theta\mapsto e^{i\theta}\), keeping the arc length equal to \(\theta\). Compounding \(N\) small steps \((1+i\theta/N)\) gives a polygon that approaches the arc.</p>
+
+<figure class="fig" id="fig-3-1">
+<svg viewBox="0 0 580 300" width="580" role="img" aria-label="The exponential map wraps the tangent line round the unit circle; compounding small steps approaches the arc">
+<g style="stroke: var(--rule)" stroke-width="1"><line x1="25" y1="160" x2="265" y2="160"></line><line x1="140" y1="275" x2="140" y2="35"></line></g>
+<circle cx="140" cy="160" r="90" fill="none" style="stroke: var(--ink-3)" stroke-width="1.4"></circle>
+<line x1="230" y1="250" x2="230" y2="14.2" style="stroke: var(--c2)" stroke-width="2"></line>
+<path d="M230 160 L229.9 156.6 L229.7 153.3 L229.4 149.9 L229 146.6 L228.4 143.2 L227.7 139.9 L226.9 136.6 L226 133.4 L224.9 130.2 L223.7 127 L222.5 123.9 L221 120.9 L219.5 117.8 L217.9 114.9 L216.1 112 L214.3 109.2 L212.3 106.4 L210.3 103.8 L208.1 101.2 L205.9 98.7 L203.5 96.2 L201.1 93.9 L198.5 91.6 L195.9 89.5 L193.3 87.5 L190.5 85.5 L187.7 83.7 L184.8 81.9 L181.8 80.3 L178.8 78.8 L175.7 77.4 L172.6 76.1 L169.4 75 L166.2 73.9 L163 73 L159.7 72.2 L156.4 71.5 L153.1 71 L149.7 70.5 L146.4 70.2" fill="none" style="stroke: var(--accent)" stroke-width="3"></path>
+<line x1="230" y1="115" x2="219" y2="116.9" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></line><circle cx="230" cy="115" r="3.5" style="fill: var(--c2)"></circle><circle cx="219" cy="116.9" r="3.5" style="fill: var(--accent)"></circle><text x="238" y="119" font-size="12" class="svg-ink2">θ = 0.5</text>
+<line x1="230" y1="70" x2="188.6" y2="84.3" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></line><circle cx="230" cy="70" r="3.5" style="fill: var(--c2)"></circle><circle cx="188.6" cy="84.3" r="3.5" style="fill: var(--accent)"></circle><text x="238" y="74" font-size="12" class="svg-ink2">θ = 1</text>
+<line x1="230" y1="25" x2="146.4" y2="70.2" style="stroke: var(--ink-3)" stroke-width="1" stroke-dasharray="3 3"></line><circle cx="230" cy="25" r="3.5" style="fill: var(--c2)"></circle><circle cx="146.4" cy="70.2" r="3.5" style="fill: var(--accent)"></circle><text x="238" y="29" font-size="12" class="svg-ink2">θ = 1.5</text>
+<circle cx="230" cy="160" r="3.5" class="svg-ink"></circle><text x="238" y="176" font-size="13" class="svg-ink2 serif">1</text>
+<text x="238" y="18.2" font-size="14" style="fill: var(--c2)" class="serif">1 + iθ</text>
+<text x="166" y="56" font-size="14" style="fill: var(--accent)" class="serif">e<tspan baseline-shift="super" font-size="10">iθ</tspan></text>
+<text x="136" y="176" font-size="12" text-anchor="end" class="svg-ink3 serif">0</text>
+<text x="140" y="290" font-size="13" text-anchor="middle" class="svg-ink2">tangent line → circle</text>
+<g style="stroke: var(--rule)" stroke-width="1"><line x1="360" y1="255" x2="550" y2="255"></line><line x1="380" y1="275" x2="380" y2="15"></line></g>
+<path d="M520 255 L519.9 249.5 L519.6 244 L519 238.5 L518.3 233.1 L517.3 227.7 L516.1 222.3 L514.7 217 L513.1 211.7 L511.3 206.5 L509.3 201.4 L507.1 196.4 L504.7 191.4 L502.1 186.6 L499.4 181.9 L496.4 177.2 L493.3 172.7 L489.9 168.3 L486.5 164.1 L482.8 160 L479 156 L475 152.2 L470.9 148.5 L466.7 145.1 L462.3 141.7 L457.8 138.6 L453.1 135.6 L448.4 132.9 L443.6 130.3 L438.6 127.9 L433.6 125.7 L428.5 123.7 L423.3 121.9 L418 120.3 L412.7 118.9 L407.3 117.7 L401.9 116.7 L396.5 116 L391 115.4 L385.5 115.1 L380 115" fill="none" style="stroke: var(--accent)" stroke-width="3"></path>
+<polyline points="520,255 520,35.1" fill="none" style="stroke: var(--c6)" stroke-width="2" stroke-linejoin="round"></polyline><circle cx="520" cy="35.1" r="3" style="fill: var(--c6)"></circle>
+<polyline points="520,255 520,145 433.6,35.1" fill="none" style="stroke: var(--c3)" stroke-width="2" stroke-linejoin="round"></polyline><circle cx="520" cy="145" r="3" style="fill: var(--c3)"></circle><circle cx="433.6" cy="35.1" r="3" style="fill: var(--c3)"></circle>
+<polyline points="520,255 520,200 498.4,145 455.2,98.5 393.8,69" fill="none" style="stroke: var(--c4)" stroke-width="2" stroke-linejoin="round"></polyline><circle cx="520" cy="200" r="3" style="fill: var(--c4)"></circle><circle cx="498.4" cy="145" r="3" style="fill: var(--c4)"></circle><circle cx="455.2" cy="98.5" r="3" style="fill: var(--c4)"></circle><circle cx="393.8" cy="69" r="3" style="fill: var(--c4)"></circle>
+<polyline points="520,255 520,241.3 518.7,227.5 516,213.9 511.9,200.6 506.6,187.6 500,175.2 492.1,163.4 483.1,152.4 473.1,142.3 462,133.1 450,125.1 437.3,118.2 423.8,112.6 409.9,108.3 395.5,105.4 380.8,103.8" fill="none" style="stroke: var(--c2)" stroke-width="2" stroke-linejoin="round"></polyline><circle cx="520" cy="241.3" r="1.8" style="fill: var(--c2)"></circle><circle cx="518.7" cy="227.5" r="1.8" style="fill: var(--c2)"></circle><circle cx="516" cy="213.9" r="1.8" style="fill: var(--c2)"></circle><circle cx="511.9" cy="200.6" r="1.8" style="fill: var(--c2)"></circle><circle cx="506.6" cy="187.6" r="1.8" style="fill: var(--c2)"></circle><circle cx="500" cy="175.2" r="1.8" style="fill: var(--c2)"></circle><circle cx="492.1" cy="163.4" r="1.8" style="fill: var(--c2)"></circle><circle cx="483.1" cy="152.4" r="1.8" style="fill: var(--c2)"></circle><circle cx="473.1" cy="142.3" r="1.8" style="fill: var(--c2)"></circle><circle cx="462" cy="133.1" r="1.8" style="fill: var(--c2)"></circle><circle cx="450" cy="125.1" r="1.8" style="fill: var(--c2)"></circle><circle cx="437.3" cy="118.2" r="1.8" style="fill: var(--c2)"></circle><circle cx="423.8" cy="112.6" r="1.8" style="fill: var(--c2)"></circle><circle cx="409.9" cy="108.3" r="1.8" style="fill: var(--c2)"></circle><circle cx="395.5" cy="105.4" r="1.8" style="fill: var(--c2)"></circle><circle cx="380.8" cy="103.8" r="1.8" style="fill: var(--c2)"></circle>
+<text x="528" y="39.1" font-size="12" style="fill: var(--c6)" class="serif">N = 1</text>
+<text x="425.6" y="27.1" font-size="12" text-anchor="end" style="fill: var(--c3)" class="serif">N = 2</text>
+<text x="383.8" y="63" font-size="12" text-anchor="end" style="fill: var(--c4)" class="serif">N = 4</text>
+<text x="370.8" y="107.8" font-size="12" text-anchor="end" style="fill: var(--c2)" class="serif">N = 16</text>
+<circle cx="380" cy="115" r="4" style="fill: var(--accent)"></circle><text x="389" y="131" font-size="14" style="fill: var(--accent)" class="serif">i</text>
+<text x="524" y="271" font-size="13" class="svg-ink2 serif">1</text>
+<text x="450" y="290" font-size="13" text-anchor="middle" class="svg-ink2">(1 + iθ/N)<tspan baseline-shift="super" font-size="10">N</tspan>, θ = π/2</text>
+</svg>
+<figcaption><b>Figure 3.1</b> Left: the exponential map for \(\U(1)\). The point \(1+i\theta\) on the tangent line (blue) is sent to \(e^{i\theta}\) on the circle (red), the arc of length \(\theta\); the dotted lines join \(\theta = 0.5, 1, 1.5\) to their images. Right: the products \((1+i\theta/N)^N\) for \(\theta=\pi/2\) and \(N=1,2,4,16\). Each factor rotates by \(\arctan(\theta/N)\) and stretches by \((1+\theta^2/N^2)^{1/2}\); as \(N\) grows the polygon closes in on the quarter circle and its end approaches \(e^{i\pi/2}=i\), as (3.4) says. All points are computed, not sketched.</figcaption>
+</figure>
+
+<p>Which generators give which groups? If \(X\) is <dfn>Hermitian</dfn> (\(X^\dagger = X\)), Theorem 3.1(3) gives \((e^{-i\theta X})^\dagger=e^{i\theta X}=(e^{-i\theta X})^{-1}\), so \(e^{-i\theta X}\) is unitary; the converse also holds (Exercise 3.5). That is the reason for the factor \(-i\) in (3.1): it makes the generators of unitary symmetries Hermitian, and Hermitian operators are the observables of quantum mechanics.</p>
+
+<div class="box note" id="conv-generators">
+<p class="box-title">Convention · physicists' generators and mathematicians' generators</p>
+<p>We write group elements as \(e^{-i\theta X}\) with \(X\) Hermitian, as physics books do. Most mathematics books write \(e^{\theta A}\) and call \(A=-iX\) the generator; for unitary groups \(A\) is anti-Hermitian (\(A^\dagger=-A\)). The two conventions differ by a factor of \(i\) in every bracket: if \([X_a,X_b]=if_{abc}X_c\), then \(A_a=-iX_a\) obeys \([A_a,A_b]=(-i)^2[X_a,X_b]=f_{abc}A_c\). We keep the physicists' \(i\) throughout the book.</p>
+</div>
+
+<p><b>Example: \(\SO(2)\).</b> Differentiating \(R(\theta)\) at \(\theta=0\) gives the generator
+\[ X = i\,R'(0) = i\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix} = \begin{pmatrix}0&amp;-i\\ i&amp;0\end{pmatrix}, \]
+a Hermitian matrix with \(X^2=\id\). In the exponential series the even powers are \(\id\) and the odd powers are \(X\), so
+\[ e^{-i\theta X} = \Bigl(1-\frac{\theta^2}{2!}+\cdots\Bigr)\id - i\Bigl(\theta-\frac{\theta^3}{3!}+\cdots\Bigr)X = \cos\theta\,\id - i\sin\theta\,X = R(\theta), \]
+as Theorem 3.2 promises. This \(X\) will reappear in Unit 4 as the Pauli matrix \(\sigma_y\). For \(\U(1)\) itself the generator is a number: a state of charge \(q\) changes by the phase \(e^{-iq\theta}\), with generator \(q\).</p>
+
+<div class="box physics" id="phys-generators">
+<p class="box-title">Physics · generators you already know</p>
+<p><b>Translations.</b> Shifting a wavefunction to the right by \(a\) gives \(\psi(x-a)\). By Taylor's theorem (Exercise 3.6), \(\psi(x-a) = e^{-a\,\dd/\dd x}\psi(x)=e^{-iap/\hbar}\psi(x)\), where \(p=-i\hbar\,\dd/\dd x\) is the momentum operator. Momentum is the generator of translations.</p>
+<p><b>Time.</b> The Schrödinger equation \(i\hbar\,\partial_t\psi = H\psi\) is (3.1) for time evolution: \(\psi(t)=e^{-iHt/\hbar}\psi(0)\). The Hamiltonian generates translations in time.</p>
+<p><b>Rotations about \(z\).</b> In spherical coordinates, turning a wavefunction by \(\alpha\) about the \(z\) axis gives \(\psi(r,\vartheta,\varphi-\alpha)=e^{-i\alpha L_z/\hbar}\psi\), with \(L_z=-i\hbar\,\partial/\partial\varphi\), the \(z\) component of orbital angular momentum.</p>
+<p><b>Noether's theorem, quantum form.</b> Suppose \(H\) commutes with \(U(\theta)=e^{-i\theta X}\) for every \(\theta\). Differentiating \(HU(\theta)=U(\theta)H\) at \(\theta=0\) gives \([H,X]=0\); conversely, \([H,X]=0\) implies that \(H\) commutes with every power of \(X\), hence with \(U(\theta)\). By Ehrenfest's theorem \(\frac{\dd}{\dd t}\langle X\rangle = \frac i\hbar\langle[H,X]\rangle=0\). So a continuous symmetry and a conserved quantity are the same thing, and the conserved quantity is the generator: translation invariance conserves momentum, rotation invariance conserves angular momentum, and invariance under time translation conserves energy.</p>
+<p>The factors of \(\hbar\) are there because \(p\), \(H\) and \(L_z\) carry units. In this unit generators are dimensionless matrices; from Unit 4 on we set \(\hbar=1\), and the two agree.</p>
+</div>
+
+<div class="exercise" id="ex-3-3">
+<p class="box-title">Exercise 3.3 <span class="tag">exponentials need not multiply</span></p>
+<p>Let \(A=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\) and \(B=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\). Compute \(e^A\), \(e^B\), \(e^Ae^B\) and \(e^{A+B}\), and check that \(e^Ae^B\ne e^{A+B}\). Which hypothesis of Theorem 3.1(2) fails?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(A^2=0\), so the series stops: \(e^A=\id+A=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}\), and likewise \(e^B=\begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix}\). Then \(e^Ae^B=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}\). On the other hand \(A+B=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\) squares to \(\id\), so as in the \(\SO(2)\) example \(e^{A+B}=\cosh1\,\id+\sinh1\,(A+B)\approx\begin{pmatrix}1.543&amp;1.175\\1.175&amp;1.543\end{pmatrix}\). They differ because \(AB=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}\ne BA=\begin{pmatrix}0&amp;0\\0&amp;1\end{pmatrix}\). Even the order matters: \(e^Be^A=\begin{pmatrix}1&amp;1\\1&amp;2\end{pmatrix}\). §3.4 measures the failure.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-4">
+<p class="box-title">Exercise 3.4 <span class="tag">compounding a rotation</span></p>
+<p>Compute the modulus and argument of \((1+i\theta/N)^N\) for \(\theta=\pi/2\) and \(N=10\). Then show that for fixed \(\theta\) the modulus is \(1+\theta^2/(2N)+O(1/N^2)\) and the argument is \(\theta-\theta^3/(3N^2)+O(1/N^4)\). Which converges faster?</p>
+<details class="solution"><summary>Solution</summary>
+<p>One factor has modulus \(\sqrt{1+\theta^2/N^2}\) and argument \(\arctan(\theta/N)\); the product multiplies moduli and adds arguments. With \(\theta/N=\pi/20=0.15708\): modulus \((1+0.024674)^{5}=1.130\), argument \(10\arctan(0.15708)=1.5581\) rad \(=89.27^\circ\) (the exact values are \(1\) and \(90^\circ\)). In general \(\ln(\text{modulus})=\tfrac N2\ln(1+\theta^2/N^2)=\theta^2/(2N)+O(1/N^3)\), so the modulus is \(1+\theta^2/(2N)+O(1/N^2)\). The argument is \(N\arctan(\theta/N) = N(\theta/N-\theta^3/3N^3+\cdots)=\theta-\theta^3/(3N^2)+\cdots\). The angle is right to order \(1/N^2\); the length error, order \(1/N\), converges more slowly. Each step along the tangent overshoots the circle slightly, and the overshoots accumulate.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-5">
+<p class="box-title">Exercise 3.5 <span class="tag">unitary groups have Hermitian generators</span></p>
+<p>Show that if \(e^{-i\theta X}\) is unitary for every real \(\theta\), then \(X\) is Hermitian. What goes wrong with \(X=\begin{pmatrix}i&amp;0\\0&amp;0\end{pmatrix}\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Differentiate \(U(\theta)^\dagger U(\theta)=\id\) at \(\theta=0\), where \(U(0)=\id\) and \(U'(0)=-iX\): \((-iX)^\dagger+(-iX) = iX^\dagger - iX=0\), so \(X^\dagger=X\). For the given \(X\), \(e^{-i\theta X}=\diag(e^{\theta},1)\), which stretches vectors and is not unitary; a non-real eigenvalue \(\lambda\) of \(X\) gives an eigenvalue \(e^{-i\theta\lambda}\) of modulus \(e^{\theta\,\mathrm{Im}\lambda}\ne1\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-6">
+<p class="box-title">Exercise 3.6 <span class="tag">momentum moves wavefunctions</span></p>
+<p>For a polynomial \(\psi\), show that \(e^{-a\,\dd/\dd x}\psi(x)=\psi(x-a)\). Explain why the minus sign moves the graph to the right, and write the result with \(p=-i\hbar\,\dd/\dd x\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(e^{-a\,\dd/\dd x}\psi=\sum_k\frac{(-a)^k}{k!}\psi^{(k)}(x)\), which is the Taylor series of \(\psi\) about \(x\) evaluated at \(x-a\); for a polynomial it terminates, so there is no question of convergence. The new function takes at \(x\) the value the old one had at \(x-a\): a feature that sat at \(x_0\) now sits at \(x_0+a\), to the right. Since \(-a\,\dd/\dd x = -ia(-i\hbar\,\dd/\dd x)/\hbar=-iap/\hbar\), this is \(e^{-iap/\hbar}\psi(x)=\psi(x-a)\): the form (3.3) with generator \(p/\hbar\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-3" data-short="3.3 Rotations in 3D">3.3 Rotations in three dimensions</h2>
+
+<p>A rotation of space keeps lengths and angles and does not turn a right hand into a left hand. As matrices acting on column vectors \(\vec v=(v_x,v_y,v_z)\), these are
+\[ \SO(3)=\{R \text{ real } 3\times3 : R^{\mathsf T}R=\id,\ \det R=1\}. \]
+\(R^{\mathsf T}R=\id\) says that \(R\vec u\cdot R\vec v=\vec u\cdot\vec v\) for all vectors; \(\det R=1\) excludes reflections. The equation \(R^{\mathsf T}R=\id\) is symmetric, so it imposes 6 conditions on the 9 entries, leaving \(\dim\SO(3)=3\).</p>
+
+<p>The rotations about the coordinate axes, by angle \(\theta\) with the right-hand rule, are
+\[ R_x(\theta)=\begin{pmatrix}1&amp;0&amp;0\\0&amp;c&amp;-s\\0&amp;s&amp;c\end{pmatrix},\quad
+R_y(\theta)=\begin{pmatrix}c&amp;0&amp;s\\0&amp;1&amp;0\\-s&amp;0&amp;c\end{pmatrix},\quad
+R_z(\theta)=\begin{pmatrix}c&amp;-s&amp;0\\s&amp;c&amp;0\\0&amp;0&amp;1\end{pmatrix}, \]
+with \(c=\cos\theta\), \(s=\sin\theta\). Each is a one-parameter subgroup, and its generator \(L_k=iR_k'(0)\) is
+\[ L_x=\begin{pmatrix}0&amp;0&amp;0\\0&amp;0&amp;-i\\0&amp;i&amp;0\end{pmatrix},\quad
+L_y=\begin{pmatrix}0&amp;0&amp;i\\0&amp;0&amp;0\\-i&amp;0&amp;0\end{pmatrix},\quad
+L_z=\begin{pmatrix}0&amp;-i&amp;0\\i&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}. \]
+All three are summarised by one formula with the Levi-Civita symbol:
+\[ (L_k)_{ij}=-i\,\varepsilon_{kij}. \tag{3.5}\]
+For instance \((L_z)_{xy}=-i\varepsilon_{zxy}=-i\). The generators are Hermitian, as they must be for a group of real orthogonal (hence unitary) matrices, and purely imaginary, because the rotations are real.</p>
+
+<p>A rotation about any axis \(\hat n\) has the generator \(\hat n\cdot\vec L=n_xL_x+n_yL_y+n_zL_z\). With the summation convention, \(\bigl((\hat n\cdot\vec L)\vec v\bigr)_i=-i\varepsilon_{kij}n_kv_j=i(\hat n\times\vec v)_i\) (Exercise 3.8). So the real matrix \(N=-i\,\hat n\cdot\vec L\) is "take the cross product with \(\hat n\)", \(N\vec v=\hat n\times\vec v\), and
+\[ R(\theta,\hat n)=e^{-i\theta\,\hat n\cdot\vec L}=e^{\theta N}. \tag{3.6}\]
+For small \(\theta\) this moves \(\vec v\) by \(\theta\,\hat n\times\vec v\), at right angles to both the axis and the vector, as a rotation should. The exponential series can be summed in closed form because \(N^2\vec v=\hat n\times(\hat n\times\vec v)=-\vec v_\perp\), minus the part of \(\vec v\) perpendicular to \(\hat n\), so that \(N^3=-N\). Grouping odd and even powers as in the \(\SO(2)\) example gives <dfn>Rodrigues' formula</dfn>
+\[ R(\theta,\hat n)=\id+\sin\theta\,N+(1-\cos\theta)\,N^2,\qquad R\vec v=\vec v_\parallel+\cos\theta\,\vec v_\perp+\sin\theta\,\hat n\times\vec v, \tag{3.7}\]
+where \(\vec v_\parallel=(\hat n\cdot\vec v)\hat n\). Figure 3.2 shows the geometry: the part along the axis is untouched, and the perpendicular part turns through \(\theta\) in the plane spanned by \(\vec v_\perp\) and \(\hat n\times\vec v\). Taking the trace (\(\Tr N=0\), \(\Tr N^2=-2\)) gives
+\[ \Tr R(\theta,\hat n)=1+2\cos\theta, \tag{3.8}\]
+which reads off the angle of any rotation matrix without finding its axis.</p>
+
+<figure class="fig" id="fig-3-2">
+<svg viewBox="0 0 440 300" width="440" role="img" aria-label="Rodrigues formula: the rotated vector decomposed along the axis, along v-perp and along n cross v">
+<path d="M361.7 145.3 L362.5 140.5 L362.1 135.7 L360.7 130.9 L358.1 126.2 L354.5 121.5 L349.7 117.1 L344 112.7 L337.3 108.6 L329.6 104.8 L321.1 101.2 L311.8 97.8 L301.7 94.8 L291 92.2 L279.7 89.9 L267.9 87.9 L255.7 86.4 L243.1 85.3 L230.4 84.6 L217.6 84.3 L204.7 84.4 L191.9 85 L179.3 85.9 L167 87.3 L155 89.1 L143.5 91.2 L132.5 93.7 L122.2 96.6 L112.5 99.8 L103.7 103.3 L95.7 107.1 L88.6 111.1 L82.4 115.3 L77.3 119.7 L73.2 124.3 L70.2 129 L68.3 133.8 L67.5 138.6 L67.9 143.4 L69.3 148.2 L71.9 152.9 L75.5 157.5 L80.3 162 L86 166.3 L92.7 170.4 L100.4 174.3 L108.9 177.9 L118.2 181.2 L128.3 184.2 L139 186.9 L150.3 189.2 L162.1 191.1 L174.3 192.6 L186.9 193.8 L199.6 194.5 L212.4 194.8 L225.3 194.7 L238.1 194.1 L250.7 193.1 L263 191.8 L275 190 L286.5 187.9 L297.5 185.3 L307.8 182.5 L317.5 179.3 L326.3 175.8 L334.3 172 L341.4 168 L347.6 163.8 L352.7 159.3 L356.8 154.8 L359.8 150.1 L361.7 145.3 Z" style="fill: var(--shade); stroke: var(--ink-3)" stroke-width="1.2" stroke-dasharray="5 4"></path>
+<line x1="215" y1="254.4" x2="215" y2="46.5" style="stroke: var(--ink-2)" stroke-width="1.6"></line><polygon points="215,46.5 218.8,55.5 211.2,55.5" style="fill: var(--ink-2)"></polygon>
+<text x="225" y="52.5" font-size="16" class="svg-ink serif">n̂</text>
+<path d="M159.8 161.8 L162.3 162.6 L164.8 163.4 L167.5 164.2 L170.2 164.9 L173 165.5 L175.8 166.1 L178.8 166.7 L181.7 167.3 L184.8 167.7 L187.9 168.2 L191 168.6 L194.2 168.9 L197.4 169.2 L200.6 169.4 L203.9 169.6 L207.2 169.8 L210.5 169.9 L213.8 169.9 L217.1 169.9 L220.4 169.9 L223.7 169.7 L226.9 169.6 L230.2 169.4 L233.4 169.1 L236.6 168.8 L239.8 168.5 L242.9 168.1 L246 167.6 L249 167.1 L252 166.6" fill="none" style="stroke: var(--accent)" stroke-width="1.6"></path>
+<text x="200.9" y="182.8" font-size="15" text-anchor="middle" style="fill: var(--accent)" class="serif">θ</text>
+<line x1="180.7" y1="153.4" x2="282.3" y2="188.7" style="stroke: var(--ink-3)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+<line x1="215" y1="139.5" x2="114.7" y2="180" style="stroke: var(--c2)" stroke-width="2.2"></line><polygon points="114.7,180 121.6,173.2 124.4,180.2" style="fill: var(--c2)"></polygon>
+<line x1="215" y1="139.5" x2="323.1" y2="177.1" style="stroke: var(--c4)" stroke-width="2.2"></line><polygon points="323.1,177.1 313.4,177.7 315.8,170.6" style="fill: var(--c4)"></polygon>
+<line x1="215" y1="238" x2="215" y2="139.5" style="stroke: var(--c5)" stroke-width="2.2"></line><polygon points="215,139.5 218.8,148.5 211.2,148.5" style="fill: var(--c5)"></polygon>
+<line x1="215" y1="238" x2="114.7" y2="180" style="stroke: var(--ink-2)" stroke-width="2"></line><polygon points="114.7,180 124.3,181.3 120.6,187.8" style="fill: var(--ink-2)"></polygon>
+<line x1="215" y1="238" x2="282.3" y2="188.7" style="stroke: var(--accent)" stroke-width="2.6"></line><polygon points="282.3,188.7 277.2,197.1 272.8,191" style="fill: var(--accent)"></polygon>
+<line x1="215" y1="139.5" x2="282.3" y2="188.7" style="stroke: var(--accent)" stroke-width="1.4" stroke-dasharray="5 3"></line><polygon points="282.3,188.7 272.8,186.4 277.2,180.3" style="fill: var(--accent)"></polygon>
+<text x="96.7" y="200" font-size="14" style="fill: var(--ink)" class="serif">v</text>
+<text x="126.7" y="162.9" font-size="14" style="fill: var(--c2)" class="serif">v<tspan dy="4" font-size="11" font-style="normal">⊥</tspan></text>
+<text x="327.1" y="193.1" font-size="14" style="fill: var(--c4)" class="serif">n̂ × v</text>
+<text x="191" y="221.3" font-size="14" style="fill: var(--c5)" class="serif">v<tspan dy="4" font-size="11" font-style="normal">‖</tspan></text>
+<text x="288.3" y="204.7" font-size="14" style="fill: var(--accent)" class="serif">Rv</text>
+<circle cx="215" cy="238" r="3" class="svg-ink"></circle><text x="207" y="254" font-size="13" class="svg-ink3 serif">0</text>
+</svg>
+<figcaption><b>Figure 3.2</b> Rodrigues' formula (3.7) for \(\theta=70^\circ\). The vector \(\vec v\) (grey) splits into \(\vec v_\parallel\) along the axis \(\hat n\) and \(\vec v_\perp\) in the plane perpendicular to it. Rotation leaves \(\vec v_\parallel\) alone and turns \(\vec v_\perp\) towards \(\hat n\times\vec v\) (green), so the tip of \(R\vec v\) (red) lies on the circle traced by the tip of \(\vec v\).</figcaption>
+</figure>
+
+<div class="box theorem" id="thm-3-3">
+<p class="box-title">Theorem 3.3 <span class="tag">Euler's rotation theorem</span></p>
+<p>Every \(R\in\SO(3)\) is a rotation \(R(\theta,\hat n)\) about some axis \(\hat n\) by some angle \(0\le\theta\le\pi\). For \(0\lt\theta\lt\pi\) the pair \((\theta,\hat n)\) is unique.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Since \(\det R=\det R^{\mathsf T}=1\),
+\( \det(R-\id)=\det\bigl(R(\id-R^{\mathsf T})\bigr)=\det(\id-R^{\mathsf T})=\det(\id-R)=(-1)^3\det(R-\id),\)
+so \(\det(R-\id)=0\) and some unit vector \(\hat n\) has \(R\hat n=\hat n\). If \(\vec v\perp\hat n\) then \(R\vec v\cdot\hat n=R\vec v\cdot R\hat n=\vec v\cdot\hat n=0\), so \(R\) maps the plane perpendicular to \(\hat n\) to itself. In an orthonormal basis \(\hat e_1,\hat e_2,\hat n\) it is block diagonal, with a \(2\times2\) orthogonal block of determinant \(\det R=1\), which by Exercise 3.2 is \(R(\theta)\) for some \(\theta\in(-\pi,\pi]\). If \(\theta\lt0\), replace \(\hat n\) by \(-\hat n\) and \(\theta\) by \(-\theta\). Uniqueness for \(0\lt\theta\lt\pi\): \(\theta\) is fixed by (3.8), and the fixed vectors of a non-trivial rotation form a single line, on which \(\sin\theta\,N=\tfrac12(R-R^{\mathsf T})\) (from (3.7)) picks the direction.</p></div>
+
+<p>So a rotation is described by three numbers, the components of the vector \(\theta\hat n\). These fill a ball of radius \(\pi\), and the description is unique except on the surface: a half turn about \(\hat n\) is the same as a half turn about \(-\hat n\), so opposite points of the surface describe the same rotation. \(\SO(3)\) is this ball with antipodal surface points glued together. The gluing has a striking physical consequence, explored in <a href="unit-04.html#s4-3">Unit 4, §4.3</a>.</p>
+
+<div class="exercise" id="ex-3-7">
+<p class="box-title">Exercise 3.7 <span class="tag">the \(z\) generator</span></p>
+<p>Write out \(L_z\) from (3.5). Show that \(L_z^3=L_z\), and use it to sum the exponential series and show that \(e^{-i\theta L_z}=R_z(\theta)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>The only non-zero entries are \((L_z)_{xy}=-i\varepsilon_{zxy}=-i\) and \((L_z)_{yx}=-i\varepsilon_{zyx}=+i\), giving the matrix above. Then \(L_z^2=\diag(1,1,0)\), the projection onto the \(xy\) plane, and \(L_z^3=L_z\). The series splits into the \(k=0\) term, the odd powers (all \(L_z\)) and the even powers \(k\ge2\) (all \(L_z^2\)):
+\[ e^{-i\theta L_z} = \id + \Bigl(-\frac{\theta^2}{2!}+\frac{\theta^4}{4!}-\cdots\Bigr)L_z^2 - i\Bigl(\theta-\frac{\theta^3}{3!}+\cdots\Bigr)L_z = \id+(\cos\theta-1)L_z^2-i\sin\theta\,L_z. \]
+In the \(xy\) block, \(\id+(\cos\theta-1)L_z^2\) contributes \(\cos\theta\) on the diagonal and \(-i\sin\theta\,L_z\) contributes \(\begin{pmatrix}0&amp;-\sin\theta\\ \sin\theta&amp;0\end{pmatrix}\); the \(zz\) entry stays 1. This is \(R_z(\theta)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-8">
+<p class="box-title">Exercise 3.8 <span class="tag">filling in Rodrigues</span></p>
+<p>(a) Show that \((\hat n\cdot\vec L)\vec v=i\,\hat n\times\vec v\). (b) Show that \(N^2\vec v=-\vec v_\perp\) and \(N^3=-N\) for \(N=-i\,\hat n\cdot\vec L\). (c) Sum the series for \(e^{\theta N}\) to obtain (3.7), and check \(\Tr N=0\), \(\Tr N^2=-2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\bigl((\hat n\cdot\vec L)\vec v\bigr)_i=n_k(L_k)_{ij}v_j=-i\varepsilon_{kij}n_kv_j\). Since \(\varepsilon_{kij}=\varepsilon_{ijk}\) (a cyclic shift) and \(\varepsilon_{ijk}n_kv_j=-\varepsilon_{ijk}n_jv_k\) (swap the names of the dummy indices \(j,k\) and use antisymmetry), this is \(+i\varepsilon_{ijk}n_jv_k=i(\hat n\times\vec v)_i\).</p>
+<p>(b) \(N\vec v=\hat n\times\vec v\), and the identity \(\vec a\times(\vec b\times\vec c)=\vec b(\vec a\cdot\vec c)-\vec c(\vec a\cdot\vec b)\) gives \(N^2\vec v=\hat n(\hat n\cdot\vec v)-\vec v=-\vec v_\perp\). Then \(N^3\vec v=\hat n\times(-\vec v_\perp)=-\hat n\times\vec v=-N\vec v\), because \(\hat n\times\vec v_\parallel=0\).</p>
+<p>(c) The powers are \(N^{2k+1}=(-1)^kN\) and \(N^{2k}=(-1)^{k-1}N^2\) for \(k\ge1\), so
+\(e^{\theta N}=\id+(\theta-\theta^3/3!+\cdots)N+(\theta^2/2!-\theta^4/4!+\cdots)N^2=\id+\sin\theta\,N+(1-\cos\theta)N^2.\)
+Applied to \(\vec v=\vec v_\parallel+\vec v_\perp\): \(\vec v+\sin\theta\,\hat n\times\vec v-(1-\cos\theta)\vec v_\perp\), which is the vector form. \(N\) is antisymmetric (\(N_{ij}=\varepsilon_{ikj}n_k\)), so its diagonal vanishes; \(-N^2\) is the projection onto a plane, whose trace is 2.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-9">
+<p class="box-title">Exercise 3.9 <span class="tag">find the axis</span></p>
+<p>The cyclic permutation matrix \(P=\begin{pmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}\) (it is \(D(r)\) of Unit 2's permutation representation) is in \(\SO(3)\). Find its rotation angle and axis.</p>
+<details class="hint"><summary>Hint</summary><p>Use (3.8) for the angle, and \(R-R^{\mathsf T}=2\sin\theta\,N\) for the axis.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(P^{\mathsf T}P=\id\) (its columns are distinct standard basis vectors) and \(\det P=+1\) (a cyclic permutation is even). \(\Tr P=0=1+2\cos\theta\) gives \(\theta=120^\circ\). Then \(P-P^{\mathsf T}=\begin{pmatrix}0&amp;-1&amp;1\\1&amp;0&amp;-1\\-1&amp;1&amp;0\end{pmatrix}=2\sin\theta\,N\), and comparing with \(N_{ij}=\varepsilon_{ikj}n_k\) (so \(N_{zy}=n_x\), \(N_{xz}=n_y\), \(N_{yx}=n_z\)) gives \(\hat n\propto(1,1,1)\), so \(\hat n=(1,1,1)/\sqrt3\) with \(\sin\theta=\sqrt3/2\). Check: \(P\) sends \(\hat x\to\hat y\to\hat z\to\hat x\), a third of a turn about the body diagonal of the cube.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-4" data-short="3.4 Rotations do not commute">3.4 Rotations that do not commute</h2>
+
+<p>Take a phone and lay it flat on a table, screen up, top edge pointing away from you. Use fixed axes: \(x\) to your right, \(y\) away from you, \(z\) up. Turn the phone \(90^\circ\) about \(x\), then \(90^\circ\) about \(y\): the screen ends up facing you and the top edge points to the right. Start again and do the two turns in the other order: now the screen faces right and the top edge points up. Tool 3.1 does the same with any two angles.</p>
+
+<div class="tool" id="tool-3-1">
+<div class="tool-head"><span>Tool 3.1 · Order matters</span><span class="hint-text">set the angles · Play · drag a view to turn the camera</span></div>
+<div class="tool-body" data-tool="u03-order"></div>
+</div>
+
+<p>The two results differ by a rotation, \(R_x(\alpha)R_y(\beta)\bigl(R_y(\beta)R_x(\alpha)\bigr)^{-1}\); for \(\alpha=\beta=90^\circ\) it is \(120^\circ\) about \((1,-1,1)/\sqrt3\). Now make the angles small. The tool's readout shows that the mismatch shrinks like the <em>product</em> \(\alpha\beta\), and that its axis swings round to \(z\). That is the general rule.</p>
+
+<div class="box theorem" id="thm-3-4">
+<p class="box-title">Theorem 3.4 <span class="tag">the group commutator to second order</span></p>
+<p>For any square matrices \(A,B\),
+\[ e^{\varepsilon A}e^{\varepsilon B}e^{-\varepsilon A}e^{-\varepsilon B}=\id+\varepsilon^2[A,B]+O(\varepsilon^3),\qquad [A,B]=AB-BA. \tag{3.9}\]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Write \(g=e^{\varepsilon A}\), \(h=e^{\varepsilon B}\); the left side is \(gh\,(hg)^{-1}\). Expanding to second order,
+\(gh=\id+\varepsilon S+\varepsilon^2P+O(\varepsilon^3)\) with \(S=A+B\), \(P=\tfrac12A^2+AB+\tfrac12B^2\), and \(hg\) is the same with \(P'=\tfrac12A^2+BA+\tfrac12B^2\). The inverse of \(\id+\varepsilon S+\varepsilon^2P'\) is \(\id-\varepsilon S+\varepsilon^2(S^2-P')+O(\varepsilon^3)\), as multiplying out confirms. Then
+\(gh(hg)^{-1}=\id+\varepsilon^2(P-S^2+S^2-P')+O(\varepsilon^3)=\id+\varepsilon^2(AB-BA)+O(\varepsilon^3).\)</p></div>
+
+<p>First-order effects always cancel in such a loop, and the commutator measures what is left. For rotations take \(A=-iL_x\), \(B=-iL_y\), so that \(e^{\varepsilon A}=R_x(\varepsilon)\). Multiplying out the matrices directly (Exercise 3.10 does it via the generators) gives
+\[ R_x(\varepsilon)R_y(\varepsilon)R_x(-\varepsilon)R_y(-\varepsilon)=R_z(\varepsilon^2)+O(\varepsilon^3)=\id-i\varepsilon^2L_z+O(\varepsilon^3). \tag{3.10}\]
+Comparing with (3.9), \(\varepsilon^2[-iL_x,-iL_y]=-\varepsilon^2[L_x,L_y]\) must equal \(-i\varepsilon^2L_z\). The same argument for each pair of axes (or the index calculation of Exercise 3.11) gives the commutation relations of angular momentum:
+\[ [L_x,L_y]=iL_z,\quad [L_y,L_z]=iL_x,\quad [L_z,L_x]=iL_y;\qquad\text{in short}\quad [L_i,L_j]=i\,\varepsilon_{ijk}L_k. \tag{3.11}\]
+In quantum mechanics these are the relations \([L_x,L_y]=i\hbar L_z\) of orbital angular momentum, with \(\hbar\) restored. They are not a special property of \(\vec r\times\vec p\): they are forced on <em>any</em> three operators that generate rotations, simply because rotations about different axes fail to commute in this particular way.</p>
+
+<p>Tool 3.2 runs the loop: \(+\varepsilon\) about \(x\), \(+\varepsilon\) about \(y\), \(-\varepsilon\) about \(x\), \(-\varepsilon\) about \(y\), in that time order. The product is \(R_y(-\varepsilon)R_x(-\varepsilon)R_y(\varepsilon)R_x(\varepsilon)\), which is (3.9) with \(A=+iL_y\), \(B=+iL_x\); so the net rotation is \(R_z(-\varepsilon^2)\), about \(-z\). For \(\varepsilon=10^\circ=0.1745\) rad the prediction is \(\varepsilon^2=0.0305\) rad \(=1.745^\circ\); the exact answer is \(1.741^\circ\), about the axis \((0.087,-0.087,-0.992)\). The log–log plot has slope 2: halving \(\varepsilon\) quarters the net rotation.</p>
+
+<div class="tool" id="tool-3-2">
+<div class="tool-head"><span>Tool 3.2 · A small loop of rotations</span><span class="hint-text">choose ε and the number of loops · Play · click the plot to set ε</span></div>
+<div class="tool-body" data-tool="u03-loop"></div>
+</div>
+
+<p>This is why small rotations seem to commute, and also why small corrections applied in a cycle add up to a slow, steady drift about the third axis. More generally, the product of two exponentials is again an exponential whose exponent is built only from commutators. This is the <dfn>Baker–Campbell–Hausdorff (BCH) formula</dfn>:
+\[ e^Xe^Y=\exp\Bigl(X+Y+\tfrac12[X,Y]+\tfrac1{12}\bigl([X,[X,Y]]+[Y,[Y,X]]\bigr)+\cdots\Bigr), \tag{3.12}\]
+where every omitted term is a nested commutator of higher order (Hall, ch. 5, proves this and gives the general term). Exercise 3.13 checks the second-order term. The message is that near the identity the multiplication table of the group is decided by the commutators of its generators.</p>
+
+<div class="box physics" id="phys-steering">
+<p class="box-title">Physics · steering by commutators</p>
+<p>A car cannot move sideways, yet it can be parked in a gap beside the kerb. Its two controls, steer and drive, generate motions in configuration space (position \(x,y\), heading, steering angle), and their commutator is a new direction of motion. In E. Nelson's account (<em>Tensor Analysis</em>, 1967), the commutator of steer and drive is "wriggle", a rotation of the car about a point, and the commutator of wriggle and drive is "slide", a sideways translation. A parking manoeuvre is a loop of controls like Tool 3.2, and the gain per loop is second order in the size of each move, which is why parking takes several back-and-forth shuffles. The general statement, the Chow–Rashevskii theorem of control theory, says that if the controls and their repeated commutators span every direction, every nearby configuration can be reached.</p>
+<p>The same holds for a spacecraft that can apply torques about only two body axes: loops of turns about \(x\) and \(y\) produce rotation about \(z\) through \([L_x,L_y]=iL_z\), so its full orientation can still be controlled.</p>
+</div>
+
+<div class="exercise" id="ex-3-10">
+<p class="box-title">Exercise 3.10 <span class="tag">one commutator by hand</span></p>
+<p>Multiply the matrices \(L_x\) and \(L_y\) to verify \([L_x,L_y]=iL_z\). Then use (3.9) to confirm (3.10) to second order.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(L_xL_y=\begin{pmatrix}0&amp;0&amp;0\\-1&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}\) (the only non-zero product pairs row \(y\) of \(L_x\), \((0,0,-i)\), with column \(x\) of \(L_y\), \((0,0,-i)^{\mathsf T}\), giving \((-i)(-i)=-1\)), and \(L_yL_x=\begin{pmatrix}0&amp;-1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}\). So \([L_x,L_y]=\begin{pmatrix}0&amp;1&amp;0\\-1&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}=i\begin{pmatrix}0&amp;-i&amp;0\\i&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}=iL_z\). With \(A=-iL_x\), \(B=-iL_y\), (3.9) gives \(\id+\varepsilon^2(-i)^2\,iL_z=\id-i\varepsilon^2L_z\), which is \(R_z(\varepsilon^2)\) to second order by (3.1).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-11">
+<p class="box-title">Exercise 3.11 <span class="tag">all commutators at once</span></p>
+<p>Using (3.5) and the identity \(\varepsilon_{kij}\varepsilon_{kab}=\delta_{ia}\delta_{jb}-\delta_{ib}\delta_{ja}\), prove \([L_i,L_j]=i\varepsilon_{ijk}L_k\) for all \(i,j\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\((L_iL_j)_{ab}=(L_i)_{ac}(L_j)_{cb}=(-i)^2\varepsilon_{iac}\varepsilon_{jcb}=-\varepsilon_{cia}\varepsilon_{cbj}\), after cyclic shifts that bring the summed index \(c\) to the front. The identity turns this into \(-(\delta_{ib}\delta_{aj}-\delta_{ij}\delta_{ab})\). Subtracting the same expression with \(i\leftrightarrow j\), the \(\delta_{ij}\delta_{ab}\) terms cancel and
+\[ ([L_i,L_j])_{ab}=\delta_{ia}\delta_{jb}-\delta_{ib}\delta_{ja}. \]
+On the other side, \(i\varepsilon_{ijk}(L_k)_{ab}=i(-i)\varepsilon_{ijk}\varepsilon_{kab}=\varepsilon_{kij}\varepsilon_{kab}=\delta_{ia}\delta_{jb}-\delta_{ib}\delta_{ja}\), the same.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-12">
+<p class="box-title">Exercise 3.12 <span class="tag">rotations you can feel</span></p>
+<p>Do the phone experiment at the start of this section by hand and check it with Tool 3.1. Then estimate, using (3.9), the net rotation from a loop of four \(10^\circ\) turns, \(+x\), \(+y\), \(-x\), \(-y\) in that time order. Roughly how many loops turn the phone a quarter turn about the vertical, and which way?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(x\) then \(y\) is the product \(R_y(90^\circ)R_x(90^\circ)\): the first turn tips the screen to face you (\(\hat z\to-\hat y\)) and stands the top edge up (\(\hat y\to\hat z\)); the second leaves \(-\hat y\) alone and swings \(\hat z\) to \(+\hat x\). So the screen faces you and the top points right. In the other order the screen first faces right (\(\hat z\to\hat x\)) and the turn about \(x\) then stands the top edge up. Finite rotations do not commute.</p>
+<p>The loop is \(R_y(-\varepsilon)R_x(-\varepsilon)R_y(\varepsilon)R_x(\varepsilon)\approx R_z(-\varepsilon^2)\), with \(\varepsilon^2=(0.1745)^2=0.0305\) rad \(\approx1.7^\circ\), clockwise seen from above. A quarter turn needs about \(90/1.745\approx52\) loops (the exact angle per loop, \(1.741^\circ\), gives \(90.5^\circ\) after 52). The effect is second order in the angles, which is why small everyday corrections seem to commute.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-13">
+<p class="box-title">Exercise 3.13 <span class="tag">BCH to second order</span></p>
+<p>Show that \(e^{\varepsilon A}e^{\varepsilon B}=\exp\bigl(\varepsilon(A+B)+\tfrac12\varepsilon^2[A,B]+O(\varepsilon^3)\bigr)\), using \(\log(\id+Z)=Z-\tfrac12Z^2+\cdots\) for small \(Z\). Then rederive (3.9) from it.</p>
+<details class="solution"><summary>Solution</summary>
+<p>With \(S\) and \(P\) as in the proof of Theorem 3.4, \(Z=\varepsilon S+\varepsilon^2P+O(\varepsilon^3)\), so \(\log(\id+Z)=\varepsilon S+\varepsilon^2(P-\tfrac12S^2)+O(\varepsilon^3)\). Now \(2P-S^2=A^2+2AB+B^2-(A^2+AB+BA+B^2)=AB-BA\), which gives the claim. For (3.9), \(e^{\varepsilon A}e^{\varepsilon B}=e^{\varepsilon S+\frac12\varepsilon^2C}\) and \(e^{-\varepsilon A}e^{-\varepsilon B}=e^{-\varepsilon S+\frac12\varepsilon^2C}\) with \(C=[A,B]\), up to \(O(\varepsilon^3)\) in the exponents. Applying the result once more to these two, the exponents add and their commutator \(\tfrac12[\varepsilon S,-\varepsilon S]\) vanishes, leaving \(\exp(\varepsilon^2C+O(\varepsilon^3))=\id+\varepsilon^2[A,B]+O(\varepsilon^3)\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-5" data-short="3.5 The Lie algebra">3.5 The Lie algebra</h2>
+
+<p>We have met two operations on generators: we can take real combinations of them (rotating about a tilted axis), and we can take commutators (the loops of §3.4). Both give generators again. Collecting all generators of a group gives its Lie algebra.</p>
+
+<div class="box definition" id="def-lie-algebra">
+<p class="box-title">Definition 3.3 <span class="tag">the Lie algebra of a matrix group</span></p>
+<p>The <dfn>Lie algebra</dfn> of a matrix Lie group \(G\) is the set of its generators,
+\[ \mathfrak g=\{X : e^{-i\theta X}\in G\text{ for every real }\theta\}. \]
+We write it with the lower-case Fraktur letter of the group's name: \(\mathfrak{so}(3)\), \(\mathfrak{su}(2)\), \(\mathfrak u(1)\).</p>
+</div>
+
+<p>For example, \(\mathfrak u(1)=\R\): the generators are the real numbers \(q\). And \(\mathfrak{so}(3)\) consists of the real combinations of \(L_x,L_y,L_z\) (§3.6 shows there are no others), so it is a three-dimensional real vector space. In general:</p>
+
+<div class="box theorem" id="thm-3-5">
+<p class="box-title">Theorem 3.5 <span class="tag">the Lie algebra is closed</span></p>
+<p>\(\mathfrak g\) is a real vector space, of dimension \(\dim G\). If \(X,Y\in\mathfrak g\) and \(g\in G\), then \(gXg^{-1}\in\mathfrak g\) and \(-i[X,Y]\in\mathfrak g\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>Multiples.</b> \(e^{-i\theta(cX)}=e^{-i(c\theta)X}\) for real \(c\). <b>Conjugates.</b> \(e^{-i\theta\,gXg^{-1}}=g\,e^{-i\theta X}g^{-1}\in G\) by Theorem 3.1(3). <b>Sums.</b> By the Lie product formula \(e^{A+B}=\lim_{N\to\infty}(e^{A/N}e^{B/N})^N\) (it follows from \(e^{A/N}e^{B/N}=\exp\bigl((A+B)/N+O(1/N^2)\bigr)\), Exercise 3.13), \(e^{-i\theta(X+Y)}\) is a limit of products of elements of \(G\), so it lies in \(G\) because \(G\) is closed (Definition 3.1). <b>Commutators.</b> For each real \(t\), \(Y(t)=e^{-itX}Ye^{itX}\) lies in \(\mathfrak g\) (a conjugate), and so does \((Y(t)-Y)/t\). As \(t\to0\) this tends to \(Y'(0)=-iXY+iYX=-i[X,Y]\), which therefore lies in \(\mathfrak g\) too, because a subspace of a finite-dimensional space contains its limits. That \(\dim\mathfrak g=\dim G\) is the statement that \(e^{-iX}\), for \(X\) near 0 in \(\mathfrak g\), gives coordinates on \(G\) near \(\id\); see Hall, ch. 3.</p></div>
+
+<p>Choose a basis \(T_1,\dots,T_d\) of \(\mathfrak g\). Closure under \(-i[\,,]\) means that \(-i[T_a,T_b]\) is a real combination of the \(T_c\):</p>
+
+<div class="box definition" id="def-structure-constants">
+<p class="box-title">Definition 3.4 <span class="tag">structure constants, abstract Lie algebra</span></p>
+<p>The <dfn>structure constants</dfn> \(f_{abc}\) of \(\mathfrak g\) in the basis \(T_a\) are the real numbers with
+\[ [T_a,T_b]=i\,f_{abc}\,T_c. \tag{3.13}\]
+They are antisymmetric in \(a,b\). Commutators of matrices always satisfy the <dfn>Jacobi identity</dfn>
+\[ [A,[B,C]]+[B,[C,A]]+[C,[A,B]]=0, \tag{3.14}\]
+as expanding the twelve products shows. More abstractly, a <dfn>real Lie algebra</dfn> is a real vector space with a bilinear bracket that is antisymmetric and satisfies the Jacobi identity; the bracket of a matrix Lie algebra is \(-i[X,Y]\).</p>
+</div>
+
+<p>For \(\mathfrak{so}(3)\) with \(T_a=L_a\), (3.11) gives \(f_{abc}=\varepsilon_{abc}\). For an abelian group such as \(\U(1)\) or \(\R\), all \(f_{abc}=0\). The structure constants depend on the basis, but for the compact groups of this book one can always choose a basis, with \(\Tr(T_aT_b)\propto\delta_{ab}\), in which \(f_{abc}\) is real and totally antisymmetric, and we always do. Once the \(f_{abc}\) are known, the matrices are no longer needed: the numbers \(f_{abc}\) are the whole algebra. Exercise 3.14 writes the Jacobi identity as a condition on them.</p>
+
+<div class="box definition" id="def-algebra-rep">
+<p class="box-title">Definition 3.5 <span class="tag">representation of a Lie algebra</span></p>
+<p>A <dfn>representation</dfn> of \(\mathfrak g\) on a vector space \(V\) is a linear map \(X\mapsto d(X)\) from \(\mathfrak g\) to operators on \(V\) that preserves brackets: \(-i[d(X),d(Y)]=d(-i[X,Y])\). In a basis, the matrices \(d(T_a)\) must satisfy the same relations (3.13) as the \(T_a\), with the same \(f_{abc}\).</p>
+</div>
+
+<p>Every smooth representation \(D\) of a group gives one of its Lie algebra. \(\theta\mapsto D(e^{-i\theta X})\) is a one-parameter subgroup of \(\GL(V)\), so by Theorem 3.2 it equals \(e^{-i\theta\,d(X)}\) for some matrix \(d(X)\), and applying \(D\) to the loop (3.9) and comparing terms of order \(\varepsilon^2\) shows that \(d\) preserves brackets. Finding representations of a group therefore starts with the much easier problem of finding matrices that obey (3.13). Units 5 and 8 do exactly that, for \(\mathfrak{su}(2)\) and \(\mathfrak{su}(3)\).</p>
+
+<p>There is one representation that every Lie algebra carries. By Theorem 3.5 each \(g\in G\) maps \(\mathfrak g\) to itself by \(X\mapsto gXg^{-1}\), a representation of \(G\) of dimension \(\dim G\), the <dfn>adjoint representation</dfn>. Its generators act by commutators: \(\mathrm{ad}_X(Y)=[X,Y]\) (the derivative of \(e^{-i\theta X}Ye^{i\theta X}\), up to the factor \(i\) of (3.1)).</p>
+
+<div class="box theorem" id="thm-3-6">
+<p class="box-title">Theorem 3.6 <span class="tag">the adjoint representation</span></p>
+<p>If \(f_{abc}\) is totally antisymmetric, the \(d\times d\) matrices
+\[ (T_a^{\text{adj}})_{bc}=-i\,f_{abc} \tag{3.15}\]
+are Hermitian and satisfy \([T^{\text{adj}}_a,T^{\text{adj}}_b]=if_{abc}T^{\text{adj}}_c\). They are the matrices of \(Y\mapsto[T_a,Y]\) in the basis \(T_b\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>\([T_a,T_c]=if_{acb}T_b=-if_{abc}T_b\), so the matrix of \(\mathrm{ad}_{T_a}\) has \(bc\) entry \(-if_{abc}\); it is Hermitian because \(f\) is real and antisymmetric in \(b,c\). For any \(X,Y,Z\), the Jacobi identity gives \([\mathrm{ad}_X,\mathrm{ad}_Y]Z=[X,[Y,Z]]-[Y,[X,Z]]=[[X,Y],Z]=\mathrm{ad}_{[X,Y]}Z\). With \(X=T_a\), \(Y=T_b\) and \([T_a,T_b]=if_{abc}T_c\) this is \([T^{\text{adj}}_a,T^{\text{adj}}_b]=if_{abc}T^{\text{adj}}_c\).</p></div>
+
+<p>For \(\mathfrak{so}(3)\), (3.15) gives back \((L_a)_{bc}=-i\varepsilon_{abc}\): the adjoint representation of the rotation group is the vector representation, and the generators themselves turn like a vector under rotations (Exercise 3.15). A combination of generators that commutes with every generator is called a <dfn>Casimir operator</dfn>; for rotations it is \(\vec L^2=L_x^2+L_y^2+L_z^2\) (Exercise 3.16). By Schur's lemma (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>) it is a multiple of \(\id\) in any irreducible representation, which is why the length of the angular momentum is sharp in every multiplet.</p>
+
+<p><b>The algebra decides the group, locally.</b> By BCH (3.12), the product of two elements near the identity is computed from brackets alone. So two groups whose Lie algebras have the same structure constants agree near the identity. If the group is <dfn>connected</dfn> (in one piece), every element is a product of exponentials, so a representation of the group is decided by the representation of its algebra. Globally, though, groups with the same algebra can differ (Hall, ch. 5 proves these statements):</p>
+<ul>
+<li>\(\R\) and \(\U(1)\) have the same one-dimensional algebra, with \(f=0\). But \(\U(1)\) is a circle: \(e^{-i2\pi q}=1\) forces its representations \(e^{-iq\theta}\) to have integer \(q\), while \(\R\) allows any real \(k\) (Exercise 3.17). This is charge quantisation in group language.</li>
+<li>The spin-\(\tfrac12\) matrices \(\vec S=\vec\sigma/2\), with the Pauli matrices
+\(\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\ \sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix},\ \sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix},\)
+obey \([S_x,S_y]=iS_z\) and the rest of (3.11): the same structure constants as \(\mathfrak{so}(3)\). They generate \(\SU(2)\), not \(\SO(3)\). The difference shows at a full turn: \(e^{-i2\pi L_z}=\id\), but \(e^{-i2\pi S_z}=\diag(e^{-i\pi},e^{i\pi})=-\id\). Spin \(\tfrac12\) represents the algebra of rotations but not the rotation group itself (<a href="unit-04.html#s4-4">Unit 4, §4.4</a>).</li>
+</ul>
+<p>Among all connected groups with a given Lie algebra there is exactly one that is <dfn>simply connected</dfn> (every closed loop in it can be shrunk to a point), and the others are its quotients by discrete normal subgroups. For \(\mathfrak{so}(3)\) it is \(\SU(2)\), and \(\SO(3)\cong\SU(2)/\Z_2\) (<a href="unit-04.html#s4-3">§4.3</a>). The simple Lie algebras are classified completely in <a href="unit-13.html#s13-4">Unit 13</a>.</p>
+
+<div class="exercise" id="ex-3-14">
+<p class="box-title">Exercise 3.14 <span class="tag">Jacobi</span></p>
+<p>Verify (3.14) by expanding. Then substitute \(A,B,C=T_a,T_b,T_c\) and (3.13) to show \(f_{bcd}f_{ade}+f_{cad}f_{bde}+f_{abd}f_{cde}=0\). Check it for \(f=\varepsilon\) with \(a,b,c,e=x,y,x,y\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\([A,[B,C]]=ABC-ACB-BCA+CBA\). The other two terms are cyclic shifts \(A\to B\to C\to A\): \(BCA-BAC-CAB+ACB\) and \(CAB-CBA-ABC+BAC\). Every product appears once with each sign, so the sum is 0. With generators, \([T_a,[T_b,T_c]]=[T_a,if_{bcd}T_d]=-f_{bcd}f_{ade}T_e\), and the other two terms are \(-f_{cad}f_{bde}T_e\) and \(-f_{abd}f_{cde}T_e\). The \(T_e\) are linearly independent, so each coefficient vanishes. For \(x,y,x,y\): \(\varepsilon_{yxd}\varepsilon_{xdy}+\varepsilon_{xxd}(\cdots)+\varepsilon_{xyd}\varepsilon_{xdy}=\varepsilon_{yxz}\varepsilon_{xzy}+0+\varepsilon_{xyz}\varepsilon_{xzy}=(-1)(-1)+(1)(-1)=0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-15">
+<p class="box-title">Exercise 3.15 <span class="tag">generators turn like a vector</span></p>
+<p>(a) Check that (3.15) for \(\mathfrak{so}(3)\) gives the matrices \(L_a\). (b) Show that \(e^{-i\theta L_z}L_xe^{i\theta L_z}=\cos\theta\,L_x+\sin\theta\,L_y\), and compare with \(R_z(\theta)\hat x\).</p>
+<details class="hint"><summary>Hint</summary><p>Differentiate twice with respect to \(\theta\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \((T^{\text{adj}}_a)_{bc}=-i\varepsilon_{abc}=(L_a)_{bc}\) by (3.5). (b) Let \(F(\theta)=e^{-i\theta L_z}L_xe^{i\theta L_z}\). Then \(F'=e^{-i\theta L_z}(-i[L_z,L_x])e^{i\theta L_z}=e^{-i\theta L_z}L_ye^{i\theta L_z}\), using \([L_z,L_x]=iL_y\), and similarly \(F''=e^{-i\theta L_z}(-i[L_z,L_y])e^{i\theta L_z}=-F\), using \([L_z,L_y]=-iL_x\). With \(F(0)=L_x\), \(F'(0)=L_y\), the solution is \(F=\cos\theta\,L_x+\sin\theta\,L_y\). The coefficients \((\cos\theta,\sin\theta,0)\) are exactly \(R_z(\theta)\hat x\): conjugating \(\hat x\cdot\vec L\) by a rotation gives \((R\hat x)\cdot\vec L\), the generator about the rotated axis.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-16">
+<p class="box-title">Exercise 3.16 <span class="tag">the Casimir</span></p>
+<p>Show that \([\vec L^2,L_j]=0\) using only (3.11). Compute \(\vec L^2\) for the matrices (3.5) and \(\vec S^2\) for \(\vec S=\vec\sigma/2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\([L_iL_i,L_j]=L_i[L_i,L_j]+[L_i,L_j]L_i=i\varepsilon_{ijk}(L_iL_k+L_kL_i)\). The bracket is symmetric in \(i,k\) and \(\varepsilon_{ijk}\) is antisymmetric, so the sum vanishes. For the vector matrices, \(L_z^2=\diag(1,1,0)\), \(L_x^2=\diag(0,1,1)\), \(L_y^2=\diag(1,0,1)\), so \(\vec L^2=2\,\id\). Each \(\sigma_a^2=\id\), so \(\vec S^2=\tfrac34\id\). Both have the form \(j(j+1)\id\), with \(j=1\) and \(j=\tfrac12\), as <a href="unit-05.html#s5-2">Unit 5</a> will show for every irrep.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-17">
+<p class="box-title">Exercise 3.17 <span class="tag">a line and a circle</span></p>
+<p>Find all smooth one-dimensional unitary representations of \((\R,+)\) and of \(\U(1)\). A particle moves on a ring of circumference \(\ell\), so a translation by \(\ell\) is the identity. What momenta are allowed?</p>
+<details class="solution"><summary>Solution</summary>
+<p>A smooth homomorphism \(a\mapsto D(a)\) from \(\R\) to the \(1\times1\) unitaries is a one-parameter subgroup, so \(D(a)=e^{-ika}\) by Theorem 3.2, with \(k\) real by Exercise 3.5; every real \(k\) works. For \(\U(1)\), \(D(e^{i\theta})=e^{-iq\theta}\) with \(q\) real, but \(\theta\) and \(\theta+2\pi\) name the same element, so \(e^{-2\pi iq}=1\) and \(q\in\Z\). On the ring the translations form a circle, \(\R/\ell\Z\cong\U(1)\), so \(e^{-ik\ell}=1\) and \(p=\hbar k=2\pi\hbar n/\ell\), \(n\in\Z\): the global shape of the group quantises the generator.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-6" data-short="3.6 Unitary and orthogonal">3.6 The unitary and orthogonal groups</h2>
+
+<p>Most groups in physics are defined by what they preserve. Quantum mechanics needs transformations that preserve the inner product \(\inner{u}{v}=\sum_iu_i^*v_i\) of a state space; rotations preserve the dot product of real vectors.</p>
+
+<div class="box definition" id="def-classical-groups">
+<p class="box-title">Definition 3.6 <span class="tag">the classical matrix groups</span></p>
+<ul>
+<li>The <dfn>orthogonal group</dfn> \(\Or(n)\): real \(n\times n\) matrices with \(R^{\mathsf T}R=\id\). The <dfn>special orthogonal group</dfn> \(\SO(n)\): those with \(\det R=1\).</li>
+<li>The <dfn>unitary group</dfn> \(\U(n)\): complex \(n\times n\) matrices with \(U^\dagger U=\id\). The <dfn>special unitary group</dfn> \(\SU(n)\): those with \(\det U=1\).</li>
+<li>\(\GL(n,\R)\) and \(\GL(n,\C)\): all invertible real or complex matrices; \(\SL(n,\R)\), \(\SL(n,\C)\): those with determinant 1.</li>
+</ul>
+</div>
+
+<p>Each condition on the group becomes a condition on the generators. Unitarity makes them Hermitian (§3.2, Exercise 3.5). Determinant 1 makes them traceless, by the following identity.</p>
+
+<div class="box theorem" id="thm-3-7">
+<p class="box-title">Theorem 3.7 <span class="tag">determinant of an exponential</span></p>
+<p>For every square matrix \(A\),
+\[ \det e^{A}=e^{\Tr A}. \tag{3.16}\]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Let \(f(t)=\det e^{tA}\). Then \(f(t+s)=\det(e^{tA}e^{sA})=f(t)f(s)\). Expanding the determinant of \(e^{sA}=\id+sA+O(s^2)\), every term except the product of the diagonal entries contains at least two off-diagonal entries, each \(O(s)\); so \(f(s)=\prod_i(1+sA_{ii})+O(s^2)=1+s\Tr A+O(s^2)\) and \(f'(0)=\Tr A\). Hence \(f'(t)=f(t)f'(0)=\Tr A\,f(t)\), with \(f(0)=1\), so \(f(t)=e^{t\Tr A}\). Set \(t=1\).</p></div>
+
+<p>So \(\det e^{-i\theta X}=e^{-i\theta\Tr X}\) equals 1 for every \(\theta\) exactly when \(\Tr X=0\) (Exercise 3.18). For the real groups, \(e^{-i\theta X}\) is real for every \(\theta\) exactly when \(-iX\) is real, that is, \(X=iK\) with \(K\) real; and an orthogonal matrix is a real unitary one, so \(X\) is also Hermitian, which forces \(K^{\mathsf T}=-K\). Counting the free real parameters in each kind of generator gives the dimensions:</p>
+
+<table class="u03-table">
+<tbody><tr><th>Group</th><th>Generators \(X\)</th><th>Compact?</th><th>\(\dim\)</th></tr>
+<tr><td>\(\U(n)\)</td><td>Hermitian</td><td>yes</td><td>\(n^2\)</td></tr>
+<tr><td>\(\SU(n)\)</td><td>Hermitian, \(\Tr X=0\)</td><td>yes</td><td>\(n^2-1\)</td></tr>
+<tr><td>\(\Or(n)\), \(\SO(n)\)</td><td>\(i\times\)(real antisymmetric)</td><td>yes</td><td>\(\tfrac12n(n-1)\)</td></tr>
+<tr><td>\(\GL(n,\R)\)</td><td>\(i\times\)(real)</td><td>no</td><td>\(n^2\)</td></tr>
+<tr><td>\(\SL(n,\R)\)</td><td>\(i\times\)(real), \(\Tr X=0\)</td><td>no</td><td>\(n^2-1\)</td></tr>
+</tbody></table>
+
+<p>A Hermitian matrix has \(n\) real diagonal entries and \(\tfrac12n(n-1)\) complex entries above the diagonal, \(n^2\) real parameters in all; a real antisymmetric one has \(\tfrac12n(n-1)\). \(\Or(n)\) and \(\SO(n)\) share a Lie algebra: generators reach only the piece containing \(\id\), and the reflections, with \(\det=-1\), form a separate piece, as in Exercise 3.2. For \(n=3\) the generators of \(\SO(3)\) are \(i\) times the real antisymmetric \(3\times3\) matrices, which are exactly the real combinations of \(L_x,L_y,L_z\), as promised in §3.5. The small cases are worth remembering: \(\dim\SU(2)=3=\dim\SO(3)\), \(\dim\SU(3)=8\), \(\dim\SO(4)=6\).</p>
+
+<p>\(\U(n)\) is almost \(\SU(n)\) times a phase. Every Hermitian \(X\) splits as \(\bigl(X-\tfrac1n\Tr X\,\id\bigr)+\tfrac1n\Tr X\,\id\), traceless plus a multiple of \(\id\), so \(\mathfrak u(n)=\mathfrak{su}(n)\oplus\mathfrak u(1)\). Globally, \((V,e^{i\varphi})\mapsto e^{i\varphi}V\) is a homomorphism from \(\SU(n)\times\U(1)\) onto \(\U(n)\) (given \(U\), pick \(e^{in\varphi}=\det U\) and set \(V=e^{-i\varphi}U\)). Its kernel is the pairs \((\omega^{-1}\id,\omega)\) with \(\omega^n=1\), a copy of \(\Z_n\), so by the first isomorphism theorem (<a href="unit-01.html#thm-1-8">Theorem 1.8</a>) \(\U(n)\cong(\SU(n)\times\U(1))/\Z_n\).</p>
+
+<div class="box physics" id="phys-gauge-bosons">
+<p class="box-title">Physics · one force carrier per generator</p>
+<p>In a gauge theory each generator of the symmetry group comes with its own force-carrying field. Electromagnetism is built on \(\U(1)\), one generator, and has one photon. The strong force is built on colour \(\SU(3)\), with \(3^2-1=8\) generators, and has eight gluons (<a href="unit-10.html">Unit 10</a>). The weak and electromagnetic forces together are built on \(\SU(2)\times\U(1)\), with \(3+1=4\) generators, and there are four bosons: \(W^+\), \(W^-\), \(Z\) and the photon (<a href="unit-11.html#s11-4">Unit 11, §11.4</a>, explains how three of them become massive). The Standard Model group \(\SU(3)\times\SU(2)\times\U(1)\) has \(8+3+1=12\) generators and twelve gauge bosons. Counting generators is counting particles.</p>
+</div>
+
+<p><b>Compact and non-compact.</b> The groups in the top half of the table behave much better than those in the bottom half, and the reason is size.</p>
+
+<div class="box definition" id="def-compact">
+<p class="box-title">Definition 3.7 <span class="tag">compact group</span></p>
+<p>A matrix Lie group is <dfn>compact</dfn> if it is bounded: there is a number \(C\) with \(|g_{ij}|\le C\) for every element \(g\) and every entry. (It is automatically closed, by Definition 3.1.)</p>
+</div>
+
+<p>\(\U(n)\) is compact because each column of a unitary matrix is a unit vector, so \(|U_{ij}|\le1\); so are its closed subgroups \(\SU(n)\), \(\Or(n)\), \(\SO(n)\) and every finite group. The translations \(\begin{pmatrix}1&amp;a\\0&amp;1\end{pmatrix}\) and \(\GL(n,\R)\) are not. Neither is the Lorentz group of special relativity. With \(c=1\), a boost along \(x\) acts on \((t,x)\) by
+\[ \Lambda(\eta)=\begin{pmatrix}\cosh\eta&amp;\sinh\eta\\ \sinh\eta&amp;\cosh\eta\end{pmatrix}=e^{\eta K},\qquad K=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}, \tag{3.17}\]
+with <dfn>rapidity</dfn> \(\eta\) related to velocity by \(v=\tanh\eta\). Compare \(R(\theta)=\cos\theta\,\id+\sin\theta\,(-iX)\) from §3.2: the generator \(K\) squares to \(+\id\) instead of \(-\id\), so cosines become hyperbolic cosines and the entries grow without bound. Figure 3.3 shows the consequence. A rotation preserves \(x^2+y^2\), and the orbit of a point is a circle that closes; a boost preserves \(t^2-x^2\), and the orbit is a hyperbola that never returns. In the convention (3.1) the generator of boosts is \(iK\), which is anti-Hermitian, so boosts are not unitary here. This is not an accident of this representation: a non-compact simple Lie group, such as the Lorentz group, has no non-trivial finite-dimensional unitary representations at all, which is why Wigner (1939) had to classify relativistic particles by infinite-dimensional ones.</p>
+
+<figure class="fig" id="fig-3-3">
+<svg viewBox="0 0 580 270" width="580" role="img" aria-label="Orbit of a point under rotations is a circle; orbit of an event under boosts is a hyperbola">
+<g style="stroke: var(--rule)" stroke-width="1"><line x1="20" y1="140" x2="250" y2="140"></line><line x1="135" y1="255" x2="135" y2="25"></line></g>
+<circle cx="135" cy="140" r="85" fill="none" style="stroke: var(--c2)" stroke-width="2.2"></circle>
+<circle cx="220" cy="140" r="4.5" style="fill: var(--accent)"></circle><circle cx="208.6" cy="97.5" r="3.2" style="fill: var(--c2)"></circle><circle cx="177.5" cy="66.4" r="3.2" style="fill: var(--c2)"></circle><circle cx="135" cy="55" r="3.2" style="fill: var(--c2)"></circle><circle cx="92.5" cy="66.4" r="3.2" style="fill: var(--c2)"></circle><circle cx="61.4" cy="97.5" r="3.2" style="fill: var(--c2)"></circle><circle cx="50" cy="140" r="3.2" style="fill: var(--c2)"></circle><circle cx="61.4" cy="182.5" r="3.2" style="fill: var(--c2)"></circle><circle cx="92.5" cy="213.6" r="3.2" style="fill: var(--c2)"></circle><circle cx="135" cy="225" r="3.2" style="fill: var(--c2)"></circle><circle cx="177.5" cy="213.6" r="3.2" style="fill: var(--c2)"></circle><circle cx="208.6" cy="182.5" r="3.2" style="fill: var(--c2)"></circle><polygon points="187.5,73.1 198.9,76.6 193,83.7" style="fill: var(--c2)"></polygon>
+<text x="228" y="134" font-size="13" style="fill: var(--accent)" class="serif">θ = 0, 2π, …</text>
+<text x="243" y="156" font-size="13" class="svg-ink3 serif">x</text><text x="143" y="36" font-size="13" class="svg-ink3 serif">y</text>
+<text x="135" y="262" font-size="13" text-anchor="middle" class="svg-ink2">rotations R(θ): a closed circle</text>
+<g style="stroke: var(--rule)" stroke-width="1"><line x1="305" y1="235" x2="575" y2="235"></line><line x1="440" y1="245" x2="440" y2="10"></line></g>
+<g style="stroke: var(--ink-3)" stroke-width="1.1" stroke-dasharray="5 4"><line x1="440" y1="235" x2="574.5" y2="100.5"></line><line x1="440" y1="235" x2="305.5" y2="100.5"></line></g>
+<path d="M307 84.7 L312.2 89.3 L317.2 93.6 L322.1 97.8 L326.8 101.9 L331.4 105.8 L335.8 109.5 L340.1 113 L344.3 116.5 L348.4 119.7 L352.4 122.9 L356.3 125.9 L360 128.7 L363.7 131.5 L367.3 134.1 L370.8 136.5 L374.2 138.9 L377.5 141.1 L380.7 143.3 L383.9 145.3 L387 147.2 L390 149 L393 150.7 L395.9 152.3 L398.8 153.8 L401.6 155.2 L404.4 156.5 L407.1 157.6 L409.8 158.8 L412.4 159.8 L415 160.7 L417.6 161.5 L420.2 162.2 L422.7 162.9 L425.2 163.5 L427.7 163.9 L430.2 164.3 L432.6 164.6 L435.1 164.8 L437.6 165 L440 165 L442.4 165 L444.9 164.8 L447.4 164.6 L449.8 164.3 L452.3 163.9 L454.8 163.5 L457.3 162.9 L459.8 162.2 L462.4 161.5 L465 160.7 L467.6 159.8 L470.2 158.8 L472.9 157.6 L475.6 156.5 L478.4 155.2 L481.2 153.8 L484.1 152.3 L487 150.7 L490 149 L493 147.2 L496.1 145.3 L499.3 143.3 L502.5 141.1 L505.8 138.9 L509.2 136.5 L512.7 134.1 L516.3 131.5 L520 128.7 L523.7 125.9 L527.6 122.9 L531.6 119.7 L535.7 116.5 L539.9 113 L544.2 109.5 L548.6 105.8 L553.2 101.9 L557.9 97.8 L562.8 93.6 L567.8 89.3 L573 84.7" fill="none" style="stroke: var(--c5)" stroke-width="2.2"></path>
+<circle cx="314.1" cy="90.9" r="3.2" style="fill: var(--c5)"></circle><circle cx="368.1" cy="134.7" r="3.2" style="fill: var(--c5)"></circle><circle cx="407.4" cy="157.8" r="3.2" style="fill: var(--c5)"></circle><circle cx="440" cy="165" r="4.5" style="fill: var(--accent)"></circle><circle cx="472.6" cy="157.8" r="3.2" style="fill: var(--c5)"></circle><circle cx="511.9" cy="134.7" r="3.2" style="fill: var(--c5)"></circle><circle cx="565.9" cy="90.9" r="3.2" style="fill: var(--c5)"></circle><polygon points="577.6,80.6 572.3,91.4 566.2,84.4" style="fill: var(--c5)"></polygon><polygon points="302.4,80.6 313.8,84.4 307.7,91.4" style="fill: var(--c5)"></polygon>
+<text x="448" y="187" font-size="13" style="fill: var(--accent)" class="serif">η = 0</text>
+<text x="564" y="251" font-size="13" class="svg-ink3 serif">x</text><text x="448" y="23" font-size="13" class="svg-ink3 serif">ct</text>
+<text x="484" y="223" font-size="12" class="svg-ink3">light cone</text>
+<text x="440" y="262" font-size="13" text-anchor="middle" class="svg-ink2">boosts Λ(η): an open hyperbola</text>
+</svg>
+<figcaption><b>Figure 3.3</b> Compact versus non-compact. Left: the orbit of a point under rotations \(R(\theta)\) is a circle, and \(\theta=2\pi\) returns to the start. Right: the orbit of an event under boosts \(\Lambda(\eta)\) is a branch of the hyperbola \(t^2-x^2=\text{const}\), with dots at \(\eta=0,\pm0.45,\pm0.9,\pm1.35\) (the dots on the circle are \(30^\circ\) apart); it approaches the light cone (dashed) and never closes.</figcaption>
+</figure>
+
+<p>The full Lorentz group acts on \((t,x,y,z)\) and has dimension 6: three rotations and three boosts. Two boosts in different directions do not commute, and their commutator is a rotation, so a loop of boosts leaves a net rotation, just as the loops of §3.4 did. This is the origin of the Thomas precession of an electron's spin in an atom. A third family of classical groups preserves an antisymmetric form instead of a symmetric one: the symplectic groups. The real group \(\Sp(2n,\R)\) of linear canonical transformations in classical mechanics is non-compact (<a href="unit-12.html#s12-2">Unit 12, §12.2</a>), and the compact \(\Sp(n)\) appears in <a href="unit-12.html#s12-7">§12.7</a>.</p>
+
+<div class="exercise" id="ex-3-18">
+<p class="box-title">Exercise 3.18 <span class="tag">traceless generators</span></p>
+<p>Prove (3.16) again for a diagonalisable \(A\), using eigenvalues. Then show that \(e^{-i\theta T}\in\SU(n)\) for every real \(\theta\) if and only if \(T\) is Hermitian and traceless.</p>
+<details class="solution"><summary>Solution</summary>
+<p>If \(A=S\Lambda S^{-1}\) with \(\Lambda=\diag(\lambda_1,\dots,\lambda_n)\), then \(e^A=Se^\Lambda S^{-1}\) by Theorem 3.1(3), and \(e^\Lambda=\diag(e^{\lambda_1},\dots,e^{\lambda_n})\). So \(\det e^A=\prod_ie^{\lambda_i}=e^{\sum_i\lambda_i}=e^{\Tr A}\). For the second part: unitarity for all \(\theta\) is equivalent to \(T^\dagger=T\) (Exercise 3.5 and §3.2). Given that, \(\det e^{-i\theta T}=e^{-i\theta\Tr T}\), with \(\Tr T\) real; this is 1 for all \(\theta\) if and only if \(\Tr T=0\) (differentiate at \(\theta=0\) for "only if").</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-19">
+<p class="box-title">Exercise 3.19 <span class="tag">counting parameters</span></p>
+<p>Use the table to check that \(\dim\SO(3)=\dim\SU(2)\) and \(\dim\SO(4)=\dim(\SU(2)\times\SU(2))\). Then compare \(\SO(6)\) with \(\SU(4)\), \(\SO(5)\) with the compact symplectic group \(\Sp(2)\) (dimension \(n(2n+1)\) for \(\Sp(n)\)), and the Lorentz group with \(\SL(2,\C)\). Does equal dimension mean isomorphic Lie algebras? Test it on \(\mathfrak{su}(3)\) and \(\mathfrak{su}(2)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)\oplus\mathfrak u(1)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\SO(3)\): \(3\cdot2/2=3\); \(\SU(2)\): \(2^2-1=3\). \(\SO(4)\): \(4\cdot3/2=6=3+3\). \(\SO(6)\): \(15=4^2-1\). \(\SO(5)\): \(10=2\cdot5\). \(\SL(2,\C)\): \(2\cdot(2^2-1)=6\), the Lorentz dimension. All of these coincidences are genuine isomorphisms of Lie algebras: \(\mathfrak{so}(3)\cong\mathfrak{su}(2)\) (Unit 4), \(\mathfrak{so}(4)\cong\mathfrak{su}(2)\oplus\mathfrak{su}(2)\) (which explains the degeneracy of hydrogen, <a href="unit-11.html#s11-2">§11.2</a>), \(\mathfrak{so}(6)\cong\mathfrak{su}(4)\), \(\mathfrak{so}(5)\cong\mathfrak{sp}(2)\), and the Lorentz algebra is \(\mathfrak{sl}(2,\C)\) viewed as a real algebra. But dimension alone decides nothing: \(\mathfrak{su}(2)\oplus\mathfrak{su}(2)\oplus\mathfrak u(1)\oplus\mathfrak u(1)\) also has dimension 8, yet its two \(\mathfrak u(1)\) generators commute with everything, while no non-zero element of \(\mathfrak{su}(3)\) commutes with all of \(\mathfrak{su}(3)\) (a Hermitian matrix commuting with all traceless Hermitian matrices is a multiple of \(\id\), and the only traceless one is 0). The structure constants, not the count, decide.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-20">
+<p class="box-title">Exercise 3.20 <span class="tag">rapidities add</span></p>
+<p>Show that \(\Lambda(\eta_1)\Lambda(\eta_2)=\Lambda(\eta_1+\eta_2)\), and deduce the relativistic velocity-addition law. What is \(0.6c\) "plus" \(0.6c\)? Check that \(\Lambda(\eta)\) preserves \(t^2-x^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\eta_1K\) and \(\eta_2K\) commute, so Theorem 3.1(2) gives \(e^{\eta_1K}e^{\eta_2K}=e^{(\eta_1+\eta_2)K}\). Velocities are \(v=\tanh\eta\), and \(\tanh(\eta_1+\eta_2)=\dfrac{\tanh\eta_1+\tanh\eta_2}{1+\tanh\eta_1\tanh\eta_2}\), so \(v=\dfrac{v_1+v_2}{1+v_1v_2}\). For \(v_1=v_2=0.6\): \(1.2/1.36=0.882\), so \(0.882c\), not \(1.2c\). With \(t'=t\cosh\eta+x\sinh\eta\), \(x'=t\sinh\eta+x\cosh\eta\): \(t'^2-x'^2=(t^2-x^2)(\cosh^2\eta-\sinh^2\eta)=t^2-x^2\), since the cross terms cancel. Rapidity, not velocity, is the parameter of a one-parameter subgroup, which is why it adds.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-7" data-short="3.7 Averaging">3.7 Averaging over a continuous group</h2>
+
+<p>Every major theorem of Unit 2 (unitarity, Maschke, the orthogonality theorems) came from one move: average over the group, \(\frac1{|G|}\sum_{g}\), an operation that does not change when every \(g\) is replaced by \(hg\) (the rearrangement theorem, <a href="unit-01.html#thm-1-2">Theorem 1.2</a>). For a continuous group the sum must become an integral. The question is: with what weight?</p>
+
+<p>For \(\U(1)\) the answer is clear. Multiplying by \(e^{i\alpha}\) shifts the angle, \(\theta\to\theta+\alpha\), and the integral of a periodic function over a period does not change under a shift. So
+\[ \int_{\U(1)}f(g)\,\dd g=\frac1{2\pi}\int_0^{2\pi}f(e^{i\theta})\,\dd\theta \tag{3.18}\]
+is invariant and normalised. The weight matters: in the coordinate \(t=\tan(\theta/2)\), which runs over all of \(\R\), the uniform weight \(\dd t\) is neither normalisable nor invariant; the invariant one is \(\dd\theta=2\,\dd t/(1+t^2)\). The invariant weight is uniform in the coordinates that the group simply shifts.</p>
+
+<div class="box definition" id="def-haar">
+<p class="box-title">Definition 3.8 <span class="tag">Haar measure</span></p>
+<p>A <dfn>normalised invariant measure</dfn>, or <dfn>Haar measure</dfn>, on a compact group \(G\) assigns to each continuous function \(f\) on \(G\) a number \(\int_Gf(g)\,\dd g\), its average, such that the average is</p>
+<ol>
+<li>linear in \(f\);</li>
+<li>positive: if \(f\ge0\) then \(\int f\,\dd g\ge0\), with equality only if \(f=0\);</li>
+<li>normalised: \(\int_G1\,\dd g=1\);</li>
+<li>invariant: \(\int_Gf(hg)\,\dd g=\int_Gf(g)\,\dd g\) for every \(h\in G\).</li>
+</ol>
+</div>
+
+<div class="box theorem" id="thm-3-8">
+<p class="box-title">Theorem 3.8 <span class="tag">Haar</span></p>
+<p>Every compact Lie group has exactly one Haar measure. It is also right-invariant, \(\int f(gh)\,\dd g=\int f(g)\,\dd g\), and inversion-invariant, \(\int f(g^{-1})\,\dd g=\int f(g)\,\dd g\).</p>
+</div>
+<p>(The proof is in T. Bröcker and T. tom Dieck, <em>Representations of Compact Lie Groups</em>, ch. I. In practice we construct the measure and check invariance directly.) A recipe that always works: in coordinates \(x_1,\dots,x_d\) on \(G\), write \(g^{-1}\partial g/\partial x_i=-i\sum_ae_{ia}(x)T_a\); then \(\dd g\propto|\det e(x)|\,\dd^dx\). The reason is that \(g^{-1}\,\dd g\) does not change when \(g\) is replaced by \(hg\), so this volume element is the one fixed volume element at \(\id\), carried to every \(g\) by left multiplication.</p>
+
+<p><b>\(\SU(2)\).</b> For \(\SU(2)\) there is a shortcut. Every element can be written \(U=a_0\id-i\,\vec a\cdot\vec\sigma\) with real \(a_0,\vec a\) and \(a_0^2+|\vec a|^2=1\) (<a href="unit-04.html#s4-1">Unit 4, §4.1</a>), so \(\SU(2)\) is the unit sphere \(S^3\) in \(\R^4\). Left multiplication by a fixed \(V\in\SU(2)\) changes \((a_0,\vec a)\) linearly and preserves \(\det U=a_0^2+|\vec a|^2\), so it is a rotation of \(\R^4\), and rotations preserve the ordinary volume of the sphere. The Haar measure of \(\SU(2)\) is therefore the round volume of \(S^3\), normalised by its total, \(2\pi^2\). In axis–angle form, \(U=e^{-i\theta\,\hat n\cdot\vec\sigma/2}=\cos\tfrac\theta2\,\id-i\sin\tfrac\theta2\,\hat n\cdot\vec\sigma\) with \(0\le\theta\le2\pi\) (using \((\hat n\cdot\vec\sigma)^2=\id\)), and Exercise 3.23 converts the volume of \(S^3\) into
+\[ \dd g=\frac1{4\pi^2}\sin^2\!\frac\theta2\;\dd\theta\,\dd\Omega, \tag{3.19}\]
+where \(\dd\Omega\) is the solid angle of the axis \(\hat n\). Elements with the same \(\theta\) but different axes are conjugate (Unit 4: conjugation turns the axis), so a class function such as a character depends only on \(\theta\), and integrating out \(\dd\Omega\) (\(4\pi\)) leaves
+\[ \int_{\SU(2)}f\,\dd g=\frac1\pi\int_0^{2\pi}f(\theta)\,\sin^2\!\frac\theta2\;\dd\theta. \tag{3.20}\]
+The same calculation for \(\SO(3)\), whose rotation angle runs over \(0\le\theta\le\pi\), gives
+\[ \int_{\SO(3)}f\,\dd R=\frac1\pi\int_0^{\pi}f(\theta)\,(1-\cos\theta)\;\dd\theta. \tag{3.21}\]
+(In Unit 4 language: each rotation comes from two elements of \(\SU(2)\), with angles \(\theta\) and \(2\pi-\theta\), and \(2\sin^2(\theta/2)=1-\cos\theta\).) <a href="unit-05.html#s5-4">Unit 5, §5.4</a>, uses (3.20) to derive the characters of every spin.</p>
+
+<figure class="fig" id="fig-3-4">
+<svg viewBox="0 0 540 265" width="540" role="img" aria-label="Haar measure densities for U(1), SU(2) and SO(3) as functions of the angle">
+<g style="stroke: var(--rule)" stroke-width="1"><line x1="64" y1="159.9" x2="500" y2="159.9"></line><line x1="64" y1="104.7" x2="500" y2="104.7"></line><line x1="64" y1="49.6" x2="500" y2="49.6"></line><line x1="173" y1="215" x2="173" y2="22"></line><line x1="282" y1="215" x2="282" y2="22"></line><line x1="391" y1="215" x2="391" y2="22"></line><line x1="500" y1="215" x2="500" y2="22"></line></g>
+<g style="stroke: var(--ink-3)" stroke-width="1.2"><line x1="64" y1="215" x2="500" y2="215"></line><line x1="64" y1="215" x2="64" y2="22"></line></g>
+<text x="64" y="233" font-size="13" text-anchor="middle" class="svg-ink3 serif">0</text><text x="173" y="233" font-size="13" text-anchor="middle" class="svg-ink3 serif">π/2</text><text x="282" y="233" font-size="13" text-anchor="middle" class="svg-ink3 serif">π</text><text x="391" y="233" font-size="13" text-anchor="middle" class="svg-ink3 serif">3π/2</text><text x="500" y="233" font-size="13" text-anchor="middle" class="svg-ink3 serif">2π</text><text x="56" y="219" font-size="12" text-anchor="end" class="svg-ink3">0</text><text x="56" y="163.9" font-size="12" text-anchor="end" class="svg-ink3">0.2</text><text x="56" y="108.7" font-size="12" text-anchor="end" class="svg-ink3">0.4</text><text x="56" y="53.6" font-size="12" text-anchor="end" class="svg-ink3">0.6</text>
+<text x="282" y="257" font-size="13" text-anchor="middle" class="svg-ink2">rotation angle θ</text>
+<path d="M64 171.1 L67.6 171.1 L71.3 171.1 L74.9 171.1 L78.5 171.1 L82.2 171.1 L85.8 171.1 L89.4 171.1 L93.1 171.1 L96.7 171.1 L100.3 171.1 L104 171.1 L107.6 171.1 L111.2 171.1 L114.9 171.1 L118.5 171.1 L122.1 171.1 L125.8 171.1 L129.4 171.1 L133 171.1 L136.7 171.1 L140.3 171.1 L143.9 171.1 L147.6 171.1 L151.2 171.1 L154.8 171.1 L158.5 171.1 L162.1 171.1 L165.7 171.1 L169.4 171.1 L173 171.1 L176.6 171.1 L180.3 171.1 L183.9 171.1 L187.5 171.1 L191.2 171.1 L194.8 171.1 L198.4 171.1 L202.1 171.1 L205.7 171.1 L209.3 171.1 L213 171.1 L216.6 171.1 L220.2 171.1 L223.9 171.1 L227.5 171.1 L231.1 171.1 L234.8 171.1 L238.4 171.1 L242 171.1 L245.7 171.1 L249.3 171.1 L252.9 171.1 L256.6 171.1 L260.2 171.1 L263.8 171.1 L267.5 171.1 L271.1 171.1 L274.7 171.1 L278.4 171.1 L282 171.1 L285.6 171.1 L289.3 171.1 L292.9 171.1 L296.5 171.1 L300.2 171.1 L303.8 171.1 L307.4 171.1 L311.1 171.1 L314.7 171.1 L318.3 171.1 L322 171.1 L325.6 171.1 L329.2 171.1 L332.9 171.1 L336.5 171.1 L340.1 171.1 L343.8 171.1 L347.4 171.1 L351 171.1 L354.7 171.1 L358.3 171.1 L361.9 171.1 L365.6 171.1 L369.2 171.1 L372.8 171.1 L376.5 171.1 L380.1 171.1 L383.7 171.1 L387.4 171.1 L391 171.1 L394.6 171.1 L398.3 171.1 L401.9 171.1 L405.5 171.1 L409.2 171.1 L412.8 171.1 L416.4 171.1 L420.1 171.1 L423.7 171.1 L427.3 171.1 L431 171.1 L434.6 171.1 L438.2 171.1 L441.9 171.1 L445.5 171.1 L449.1 171.1 L452.8 171.1 L456.4 171.1 L460 171.1 L463.7 171.1 L467.3 171.1 L470.9 171.1 L474.6 171.1 L478.2 171.1 L481.8 171.1 L485.5 171.1 L489.1 171.1 L492.7 171.1 L496.4 171.1 L500 171.1" fill="none" style="stroke: var(--c4)" stroke-width="2.4"></path>
+<path d="M64 215 L67.6 214.9 L71.3 214.8 L74.9 214.5 L78.5 214 L82.2 213.5 L85.8 212.9 L89.4 212.1 L93.1 211.2 L96.7 210.2 L100.3 209.1 L104 207.9 L107.6 206.6 L111.2 205.2 L114.9 203.7 L118.5 202.1 L122.1 200.5 L125.8 198.7 L129.4 196.9 L133 195 L136.7 193.1 L140.3 191 L143.9 189 L147.6 186.8 L151.2 184.7 L154.8 182.5 L158.5 180.2 L162.1 178 L165.7 175.7 L169.4 173.4 L173 171.1 L176.6 168.8 L180.3 166.5 L183.9 164.3 L187.5 162 L191.2 159.8 L194.8 157.6 L198.4 155.4 L202.1 153.3 L205.7 151.2 L209.3 149.2 L213 147.2 L216.6 145.3 L220.2 143.5 L223.9 141.8 L227.5 140.1 L231.1 138.5 L234.8 137 L238.4 135.6 L242 134.3 L245.7 133.1 L249.3 132 L252.9 131 L256.6 130.2 L260.2 129.4 L263.8 128.7 L267.5 128.2 L271.1 127.8 L274.7 127.5 L278.4 127.3 L282 127.2 L285.6 127.3 L289.3 127.5 L292.9 127.8 L296.5 128.2 L300.2 128.7 L303.8 129.4 L307.4 130.2 L311.1 131 L314.7 132 L318.3 133.1 L322 134.3 L325.6 135.6 L329.2 137 L332.9 138.5 L336.5 140.1 L340.1 141.8 L343.8 143.5 L347.4 145.3 L351 147.2 L354.7 149.2 L358.3 151.2 L361.9 153.3 L365.6 155.4 L369.2 157.6 L372.8 159.8 L376.5 162 L380.1 164.3 L383.7 166.5 L387.4 168.8 L391 171.1 L394.6 173.4 L398.3 175.7 L401.9 178 L405.5 180.2 L409.2 182.5 L412.8 184.7 L416.4 186.8 L420.1 189 L423.7 191 L427.3 193.1 L431 195 L434.6 196.9 L438.2 198.7 L441.9 200.5 L445.5 202.1 L449.1 203.7 L452.8 205.2 L456.4 206.6 L460 207.9 L463.7 209.1 L467.3 210.2 L470.9 211.2 L474.6 212.1 L478.2 212.9 L481.8 213.5 L485.5 214 L489.1 214.5 L492.7 214.8 L496.4 214.9 L500 215" fill="none" style="stroke: var(--c2)" stroke-width="2.4"></path>
+<path d="M64 215 L65.8 215 L67.6 214.9 L69.5 214.7 L71.3 214.5 L73.1 214.2 L74.9 213.9 L76.7 213.5 L78.5 213.1 L80.4 212.6 L82.2 212 L84 211.4 L85.8 210.7 L87.6 210 L89.4 209.2 L91.3 208.3 L93.1 207.4 L94.9 206.5 L96.7 205.4 L98.5 204.4 L100.3 203.2 L102.2 202.1 L104 200.8 L105.8 199.6 L107.6 198.2 L109.4 196.9 L111.2 195.4 L113.1 194 L114.9 192.5 L116.7 190.9 L118.5 189.3 L120.3 187.6 L122.1 186 L124 184.2 L125.8 182.5 L127.6 180.7 L129.4 178.8 L131.2 176.9 L133 175 L134.9 173.1 L136.7 171.1 L138.5 169.1 L140.3 167.1 L142.1 165 L143.9 162.9 L145.8 160.8 L147.6 158.7 L149.4 156.5 L151.2 154.4 L153 152.2 L154.8 150 L156.7 147.7 L158.5 145.5 L160.3 143.2 L162.1 141 L163.9 138.7 L165.7 136.4 L167.6 134.1 L169.4 131.8 L171.2 129.5 L173 127.2 L174.8 124.9 L176.6 122.6 L178.5 120.4 L180.3 118.1 L182.1 115.8 L183.9 113.5 L185.7 111.2 L187.5 109 L189.4 106.7 L191.2 104.5 L193 102.3 L194.8 100.1 L196.6 97.9 L198.4 95.8 L200.3 93.7 L202.1 91.5 L203.9 89.5 L205.7 87.4 L207.5 85.4 L209.3 83.4 L211.2 81.4 L213 79.4 L214.8 77.5 L216.6 75.7 L218.4 73.8 L220.2 72 L222.1 70.2 L223.9 68.5 L225.7 66.8 L227.5 65.2 L229.3 63.6 L231.1 62 L233 60.5 L234.8 59 L236.6 57.6 L238.4 56.2 L240.2 54.9 L242 53.6 L243.9 52.4 L245.7 51.2 L247.5 50.1 L249.3 49 L251.1 48 L252.9 47.1 L254.8 46.2 L256.6 45.3 L258.4 44.5 L260.2 43.8 L262 43.1 L263.8 42.5 L265.7 41.9 L267.5 41.4 L269.3 40.9 L271.1 40.6 L272.9 40.2 L274.7 40 L276.5 39.7 L278.4 39.6 L280.2 39.5 L282 39.5" fill="none" style="stroke: var(--accent)" stroke-width="2.6"></path>
+<line x1="217.2" y1="215" x2="217.2" y2="75.1" style="stroke: var(--accent)" stroke-width="1.2" stroke-dasharray="4 3"></line>
+<text x="211.2" y="201.2" font-size="12" text-anchor="end" style="fill: var(--accent)">mean 126.5°</text>
+<text x="424.8" y="189.1" font-size="13" style="fill: var(--c4)">U(1): 1/2π</text>
+<text x="313.8" y="124" font-size="13" style="fill: var(--c2)">SU(2): sin²(θ/2)/π</text>
+<text x="274" y="31.5" font-size="13" text-anchor="end" style="fill: var(--accent)">SO(3): (1 − cos θ)/π</text>
+</svg>
+<figcaption><b>Figure 3.4</b> The Haar measure as a density in the rotation angle \(\theta\): flat \(1/2\pi\) for \(\U(1)\) (3.18), \(\sin^2(\theta/2)/\pi\) on \([0,2\pi]\) for \(\SU(2)\) (3.20), and \((1-\cos\theta)/\pi\) on \([0,\pi]\) for \(\SO(3)\) (3.21). Each has area 1. Small rotations are rare: the \(\SO(3)\) density vanishes like \(\theta^2\), because near the identity the measure is ordinary volume in the ball of §3.3, and the rotations by angles near \(\theta\) form a shell of area \(4\pi\theta^2\). The mean angle of a random rotation is \(\pi/2+2/\pi\) radians, \(126.5^\circ\).</figcaption>
+</figure>
+
+<p>With an invariant average in hand, Unit 2 can be rerun.</p>
+
+<div class="box theorem" id="thm-3-9">
+<p class="box-title">Theorem 3.9 <span class="tag">compact groups behave like finite ones</span></p>
+<p>Let \(G\) be a compact Lie group and consider continuous finite-dimensional representations. Replace \(\frac1{|G|}\sum_g\) by \(\int_G\dd g\) throughout Unit 2. Then:</p>
+<ol>
+<li>every representation is equivalent to a unitary one (Weyl's trick, <a href="unit-02.html#thm-2-1">Theorem 2.1</a>, with \(M=\int D(g)^\dagger D(g)\,\dd g\));</li>
+<li>every representation is a direct sum of irreducible ones (Maschke, <a href="unit-02.html#thm-2-2">Theorem 2.2</a>);</li>
+<li>Schur's lemma holds unchanged (<a href="unit-02.html#thm-2-3">Theorem 2.3</a>; its proof uses no averaging);</li>
+<li>the great orthogonality theorem (<a href="unit-02.html#thm-2-4">Theorem 2.4</a>) becomes
+\[ \int_GD^{(\nu)}_{kl}(g)^*\,D^{(\mu)}_{ij}(g)\,\dd g=\frac1{d_\mu}\,\delta_{\mu\nu}\,\delta_{ik}\,\delta_{jl}; \tag{3.22}\]</li>
+<li>the characters of inequivalent irreps are orthonormal, \(\int_G\chi^{(\nu)}(g)^*\chi^{(\mu)}(g)\,\dd g=\delta_{\mu\nu}\) (<a href="unit-02.html#thm-2-5">Theorem 2.5</a>), and a representation decomposes by characters exactly as in Unit 2.</li>
+</ol>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Read the proofs in Unit 2 again. The average enters them only through four properties: it is linear, it is unchanged by \(g\to hg\), it gives 1 for the constant function 1, and it is positive, which makes Weyl's \(M\) positive definite. Definition 3.8 and Theorem 3.8 supply all four. Continuity of \(D\) makes every integrand continuous. The factor \(|G|/d_\mu\) of (2.7) becomes \(1/d_\mu\) because the integral is normalised to 1 instead of \(|G|\).</p></div>
+
+<p>Two results of Unit 2 do not carry over: a compact Lie group of positive dimension has infinitely many irreps, so there is no analogue of "number of irreps = number of classes" or of \(\sum_\mu d_\mu^2=|G|\). Their replacement is the <dfn>Peter–Weyl theorem</dfn> (1927): the functions \(\sqrt{d_\mu}\,D^{(\mu)}_{ij}(g)\), over all irreps \(\mu\) and all \(i,j\), form a complete orthonormal basis for square-integrable functions on \(G\). For \(\U(1)\), whose irreps are \(e^{-iq\theta}\), this is the theorem that Fourier series are complete.</p>
+
+<p>Compactness is essential. On \(\R\) the invariant weight \(\dd a\) has infinite total, so it cannot be normalised, and the conclusions fail: \(a\mapsto\begin{pmatrix}1&amp;a\\0&amp;1\end{pmatrix}\) is a representation of \(\R\) that is reducible (the first basis vector spans an invariant line) but not a direct sum, the continuous version of <a href="unit-02.html#ex-2-8">Exercise 2.8</a>. The Lorentz group has no non-trivial finite-dimensional unitary representations at all (§3.6).</p>
+
+<div class="box physics" id="phys-magic-angle">
+<p class="box-title">Physics · averaging over orientations, and the magic angle</p>
+<p>A gas, a liquid or a powder contains molecules pointing every way, so what an experiment measures is an average over \(\SO(3)\) with the Haar measure. If a quantity depends only on the direction of one molecular axis, invariance forces that direction to be uniformly distributed over the sphere, so \(\cos\beta\) is uniform on \([-1,1]\) and \(\langle\cos^2\beta\rangle=\tfrac13\). Hence
+\[ \langle3\cos^2\beta-1\rangle=0. \]
+The magnetic dipole coupling between two nuclear spins is proportional to \((3\cos^2\beta-1)/r^3\), where \(\beta\) is the angle between the line joining the nuclei and the magnetic field. In a liquid, rapid tumbling averages it to zero and nuclear magnetic resonance (NMR) lines are sharp. In a solid powder each crystallite has its own \(\beta\) and the lines are smeared out. The cure is <dfn>magic-angle spinning</dfn>: spin the sample rapidly about an axis tilted by \(\beta_{\mathrm m}\) from the field. Averaging over the spin replaces \(3\cos^2\beta-1\) by \(\tfrac12(3\cos^2\beta_{\mathrm m}-1)(3\cos^2\beta'-1)\), where \(\beta'\) is the angle between the internuclear line and the spinning axis, and choosing \(\cos^2\beta_{\mathrm m}=\tfrac13\), that is \(\beta_{\mathrm m}=\arccos(1/\sqrt3)=54.74^\circ\), removes the coupling for every crystallite at once. The method was introduced by E. R. Andrew, A. Bradbury and R. G. Eades (1958) and independently by I. J. Lowe (1959), and is now routine in solid-state NMR.</p>
+</div>
+
+<div class="exercise" id="ex-3-21">
+<p class="box-title">Exercise 3.21 <span class="tag">splitting \(\SO(2)\)</span></p>
+<p>The irreps of \(\U(1)\cong\SO(2)\) are \(\chi_q(\theta)=e^{-iq\theta}\), \(q\in\Z\) (Exercise 3.17). Use characters and (3.18) to decompose the defining representation \(R(\theta)\) over \(\C\), and find the vectors that carry each piece. Why is \(R(\theta)\) nonetheless irreducible over \(\R\)? Compare <a href="unit-02.html#ex-2-10">Exercise 2.10</a>.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\chi(\theta)=\Tr R(\theta)=2\cos\theta=e^{i\theta}+e^{-i\theta}\), and the multiplicity of \(q\) is \(\frac1{2\pi}\int_0^{2\pi}e^{iq\theta}\chi(\theta)\,\dd\theta=\delta_{q,1}+\delta_{q,-1}\). So \(R\cong\chi_1\oplus\chi_{-1}\). Directly, \(R(\theta)\binom1i=e^{-i\theta}\binom1i\) and \(R(\theta)\binom1{-i}=e^{i\theta}\binom1{-i}\). These eigenvectors are complex: a real invariant line would be a line that every rotation maps to itself, and a rotation by \(\theta\notin\pi\Z\) maps no line to itself. The same thing happened for \(C_4\) in Unit 2.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-22">
+<p class="box-title">Exercise 3.22 <span class="tag">Weyl's trick with an integral</span></p>
+<p>Let \(S=\diag(2,1)\) and \(D(\theta)=SR(\theta)S^{-1}\). Show that \(D\) is a representation of \(\SO(2)\) that is not orthogonal, compute \(M=\frac1{2\pi}\int_0^{2\pi}D(\theta)^{\mathsf T}D(\theta)\,\dd\theta\), and show that \(M^{1/2}D(\theta)M^{-1/2}\) is orthogonal.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(D(\theta)D(\theta')=SR(\theta)R(\theta')S^{-1}=D(\theta+\theta')\), and \(D(\theta)=\begin{pmatrix}c&amp;-2s\\ s/2&amp;c\end{pmatrix}\), whose first column has length \(\sqrt{c^2+s^2/4}\ne1\) in general. \(D^{\mathsf T}D=\begin{pmatrix}c^2+s^2/4&amp;-\tfrac32sc\\-\tfrac32sc&amp;4s^2+c^2\end{pmatrix}\). Averaging with \(\langle c^2\rangle=\langle s^2\rangle=\tfrac12\), \(\langle sc\rangle=0\) gives \(M=\diag(\tfrac58,\tfrac52)\). Then \(M^{1/2}=\diag(\sqrt{5/8},\sqrt{5/2})\), whose entries have ratio \(\tfrac12\), and \(M^{1/2}DM^{-1/2}=\begin{pmatrix}c&amp;-2s\cdot\tfrac12\\ \tfrac s2\cdot2&amp;c\end{pmatrix}=R(\theta)\). The averaging found the hidden \(S\), up to a scale.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-23">
+<p class="box-title">Exercise 3.23 <span class="tag">the volume of \(S^3\)</span></p>
+<p>Write a point of \(S^3\) as \((a_0,\vec a)=(\cos\chi,\ \sin\chi\,\hat n)\) with \(0\le\chi\le\pi\). Show that the volume element is \(\sin^2\chi\,\dd\chi\,\dd\Omega\), that the total volume is \(2\pi^2\), and deduce (3.19) and (3.20).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Changing \(\chi\) moves the point at unit speed; changing \(\hat n\) moves \(\sin\chi\,\hat n\), at right angles, by \(\sin\chi\) times the displacement of \(\hat n\) on the unit sphere. So \(\dd s^2=\dd\chi^2+\sin^2\chi\,\dd s_{S^2}^2\), and the volume element is \(\dd\chi\times\sin^2\chi\,\dd\Omega\). Total: \(4\pi\int_0^\pi\sin^2\chi\,\dd\chi=4\pi\cdot\tfrac\pi2=2\pi^2\). With \(\chi=\theta/2\), \(\dd\chi=\dd\theta/2\), the normalised measure is \(\sin^2(\theta/2)\,\dd\theta\,\dd\Omega/(4\pi^2)\), which is (3.19); integrating \(\dd\Omega\) over \(4\pi\) gives the \(1/\pi\) of (3.20).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-24">
+<p class="box-title">Exercise 3.24 <span class="tag">how big is a random rotation?</span></p>
+<p>Using (3.21), find the probability that a random rotation turns by less than \(90^\circ\), and by less than \(10^\circ\), and its mean angle. A naive way to pick a "random rotation" is to choose a uniformly random axis and a uniformly random angle in \([0,\pi]\). What is its mean angle, and what is wrong with it?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(P(\theta\lt a)=\frac1\pi\int_0^a(1-\cos\theta)\,\dd\theta=(a-\sin a)/\pi\). For \(a=\pi/2\): \((\pi/2-1)/\pi=0.182\). For \(a=10^\circ=0.1745\): \(\approx a^3/(6\pi)=2.8\times10^{-4}\). Mean: \(\frac1\pi\int_0^\pi\theta(1-\cos\theta)\,\dd\theta=\frac1\pi\bigl(\tfrac{\pi^2}2+2\bigr)=\tfrac\pi2+\tfrac2\pi=2.207\) rad \(=126.5^\circ\), using \(\int_0^\pi\theta\cos\theta\,\dd\theta=-2\). The naive recipe has mean \(90^\circ\): it gives small rotations far too much weight, because its density in \(\theta\) is flat instead of vanishing like \(\theta^2\). It is not invariant, so composing its output with a fixed rotation changes the distribution; simulations of random orientations that use it are biased.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-3-25">
+<p class="box-title">Exercise 3.25 <span class="tag">characters of \(\SU(2)\)</span></p>
+<p>Three representations of \(\SU(2)\) have characters \(\chi_0=1\) (trivial), \(\chi_{1/2}(\theta)=\Tr e^{-i\theta\sigma_z/2}=2\cos(\theta/2)\) (spin \(\tfrac12\)), and \(\chi_1(\theta)=1+2\cos\theta\) (the vector representation, through \(\SU(2)\to\SO(3)\) and (3.8)). Show with (3.20) that they are orthonormal, and decompose \(\chi_{1/2}^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Write \(\sin^2(\theta/2)=\tfrac12(1-\cos\theta)\). \(\inner{\chi_{1/2}}{\chi_{1/2}}=\frac1\pi\int_0^{2\pi}4\cos^2\tfrac\theta2\sin^2\tfrac\theta2\,\dd\theta=\frac1\pi\int_0^{2\pi}\sin^2\theta\,\dd\theta=1\). \(\inner{\chi_1}{\chi_1}=\frac1{2\pi}\int_0^{2\pi}(1+2\cos\theta)^2(1-\cos\theta)\,\dd\theta=\frac1{2\pi}\int_0^{2\pi}(1+3\cos\theta-4\cos^3\theta)\,\dd\theta=1\). \(\inner{\chi_0}{\chi_1}=\frac1{2\pi}\int_0^{2\pi}(1+\cos\theta-2\cos^2\theta)\,\dd\theta=\frac1{2\pi}(2\pi-2\pi)=0\). Under \(\theta\to2\pi-\theta\), \(\cos(\theta/2)\) changes sign while \(\cos\theta\) and \(\sin^2(\theta/2)\) do not, so every product with one factor \(\chi_{1/2}\) integrates to 0. Finally \(\chi_{1/2}^2=4\cos^2(\theta/2)=2+2\cos\theta=\chi_0+\chi_1\): two spins \(\tfrac12\) combine to spin 0 plus spin 1, the first case of <a href="unit-06.html#s6-2">Unit 6</a>.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3-summary" data-short="Summary">Summary</h2>
+<ul>
+<li>A <b>Lie group</b> is a group whose elements depend smoothly on \(\dim G\) real parameters. Its <b>one-parameter subgroups</b> are exponentials \(e^{-i\theta X}\) of <b>generators</b> (3.3), Hermitian when the group is unitary, and every finite transformation is a product of many small ones (3.4).</li>
+<li>Rotations of space are \(R(\theta,\hat n)=e^{-i\theta\,\hat n\cdot\vec L}\) with \((L_k)_{ij}=-i\varepsilon_{kij}\); Rodrigues' formula (3.7) sums the series, and \(\Tr R=1+2\cos\theta\).</li>
+<li>A loop of small rotations fails to close at second order, by \(\varepsilon^2[A,B]\) (3.9). This forces \([L_i,L_j]=i\varepsilon_{ijk}L_k\), and BCH (3.12) shows that commutators decide the whole multiplication near the identity.</li>
+<li>The generators form the <b>Lie algebra</b> \(\mathfrak g\), a real vector space closed under \(-i[\,,]\), described by <b>structure constants</b> \([T_a,T_b]=if_{abc}T_c\) that obey the Jacobi identity. Every algebra carries the <b>adjoint representation</b> \((T_a^{\text{adj}})_{bc}=-if_{abc}\). The same algebra can belong to different groups: \(\R\) and \(\U(1)\); \(\SU(2)\) and \(\SO(3)\).</li>
+<li>\(\U(n)\), \(\SU(n)\), \(\SO(n)\) have Hermitian, traceless Hermitian and imaginary antisymmetric generators, of dimensions \(n^2\), \(n^2-1\), \(\tfrac12n(n-1)\), using \(\det e^A=e^{\Tr A}\). They are compact; the Lorentz group is not.</li>
+<li>A compact group has a unique normalised invariant (<b>Haar</b>) measure, \(\sin^2(\theta/2)\,\dd\theta\,\dd\Omega/4\pi^2\) for \(\SU(2)\). With it, unitarity, Maschke, Schur and the orthogonality theorems of Unit 2 hold with sums replaced by integrals.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s3-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2">
+<p>1. Why do physicists write group elements as \(e^{-i\theta X}\) rather than \(e^{\theta A}\)?</p>
+<ol class="opts"><li>Because \(e^{\theta A}\) does not converge for every matrix.</li><li>So that the generators commute.</li><li>So that the generators of unitary symmetries are Hermitian, and hence observables.</li><li>Because the two forms give different groups.</li></ol>
+<p class="why">With the \(-i\), \(e^{-i\theta X}\) is unitary exactly when \(X\) is Hermitian (§3.2, Exercise 3.5). The exponential converges for every matrix, and \(A=-iX\) describes the same group; only the bookkeeping differs.</p>
+</div>
+<div class="q" data-answer="0">
+<p>2. You turn an object by small angles \(+\varepsilon\) about \(x\), \(+\varepsilon\) about \(y\), \(-\varepsilon\) about \(x\), \(-\varepsilon\) about \(y\). What is the net effect?</p>
+<ol class="opts"><li>A rotation about \(z\) by an angle of order \(\varepsilon^2\).</li><li>Nothing: the turns cancel in pairs.</li><li>A rotation about \(z\) by an angle of order \(\varepsilon\).</li><li>A rotation about the axis \((1,1,0)/\sqrt2\) by an angle of order \(\varepsilon^2\).</li></ol>
+<p class="why">First-order effects cancel, and the second-order remainder is \(\varepsilon^2\) times a commutator (3.9); \([L_x,L_y]=iL_z\) points it along \(z\) (here \(-z\)). Tool 3.2 shows the slope-2 law.</p>
+</div>
+<div class="q" data-answer="3">
+<p>3. How many generators does \(\SU(3)\) have?</p>
+<ol class="opts"><li>3</li><li>6</li><li>9</li><li>8</li></ol>
+<p class="why">Generators of \(\SU(n)\) are traceless Hermitian \(n\times n\) matrices: \(n^2-1=8\) real parameters. Nine would be \(\U(3)\), which adds the phase. Eight generators means eight gluons.</p>
+</div>
+<div class="q" data-answer="1">
+<p>4. The spin-\(\tfrac12\) matrices \(\vec\sigma/2\) obey exactly the same commutation relations as \(L_x,L_y,L_z\). What follows?</p>
+<ol class="opts"><li>\(\SU(2)\) and \(\SO(3)\) are the same group.</li><li>The two groups agree near the identity but can differ globally: \(e^{-i2\pi S_z}=-\id\) while \(e^{-i2\pi L_z}=\id\).</li><li>Spin \(\tfrac12\) is a representation of \(\SO(3)\).</li><li>Nothing: commutation relations say nothing about the group.</li></ol>
+<p class="why">The Lie algebra decides the group locally (BCH), not globally. \(\SU(2)\) and \(\SO(3)\) share \(\mathfrak{so}(3)\cong\mathfrak{su}(2)\), but a full turn is \(-\id\) for spin \(\tfrac12\), so it is not a representation of \(\SO(3)\); Unit 4 explains why physics allows it.</p>
+</div>
+<div class="q" data-answer="2">
+<p>5. Why do the orthogonality theorems of Unit 2 hold for \(\SO(3)\) but not for the Lorentz group?</p>
+<ol class="opts"><li>\(\SO(3)\) is abelian.</li><li>\(\SO(3)\) has finitely many irreps.</li><li>\(\SO(3)\) is compact, so it has a normalised invariant measure to average with.</li><li>The Lorentz group has no Lie algebra.</li></ol>
+<p class="why">The proofs need an average that is invariant, positive and normalised. A compact group has one (Haar); on a non-compact group the invariant measure has infinite total. \(\SO(3)\) is non-abelian with infinitely many irreps, and the Lorentz group certainly has a Lie algebra.</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

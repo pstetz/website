@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 7 · Isospin · Symmetry in Physics</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sip:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+<noscript><style>#content { margin-left: 0; }</style></noscript>
+</head>
+<body>
+<main id="content">
+
+
+
+<p class="kicker">Unit 7 · Part III · Internal symmetries</p>
+<h1>Isospin</h1>
+<p class="lede">The strong force cannot tell a proton from a neutron. This unit turns that observation into an SU(2) symmetry that has nothing to do with space, measures how badly electric charge breaks it, and then uses Clebsch–Gordan coefficients to predict the ratio of two cross-sections without knowing anything else about the force.</p>
+
+<details class="notation" id="notation-7">
+<summary>Notation introduced in this unit</summary>
+<table>
+<tbody><tr><td>\(p,\ n;\ N\)</td><td>proton and neutron, \(p=\ket{\tfrac12,+\tfrac12}\), \(n=\ket{\tfrac12,-\tfrac12}\); the nucleon doublet \(N=(p,n)\)</td></tr>
+<tr><td>\(\tau_a\)</td><td>Pauli matrices acting on the isospin label (the same matrices as \(\sigma_a\), on a different space)</td></tr>
+<tr><td>\(\vec I,\ I_\pm,\ I,\ I_3\)</td><td>isospin generators \(\sum_k\tfrac12\vec\tau^{(k)}\), ladders \(I_1\pm iI_2\), total isospin and its third component</td></tr>
+<tr><td>\(Q,\ B\)</td><td>electric charge in units of \(e\), and baryon number; \(Q=I_3+\tfrac12B\)</td></tr>
+<tr><td>\(\bar p,\ \bar n;\ \bar u,\ \bar d\)</td><td>antiparticles; the antidoublets are \((-\bar n,\bar p)\) and \((-\bar d,\bar u)\), upper member first</td></tr>
+<tr><td>\(\bar I_a\)</td><td>isospin generators on antiparticles, \(-\tfrac12\tau_a^*\)</td></tr>
+<tr><td>\(\pi^+,\pi^0,\pi^-\)</td><td>the pion isotriplet \(\ket{1,+1},\ket{1,0},\ket{1,-1}\); \(\vec\pi=(\pi_1,\pi_2,\pi_3)\) its Cartesian components</td></tr>
+<tr><td>\(\Delta^{++},\Delta^+,\Delta^0,\Delta^-\)</td><td>the \(I=\tfrac32\) quartet \(\Delta(1232)\)</td></tr>
+<tr><td>\(a,\ b,\ c\)</td><td>coefficients of the isobaric multiplet mass equation \(M=a+bI_3+cI_3^2\)</td></tr>
+<tr><td>\({}^{2S+1}\ell_J\)</td><td>two-nucleon state with spin \(S\), orbital \(\ell\) (S, P, D for 0, 1, 2) and total angular momentum \(J\)</td></tr>
+<tr><td>\(a_{np},\ a_{pp},\ a_{nn}\)</td><td>scattering lengths of the two-nucleon \({}^1S_0\) state</td></tr>
+<tr><td>\(G\)</td><td>G-parity, \(C\,e^{-i\pi I_2}\)</td></tr>
+<tr><td>\(A_{3/2},\ A_{1/2}\)</td><td>\(\pi N\) scattering amplitudes in the states of total isospin \(\tfrac32\) and \(\tfrac12\)</td></tr>
+<tr><td>\(\delta_I,\ \sigma_I\)</td><td>phase shift, and cross-section, in the state of isospin \(I\)</td></tr>
+<tr><td>\(W,\ k,\ T_\pi\)</td><td>centre-of-mass energy, centre-of-mass momentum, and pion kinetic energy in the lab</td></tr>
+<tr><td>\(\text{mb}\)</td><td>millibarn, \(10^{-27}\ \mathrm{cm^2}=0.1\ \mathrm{fm^2}\)</td></tr>
+</tbody></table>
+</details>
+
+<!-- ============================================================ -->
+<h2 id="s7-1" data-short="7.1 One particle">7.1 The proton and the neutron as one particle</h2>
+
+<p>When Chadwick found the neutron in 1932, its mass came out almost equal to the proton's. Today \(m_p = 938.272\) MeV and \(m_n = 939.565\) MeV, a difference of 0.14%. Within months Heisenberg proposed that they are two states of one particle, the <dfn>nucleon</dfn>, told apart by a two-valued label, much as an electron's two spin states are. The nuclear force, he suggested, does not read the label.</p>
+
+<p>The evidence soon became precise. In 1936 Breit, Condon and Present showed from proton–proton scattering that the \(pp\) force in the \({}^1S_0\) state equals the \(np\) force in the same state, once Coulomb repulsion is removed. Cassen and Condon wrote this as a symmetry, and in 1937 Wigner named the label <em>isotopic spin</em>. Today it is called <dfn>isospin</dfn>.</p>
+
+<div class="box definition" id="def-isospin">
+<p class="box-title">Definition 7.1 <span class="tag">isospin</span></p>
+<p>The internal state of a nucleon is a vector in \(\C^2\) with basis \(p=\ket{\tfrac12,+\tfrac12}\), \(n=\ket{\tfrac12,-\tfrac12}\). \(U\in\SU(2)\) acts on one nucleon by \(U\), and on \(A\) nucleons by \(U\otimes\dots\otimes U\), with generators \(\vec I=\sum_{k=1}^{A}\tfrac12\vec\tau^{(k)}\). Isospin is a symmetry of the strong interaction if \([H_{\text{strong}},I_a]=0\) for \(a=1,2,3\). A nucleus with \(Z\) protons has \(I_3=Z-\tfrac12A\).</p>
+</div>
+
+<p>An isospin rotation turns a proton into a superposition \(\alpha p+\beta n\) at the same place, with the same spin. Nothing moves in space: this is an <em>internal</em> symmetry, the first of Part III. The mathematics is the SU(2) of Units 4–6 (and of <a href="unit-01.html#phys-su2">Unit 1</a>) with no change; only the meaning of the label is new.</p>
+
+<div class="box theorem" id="thm-7-1">
+<p class="box-title">Theorem 7.1 <span class="tag">what isospin symmetry predicts</span></p>
+<p>Suppose \([H,I_a]=0\) for all \(a\). (a) Each energy level carries a representation of SU(2). If it is irreducible, the level is an <dfn>isospin multiplet</dfn>: \(2I+1\) states with \(I_3=-I,\dots,I\), hence different charges, all with the same energy. (b) If an operator \(T\) also commutes with every \(I_a\), then \(\braket{I,I_3'|T|I,I_3}=t\,\delta_{I_3'I_3}\), with \(t\) independent of \(I_3\), and \(\braket{I',I_3|T|I,I_3}=0\) for \(I'\neq I\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>(a) is <a href="unit-02.html#thm-2-3">Schur's lemma</a> applied to the representation on the level, as in Unit 2. (b) \(T\) commutes with \(I_3\), so it preserves \(I_3\), and with the Casimir \(\vec I^{\,2}\), so it cannot connect different \(I\). Within one multiplet, \(I_+\ket{I,m}=c_m\ket{I,m+1}\) with \(c_m=\sqrt{I(I+1)-m(m+1)}\gt 0\) for \(m\lt I\) (<a href="unit-05.html#s5-2">§5.2</a>). Since \(\bra{m+1}I_+=\big(I_-\ket{m+1}\big)^\dagger=c_m\bra{m}\),
+\[ c_m\braket{m+1|T|m+1}=\braket{m+1|TI_+|m}=\braket{m+1|I_+T|m}=c_m\braket{m|T|m}. \]
+Dividing by \(c_m\), all the diagonal elements are equal. \(\square\)</p>
+</div>
+
+<div class="box note" id="box-isospin-conventions">
+<p class="box-title">Two conventions</p>
+<p>Nuclear physicists often write \(T\) for isospin and use \(T_3=\tfrac12(N-Z)\), so that the <em>neutron</em> has \(T_3=+\tfrac12\). We follow particle physics: the proton has \(I_3=+\tfrac12\). Second, the element \(-\id\in\SU(2)\), an isospin rotation by \(2\pi\), acts on \(A\) nucleons as \((-1)^A=(-1)^B\). Baryon number is conserved, so this is an overall phase in every process and is never seen. Half-integer \(I\) goes with odd \(B\).</p>
+</div>
+
+<div class="box definition" id="def-charge-independence">
+<p class="box-title">Definition 7.2 <span class="tag">charge symmetry, charge independence</span></p>
+<p>The nuclear force is <dfn>charge symmetric</dfn> if it is invariant under the single rotation \(e^{-i\pi I_2}\), which maps \(p\mapsto n\) and \(n\mapsto -p\). It is <dfn>charge independent</dfn> if it is invariant under all of SU(2).</p>
+</div>
+
+<p>Charge symmetry makes the \(pp\) and \(nn\) forces equal (Exercise 7.2). Charge independence also makes them equal to the \(np\) force in every state of total isospin 1 (§7.3). It says nothing about \(np\) in its \(I=0\) states, which have no \(pp\) or \(nn\) partners.</p>
+
+<p>The cleanest evidence is in <dfn>mirror nuclei</dfn>: pairs with \(Z\) and \(A-Z\) swapped, such as \({}^3\mathrm H\) (\(pnn\)) and \({}^3\mathrm{He}\) (\(ppn\)), or \({}^7\mathrm{Li}\) and \({}^7\mathrm{Be}\). Charge symmetry maps one onto the other, so their spectra should match apart from Coulomb effects. They do: the first excited state of \({}^7\mathrm{Li}\) is at 0.478 MeV and that of \({}^7\mathrm{Be}\) at 0.429 MeV. The binding energies of \({}^3\mathrm H\) and \({}^3\mathrm{He}\) are 8.482 and 7.718 MeV, and the difference is about the Coulomb energy of the two protons in helium-3 (Exercise 7.3).</p>
+
+<div class="exercise" id="ex-7-1">
+<p class="box-title">Exercise 7.1 <span class="tag">the nucleon doublet</span></p>
+<p>With \(I_a=\tfrac12\tau_a\) on the basis \((p,n)\), find \(I_\pm\) and their action on \(p\) and \(n\), and check \(\vec I^{\,2}=\tfrac34\id\). Then show that \(e^{-i\pi I_2}\) maps \(p\mapsto n\) and \(n\mapsto -p\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\tau_1\pm i\tau_2\) is \(\begin{pmatrix}0&amp;2\\0&amp;0\end{pmatrix}\) or \(\begin{pmatrix}0&amp;0\\2&amp;0\end{pmatrix}\), so \(I_+=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\) and \(I_-=\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}\): \(I_+n=p\), \(I_+p=0\), \(I_-p=n\), \(I_-n=0\). Each \(\tau_a^2=\id\), so \(\vec I^{\,2}=\tfrac14\cdot3\id=\tfrac12(\tfrac12+1)\id\). Since \(\tau_2^2=\id\), \(e^{-i\pi\tau_2/2}=\cos\tfrac\pi2\,\id-i\sin\tfrac\pi2\,\tau_2=-i\tau_2=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}\). Its first column says \(p\mapsto n\), its second \(n\mapsto-p\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-2">
+<p class="box-title">Exercise 7.2 <span class="tag">charge symmetry is weaker</span></p>
+<p>Let \(R=e^{-i\pi I_2}\) act on two nucleons. Show that \(R\) maps \(pp\mapsto nn\) and \(nn\mapsto pp\), and maps the states with one proton and one neutron among themselves. Conclude that \([H,R]=0\) forces equal \(pp\) and \(nn\) energies but relates neither to \(np\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>By Exercise 7.1, \(R(pp)=nn\), \(R(nn)=(-p)(-p)=pp\), \(R(pn)=n(-p)=-np\) and \(R(np)=-pn\). If \([H,R]=0\) and \(R\) is unitary, \(\braket{nn|H|nn}=\braket{R\,pp|H|R\,pp}=\braket{pp|R^\dagger HR|pp}=\braket{pp|H|pp}\), with the same spatial and spin state. \(R\) keeps the \(I_3=0\) sector to itself, so no equation links it to \(pp\). That link needs the other rotations, for example \(I_-\), which maps \(pp\) to \(np+pn\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-3">
+<p class="box-title">Exercise 7.3 <span class="tag">mirror nuclei</span></p>
+<p>(a) Find \(I_3\) for \({}^3\mathrm H\) and \({}^3\mathrm{He}\), and explain why they can form an isospin doublet. (b) The binding energies are 8.482 and 7.718 MeV. If the whole difference is the Coulomb energy \(e^2/4\pi\varepsilon_0r\) of the two protons in helium-3, with \(e^2/4\pi\varepsilon_0=1.440\) MeV fm, what separation \(r\) does that imply? Compare with the charge radius of helium-3, about 1.97 fm.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(I_3=Z-\tfrac32\): \(-\tfrac12\) for tritium and \(+\tfrac12\) for helium-3. Three isospin-½ nucleons give \(\tfrac12\otimes\tfrac12\otimes\tfrac12=\tfrac12\oplus\tfrac12\oplus\tfrac32\), so \(I=\tfrac12\) is available, and both ground states are its two members. (b) \(\Delta B=0.764\) MeV, so \(r=1.440/0.764=1.88\) fm. That is the size of the nucleus, as a Coulomb energy should be. Within the accuracy of this estimate, the strong binding of the two is the same, as charge symmetry requires.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7-2" data-short="7.2 Charge breaks it">7.2 Charge breaks it, the way a magnetic field does</h2>
+
+<p>Isospin cannot be exact: the proton is charged and the neutron is not, and photons see the difference. For every hadron in this unit, the charge is fixed by \(I_3\) and the baryon number \(B\):
+\[ Q = I_3+\tfrac12B. \tag{7.1}\]
+For the proton \(\tfrac12+\tfrac12=1\), for the neutron \(-\tfrac12+\tfrac12=0\); pions have \(B=0\), so \(Q=I_3\); a nucleus has \(Q=(Z-\tfrac12A)+\tfrac12A=Z\). Unit 9 extends (7.1) to strange particles as \(Q=I_3+\tfrac12Y\) with \(Y=B+S\) (<a href="unit-09.html#s9-1">§9.1</a>).</p>
+
+<p>\(B\) commutes with every isospin generator, so by (7.1) electromagnetism, which couples to \(Q\), singles out the 3-axis of isospin space. It commutes with \(I_3\) but not with \(I_1\) or \(I_2\) (Exercise 7.4). This is an atom in a magnetic field along \(z\) (<a href="unit-05.html#s5-6">§5.6</a>): rotations about \(z\) survive, \(m\) stays a good quantum number, and each multiplet splits into its \(m\)-components. In isospin the role of \(m\) is played by charge.</p>
+
+<table class="center">
+<tbody><tr><th>multiplet</th><th>splitting</th><th>fraction of the mass</th></tr>
+<tr><td>\(n-p\)</td><td>1.293 MeV</td><td>0.14%</td></tr>
+<tr><td>\(\pi^\pm-\pi^0\)</td><td>4.594 MeV</td><td>3.3%</td></tr>
+<tr><td>\(\Delta^0-\Delta^{++}\)</td><td>about 3 MeV</td><td>0.2%</td></tr>
+</tbody></table>
+
+<p>Isospin is broken at the level of a few MeV, under 1% of a typical hadron mass. The pions look worse only because they are light.</p>
+
+<div class="box physics" id="phys-neutron-heavier">
+<p class="box-title">Physics · Why the neutron is heavier</p>
+<p>Electromagnetism alone would make the <em>proton</em> heavier: its charge costs Coulomb self-energy. Yet the neutron is heavier, because isospin has a second source of breaking: the down quark is heavier than the up, \(m_u\approx2.2\) MeV and \(m_d\approx4.7\) MeV. A lattice calculation of QCD with QED (Borsanyi et al., <i>Science</i> 347, 1452 (2015)) found \(m_n-m_p=1.51(28)\) MeV, the sum of \(+2.52\) MeV from \(m_d-m_u\) and \(-1.00\) MeV from electromagnetism; the measured value is 1.293 MeV. With \(m_u=m_d\) the proton would be about 1 MeV heavier than the neutron, and hydrogen would decay by \(p+e^-\to n+\nu_e\).</p>
+</div>
+
+<p>Both sources of breaking are small, so first-order perturbation theory applies. Both also have a simple shape in isospin space: the quark mass difference acts on each quark like \(I_3\), and the Coulomb energy is a sum over pairs of charges.</p>
+
+<div class="box theorem" id="thm-imme">
+<p class="box-title">Theorem 7.2 <span class="tag">isobaric multiplet mass equation</span></p>
+<p>If the isospin-breaking part of \(H\) is a sum of isotensors of rank at most 2 (for example, one-body terms plus Coulomb terms \(q_iq_j\)), then to first order the masses within a multiplet are
+\[ M(I,I_3) = a+b\,I_3+c\,I_3^2, \tag{7.2}\]
+with \(a,b,c\) depending on the multiplet but not on \(I_3\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The charge of nucleon \(i\) is \(q_i=\tfrac12(1+\tau_3^{(i)})\), so for \(i\neq j\)
+\[ q_iq_j=\tfrac14\big(1+\tau_3^{(i)}+\tau_3^{(j)}+\tau_3^{(i)}\tau_3^{(j)}\big),\qquad \tau_3^{(i)}\tau_3^{(j)}=\tfrac13\vec\tau^{(i)}\cdot\vec\tau^{(j)}+\Big(\tau_3^{(i)}\tau_3^{(j)}-\tfrac13\vec\tau^{(i)}\cdot\vec\tau^{(j)}\Big). \]
+The first piece is an isoscalar, \(\tau_3\) is the zero component of a vector, and the bracket is the zero component of a symmetric traceless tensor of rank 2 (the factor \(1/r_{ij}\) is blind to isospin). By the Wigner–Eckart theorem (<a href="unit-06.html#s6-7">§6.7</a>), the expectation value of the zero component of a rank-\(k\) tensor in \(\ket{I,I_3}\) is \(\braket{I\,I_3;k\,0|I\,I_3}\) times a reduced matrix element independent of \(I_3\). The relevant coefficients are
+\[ \braket{I\,I_3;1\,0|I\,I_3}=\frac{I_3}{\sqrt{I(I+1)}},\qquad \braket{I\,I_3;2\,0|I\,I_3}=\frac{3I_3^2-I(I+1)}{\sqrt{(2I-1)I(I+1)(2I+3)}}, \]
+and rank 0 gives a constant. The sum is a quadratic in \(I_3\). \(\square\)</p>
+</div>
+
+<p>For a doublet, \(cI_3^2=c/4\) is a constant, so only \(b\) is seen. For a triplet the three masses fix \(a,b,c\) exactly. The equation becomes a test for quartets (\(I=\tfrac32\)): a cubic term \(dI_3^3\) would signal effects beyond (7.2), and in most measured quartets \(d\) is zero within a few keV.</p>
+
+<div class="box physics" id="phys-a14">
+<p class="box-title">Physics · The A = 14 triplet</p>
+<p>\({}^{14}\mathrm C\) and \({}^{14}\mathrm O\) have \(0^+\) ground states with \(I_3=-1\) and \(+1\), so their isospin is at least 1. \({}^{14}\mathrm N\) has a \(0^+\) level 2.313 MeV above its \(1^+\) ground state: the \(I_3=0\) member (Figure 7.1). The atomic mass excesses are 3.020, 5.176 and 8.008 MeV. Solving (7.2) gives \(a=5.176\), \(b=2.494\) and \(c=0.337\) MeV. Turning a neutron into a hydrogen atom changes the mass by \(m_{\mathrm H}-m_n=-0.782\) MeV per unit of \(I_3\), so the Coulomb part of \(b\) is 3.276 MeV. A uniformly charged sphere gives the right size (Exercise 7.6). The \({}^{14}\mathrm N\) ground state has \(I=0\), so it has no partner in \({}^{14}\mathrm C\) or \({}^{14}\mathrm O\).</p>
+</div>
+
+<figure class="fig" id="fig-7-1">
+<svg viewBox="0 0 540 316" width="540" role="img" aria-label="Energy levels of carbon-14, nitrogen-14 and oxygen-14 with the isobaric multiplet parabola">
+  <g style="stroke: var(--ink-3)" stroke-width="1"><line x1="62" y1="30" x2="62" y2="268"></line>
+    <line x1="57" y1="268.0" x2="62" y2="268.0"></line>
+    <line x1="57" y1="235.1" x2="62" y2="235.1"></line>
+    <line x1="57" y1="202.3" x2="62" y2="202.3"></line>
+    <line x1="57" y1="169.4" x2="62" y2="169.4"></line>
+    <line x1="57" y1="136.6" x2="62" y2="136.6"></line>
+    <line x1="57" y1="103.7" x2="62" y2="103.7"></line>
+    <line x1="57" y1="70.9" x2="62" y2="70.9"></line>
+    <line x1="57" y1="38.0" x2="62" y2="38.0"></line>
+  </g>
+  <g font-size="11" text-anchor="end" style="fill: var(--ink-3)"><text x="53" y="272.0">2</text><text x="53" y="239.1">3</text><text x="53" y="206.3">4</text><text x="53" y="173.4">5</text><text x="53" y="140.6">6</text><text x="53" y="107.7">7</text><text x="53" y="74.9">8</text><text x="53" y="42.0">9</text></g>
+  <text transform="translate(22 150) rotate(-90)" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">mass excess (MeV)</text>
+  <line x1="150" y1="245.6" x2="410" y2="81.7" stroke-width="1.3" stroke-dasharray="5 4" style="stroke: var(--ink-3)"></line>
+  <polyline points="150.0,234.5 163.0,228.4 176.0,222.1 189.0,215.6 202.0,208.8 215.0,201.8 228.0,194.6 241.0,187.2 254.0,179.6 267.0,171.7 280.0,163.6 293.0,155.3 306.0,146.8 319.0,138.1 332.0,129.1 345.0,119.9 358.0,110.5 371.0,100.8 384.0,91.0 397.0,80.9 410.0,70.6" fill="none" stroke-width="1.8" style="stroke: var(--accent)"></polyline>
+  <line x1="108" y1="234.5" x2="192" y2="234.5" stroke-width="3.5" style="stroke: var(--c2)"></line><text x="142" y="227.5" font-size="11" text-anchor="end" style="fill: var(--c2)">0⁺, I = 1</text>
+  <line x1="238" y1="239.6" x2="322" y2="239.6" stroke-width="2" style="stroke: var(--ink-3)"></line><text x="280" y="254.6" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">1⁺, I = 0</text>
+  <line x1="238" y1="163.6" x2="322" y2="163.6" stroke-width="3.5" style="stroke: var(--c2)"></line><text x="272" y="156.6" font-size="11" text-anchor="end" style="fill: var(--c2)">0⁺, I = 1</text>
+  <line x1="238" y1="109.9" x2="322" y2="109.9" stroke-width="2" style="stroke: var(--ink-3)"></line><text x="280" y="102.9" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">1⁺, I = 0</text>
+  <line x1="368" y1="70.6" x2="452" y2="70.6" stroke-width="3.5" style="stroke: var(--c2)"></line><text x="410" y="63.6" font-size="11" text-anchor="middle" style="fill: var(--c2)">0⁺, I = 1</text>
+  <path d="M458,70.6 h6 v11.1 h-6" fill="none" stroke-width="1.2" style="stroke: var(--accent)"></path><text x="469" y="80.2" font-size="11" style="fill: var(--accent)">c = 0.34 MeV</text>
+  <text x="300" y="245.6" font-size="11" style="fill: var(--ink-3)"></text>
+  <text x="150" y="292" font-size="14" text-anchor="middle" style="fill: var(--ink)">¹⁴C</text><text x="150" y="308" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">I₃ = −1</text>
+  <text x="280" y="292" font-size="14" text-anchor="middle" style="fill: var(--ink)">¹⁴N</text><text x="280" y="308" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">I₃ = 0</text>
+  <text x="410" y="292" font-size="14" text-anchor="middle" style="fill: var(--ink)">¹⁴O</text><text x="410" y="308" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">I₃ = +1</text>
+  <text x="96" y="44" font-size="11" style="fill: var(--ink-3)">dashed: a + bI₃</text><text x="96" y="58" font-size="11" style="fill: var(--accent)">solid: a + bI₃ + cI₃²</text>
+</svg>
+<figcaption><b>Figure 7.1</b> The lowest \(I=1\) triplet of \(A=14\), drawn to scale. Its members are the \(0^+\) ground states of \({}^{14}\mathrm C\) and \({}^{14}\mathrm O\) and the \(0^+\) state of \({}^{14}\mathrm N\) at 2.313 MeV. The other two \({}^{14}\mathrm N\) levels shown have \(I=0\). The solid curve is (7.2) with \(a=5.176\), \(b=2.494\) and \(c=0.337\) MeV; the dashed line drops the \(cI_3^2\) term. Masses are atomic mass excesses.</figcaption>
+</figure>
+
+<div class="exercise" id="ex-7-4">
+<p class="box-title">Exercise 7.4 <span class="tag">charge is not isospin-invariant</span></p>
+<p>Use (7.1) to show \([Q,I_\pm]=\pm I_\pm\) and \([Q,\vec I^{\,2}]=0\). Interpret: what does \(I_+\) do to the charge of a state?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(B\) commutes with every \(I_a\), so \([Q,I_\pm]=[I_3,I_\pm]=\pm I_\pm\), the standard ladder relation. Hence if \(Q\ket\psi=q\ket\psi\), then \(QI_+\ket\psi=(q+1)I_+\ket\psi\): \(I_+\) raises the charge by one unit, turning \(n\) into \(p\) or \(\pi^0\) into \(\pi^+\). An interaction proportional to \(Q\) cannot commute with an operator that changes \(Q\). It does commute with \(I_3\) and with \(\vec I^{\,2}\), which commutes with every \(I_a\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-5">
+<p class="box-title">Exercise 7.5 <span class="tag">the rank-2 piece of the Coulomb force</span></p>
+<p>For two nucleons, let \(X=\tau_3^{(1)}\tau_3^{(2)}-\tfrac13\vec\tau^{(1)}\cdot\vec\tau^{(2)}\). Using \(\vec\tau^{(1)}\cdot\vec\tau^{(2)}=-3\) for \(I=0\) and \(+1\) for \(I=1\) (Exercise 7.8), find \(X\) in \(\ket{0,0}\) and in \(\ket{1,I_3}\). Check that the results are proportional to \(3I_3^2-I(I+1)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\tau_3^{(1)}\tau_3^{(2)}\) is \(+1\) on \(pp\) and \(nn\) and \(-1\) on \(pn\), \(np\); the states \(\ket{1,0}\) and \(\ket{0,0}\) are made of \(pn\) and \(np\) only, so it is \(-1\) on both. Then \(X=1-\tfrac13=\tfrac23\) on \(\ket{1,\pm1}\), \(-1-\tfrac13=-\tfrac43\) on \(\ket{1,0}\), and \(-1+1=0\) on \(\ket{0,0}\). For \(I=1\), \(3I_3^2-2\) is \(1,-2,1\), and \(\tfrac23(1,-2,1)\) matches. For \(I=0\) it is 0, as a rank-2 tensor must be in a state of isospin 0.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-6">
+<p class="box-title">Exercise 7.6 <span class="tag">the A = 14 Coulomb energy</span></p>
+<p>Model the nucleus as a uniformly charged sphere, \(E_C=\tfrac35\,\tfrac{e^2}{4\pi\varepsilon_0R}\,Z(Z-1)\), with \(R=1.2A^{1/3}\) fm. Write \(Z=7+I_3\) for \(A=14\) and predict the Coulomb contributions to \(b\) and \(c\). Compare with 3.28 and 0.34 MeV.</p>
+<details class="hint"><summary>Hint</summary><p>\(Z(Z-1)=(7+I_3)(6+I_3)\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>\(R=1.2\times14^{1/3}=2.89\) fm, so \(\tfrac35\times1.440/2.89=0.299\) MeV. \(Z(Z-1)=42+13I_3+I_3^2\), so \(b_C\approx13\times0.299=3.9\) MeV and \(c\approx0.30\) MeV. Both are within 20% of the measured values. A crude model of the charge distribution reproduces the curvature of Figure 7.1, which is evidence that the splitting is electromagnetic.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-7">
+<p class="box-title">Exercise 7.7 <span class="tag">the pion triplet has no linear term</span></p>
+<p>Charge conjugation maps \(\pi^+\leftrightarrow\pi^-\) and is a symmetry of the strong and electromagnetic interactions. Show that \(b=0\) for the pion triplet, and find \(c\). Why is there no such argument for \(n\) and \(p\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(C\) sends \(I_3\mapsto-I_3\) within the pion triplet and commutes with \(H\), so \(M(I_3)=M(-I_3)\): \(m_{\pi^+}=m_{\pi^-}\), hence \(b=0\). Then \(c=m_{\pi^\pm}-m_{\pi^0}=4.594\) MeV, mostly electromagnetic. \(C\) maps the nucleons to antinucleons, a different multiplet, so it relates \(m_p\) to \(m_{\bar p}\), not to \(m_n\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7-3" data-short="7.3 Two nucleons">7.3 Two nucleons and the deuteron</h2>
+
+<p>Two nucleons have isospin \(\tfrac12\otimes\tfrac12=0\oplus1\) (<a href="unit-06.html#s6-2">§6.2</a>), with the same states as two spins:
+\[ \ket{1,1}=pp,\quad \ket{1,0}=\tfrac1{\sqrt2}(pn+np),\quad \ket{1,-1}=nn,\qquad \ket{0,0}=\tfrac1{\sqrt2}(pn-np). \]
+Here \(pn\) means that nucleon 1 is a proton and nucleon 2 a neutron. The \(I=1\) states are symmetric under swapping the labels and the \(I=0\) state is antisymmetric. But \(p\) and \(n\) are distinguishable, and the Pauli principle is about identical fermions. What does antisymmetry of \(np\) mean?</p>
+
+<div class="box definition" id="def-generalised-pauli">
+<p class="box-title">Definition 7.3 <span class="tag">generalised Pauli principle</span></p>
+<p>Treat protons and neutrons as identical nucleons: a state of \(A\) nucleons is a function of the position, spin and isospin of each, antisymmetric under exchanging any two nucleons (all three labels together).</p>
+</div>
+
+<p>For \(pp\) and \(nn\) this is the ordinary Pauli principle. For \(np\) it is bookkeeping. A wavefunction \(\phi(1,2)\), with particle 1 the proton, carries the same information as the antisymmetric state \(\tfrac1{\sqrt2}\big[\phi(1,2)\,p(1)n(2)-\phi(2,1)\,p(2)n(1)\big]\), and every physical prediction is the same in the two descriptions. What we gain is that isospin multiplets become visible.</p>
+
+<div class="box theorem" id="thm-nn-states">
+<p class="box-title">Theorem 7.3 <span class="tag">allowed two-nucleon states</span></p>
+<p>A two-nucleon state with orbital angular momentum \(\ell\), total spin \(S\) and total isospin \(I\) obeys Definition 7.3 if and only if
+\[ \ell+S+I \ \text{is odd.} \tag{7.3}\]</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Exchange reverses the relative position, \(\vec r\mapsto-\vec r\), and \(Y_\ell^m(-\hat r)=(-1)^\ell Y_\ell^m(\hat r)\), so the spatial part gains \((-1)^\ell\). Spin triplets are symmetric and the singlet antisymmetric (<a href="unit-06.html#s6-4">§6.4</a>): a factor \((-1)^{S+1}\). Isospin gives \((-1)^{I+1}\) the same way. The product, \((-1)^{\ell+S+I}\), must be \(-1\). \(\square\)</p>
+</div>
+
+<p>\(pp\) and \(nn\) have \(I_3=\pm1\), so they are pure \(I=1\). In an S-wave (\(\ell=0\)) they must therefore have \(S=0\): the state \({}^1S_0\). Only \(np\) can be in \({}^3S_1\), which needs \(I=0\).</p>
+
+<div class="box physics" id="phys-deuteron">
+<p class="box-title">Physics · The deuteron, and the state that is almost bound</p>
+<p>The deuteron is bound by 2.2246 MeV with \(J^P=1^+\). Its quadrupole moment, \(0.286\ \mathrm{fm^2}\), shows a few per cent of \({}^3D_1\) mixed into a mostly \({}^3S_1\) state, by the tensor force. By (7.3) \({}^3S_1\) has \(I=0\): the deuteron is an isosinglet, and it has no \(pp\) or \(nn\) partner. The \(I=1\) state \({}^1S_0\) is bound in none of its charge states, but only just. Its scattering lengths, \(a_{np}=-23.74\) fm, \(a_{pp}\approx-17.3\) fm (Coulomb removed) and \(a_{nn}\approx-18.9\) fm, are large and negative: the mark of a virtual state just above threshold. The numbers seem to break charge independence badly, but near threshold \(a\) is very sensitive to the strength of the force, and the fair comparison is \(1/a\): \(-0.042\), \(-0.058\) and \(-0.053\ \mathrm{fm^{-1}}\). Translated into the depth of a potential, the nuclear forces differ by a few per cent between \(np\) and \(pp\), and by under 1% between \(pp\) and \(nn\).</p>
+</div>
+
+<div class="exercise" id="ex-7-8">
+<p class="box-title">Exercise 7.8 <span class="tag">the isospin exchange operator</span></p>
+<p>Show that \(\vec\tau^{(1)}\cdot\vec\tau^{(2)}=2I(I+1)-3\), which is \(-3\) for \(I=0\) and \(+1\) for \(I=1\). Deduce that \(P_\tau=\tfrac12(1+\vec\tau^{(1)}\cdot\vec\tau^{(2)})\) swaps the isospin labels of the two nucleons.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\vec I=\tfrac12(\vec\tau^{(1)}+\vec\tau^{(2)})\), so \(\vec I^{\,2}=\tfrac14(3+3+2\vec\tau^{(1)}\cdot\vec\tau^{(2)})\) and \(\vec\tau^{(1)}\cdot\vec\tau^{(2)}=2\vec I^{\,2}-3\). On \(I=0\) this is \(-3\), on \(I=1\) it is \(2\cdot2-3=1\). So \(P_\tau\) is \(+1\) on the symmetric triplet and \(-1\) on the antisymmetric singlet. That is the swap operator, since every two-nucleon isospin state is a combination of these four.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-9">
+<p class="box-title">Exercise 7.9 <span class="tag">which states exist</span></p>
+<p>List the two-nucleon states \({}^{2S+1}\ell_J\) with \(\ell\le2\), and give the isospin of each. Which can a \(pp\) pair occupy?</p>
+<details class="solution"><summary>Solution</summary>
+<p>From (7.3): \({}^1S_0\): \(I=1\). \({}^3S_1\): \(I=0\). \({}^1P_1\): \(I=0\). \({}^3P_{0,1,2}\): \(I=1\). \({}^1D_2\): \(I=1\). \({}^3D_{1,2,3}\): \(I=0\). A \(pp\) pair (\(I=1\)) can occupy \({}^1S_0\), \({}^3P_J\) and \({}^1D_2\), but never \({}^3S_1\), \({}^1P_1\) or \({}^3D_J\). An \(np\) pair can occupy all of them.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-10">
+<p class="box-title">Exercise 7.10 <span class="tag">why no diproton</span></p>
+<p>Two protons have \(I=1\), \(I_3=1\). Show that in an S-wave they must have \(S=0\), and use the deuteron's quantum numbers to explain why this state is not bound.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(pp\) is symmetric in isospin and an S-wave is symmetric in space, so the spin part must be antisymmetric: \(S=0\), the state \({}^1S_0\). The deuteron is bound in \({}^3S_1\), with \(I=0\), and that state is closed to \(pp\). The \(I=1\) partner of \(pp\) is \(np\) in \({}^1S_0\), and that is not bound: the only bound \(np\) state is the deuteron. By charge independence, \(pp\) and \(nn\) in \({}^1S_0\) feel the same force as \(np\), so they are not bound either; the Coulomb repulsion makes \(pp\) even less bound. The attraction in the spin-1 state is stronger, and only there is it strong enough to bind.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-11">
+<p class="box-title">Exercise 7.11 <span class="tag">the singlet dominates</span></p>
+<p>At very low energy, neutron–proton scattering is in S-waves, with \(\sigma=\tfrac14\cdot4\pi a_s^2+\tfrac34\cdot4\pi a_t^2\), weighted by the number of spin states. Use \(a_s=-23.74\) fm and \(a_t=5.42\) fm to predict \(\sigma\) in barns (\(1\ \mathrm b=100\ \mathrm{fm^2}\)), and compare with the measured 20.4 b. Which state contributes most? Estimate the energy of the singlet virtual state, \(\hbar^2/(m_Na_s^2)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\sigma=\pi(a_s^2+3a_t^2)=\pi(563.6+88.1)\ \mathrm{fm^2}=2047\ \mathrm{fm^2}=20.5\) b, in agreement with experiment. The singlet gives \(\pi a_s^2=17.7\) b of it, despite having only a quarter of the spin states: an almost-bound state scatters strongly. With \(\hbar c=197.3\) MeV fm and \(m_N=938.9\) MeV, \(\hbar^2/(m_Na_s^2)=197.3^2/(938.9\times23.74^2)=0.074\) MeV, compared with the deuteron's 2.2 MeV binding.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7-4" data-short="7.4 The antidoublet">7.4 Antiparticles and the conjugate doublet</h2>
+
+<p>The antiproton and antineutron also have equal masses, so they too form a doublet. But SU(2) acts on them differently, and a sign appears that is easy to get wrong.</p>
+
+<p>Write \(a_p^\dagger,a_n^\dagger\) for operators that create a nucleon and \(b_p^\dagger,b_n^\dagger\) for those that create an antinucleon. An isospin rotation acts by a unitary operator \(\mathcal U\) with \(\mathcal U a_i^\dagger\mathcal U^\dagger=\sum_jU_{ji}\,a_j^\dagger\); that is what "the nucleon is a doublet" means. Taking the adjoint, \(\mathcal U a_i\mathcal U^\dagger=\sum_jU_{ji}^*\,a_j\): annihilation operators transform with \(U^*\). In relativistic quantum theory the nucleon field annihilates a nucleon and creates an antinucleon, \(\psi_i\sim a_i+b_i^\dagger\), and a field must transform as a whole, or no Hamiltonian built from it could be invariant. So \(b_i^\dagger\) transforms like \(a_i\):
+\[ \mathcal U\,b_i^\dagger\,\mathcal U^\dagger=\sum_jU_{ji}^*\,b_j^\dagger. \]
+Antinucleons carry the <dfn>conjugate representation</dfn> \(U\mapsto U^*\). With \(U=e^{-i\vec\theta\cdot\vec\tau/2}\), \(U^*=e^{-i\vec\theta\cdot(-\vec\tau^{\,*}/2)}\), and since \(\tau_1^*=\tau_1\), \(\tau_2^*=-\tau_2\), \(\tau_3^*=\tau_3\), the generators on the basis \((\bar p,\bar n)\) are
+\[ \bar I_a=-\tfrac12\tau_a^*:\qquad \bar I_3=\begin{pmatrix}-\frac12&amp;0\\0&amp;\frac12\end{pmatrix},\qquad \bar I_+=-\begin{pmatrix}0&amp;0\\1&amp;0\end{pmatrix}. \tag{7.4}\]
+The antiproton has \(I_3=-\tfrac12\) and the antineutron \(+\tfrac12\), as (7.1) requires with \(B=-1\). But \(\bar I_+\bar p=-\bar n\), while the Condon–Shortley convention requires \(I_+\ket{\tfrac12,-\tfrac12}=+\ket{\tfrac12,+\tfrac12}\). So the upper member of the doublet is \(-\bar n\):
+\[ \bar N=\begin{pmatrix}-\bar n\\ \bar p\end{pmatrix},\qquad\text{and for quarks}\qquad \begin{pmatrix}-\bar d\\ \bar u\end{pmatrix}. \]
+This is the convention of the whole book. Some texts use \((\bar n,-\bar p)\), which differs by an overall sign and gives the same physics.</p>
+
+<figure class="fig" id="fig-7-2">
+<svg viewBox="0 0 540 240" width="540" role="img" aria-label="The nucleon doublet and the antinucleon doublet, with the action of the raising operator">
+  <text x="16" y="76" font-size="12" style="fill: var(--ink-2)">nucleons</text><text x="16" y="91" font-size="11" style="fill: var(--ink-3)">B = 1, D(U) = U</text>
+  <path d="M244,64 Q300.0,22 356,64" fill="none" stroke-width="1.5" style="stroke: var(--accent)"></path>
+  <path d="M356,64 l-1.5,-9.5 l-7.4,6.2 z" style="fill: var(--accent)"></path>
+  <text x="300.0" y="38" font-size="13" text-anchor="middle" style="fill: var(--accent)">I₊</text>
+  <circle cx="230" cy="80" r="15" style="fill: var(--c6)"></circle>
+  <text x="230" y="85" font-size="15" font-weight="700" text-anchor="middle" style="fill: var(--paper)">n</text>
+  <text x="230" y="112" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">d · Q = 0</text>
+  <circle cx="370" cy="80" r="15" style="fill: var(--c1)"></circle>
+  <text x="370" y="85" font-size="15" font-weight="700" text-anchor="middle" style="fill: var(--paper)">p</text>
+  <text x="370" y="112" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">u · Q = +1</text>
+  <text x="418" y="85" font-size="13" style="fill: var(--ink)">I₊ n = +p</text>
+  <text x="16" y="171" font-size="12" style="fill: var(--ink-2)">antinucleons</text><text x="16" y="186" font-size="11" style="fill: var(--ink-3)">B = −1, D(U) = U*</text>
+  <path d="M244,159 Q300.0,117 356,159" fill="none" stroke-width="1.5" style="stroke: var(--accent)"></path>
+  <path d="M356,159 l-1.5,-9.5 l-7.4,6.2 z" style="fill: var(--accent)"></path>
+  <text x="300.0" y="133" font-size="13" text-anchor="middle" style="fill: var(--accent)">I₊</text>
+  <circle cx="230" cy="175" r="15" style="fill: var(--c2)"></circle>
+  <text x="230" y="180" font-size="15" font-weight="700" text-anchor="middle" style="fill: var(--paper)"><tspan style="text-decoration: overline">p</tspan></text>
+  <text x="230" y="207" font-size="11" text-anchor="middle" style="fill: var(--ink-3)"><tspan style="text-decoration: overline">u</tspan> · Q = −1</text>
+  <circle cx="370" cy="175" r="15" style="fill: var(--c6)"></circle>
+  <text x="370" y="180" font-size="15" font-weight="700" text-anchor="middle" style="fill: var(--paper)">−<tspan style="text-decoration: overline">n</tspan></text>
+  <text x="370" y="207" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">−<tspan style="text-decoration: overline">d</tspan> · Q = 0</text>
+  <text x="418" y="180" font-size="13" style="fill: var(--ink)">I₊ <tspan style="text-decoration: overline">p</tspan> = −<tspan style="text-decoration: overline">n</tspan></text>
+  <line x1="170" y1="226" x2="430" y2="226" stroke-width="1" style="stroke: var(--ink-3)"></line>
+  <line x1="230" y1="222" x2="230" y2="230" style="stroke: var(--ink-3)"></line><text x="236" y="238" font-size="11" style="fill: var(--ink-3)">I₃ = −½</text>
+  <line x1="370" y1="222" x2="370" y2="230" style="stroke: var(--ink-3)"></line><text x="376" y="238" font-size="11" style="fill: var(--ink-3)">I₃ = +½</text>
+</svg>
+<figcaption><b>Figure 7.2</b> The nucleon doublet and the antinucleon doublet, ordered by \(I_3\), with quark content and charge under each state. In the conjugate representation the raising operator takes \(\bar p\) to \(-\bar n\), so the upper member of the antidoublet is \(-\bar n\), and for quarks \(-\bar d\).</figcaption>
+</figure>
+
+<p>The sign matters because Clebsch–Gordan tables assume Condon–Shortley ladders. With the signed antidoublet, quark–antiquark states can be read off the \(\tfrac12\otimes\tfrac12\) table directly:
+\[ \ket{1,1}=-u\bar d,\quad \ket{1,0}=\tfrac1{\sqrt2}(u\bar u-d\bar d),\quad \ket{1,-1}=d\bar u,\qquad \ket{0,0}=\tfrac1{\sqrt2}(u\bar u+d\bar d). \tag{7.5}\]
+The triplet is the quark content of the pions, \(\pi^+=-u\bar d\), \(\pi^0\), \(\pi^-=d\bar u\). The singlet is the non-strange part of the \(\eta\) and \(\omega\) (<a href="unit-09.html#s9-3">§9.3</a>). Forgetting the sign swaps the singlet with the neutral member of the triplet (Exercise 7.14).</p>
+
+<p>Why can SU(2) put antiparticles into an ordinary doublet at all? Because \(U^*\) is equivalent to \(U\): \(\tau_2\tau_a^*\tau_2=-\tau_a\) gives \(U^*=\tau_2U\tau_2\) (Exercise 7.13). The matrix \(i\tau_2=\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}\) that relates them is antisymmetric, and that is where the minus sign comes from. A representation equivalent to its conjugate through an antisymmetric matrix is called <dfn>pseudoreal</dfn>. In SU(3), the triplet \(\mathbf 3\) and antitriplet \(\bar{\mathbf 3}\) are not equivalent at all (<a href="unit-08.html#s8-7">§8.7</a>).</p>
+
+<div class="box physics" id="phys-g-parity">
+<p class="box-title">Physics · G-parity</p>
+<p>Charge conjugation \(C\) maps particles to antiparticles, but it does not commute with isospin: it turns \(p\) into \(\bar p\), which has the opposite \(I_3\). Following it by a rotation through \(\pi\) about the 2-axis repairs this:
+\[ G=C\,e^{-i\pi I_2}. \tag{7.6}\]
+On nucleons, \(e^{-i\pi I_2}\) sends \(p\mapsto n\) and \(n\mapsto-p\), and then \(C\) gives \(Gp=\bar n=-\ket{\tfrac12,\tfrac12}_{\bar N}\) and \(Gn=-\bar p=-\ket{\tfrac12,-\tfrac12}_{\bar N}\). Both members get the same sign, so \(G\) maps the doublet onto the antidoublet as a whole and commutes with isospin. This works only with the sign in \((-\bar n,\bar p)\). On pions, a rotation by \(\pi\) about the 2-axis sends \(\ket{1,m}\mapsto(-1)^{1-m}\ket{1,-m}\), so \(\pi^0\mapsto-\pi^0\). Since \(C\pi^0=+\pi^0\) (it decays to \(\gamma\gamma\)), \(G\pi^0=-\pi^0\), and because \(G\) commutes with isospin, every pion has \(G=-1\). A state of \(n\) pions has \(G=(-1)^n\). The strong interaction conserves \(C\) and isospin, hence \(G\). The \(\rho\) (\(G=+1\)) decays to two pions, and the \(\omega\) (\(G=-1\)) to three, 89% of the time; \(\omega\to\pi^+\pi^-\) (1.5%) goes through electromagnetism. The \(\eta\) has \(I=0\) and \(G=+1\), so \(\eta\to3\pi\) violates isospin and needs \(m_d-m_u\). Its width is only 1.31 keV, against 8.7 MeV for the \(\omega\).</p>
+</div>
+
+<div class="exercise" id="ex-7-12">
+<p class="box-title">Exercise 7.12 <span class="tag">antinucleon ladders</span></p>
+<p>From (7.4), compute \(\bar I_-\) and check that the basis \(e_+=-\bar n\), \(e_-=\bar p\) satisfies \(I_+e_-=e_+\), \(I_-e_+=e_-\) and \(I_3e_\pm=\pm\tfrac12e_\pm\). Find the charges of \(\bar p\), \(\bar n\), \(\bar u\) and \(\bar d\) from \(Q=I_3+\tfrac12B\), with \(B=-\tfrac13\) for antiquarks.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\bar I_-=\bar I_1-i\bar I_2=-\tfrac12\tau_1-\tfrac i2\tau_2=-\tfrac12(\tau_1+i\tau_2)=-\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}\), so \(\bar I_-\bar n=-\bar p\) and \(\bar I_-\bar p=0\). Then \(I_+e_-=\bar I_+\bar p=-\bar n=e_+\) and \(I_-e_+=-\bar I_-\bar n=\bar p=e_-\). \(\bar I_3\) is \(+\tfrac12\) on \(\bar n\) and \(-\tfrac12\) on \(\bar p\). Charges: \(\bar p\): \(-\tfrac12-\tfrac12=-1\); \(\bar n\): \(\tfrac12-\tfrac12=0\); \(\bar u\) (\(I_3=-\tfrac12\)): \(-\tfrac12-\tfrac16=-\tfrac23\); \(\bar d\) (\(I_3=+\tfrac12\)): \(\tfrac12-\tfrac16=+\tfrac13\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-13">
+<p class="box-title">Exercise 7.13 <span class="tag">SU(2) is pseudoreal</span></p>
+<p>Show \(\tau_2\tau_a^*\tau_2=-\tau_a\) for \(a=1,2,3\), and deduce \(U^*=\tau_2U\tau_2\) for \(U=e^{-i\vec\theta\cdot\vec\tau/2}\). Hence show that \((\bar n,-\bar p)\) transforms exactly as \((p,n)\) does.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\tau_1\) and \(\tau_3\) are real and anticommute with \(\tau_2\): \(\tau_2\tau_a\tau_2=-\tau_a\tau_2^2=-\tau_a\). \(\tau_2^*=-\tau_2\), and \(\tau_2(-\tau_2)\tau_2=-\tau_2\). So \(\tau_2U^*\tau_2=\tau_2e^{+i\vec\theta\cdot\vec\tau^{\,*}/2}\tau_2=e^{i\vec\theta\cdot\tau_2\vec\tau^{\,*}\tau_2/2}=e^{-i\vec\theta\cdot\vec\tau/2}=U\), using \(\tau_2^2=\id\); equivalently \(U^*=\tau_2U\tau_2\). Then \((i\tau_2)U^*=U(i\tau_2)\), so the column \(i\tau_2(\bar p,\bar n)^T=(\bar n,-\bar p)^T\) transforms with \(U\). It is \(-1\) times \((-\bar n,\bar p)\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-14">
+<p class="box-title">Exercise 7.14 <span class="tag">the wrong sign</span></p>
+<p>Using \(I_+=I_+^{(q)}+\bar I_+^{(\bar q)}\), with \(I_+d=u\) and \(\bar I_+\bar u=-\bar d\), show that \(I_+(u\bar u+d\bar d)=0\) but \(I_+(u\bar u-d\bar d)=-2u\bar d\). Which combination is the isosinglet? What would you have concluded with the unsigned doublet \((\bar d,\bar u)\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(I_+(u\bar u)=0+u(-\bar d)=-u\bar d\) and \(I_+(d\bar d)=u\bar d+0=u\bar d\). So \(I_+(u\bar u+d\bar d)=0\) and \(I_+(u\bar u-d\bar d)=-2u\bar d=2\ket{1,1}\). With \(I_-\) the same happens, so \((u\bar u+d\bar d)/\sqrt2\) is the singlet. Copying the \(\tfrac12\otimes\tfrac12\) table with the unsigned doublet would give \((u\bar u-d\bar d)/\sqrt2\) as the "singlet", which is in fact the neutral member of the triplet: the \(\pi^0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-15">
+<p class="box-title">Exercise 7.15 <span class="tag">G-parity of mesons</span></p>
+<p>A neutral quark–antiquark state with orbital \(\ell\) and spin \(S\) has \(C=(-1)^{\ell+S}\). Show that a \(q\bar q\) meson of isospin \(I\) has \(G=(-1)^{\ell+S+I}\), and find \(G\) for \(\pi\) (\(\ell=S=0\), \(I=1\)), \(\rho\) (\(\ell=0\), \(S=1\), \(I=1\)), \(\omega\) (\(\ell=0\), \(S=1\), \(I=0\)) and \(\eta\) (\(\ell=S=0\), \(I=0\)).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(G\) commutes with isospin, so it is enough to compute it on the \(I_3=0\) member. There, \(e^{-i\pi I_2}\ket{I,0}=(-1)^{I}\ket{I,0}\) (the rule \((-1)^{I-m}\) with \(m=0\)), and \(C\) gives \((-1)^{\ell+S}\). So \(G=(-1)^{\ell+S+I}\): \(\pi\): \(-1\); \(\rho\): \(+1\); \(\omega\): \(-1\); \(\eta\): \(+1\). So \(\rho\to2\pi\), \(\omega\to3\pi\), and \(\eta\to3\pi\) is forbidden by \(G\), and so occurs only through isospin breaking.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7-5" data-short="7.5 Pions and Deltas">7.5 Three pions, four Deltas</h2>
+
+<p>In 1938 Kemmer argued that if the nuclear force is charge independent and comes from meson exchange, the mesons must form an isotriplet, including a neutral one. The charged pions were found in 1947 and the \(\pi^0\) in 1950. Pions have \(B=0\), so \(Q=I_3\): \(\pi^+,\pi^0,\pi^-=\ket{1,+1},\ket{1,0},\ket{1,-1}\), with masses 139.570 and 134.977 MeV.</p>
+
+<p>\(I=1\) is the adjoint representation: three pion fields \(\pi_a\) rotate as a vector in isospin space, an <dfn>isovector</dfn>, under the SO(3) image of SU(2) (<a href="unit-04.html#s4-3">§4.3</a>). The charge states are the spherical components
+\[ e_{+1}=-\tfrac1{\sqrt2}(e_1+ie_2),\qquad e_0=e_3,\qquad e_{-1}=\tfrac1{\sqrt2}(e_1-ie_2), \]
+which are \(\ket{1,m}\) for the vector generators \((L_k)_{ij}=-i\varepsilon_{kij}\) (Exercise 7.17). The minus sign on \(e_{+1}\) is another Condon–Shortley sign. The simplest isospin-invariant coupling of pions to nucleons is \(\bar N\,\vec\tau\cdot\vec\pi\,N\), where \(\bar N=(\bar p,\bar n)\) is the conjugate row (we suppress Dirac matrices). One coupling constant fixes all four vertices, and the charged ones come out \(\sqrt2\) times the neutral (Exercise 7.18).</p>
+
+<p>In 1952 Fermi's group in Chicago found that the \(\pi^+p\) cross-section rises steeply above 100 MeV. The cause is the first hadron resonance, the \(\Delta(1232)\): mass 1232 MeV, width about 117 MeV, \(J^P=\tfrac32^+\), decaying to \(N\pi\) 99.4% of the time. It comes in four charge states, \(\Delta^{++},\Delta^+,\Delta^0,\Delta^-\), so \(I=\tfrac32\) (Exercise 7.16). (The \(\Delta^{++}=uuu\) with aligned spins is the puzzle that led to colour, <a href="unit-10.html#s10-1">§10.1</a>.) Figure 7.3 shows the multiplets of this unit.</p>
+
+<figure class="fig" id="fig-7-3">
+<svg viewBox="0 0 580 330" width="580" role="img" aria-label="Isospin multiplets: pion, eta, nucleon and Delta, plotted by mass and I3">
+  <line x1="92" y1="30.8" x2="92" y2="300" style="stroke: var(--ink-3)"></line>
+  <line x1="87" y1="300.0" x2="92" y2="300.0" style="stroke: var(--ink-3)"></line><text x="83" y="304.0" font-size="11" text-anchor="end" style="fill: var(--ink-3)">0</text>
+  <line x1="87" y1="261.5" x2="92" y2="261.5" style="stroke: var(--ink-3)"></line><text x="83" y="265.5" font-size="11" text-anchor="end" style="fill: var(--ink-3)">200</text>
+  <line x1="87" y1="223.1" x2="92" y2="223.1" style="stroke: var(--ink-3)"></line><text x="83" y="227.1" font-size="11" text-anchor="end" style="fill: var(--ink-3)">400</text>
+  <line x1="87" y1="184.6" x2="92" y2="184.6" style="stroke: var(--ink-3)"></line><text x="83" y="188.6" font-size="11" text-anchor="end" style="fill: var(--ink-3)">600</text>
+  <line x1="87" y1="146.2" x2="92" y2="146.2" style="stroke: var(--ink-3)"></line><text x="83" y="150.2" font-size="11" text-anchor="end" style="fill: var(--ink-3)">800</text>
+  <line x1="87" y1="107.7" x2="92" y2="107.7" style="stroke: var(--ink-3)"></line><text x="83" y="111.7" font-size="11" text-anchor="end" style="fill: var(--ink-3)">1000</text>
+  <line x1="87" y1="69.2" x2="92" y2="69.2" style="stroke: var(--ink-3)"></line><text x="83" y="73.2" font-size="11" text-anchor="end" style="fill: var(--ink-3)">1200</text>
+  <line x1="87" y1="30.8" x2="92" y2="30.8" style="stroke: var(--ink-3)"></line><text x="83" y="34.8" font-size="11" text-anchor="end" style="fill: var(--ink-3)">1400</text>
+  <text transform="translate(26 165) rotate(-90)" font-size="12" text-anchor="middle" style="fill: var(--ink-2)">mass (MeV)</text>
+  <line x1="150" y1="300" x2="450" y2="300" style="stroke: var(--ink-3)"></line>
+  <line x1="180.0" y1="300" x2="180.0" y2="304" style="stroke: var(--ink-3)"></line><text x="180.0" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">−3/2</text>
+  <line x1="220" y1="300" x2="220" y2="304" style="stroke: var(--ink-3)"></line><text x="220" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">−1</text>
+  <line x1="260.0" y1="300" x2="260.0" y2="304" style="stroke: var(--ink-3)"></line><text x="260.0" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">−½</text>
+  <line x1="300" y1="300" x2="300" y2="304" style="stroke: var(--ink-3)"></line><text x="300" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">0</text>
+  <line x1="340.0" y1="300" x2="340.0" y2="304" style="stroke: var(--ink-3)"></line><text x="340.0" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">+½</text>
+  <line x1="380" y1="300" x2="380" y2="304" style="stroke: var(--ink-3)"></line><text x="380" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">+1</text>
+  <line x1="420.0" y1="300" x2="420.0" y2="304" style="stroke: var(--ink-3)"></line><text x="420.0" y="317" font-size="11" text-anchor="middle" style="fill: var(--ink-3)">+3/2</text>
+  <text x="460" y="317" font-size="12" style="fill: var(--ink-2)">I₃</text>
+  <line x1="220" y1="273.5" x2="380" y2="273.5" stroke-width="1" stroke-dasharray="3 3" style="stroke: var(--rule)"></line>
+  <text x="112" y="277.5" font-size="12" style="fill: var(--ink-2)">I = 1</text>
+  <text x="472" y="277.5" font-size="11" style="fill: var(--ink-3)">π: 139.6, 135.0</text>
+  <circle cx="220" cy="273.2" r="6" style="fill: var(--c2)"></circle><text x="220" y="262.2" font-size="12" text-anchor="middle" style="fill: var(--ink)">π⁻</text>
+  <circle cx="300" cy="274.0" r="6" style="fill: var(--c6)"></circle><text x="300" y="263.0" font-size="12" text-anchor="middle" style="fill: var(--ink)">π⁰</text>
+  <circle cx="380" cy="273.2" r="6" style="fill: var(--c1)"></circle><text x="380" y="262.2" font-size="12" text-anchor="middle" style="fill: var(--ink)">π⁺</text>
+  <text x="112" y="198.6" font-size="12" style="fill: var(--ink-2)">I = 0</text>
+  <text x="472" y="198.6" font-size="11" style="fill: var(--ink-3)">η: 547.9</text>
+  <circle cx="300" cy="194.6" r="6" style="fill: var(--c6)"></circle><text x="300" y="183.6" font-size="12" text-anchor="middle" style="fill: var(--ink)">η</text>
+  <line x1="260.0" y1="119.4" x2="340.0" y2="119.4" stroke-width="1" stroke-dasharray="3 3" style="stroke: var(--rule)"></line>
+  <text x="112" y="123.4" font-size="12" style="fill: var(--ink-2)">I = ½</text>
+  <text x="472" y="123.4" font-size="11" style="fill: var(--ink-3)">N: 939.6, 938.3</text>
+  <circle cx="260.0" cy="119.3" r="6" style="fill: var(--c6)"></circle><text x="260.0" y="108.3" font-size="12" text-anchor="middle" style="fill: var(--ink)">n</text>
+  <circle cx="340.0" cy="119.6" r="6" style="fill: var(--c1)"></circle><text x="340.0" y="108.6" font-size="12" text-anchor="middle" style="fill: var(--ink)">p</text>
+  <line x1="180.0" y1="63.1" x2="420.0" y2="63.1" stroke-width="1" stroke-dasharray="3 3" style="stroke: var(--rule)"></line>
+  <text x="112" y="67.1" font-size="12" style="fill: var(--ink-2)">I = 3/2</text>
+  <text x="472" y="67.1" font-size="11" style="fill: var(--ink-3)">Δ: 1232</text>
+  <circle cx="180.0" cy="63.1" r="6" style="fill: var(--c2)"></circle><text x="180.0" y="52.1" font-size="12" text-anchor="middle" style="fill: var(--ink)">Δ⁻</text>
+  <circle cx="260.0" cy="63.1" r="6" style="fill: var(--c6)"></circle><text x="260.0" y="52.1" font-size="12" text-anchor="middle" style="fill: var(--ink)">Δ⁰</text>
+  <circle cx="340.0" cy="63.1" r="6" style="fill: var(--c1)"></circle><text x="340.0" y="52.1" font-size="12" text-anchor="middle" style="fill: var(--ink)">Δ⁺</text>
+  <circle cx="420.0" cy="63.1" r="6" style="fill: var(--c5)"></circle><text x="420.0" y="52.1" font-size="12" text-anchor="middle" style="fill: var(--ink)">Δ⁺⁺</text>
+  <g font-size="10.5" style="fill: var(--ink-3)"><text x="112" y="24">charge:</text></g>
+  <circle cx="162" cy="20" r="4.5" style="fill: var(--c2)"></circle><text x="170" y="24" font-size="10.5" style="fill: var(--ink-3)">−1</text>
+  <circle cx="202" cy="20" r="4.5" style="fill: var(--c6)"></circle><text x="210" y="24" font-size="10.5" style="fill: var(--ink-3)">0</text>
+  <circle cx="242" cy="20" r="4.5" style="fill: var(--c1)"></circle><text x="250" y="24" font-size="10.5" style="fill: var(--ink-3)">+1</text>
+  <circle cx="282" cy="20" r="4.5" style="fill: var(--c5)"></circle><text x="290" y="24" font-size="10.5" style="fill: var(--ink-3)">+2</text>
+</svg>
+<figcaption><b>Figure 7.3</b> The isospin multiplets of this unit, plotted by mass and \(I_3\); colour gives the charge. Each multiplet has \(2I+1\) members. On this scale the splittings within a multiplet, at most 4.6 MeV, are invisible.</figcaption>
+</figure>
+
+<p>A pion and a nucleon have \(1\otimes\tfrac12=\tfrac32\oplus\tfrac12\), with dimensions \(3\times2=4+2\). The ladder construction of <a href="unit-06.html#s6-3">§6.3</a> starts from the only state with \(I_3=\tfrac32\), \(\ket{\tfrac32,\tfrac32}=\pi^+p\). Lowering with \(I_-=I_-^{(\pi)}+I_-^{(N)}\), where \(I_-\pi^+=\sqrt2\pi^0\) and \(I_-p=n\), gives \(\sqrt3\ket{\tfrac32,\tfrac12}=\sqrt2\,\pi^0p+\pi^+n\), and so on. Writing the pion first, and inverting, the product states are
+\[ \begin{aligned}
+\pi^+p&amp;=\ket{\tfrac32,\tfrac32}, &amp; \pi^-n&amp;=\ket{\tfrac32,-\tfrac32},\\
+\pi^0p&amp;=\sqrt{\tfrac23}\ket{\tfrac32,\tfrac12}-\sqrt{\tfrac13}\ket{\tfrac12,\tfrac12}, &amp; \pi^0n&amp;=\sqrt{\tfrac23}\ket{\tfrac32,-\tfrac12}+\sqrt{\tfrac13}\ket{\tfrac12,-\tfrac12},\\
+\pi^+n&amp;=\sqrt{\tfrac13}\ket{\tfrac32,\tfrac12}+\sqrt{\tfrac23}\ket{\tfrac12,\tfrac12}, &amp; \pi^-p&amp;=\sqrt{\tfrac13}\ket{\tfrac32,-\tfrac12}-\sqrt{\tfrac23}\ket{\tfrac12,-\tfrac12}.
+\end{aligned} \tag{7.7}\]
+Putting the nucleon first flips the sign of the \(I=\tfrac12\) states and changes no prediction (Exercise 7.23). Tool 7.1 builds these tables for any pair, including the signed antidoublets of §7.4.</p>
+
+<div class="tool" id="tool-7-1">
+<div class="tool-head"><span>Tool 7.1 · Composing isospins</span><span class="hint-text">pick a pair and a total I; click a dot to decompose a product state</span></div>
+<div class="tool-body" data-tool="u07-isospin"></div>
+</div>
+
+<div class="exercise" id="ex-7-16">
+<p class="box-title">Exercise 7.16 <span class="tag">charges of the Δ</span></p>
+<p>Use \(Q=I_3+\tfrac12B\) to find the charges of the four \(\Delta\) states (\(B=1\), \(I=\tfrac32\)), and check them against \(\Delta^{++},\Delta^+,\Delta^0,\Delta^-\). Why does the same formula with \(B=0\) give the pion charges? Which \(\pi N\) states can each \(\Delta\) decay into?</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(I_3=\tfrac32,\tfrac12,-\tfrac12,-\tfrac32\) gives \(Q=2,1,0,-1\), as observed. Pions have \(B=0\), so \(Q=I_3=1,0,-1\). Charge and \(I_3\) are conserved: \(\Delta^{++}\to p\pi^+\); \(\Delta^+\to p\pi^0,\ n\pi^+\); \(\Delta^0\to n\pi^0,\ p\pi^-\); \(\Delta^-\to n\pi^-\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-17">
+<p class="box-title">Exercise 7.17 <span class="tag">the spherical basis</span></p>
+<p>With \((L_k)_{ij}=-i\varepsilon_{kij}\), show that \(L_3e_{\pm1}=\pm e_{\pm1}\), \(L_3e_0=0\) and \(L_+e_0=\sqrt2\,e_{+1}\), where \(L_+=L_1+iL_2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(L_ke_j=\sum_i(L_k)_{ij}e_i\). \(L_3e_1=-i\varepsilon_{321}e_2=ie_2\) and \(L_3e_2=-i\varepsilon_{312}e_1=-ie_1\), so \(L_3(e_1\pm ie_2)=ie_2\pm e_1=\pm(e_1\pm ie_2)\), and \(L_3e_3=0\). Next, \(L_1e_3=-i\varepsilon_{123}e_2=-ie_2\) and \(L_2e_3=-i\varepsilon_{213}e_1=ie_1\), so \(L_+e_3=-ie_2+i(ie_1)=-(e_1+ie_2)=\sqrt2\,e_{+1}\). The coefficient is positive only because of the minus sign in \(e_{+1}\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-18">
+<p class="box-title">Exercise 7.18 <span class="tag">charged couplings are √2 larger</span></p>
+<p>Expand \(\bar N\,\vec\tau\cdot\vec\pi\,N\) with \(N=(p,n)^T\) and \(\bar N=(\bar p,\bar n)\) (field operators). Show that it equals \(\pi_3(\bar pp-\bar nn)+\sqrt2\,(\pi_-\,\bar pn+\pi_+\,\bar np)\) with \(\pi_\pm=\tfrac1{\sqrt2}(\pi_1\mp i\pi_2)\), and compare the ratio of coefficients with (7.7).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\vec\tau\cdot\vec\pi=\begin{pmatrix}\pi_3&amp;\pi_1-i\pi_2\\ \pi_1+i\pi_2&amp;-\pi_3\end{pmatrix}\), so \(\bar N\vec\tau\cdot\vec\pi N=\pi_3(\bar pp-\bar nn)+(\pi_1-i\pi_2)\bar pn+(\pi_1+i\pi_2)\bar np\), which is the stated form. The charged vertices have \(\sqrt2\) where the neutral ones have 1. In (7.7), \(\ket{\tfrac12,\tfrac12}=\sqrt{\tfrac23}\,\pi^+n-\sqrt{\tfrac13}\,\pi^0p\): the ratio of amplitudes for a proton to emit \(\pi^+\) and \(\pi^0\) is again \(\sqrt2\). The nucleon is an \(I=\tfrac12\) state of \(\pi N\), and the CG coefficients set the ratio.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-19">
+<p class="box-title">Exercise 7.19 <span class="tag">finishing the ladder</span></p>
+<p>Apply \(I_-\) to \(\ket{\tfrac32,\tfrac12}=\sqrt{\tfrac23}\,\pi^0p+\sqrt{\tfrac13}\,\pi^+n\) and to \(\ket{\tfrac12,\tfrac12}=\sqrt{\tfrac23}\,\pi^+n-\sqrt{\tfrac13}\,\pi^0p\) to find \(\ket{\tfrac32,-\tfrac12}\) and \(\ket{\tfrac12,-\tfrac12}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(I_-\pi^0=\sqrt2\pi^-\), \(I_-\pi^+=\sqrt2\pi^0\), \(I_-p=n\), \(I_-n=0\). \(I_-\ket{\tfrac32,\tfrac12}=\sqrt{\tfrac23}(\sqrt2\pi^-p+\pi^0n)+\sqrt{\tfrac13}\sqrt2\pi^0n=\tfrac2{\sqrt3}\pi^-p+2\sqrt{\tfrac23}\pi^0n\), and this equals \(2\ket{\tfrac32,-\tfrac12}\), so \(\ket{\tfrac32,-\tfrac12}=\sqrt{\tfrac13}\pi^-p+\sqrt{\tfrac23}\pi^0n\). Likewise \(I_-\ket{\tfrac12,\tfrac12}=\tfrac2{\sqrt3}\pi^0n-\sqrt{\tfrac23}\pi^-p-\tfrac1{\sqrt3}\pi^0n\) equals \(1\cdot\ket{\tfrac12,-\tfrac12}\), so \(\ket{\tfrac12,-\tfrac12}=\sqrt{\tfrac13}\pi^0n-\sqrt{\tfrac23}\pi^-p\). Inverting gives (7.7).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-20">
+<p class="box-title">Exercise 7.20 <span class="tag">how the Δ decays</span></p>
+<p>The \(\Delta^+\) decays to \(p\pi^0\) or \(n\pi^+\). Find the branching ratio, and the same for the \(\Delta^0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>The decay conserves isospin, so the final state is \(\ket{\tfrac32,\tfrac12}=\sqrt{\tfrac23}\,\pi^0p+\sqrt{\tfrac13}\,\pi^+n\). The probabilities are the squared coefficients: \(p\pi^0:n\pi^+=2:1\). For the \(\Delta^0\), \(\ket{\tfrac32,-\tfrac12}\) gives \(n\pi^0:p\pi^-=2:1\). Phase space and the small mass differences change these only slightly.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-21">
+<p class="box-title">Exercise 7.21 <span class="tag">making deuterons</span></p>
+<p>Compare \(pp\to d\pi^+\) with \(np\to d\pi^0\) at the same energy. The deuteron has \(I=0\) and the pion \(I=1\). Find the ratio of cross-sections.</p>
+<details class="solution"><summary>Solution</summary>
+<p>The final states are \(d\pi^+=\ket{1,1}\) and \(d\pi^0=\ket{1,0}\), pure \(I=1\). \(pp=\ket{1,1}\), but \(np=\tfrac1{\sqrt2}(\ket{1,0}\pm\ket{0,0})\), the sign depending on the order. Only the \(I=1\) part reaches \(d\pi\), with the same amplitude for every \(I_3\) (Theorem 7.1). So the \(np\) amplitude is \(1/\sqrt2\) of the \(pp\) one, and \(\sigma(pp\to d\pi^+)=2\,\sigma(np\to d\pi^0)\), as measured.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-22">
+<p class="box-title">Exercise 7.22 <span class="tag">two pions are bosons</span></p>
+<p>In \(1\otimes1=0\oplus1\oplus2\), the state \(\ket{I,M}\) has exchange symmetry \((-1)^{I}\). Show that two pions with orbital \(\ell\) need \(\ell+I\) even. Why can the \(\rho^0\) (\(\ell=1\)) decay to \(\pi^+\pi^-\) but not to \(\pi^0\pi^0\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Pions are spinless bosons, so the state must be symmetric: \((-1)^{\ell}(-1)^{I}=+1\). For \(\ell=1\), \(I\) must be 1. \(\ket{1,0}=\tfrac1{\sqrt2}(\pi^+\pi^--\pi^-\pi^+)\) contains no \(\pi^0\pi^0\): \(\braket{1\,0;1\,0|1\,0}=0\). Two identical \(\pi^0\) cannot be in a P-wave anyway, and isospin gives the same answer.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7-6" data-short="7.6 A ratio of three">7.6 A ratio of three</h2>
+
+<p>Fermi's group measured both \(\pi^+p\) and \(\pi^-p\) scattering (Anderson, Fermi, Long and Nagle, 1952), and \(\pi^+p\) rose much faster. Brueckner suggested a resonance with \(I=\tfrac32\), and predicted that at its peak \(\pi^+p\) would scatter three times as often as \(\pi^-p\). The prediction uses nothing about the strong force except that it respects isospin.</p>
+
+<div class="box theorem" id="thm-pin-amplitudes">
+<p class="box-title">Theorem 7.4 <span class="tag">πN scattering amplitudes</span></p>
+<p>If the strong interaction conserves isospin, then in each partial wave \(\braket{I',I_3'|T|I,I_3}=\delta_{I'I}\,\delta_{I_3'I_3}A_I\): \(\pi N\) scattering has only two amplitudes, \(A_{3/2}\) and \(A_{1/2}\). In particular
+\[ f_+=A_{3/2},\qquad f_-=\tfrac13\big(A_{3/2}+2A_{1/2}\big),\qquad f_0=\tfrac{\sqrt2}3\big(A_{3/2}-A_{1/2}\big), \tag{7.8}\]
+for \(\pi^+p\to\pi^+p\), \(\pi^-p\to\pi^-p\) and \(\pi^-p\to\pi^0n\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>The first statement is Theorem 7.1(b) for the scattering operator \(T\). \(\pi^+p\) is pure \(I=\tfrac32\). By (7.7), \(\pi^-p=\sqrt{\tfrac13}\ket{\tfrac32}-\sqrt{\tfrac23}\ket{\tfrac12}\) and \(\pi^0n=\sqrt{\tfrac23}\ket{\tfrac32}+\sqrt{\tfrac13}\ket{\tfrac12}\), all with \(I_3=-\tfrac12\). So \(\braket{\pi^-p|T|\pi^-p}=\tfrac13A_{3/2}+\tfrac23A_{1/2}\) and \(\braket{\pi^0n|T|\pi^-p}=\sqrt{\tfrac23}\sqrt{\tfrac13}A_{3/2}-\sqrt{\tfrac13}\sqrt{\tfrac23}A_{1/2}\). \(\square\)</p>
+</div>
+
+<p>Near 1232 MeV the \(I=\tfrac32\) amplitude resonates and \(|A_{1/2}|\ll|A_{3/2}|\). Cross-sections go as \(|f|^2\), so
+\[ \sigma(\pi^+p\to\pi^+p):\sigma(\pi^-p\to\pi^-p):\sigma(\pi^-p\to\pi^0n)=1:\tfrac19:\tfrac29=9:1:2. \]
+The total \(\pi^-p\) cross-section is a third of the \(\pi^+p\) one, and \(\pi^-p\) events split 1 : 2 between elastic scattering and charge exchange.</p>
+
+<p>The total \(\pi^-p\) cross-section needs no assumption about \(A_{1/2}\): the interference terms cancel,
+\[ |f_-|^2+|f_0|^2=\tfrac13|A_{3/2}|^2+\tfrac23|A_{1/2}|^2,\qquad\text{so}\qquad \sigma(\pi^-p)=\tfrac13\sigma_{3/2}+\tfrac23\sigma_{1/2}. \tag{7.9}\]
+That is just the statement that \(\pi^-p\) is \(I=\tfrac32\) with probability \(\tfrac13\) and \(I=\tfrac12\) with probability \(\tfrac23\). With \(\sigma(\pi^+p)=\sigma_{3/2}\), the measured \(204.7\) mb and \(72.2\) mb at \(T_\pi=176\) MeV give a ratio of 2.84 and \(\sigma_{1/2}=\tfrac12(3\times72.2-204.7)\approx6\) mb.</p>
+
+<div class="box physics" id="phys-unitarity">
+<p class="box-title">Physics · The Δ saturates unitarity</p>
+<p>Conservation of probability limits the cross-section in each partial wave. For a spinless pion on a spin-½ nucleon, in the wave of total angular momentum \(J\), the amplitude is proportional to \(e^{i\delta}\sin\delta\), and \(\sigma\le4\pi\bar\lambda^2(2J+1)/2\), where \(\bar\lambda=1/k\) and \(k\) is the centre-of-mass momentum. For \(J=\tfrac32\) the limit is \(8\pi\bar\lambda^2\), reached when \(\delta=90^\circ\). At \(W=1232\) MeV, \(k=227\) MeV, \(\bar\lambda=0.87\) fm and \(8\pi\bar\lambda^2=190\) mb. The \(\pi^+p\) peak, 205 mb at \(T_\pi=176\) MeV, where the limit is 207 mb, all but reaches it: \(\delta_{3/2}\) passes through \(90^\circ\). A Breit–Wigner phase
+\[ \tan\delta_{3/2}=\frac{\Gamma(k)/2}{M-W},\qquad \Gamma(k)=\Gamma_0\Big(\frac{k}{k_0}\Big)^3\frac{1+(k_0R)^2}{1+(kR)^2}, \tag{7.10}\]
+with \(M=1232\) MeV, \(\Gamma_0=117\) MeV, \(R=1\) fm and \(k_0=k(M)\), and \(\sigma(\pi^+p)=8\pi\bar\lambda^2\sin^2\delta_{3/2}\), follows the data in Tool 7.2 to within 5% from 130 to 370 MeV. Below about 120 MeV it runs low, by up to 20% at 70 MeV, where the resonance is small and the partial waves it leaves out are no longer negligible. The \(k^3\) is the threshold behaviour of a P-wave, \(k^{2\ell+1}\). The peak in \(T_\pi\) lies below the resonance energy, 190 MeV, because \(\bar\lambda^2\) falls as the energy rises.</p>
+</div>
+
+<div class="tool" id="tool-7-2">
+<div class="tool-head"><span>Tool 7.2 · πN scattering through the Δ</span><span class="hint-text">drag across the plot or use the sliders</span></div>
+<div class="tool-body" data-tool="u07-pin"></div>
+</div>
+
+<p>In Tool 7.2 the \(I=\tfrac32\) wave is (7.10). The \(I=\tfrac12\) wave is a toy: a single non-resonant phase that grows in proportion to \(k\), set by the second slider at the peak. With it at zero, the \(\pi^-p\) curve is exactly a third of \(\pi^+p\), and below 300 MeV it lies 3 to 8 millibarns under the data. That gap is mostly \(\tfrac23\sigma_{1/2}\). The real \(I=\tfrac12\) waves are mostly S-waves, which is why the toy cannot fit the data everywhere. The Argand diagram shows the three amplitudes of (7.8), with \(f_+\) on the unitarity circle. The triangle \(f_+=f_-+\sqrt2f_0\) closes at every energy.</p>
+
+<div class="exercise" id="ex-7-23">
+<p class="box-title">Exercise 7.23 <span class="tag">the triangle, and the order of coupling</span></p>
+<p>(a) Show \(f_+-f_-=\sqrt2\,f_0\). (b) Putting the nucleon first, \(\ket{\tfrac12,I_3}\to-\ket{\tfrac12,I_3}\) for both values of \(I_3\). Show that (7.8) is unchanged.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(A_{3/2}-\tfrac13(A_{3/2}+2A_{1/2})=\tfrac23(A_{3/2}-A_{1/2})=\sqrt2\cdot\tfrac{\sqrt2}3(A_{3/2}-A_{1/2})\). Three processes, two amplitudes: one relation. (b) Each amplitude is \(\sum_I\braket{f|I}A_I\braket{I|i}\). The \(I=\tfrac12\) term contains one coefficient from the initial state and one from the final, and both change sign, so the product does not. A phase convention cannot change a prediction.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-24">
+<p class="box-title">Exercise 7.24 <span class="tag">where the π⁻p events go</span></p>
+<p>On the \(\Delta\) peak, find \(\sigma(\pi^-p\to\pi^-p):\sigma(\pi^-p\to\pi^0n)\) using only \(A_{3/2}\). Near the peak the measured \(\pi^-p\) elastic cross-section is about 22 mb out of 72 mb. Compare.</p>
+<details class="solution"><summary>Solution</summary>
+<p>With only \(A_{3/2}\), the amplitude for \(i\to f\) is \(A_{3/2}\braket{f|\tfrac32}\braket{\tfrac32|i}\). Elastic: \(\sqrt{\tfrac13}\cdot\sqrt{\tfrac13}=\tfrac13\). Charge exchange: \(\sqrt{\tfrac23}\cdot\sqrt{\tfrac13}=\tfrac{\sqrt2}3\). Squared: \(\tfrac19:\tfrac29=1:2\). Measured: \(22:(72-22)=22:50\), about \(1:2.3\). The small \(A_{1/2}\) interferes with opposite signs in the two channels, which accounts for most of the difference.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-25">
+<p class="box-title">Exercise 7.25 <span class="tag">kinematics of the peak</span></p>
+<p>A pion of kinetic energy \(T_\pi\) hits a proton at rest. Use \(W^2=m_\pi^2+m_N^2+2m_NE_\pi\) to find \(T_\pi\) and the lab momentum at \(W=1232\) MeV, then the centre-of-mass momentum \(k=p_{\text{lab}}m_N/W\) and \(8\pi\bar\lambda^2\) in mb (\(\hbar c=197.3\) MeV fm). Take \(m_\pi=139.57\) and \(m_N=938.27\) MeV.</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(E_\pi=(1232^2-139.57^2-938.27^2)/(2\times938.27)=329.3\) MeV, so \(T_\pi=189.8\) MeV and \(p_{\text{lab}}=\sqrt{329.3^2-139.57^2}=298.3\) MeV. Then \(k=298.3\times938.27/1232=227.2\) MeV, \(\bar\lambda=197.3/227.2=0.869\) fm and \(8\pi\bar\lambda^2=18.96\ \mathrm{fm^2}=190\) mb.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s7-summary" data-short="Summary">Summary</h2>
+<ul>
+<li><b>Isospin</b> is an internal SU(2) under which \(p\) and \(n\) form a doublet. The strong interaction respects it, so levels form <b>multiplets</b> of different charge and equal energy, and isoscalar matrix elements do not depend on \(I_3\).</li>
+<li>Charge, \(Q=I_3+\tfrac12B\), picks out the 3-axis, as a magnetic field picks out \(z\). Breaking comes from electromagnetism and from \(m_d-m_u\), at the level of a few MeV. To first order, masses in a multiplet obey \(M=a+bI_3+cI_3^2\).</li>
+<li>Treating nucleons as identical requires \(\ell+S+I\) odd. The deuteron (\({}^3S_1\)) has \(I=0\) and no \(pp\) or \(nn\) partner; the \(I=1\) state \({}^1S_0\) is almost bound in all three charge states.</li>
+<li>Antiparticles carry the conjugate representation. In Condon–Shortley form the antidoublets are \((-\bar n,\bar p)\) and \((-\bar d,\bar u)\), so the \(q\bar q\) singlet is \((u\bar u+d\bar d)/\sqrt2\). G-parity, \(Ce^{-i\pi I_2}\), gives each pion \(G=-1\).</li>
+<li>Pions are an isovector (\(I=1\)) and the \(\Delta\) an \(I=\tfrac32\) quartet. \(\pi N=\tfrac32\oplus\tfrac12\) gives two amplitudes. At the \(\Delta\) peak \(\sigma(\pi^+p)/\sigma(\pi^-p)=3\) and elastic : charge exchange \(=1:2\), as measured; \(\pi^+p\) reaches the unitarity limit \(8\pi\bar\lambda^2\).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s7-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2">
+<p>1. What does an isospin rotation act on?</p>
+<ol class="opts"><li>The spin of the nucleon, in ordinary space.</li><li>The nucleon's position, by a small rotation.</li><li>The two-valued label distinguishing \(p\) from \(n\), leaving position and spin alone.</li><li>The electric charge, which it rotates continuously.</li></ol>
+<p class="why">Isospin is internal: it mixes \(p\) and \(n\) at the same point with the same spin. It does not commute with \(Q\), which is why electromagnetism breaks it, but charge is not a continuous variable that it rotates.</p>
+</div>
+<div class="q" data-answer="0">
+<p>2. The deuteron is mostly \({}^3S_1\). What is its isospin?</p>
+<ol class="opts"><li>0, because \(\ell+S+I\) must be odd.</li><li>1, because it contains two nucleons.</li><li>\(\tfrac12\), the same as each nucleon.</li><li>It has no definite isospin.</li></ol>
+<p class="why">\(\ell=0\), \(S=1\), so \(I\) must be even: \(I=0\). That is why there is no bound \(pp\) or \(nn\) with the deuteron's structure.</p>
+</div>
+<div class="q" data-answer="3">
+<p>3. At the \(\Delta(1232)\) peak, what is \(\sigma(\pi^+p)/\sigma(\pi^-p)\)?</p>
+<ol class="opts"><li>1</li><li>2</li><li>\(\tfrac13\)</li><li>3</li></ol>
+<p class="why">\(\pi^+p\) is pure \(I=\tfrac32\), and \(\pi^-p\) is \(I=\tfrac32\) with probability \(\tfrac13\). When only \(A_{3/2}\) matters the ratio is 3; measured, about 2.8.</p>
+</div>
+<div class="q" data-answer="1">
+<p>4. What are the charges of the four \(\Delta\) states?</p>
+<ol class="opts"><li>\(+1,0,-1,-2\)</li><li>\(+2,+1,0,-1\)</li><li>\(+1,+1,0,0\)</li><li>\(+2,+1,-1,-2\)</li></ol>
+<p class="why">\(Q=I_3+\tfrac12\) with \(I_3=\tfrac32,\tfrac12,-\tfrac12,-\tfrac32\).</p>
+</div>
+<div class="q" data-answer="2">
+<p>5. Why does this book write the antiquark doublet as \((-\bar d,\bar u)\) rather than \((\bar d,\bar u)\)?</p>
+<ol class="opts"><li>Because \(\bar d\) has negative charge.</li><li>It is a pure convention with no consequences.</li><li>Antiquarks transform with \(U^*\), and \(\bar I_+\bar u=-\bar d\). The sign makes the ladders take the Condon–Shortley form, so the usual Clebsch–Gordan tables apply to \(q\bar q\).</li><li>Because of colour.</li></ol>
+<p class="why">\(\bar d\) has charge \(+\tfrac13\). The sign is a convention in the sense that \((\bar d,-\bar u)\) works equally well, but dropping it entirely gives wrong states: \((u\bar u-d\bar d)/\sqrt2\) would be mistaken for the isosinglet.</p>
+</div>
+</section>
+
+
+</main>
+<script src="assets/katex.min.js"></script>
+<script src="assets/auto-render.min.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

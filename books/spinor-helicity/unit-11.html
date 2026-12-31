@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 11 · BCFW recursion · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 11 · Part III · Amplitudes without diagrams</p>
+<h1>BCFW recursion</h1>
+<p class="lede">Push two external momenta into the complex plane along a line, and the amplitude becomes a rational function of one variable \(z\). Its poles are factorization channels and it vanishes at infinity, so Cauchy's theorem rebuilds it from smaller on-shell amplitudes. This unit derives that recursion in our conventions, proves Parke–Taylor for every \(n\), and computes the first amplitude that Parke–Taylor cannot give.</p>
+
+<details class="notation" id="notation-11"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\([i,j\rangle\) shift</td><td>the BCFW deformation \(\sbra{\hat\imath}=\sbra{i}+z\sbra{j}\), \(\aket{\hat\jmath}=\aket{j}-z\aket{i}\) (§11.1)</td></tr>
+<tr><td>\(z\)</td><td>the complex shift parameter; the physical amplitude sits at \(z=0\)</td></tr>
+<tr><td>\(\hat p_i,\ \hat p_j,\ \hat\lambda,\ \hat{\lamt}\)</td><td>shifted momenta and spinors; a hat on a label, as in \(\sq{\hat 2}{4}\), means the shifted spinor of that leg</td></tr>
+<tr><td>\(q^\mu=\half\asb{i}{\gamma^\mu}{j}\)</td><td>the shift vector: \(\hat p_i=p_i+zq\), \(\hat p_j=p_j-zq\), with \(q^2=q\cdot p_i=q\cdot p_j=0\) (11.2)</td></tr>
+<tr><td>\(\Amp(z)\)</td><td>the colour-ordered amplitude evaluated on shifted momenta; \(\Amp(0)=\Amp_n\)</td></tr>
+<tr><td>\(I,\ P_I\)</td><td>a channel: a cyclically consecutive set of legs containing \(i\) but not \(j\), and \(P_I=\sum_{k\in I}p_k\) (§11.2)</td></tr>
+<tr><td>\(\hat P_I(z),\ z_I\)</td><td>the shifted channel momentum \(P_I+zq\) and the value of \(z\) where \(\hat P_I^2=0\) (11.3)</td></tr>
+<tr><td>\(\hat P\)</td><td>short for \(\hat P_I(z_I)\), the null internal momentum on the pole</td></tr>
+<tr><td>\(\Amp_L,\ \Amp_R\)</td><td>the on-shell sub-amplitudes on either side of a channel (11.5)</td></tr>
+<tr><td>\(B\)</td><td>the boundary term, \(\frac{1}{2\pi i}\oint \Amp(z)\,\dd z/z\) on a circle enclosing all poles (11.6)</td></tr>
+<tr><td>good / bad shift</td><td>a shift with \(\Amp(z)\to0\) / not, as \(z\to\infty\) (§11.3)</td></tr>
+<tr><td>\(s_{ijk}\)</td><td>\((p_i+p_j+p_k)^2\)</td></tr>
+<tr><td>spurious pole</td><td>a singularity of individual BCFW terms that cancels in the sum, such as \(\asb{5}{3+4}{2}=0\) (§11.7)</td></tr>
+<tr><td>MHV, NMHV</td><td>two negative helicities; three negative helicities ("next-to-MHV")</td></tr>
+</table></details>
+
+<p>Before we start, recall three facts from earlier units. We use them constantly.</p>
+<ul>
+<li><b>Three-point amplitudes</b> (Unit 9, unit-09.html). On kinematics where all square brackets vanish, \(\Amp_3(1^-2^-3^+)=i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{1})\). On kinematics where all angle brackets vanish, \(\Amp_3(1^+2^+3^-)=-i\sq{1}{2}^3/(\sq{2}{3}\sq{3}{1})\). This is the \(n=3\) case of \(i(-1)^n\sq{i}{j}^4/(\sq{1}{2}\cdots\sq{n}{1})\). The "wrong" one of the two vanishes.</li>
+<li><b>Parke–Taylor</b> (Unit 8, unit-08.html). \(\Amp_n(\dots i^-\dots j^-\dots)=i\ang{i}{j}^4/(\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1})\). Its parity conjugate is the anti-MHV formula above. Amplitudes with all helicities equal, or with one helicity different from the rest, vanish for \(n\ge4\).</li>
+<li><b>Factorization</b> (Unit 10, unit-10.html). When a channel momentum \(P\) goes on shell, the amplitude becomes a product of two on-shell amplitudes joined by \(i/P^2\). Section 11.4 states the exact form in our conventions.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s11-1" data-short="11.1 The shift">11.1 The BCFW shift</h2>
+
+<p>Our goal is a one-parameter family of momentum configurations that contains the physical one. Every member of the family must keep all external momenta null and conserve total momentum, because only then is the amplitude defined. Spinors make this easy. A momentum written as \(\lambda\lamt\) is null automatically, so we only need to deform spinors without spoiling conservation. Britto, Cachazo, Feng and Witten (2005) found the simplest way to do this. Pick two legs \(i\) and \(j\). Move the square spinor of \(i\) and the angle spinor of \(j\):</p>
+
+<div class="box definition" id="def-11-1"><p class="box-title">Definition 11.1 <span class="tag">the \([i,j\rangle\) shift</span></p>
+<p>For a complex number \(z\), the \([i,j\rangle\) shift is</p>
+\[
+\sbra{\hat\imath}=\sbra{i}+z\,\sbra{j},\qquad \aket{\hat\jmath}=\aket{j}-z\,\aket{i},
+\tag{11.1}\]
+<p>Every other spinor is left alone, including \(\aket{i}\) and \(\sket{j}\). The deformed amplitude is \(\Amp(z)\equiv\Amp_n\) evaluated on the shifted momenta, so \(\Amp(0)\) is the amplitude we want.</p>
+</div>
+
+<p>Check what (11.1) does to momenta. We have \(\hat p_{i}=\lambda_i\hat{\lamt}_i=\lambda_i(\lamt_i+z\lamt_j)\) and \(\hat p_{j}=\hat\lambda_j\lamt_j=(\lambda_j-z\lambda_i)\lamt_j\). Adding them, the \(z\) terms cancel:</p>
+\[
+\hat p_i^\mu=p_i^\mu+z\,q^\mu,\qquad \hat p_j^\mu=p_j^\mu-z\,q^\mu,\qquad q^\mu=\half\asb{i}{\gamma^\mu}{j}.
+\tag{11.2}\]
+<p>Here \(q_{\alpha\dot\alpha}=\lambda_{i\alpha}\lamt_{j\dot\alpha}\). This is the 4-vector \(\half\asb{i}{\gamma^\mu}{j}\), for the same reason that \(\lambda_p\lamt_p\) is \(\half\asb{p}{\gamma^\mu}{p}=p^\mu\) (Unit 2). Three properties make the shift work:</p>
+<ul>
+<li>\(q^2=0\), because the matrix \(q_{\alpha\dot\alpha}\) has rank one.</li>
+<li>\(2q\cdot p_k=\asb{i}{k}{j}=\ang{i}{k}\sq{k}{j}\) for every \(k\). For \(k=i\) and \(k=j\) this vanishes, so \(q\cdot p_i=q\cdot p_j=0\).</li>
+<li>Hence \(\hat p_i^2=p_i^2+2z\,q\cdot p_i+z^2q^2=0\), and likewise for \(\hat p_j\). Total momentum is unchanged.</li>
+</ul>
+<p>For real momenta, \(q\) is a complex vector. It cannot be real, because a real null vector orthogonal to the null vector \(p_i\) is proportional to \(p_i\). So the shifted kinematics are complex even when \(z\) is real. This is the reason Unit 10 took complex momenta seriously.</p>
+
+<p>Spinor brackets change in a simple way. Only brackets that contain \(\sbra{\hat\imath}\) or \(\aket{\hat\jmath}\) move, and they move linearly:</p>
+\[
+\sq{\hat\imath}{k}=\sq{i}{k}+z\sq{j}{k},\qquad \ang{\hat\jmath}{k}=\ang{j}{k}-z\ang{i}{k},\qquad
+\ang{\hat\imath}{k}=\ang{i}{k},\quad \sq{\hat\jmath}{k}=\sq{j}{k}.
+\tag{11.3}\]
+<p>In particular \(\sq{\hat\imath}{\hat\jmath}=\sq{i}{j}\) and \(\ang{\hat\imath}{\hat\jmath}=\ang{i}{j}\). So \(s_{ij}\) is unshifted, as it must be, since \(\hat p_i+\hat p_j=p_i+p_j\).</p>
+
+<div class="box example" id="eg-11-1"><p class="box-title">Example 11.1 <span class="tag">the shift for two beams</span></p>
+<p>Take \(p_i=E(1,0,0,1)\) and \(p_j=E(1,0,0,-1)\), two beams along \(\pm z\). In the angular form of the spinors from Unit 2, \(\lambda=\sqrt{2E}\,(-\sin\tfrac\theta2 e^{-i\phi},\cos\tfrac\theta2)\) with \(\lamt=\lambda^*\), we get:</p>
+<ul>
+<li>\(\lambda_i=\lamt_i=\sqrt{2E}\,(0,1)\) at \(\theta=0\);</li>
+<li>\(\lambda_j=\lamt_j=\sqrt{2E}\,(-1,0)\) at \(\theta=\pi,\ \phi=0\).</li>
+</ul>
+<p>Raising indices with \(\epsilon^{12}=+1\) gives \(\lambda_i^\alpha=\sqrt{2E}\,(1,0)\) and \(\lamt_j^{\dot\alpha}=\sqrt{2E}\,(0,1)\). So</p>
+\[
+q^\mu=\half\lambda_i^\alpha\,\sigma^\mu_{\alpha\dot\beta}\,\lamt_j^{\dot\beta}=E\,(\sigma^\mu)_{12}=E\,(0,\,1,\,-i,\,0).
+\]
+<p>Check the properties:</p>
+<ul>
+<li>\(q^2=-E^2(1+(-i)^2)=0\);</li>
+<li>\(q\) has no time or \(z\) component, so it is orthogonal to both beams;</li>
+<li>\(q\) is a circular-polarization vector, proportional to \(\epsilon^\mu_-\) for a particle along \(+z\) (Unit 4).</li>
+</ul>
+<p>The shifted momenta are</p>
+\[
+\hat p_i=E\,(1,\,z,\,-iz,\,1),\qquad \hat p_j=E\,(1,\,-z,\,iz,\,-1).
+\]
+<p>Check: \(\hat p_i^2=E^2\,(1-z^2-(-iz)^2-1)=0\). The energy does not change, but the transverse components are complex, so \(\hat p_i\) is null without being "light-like" in any real sense. The overall phase of \(q\) is tied to the little-group phase of \(\sket{j}\). Changing that phase multiplies \(q\) by a constant, which we can absorb into \(z\).</p>
+</div>
+
+<div class="box note" id="note-11-1"><p class="box-title">Convention <span class="tag">names of shifts</span></p>
+<p>(11.1) is the shift used in Schwartz §27.6. Elvang and Huang call it the \([i,j\rangle\) shift: the first label tells you which square spinor moves, and the second which angle spinor moves. Dixon uses the same name. The shift acts on spinors, so it reads the same with all-incoming or all-outgoing momenta. What changes between references is the meaning of the helicity labels. In Dixon and Elvang–Huang, a leg labelled "\(-\)" is our "\(+\)" physically, because their legs are outgoing. So their "good" shift \([-,+\rangle\) and ours describe the same spinor algebra applied to different physical states. Everything in this unit uses our all-incoming labels.</p>
+</div>
+
+<div class="exercise" id="ex-11-1">
+<p class="box-title">Exercise 11.1 <span class="tag">the shift is consistent</span></p>
+<p>(a) Show that \(\hat p_i+\hat p_j=p_i+p_j\) directly from (11.1), using \(p_{\alpha\dot\alpha}=\lambda_\alpha\lamt_{\dot\alpha}\).</p>
+<p>(b) Show that \(2q\cdot P=\asb{i}{P}{j}\) for any 4-vector \(P\), and deduce \(q\cdot p_i=q\cdot p_j=0\).</p>
+<p>(c) What goes wrong with the "symmetric" deformation \(\sbra{\hat\imath}=\sbra{i}+z\sbra{j}\), \(\sket{\hat\jmath}=\sket{j}-z\sket{i}\), which moves two square spinors?</p>
+<details class="hint"><summary>Hint</summary><p>For (c), compute \(\hat p_i+\hat p_j\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\hat p_i+\hat p_j=\lambda_i\lamt_i+z\lambda_i\lamt_j+\lambda_j\lamt_j-z\lambda_i\lamt_j=p_i+p_j\). The cross terms cancel because the shift of \(i\)'s square spinor is \(\lamt_j\) and the shift of \(j\)'s angle spinor is \(\lambda_i\). Both cross terms are \(\lambda_i\lamt_j\).</p>
+<p>(b) By definition \(\asb{i}{P}{j}=\asb{i}{\gamma^\mu}{j}P_\mu=2q^\mu P_\mu\). For \(P=p_k\) this is \(\ang{i}{k}\sq{k}{j}\). It vanishes for \(k=i\) because \(\ang{i}{i}=0\), and for \(k=j\) because \(\sq{j}{j}=0\).</p>
+<p>(c) Now \(\hat p_i+\hat p_j=p_i+p_j+z(\lambda_i\lamt_j-\lambda_j\lamt_i)\). This is not \(p_i+p_j\) unless \(\lambda_i\lamt_j=\lambda_j\lamt_i\), which would force \(p_i\propto p_j\). Momentum is not conserved. To cancel, the two shifts must produce the same rank-one matrix, which needs one angle and one square spinor.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-2">
+<p class="box-title">Exercise 11.2 <span class="tag">what shifts</span></p>
+<p>Under the \([2,3\rangle\) shift of a five-point process, write each of the following as an unshifted bracket plus \(z\) times another: \(\ang{1}{2},\ \ang{3}{4},\ \sq{2}{5},\ \sq{3}{4},\ \ang{2}{3},\ \sq{2}{3},\ s_{23},\ s_{34},\ s_{51}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Only \(\sket{2}\) and \(\aket{3}\) move. The results:</p>
+<ul>
+<li>\(\ang{1}{\hat 2}=\ang{1}{2}\);</li>
+<li>\(\ang{\hat 3}{4}=\ang{3}{4}-z\ang{2}{4}\);</li>
+<li>\(\sq{\hat 2}{5}=\sq{2}{5}+z\sq{3}{5}\);</li>
+<li>\(\sq{\hat 3}{4}=\sq{3}{4}\);</li>
+<li>\(\ang{\hat 2}{\hat 3}=\ang{2}{3}-z\ang{2}{2}=\ang{2}{3}\) and \(\sq{\hat 2}{\hat 3}=\sq{2}{3}+z\sq{3}{3}=\sq{2}{3}\);</li>
+<li>\(s_{23}\) is unshifted;</li>
+<li>\(\hat s_{34}=\ang{\hat 3}{4}\sq{4}{3}=s_{34}-z\ang{2}{4}\sq{4}{3}\), linear in \(z\);</li>
+<li>\(s_{51}\) does not involve legs 2 or 3, so it is unshifted.</li>
+</ul>
+<p>In general a Mandelstam \(s_I\) shifts only if the set \(I\) contains exactly one of \(i,j\). Then \(\hat s_I=s_I\pm z\asb{i}{P_I}{j}\).</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-2" data-short="11.2 A(z) and its poles">11.2 \(\Amp(z)\) is rational, with simple factorizing poles</h2>
+
+<p>What kind of function of \(z\) is \(\Amp(z)\)? Evaluate it with Feynman rules. Each diagram is built from vertices (polynomials in momenta), propagators \(1/P^2\), and polarization vectors. With the references chosen sensibly, every ingredient is a rational function of spinors, and the spinors are linear in \(z\). So \(\Amp(z)\) is a <b>rational function of \(z\)</b>.</p>
+
+<p>The polarizations deserve a word, because \(\epsilon_-(\hat\imath;r)\) has the shifted bracket \(\sq{\hat\imath}{r}\) in its denominator. This could give a pole in \(z\) that depends on the reference. Gauge invariance lets us pick the references (Unit 4). Take \(r_i=p_j\) and \(r_j=p_i\). Then the denominators are \(\sq{\hat\imath}{j}=\sq{i}{j}\) and \(\ang{i}{\hat\jmath}=\ang{i}{j}\), which are independent of \(z\). The other legs keep unshifted references. With this choice, the only \(z\)-dependent denominators are propagators.</p>
+
+<p>Which propagators depend on \(z\)? In a colour-ordered diagram, every propagator carries the momentum of a <em>cyclically consecutive</em> set of external legs (Unit 6). By (11.2), such a momentum shifts only if the set contains exactly one of \(i\) and \(j\). Of the two complementary arcs we always name the one containing \(i\), and call it \(I\). For example, with \(n=6\) and the \([3,4\rangle\) shift, the channels are \(I=\{2,3\},\ \{1,2,3\},\ \{6,1,2,3\}\). Then</p>
+\[
+\hat P_I(z)=P_I+zq,\qquad \hat P_I(z)^2=P_I^2+z\asb{i}{P_I}{j},\qquad z_I=-\frac{P_I^2}{\asb{i}{P_I}{j}} .
+\tag{11.4}\]
+<p>The \(z^2\) term is absent because \(q^2=0\). So each propagator \(1/\hat P_I^2\) has <b>exactly one simple pole</b>, at \(z=z_I\). For generic momenta the \(z_I\) are distinct, so \(\Amp(z)\) has only simple poles. There are \(n-3\) channels when \(i\) and \(j\) are adjacent, and more when they are not (Exercise 11.4).</p>
+
+<p>The residues are the important part. As \(z\to z_I\), the internal momentum \(\hat P_I\) goes on shell, and the amplitude factorizes (Unit 10). Only diagrams containing the \(1/\hat P_I^2\) propagator are singular. The sum over everything attached to either end of that propagator rebuilds two full on-shell amplitudes. The propagator numerator \(-ig_{\mu\nu}\) becomes a sum over the two physical helicities of the internal gluon. So, near \(z_I\),</p>
+\[
+\Amp(z)\;\approx\;\sum_{h=\pm}\Amp_L\big(\hat I,\ (-\hat P)^{h}\big)\,\frac{i}{\hat P_I(z)^2}\,\Amp_R\big(\hat{\bar I},\ \hat P^{-h}\big)
+=\frac{1}{z-z_I}\sum_{h}\Amp_L\,\frac{i}{\asb{i}{P_I}{j}}\,\Amp_R .
+\tag{11.5}\]
+<p>Here \(\hat P\equiv\hat P_I(z_I)\), \(\bar I\) is the complement of \(I\), and hats on the leg labels mean that legs \(i\in I\) and \(j\in\bar I\) carry their shifted momenta at \(z=z_I\). All legs are incoming, so the left amplitude contains an internal leg of momentum \(-\hat P\), and \(\Amp_L\) conserves momentum (\(\hat P_I-\hat P=0\)). The right amplitude contains \(+\hat P\). Its helicity label is \(-h\): an incoming \(h\) on one side is an outgoing \(h\) on the other, and by crossing that is incoming \(-h\).</p>
+
+<div class="box physics" id="phys-11-1"><p class="box-title">Physics <span class="tag">poles in \(z\) are particles</span></p>
+<p>Every pole of \(\Amp(z)\) is a place where an internal gluon goes on shell: a real, propagating particle exchanged between two lower-point processes. Since these are the only singularities, \(\Amp(z)\) is determined by physical data plus its behaviour at infinity. This is unitarity at tree level, and it is why the recursion works with no reference to Lagrangians or gauge choices.</p>
+</div>
+
+<div class="exercise" id="ex-11-3">
+<p class="box-title">Exercise 11.3 <span class="tag">locating the poles</span></p>
+<p>For \(\Amp_5(1^-2^-3^+4^+5^+)\) under the \([2,3\rangle\) shift, list the channels \(I\) and find each pole \(z_I\) in terms of brackets.</p>
+<details class="hint"><summary>Hint</summary><p>The arcs that contain 2 but not 3, with at least two legs on each side, are \(\{1,2\}\) and \(\{5,1,2\}\). Use momentum conservation to write \(P_{\{5,1,2\}}=-(p_3+p_4)\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p><b>\(I=\{1,2\}\).</b> Here \(P_I^2=s_{12}=\ang{1}{2}\sq{2}{1}\) and \(\asb{2}{P_I}{3}=\ang{2}{1}\sq{1}{3}\), so</p>
+\[z_{12}=-\frac{\ang{1}{2}\sq{2}{1}}{\ang{2}{1}\sq{1}{3}}=-\frac{\sq{2}{1}}{\sq{3}{1}}.\]
+<p>Equivalently, \(\sq{\hat 2}{1}=\sq{2}{1}+z\sq{3}{1}\) vanishes there.</p>
+<p><b>\(I=\{5,1,2\}\).</b> Here \(P_I=-(p_3+p_4)\), \(P_I^2=s_{34}=\ang{3}{4}\sq{4}{3}\) and \(\asb{2}{P_I}{3}=-\ang{2}{4}\sq{4}{3}\), so</p>
+\[z_{512}=\frac{\ang{3}{4}}{\ang{2}{4}}.\]
+<p>Equivalently, \(\ang{\hat 3}{4}=\ang{3}{4}-z\ang{2}{4}\) vanishes there.</p>
+<p>Both poles are zeros of a single shifted bracket, as they must be: the channel has a two-particle invariant, \(\hat s=\ang{a}{b}\sq{b}{a}\), and only one of the two brackets is shifted.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-4">
+<p class="box-title">Exercise 11.4 <span class="tag">counting channels</span></p>
+<p>(a) Show that for adjacent \(i,j\) there are \(n-3\) channels. (b) How many are there for the \([1,4\rangle\) shift at \(n=6\)? (c) Why can two different channels not give a double pole at the same \(z\) for generic momenta?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Take \(j=i+1\). A channel is an arc that ends at \(i\) and extends away from \(j\): \(\{i-1,i\},\ \{i-2,i-1,i\},\dots\). Its length runs from 2 up to \(n-2\), so that at least two legs remain on the other side. That gives \(n-3\) arcs.</p>
+<p>(b) An arc containing 1 but not 4 must lie inside the 5-leg window \(5,6,1,2,3\). It must contain 1, and its complement must have at least two legs. The arcs are:</p>
+<ul>
+<li>length 2: \(\{6,1\},\ \{1,2\}\);</li>
+<li>length 3: \(\{5,6,1\},\ \{6,1,2\},\ \{1,2,3\}\);</li>
+<li>length 4: \(\{5,6,1,2\},\ \{6,1,2,3\}\).</li>
+</ul>
+<p>That is 7 channels. (\(\{5,6,1,2,3\}\) leaves only leg 4.)</p>
+<p>(c) Two channels \(I\ne I'\) would need \(P_I^2/\asb{i}{P_I}{j}=P_{I'}^2/\asb{i}{P_{I'}}{j}\). That is one polynomial equation on the momenta, so it fails at generic points. Each \(z_I\) is a simple zero of a linear function. Generic means "almost everywhere", which is all a rational-function argument needs.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-3" data-short="11.3 Large z">11.3 Behaviour at large \(z\)</h2>
+
+<p>Cauchy's theorem, used below, relates \(\Amp(0)\) to the residues at the \(z_I\) <em>and</em> to a contour integral at infinity. So we need to know how \(\Amp(z)\) behaves as \(\abs{z}\to\infty\). Large \(z\) means a large complex momentum \(zq\) entering at leg \(i\) and leaving at leg \(j\).</p>
+
+<h3>Polarizations</h3>
+<p>Start with the external wavefunctions. From the polarization vectors of Unit 4 and the rules (11.3), with fixed references \(r\):</p>
+\[
+\epsilon_-^\mu(\hat\imath)=\frac{\asb{i}{\gamma^\mu}{r}}{\sqrt2\,\sq{\hat\imath}{r}}\sim\frac1z,\quad
+\epsilon_+^\mu(\hat\imath)=\frac{\asb{r}{\gamma^\mu}{\hat\imath}}{\sqrt2\,\ang{r}{i}}\sim z,\quad
+\epsilon_-^\mu(\hat\jmath)=\frac{\asb{\hat\jmath}{\gamma^\mu}{r}}{\sqrt2\,\sq{j}{r}}\sim z,\quad
+\epsilon_+^\mu(\hat\jmath)=\frac{\asb{r}{\gamma^\mu}{j}}{\sqrt2\,\ang{r}{\hat\jmath}}\sim\frac1z .
+\tag{11.6}\]
+<p>A shifted spinor in the numerator grows. A shifted bracket in the denominator makes the vector decay.</p>
+
+<h3>Power counting</h3>
+<p>Now count powers of \(z\) in a Feynman diagram. The large momentum \(zq\) flows along the unique path of propagators connecting leg \(i\) to leg \(j\). Off that path nothing depends on \(z\).</p>
+<ul>
+<li>A propagator on the path is \(1/(P+zq)^2=1/(P^2+2zq\cdot P)\sim 1/z\).</li>
+<li>A cubic vertex on the path is linear in momenta, so it is \(\sim z\).</li>
+<li>A quartic vertex is \(\sim z^0\).</li>
+</ul>
+<p>The worst diagram has only cubic vertices on the path. With \(k\) propagators there are \(k+1\) vertices, so the diagram grows as \(z^{k+1}/z^k=z\). Multiply by the two shifted polarizations:</p>
+\[
+(h_i,h_j)=(-,+):\ z\cdot\tfrac1z\cdot\tfrac1z=\tfrac1z,\qquad
+(+,-):\ z\cdot z\cdot z=z^3,\qquad
+(-,-),\ (+,+):\ z\cdot z^{\mp1}\cdot z^{\pm1}=z .
+\]
+<p>This bound is rigorous for \((-,+)\): every diagram falls off, so \(\Amp(z)\to0\). For \((+,-)\) the bound is attained, and the amplitude really grows like \(z^3\). For \((-,-)\) and \((+,+)\) the naive count says \(z\), but the true behaviour is \(1/z\). The leading terms cancel between diagrams. Arkani-Hamed and Kaplan (2008) explained this by treating the shifted gluons as a hard particle moving through a soft background field. In that picture the leading large-\(z\) term is fixed by an enhanced Lorentz symmetry and is proportional to \(\epsilon_{\hat\imath}\cdot\epsilon_{\hat\jmath}\). For same-helicity shifts this product decays when the references are chosen well. We do not reproduce their argument. Instead we measure the exponent directly, by evaluating Berends–Giele amplitudes at \(\abs{z}=10^3\) and \(10^4\).</p>
+
+<div class="box theorem" id="thm-11-1"><p class="box-title">Theorem 11.1 <span class="tag">large-\(z\) behaviour of gluon amplitudes</span></p>
+<p>Under the \([i,j\rangle\) shift, colour-ordered tree amplitudes of gluons behave as follows:</p>
+\[
+\Amp(z)\ \sim\ \begin{cases} z^{-1} & (h_i,h_j)=(-,+),\ (-,-),\ (+,+),\ \ i,j\text{ adjacent},\\ z^{-2} & \text{the same helicities},\ \ i,j\text{ not adjacent},\\ z^{3} & (h_i,h_j)=(+,-),\ \ i,j\text{ adjacent},\\ z^{2} & (h_i,h_j)=(+,-),\ \ i,j\text{ not adjacent}.\end{cases}
+\tag{11.7}\]
+<p>The first three are <b>good shifts</b>; \((+,-)\) is <b>bad</b>. Every helicity configuration with a non-zero amplitude has both signs present. So we can always pick an adjacent pair with \((h_i,h_j)=(-,+)\), and a good shift always exists.</p>
+</div>
+
+<p>Every entry of (11.7) is checked numerically at five and six points, on MHV, anti-MHV, NMHV and alternating configurations. For example, \(\Amp(1^-2^-3^+4^+5^+)\) goes like:</p>
+<ul>
+<li>\(z^{-1}\) under \([2,3\rangle\), \([1,2\rangle\) and \([3,4\rangle\);</li>
+<li>\(z^{-2}\) under \([1,4\rangle\), \([2,4\rangle\) and \([3,5\rangle\);</li>
+<li>\(z^{3}\) under \([3,2\rangle\);</li>
+<li>\(z^{2}\) under \([4,1\rangle\) and \([3,1\rangle\).</li>
+</ul>
+<p>For MHV amplitudes you can read these off the formula, as the next example shows.</p>
+
+<div class="box example" id="eg-11-2"><p class="box-title">Example 11.2 <span class="tag">large \(z\) from Parke–Taylor</span></p>
+<p>Write \(\Amp(1^-2^-3^+4^+5^+)=i\ang{1}{2}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\). Under \([i,j\rangle\), only angle brackets containing \(j\) shift. Each one is \(\ang{\hat\jmath}{k}=\ang{j}{k}-z\ang{i}{k}\sim z\), unless \(k=i\).</p>
+<ul>
+<li><b>\([2,3\rangle\), \((-,+)\).</b> \(\aket{3}\) moves. The denominator has \(\ang{2}{\hat 3}=\ang{2}{3}\), unshifted because \(k=i\), and \(\ang{\hat 3}{4}\sim z\). So \(\Amp\sim z^{-1}\).</li>
+<li><b>\([1,2\rangle\), \((-,-)\).</b> \(\aket{2}\) moves. The numerator \(\ang{1}{\hat 2}^4=\ang{1}{2}^4\) is fixed. The denominator has \(\ang{1}{\hat 2}\) fixed and \(\ang{\hat 2}{3}\sim z\). So \(z^{-1}\). This beats the naive count \(z^{+1}\).</li>
+<li><b>\([2,4\rangle\), \((-,+)\), not adjacent.</b> \(\aket{4}\) moves. \(\ang{3}{\hat 4}\) and \(\ang{\hat 4}{5}\) both grow, so \(z^{-2}\).</li>
+<li><b>\([3,2\rangle\), \((+,-)\).</b> \(\aket{2}\) moves with \(\aket{3}\) as its direction. The numerator \(\ang{1}{\hat 2}^4\sim z^4\). In the denominator \(\ang{1}{\hat 2}\sim z\) and \(\ang{\hat 2}{3}=\ang{2}{3}\). Net \(z^3\).</li>
+<li><b>\([4,1\rangle\), \((+,-)\), not adjacent.</b> \(\aket{1}\) moves. The numerator \(\sim z^4\), and the denominator has \(\ang{5}{\hat 1}\ang{\hat 1}{2}\sim z^2\). Net \(z^2\).</li>
+</ul>
+<p>Parke–Taylor reproduces (11.7) line by line. The bad shift is bad because it moves the spinor that appears in the numerator.</p>
+</div>
+
+<div class="exercise" id="ex-11-5">
+<p class="box-title">Exercise 11.5 <span class="tag">shifted polarizations</span></p>
+<p>Show that \(\epsilon_+^\mu(\hat\imath;r)=\epsilon_+^\mu(i;r)+z\,\asb{r}{\gamma^\mu}{j}/(\sqrt2\ang{r}{i})\). Then show that \(\epsilon_+(\hat\imath;r)\cdot\hat p_i=0\) for every \(z\), even though neither piece is separately orthogonal to \(\hat p_i\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\epsilon_+^\mu(\hat\imath;r)=\asb{r}{\gamma^\mu}{\hat\imath}/(\sqrt2\ang{r}{\hat\imath})\). The angle spinor of \(i\) is not shifted, so the denominator is \(\sqrt2\ang{r}{i}\). The numerator is linear in \(\sket{\hat\imath}=\sket{i}+z\sket{j}\), which gives the stated split.</p>
+<p>For transversality, use \(\asb{r}{\gamma^\mu}{b}\,k_\mu=\asb{r}{k}{b}\) and \(\hat p_i=\aket{i}\sbra{\hat\imath}+\dots\), so \(\asb{r}{\hat p_i}{b}=\ang{r}{i}\sq{\hat\imath}{b}\). Then:</p>
+<ul>
+<li>the \(z^0\) piece gives \(\ang{r}{i}\sq{\hat\imath}{i}/(\sqrt2\ang{r}{i})=z\sq{j}{i}/\sqrt2\);</li>
+<li>the \(z^1\) piece gives \(z\ang{r}{i}\sq{\hat\imath}{j}/(\sqrt2\ang{r}{i})=z\sq{i}{j}/\sqrt2\).</li>
+</ul>
+<p>Neither vanishes on its own, but they cancel by antisymmetry. In one line, \(\sqrt2\ang{r}{i}\,\epsilon_+(\hat\imath)\cdot\hat p_i=\ang{r}{i}\sq{\hat\imath}{\hat\imath}=0\). The shifted polarization is built from the shifted spinors, so it is automatically transverse to the shifted momentum.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-6">
+<p class="box-title">Exercise 11.6 <span class="tag">anti-MHV at large \(z\)</span></p>
+<p>Use \(\Amp(1^+2^+3^-4^-5^-)=i(-1)^5\sq{1}{2}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{5}\sq{5}{1})\) to find the large-\(z\) behaviour under the \([1,2\rangle\) shift, a \((+,+)\) shift. Compare with the naive Feynman-diagram count.</p>
+<details class="solution"><summary>Solution</summary>
+<p>Under \([1,2\rangle\) only \(\sket{1}\) moves among the square spinors. In the formula:</p>
+<ul>
+<li>the numerator and the factor \(\sq{\hat 1}{2}=\sq{1}{2}+z\sq{2}{2}\) are unshifted;</li>
+<li>\(\sq{5}{\hat 1}=\sq{5}{1}+z\sq{5}{2}\) grows;</li>
+<li>nothing else involves leg 1.</li>
+</ul>
+<p>So \(\Amp\sim z^{-1}\), a good shift, in agreement with (11.7) and with the numerical check. The naive count gives \(z\cdot z\cdot z^{-1}=z\): a growing \(\epsilon_+(\hat 1)\), a decaying \(\epsilon_+(\hat 2)\), and the factor \(z\) from vertices. Two powers cancel between diagrams, which is the Arkani-Hamed–Kaplan mechanism at work.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-4" data-short="11.4 The recursion">11.4 The BCFW recursion relation</h2>
+
+<p>We now have everything we need. \(\Amp(z)\) is rational and has simple poles at the \(z_I\). Its residues are products of smaller amplitudes. For a good shift it vanishes at infinity. Cauchy's theorem does the rest.</p>
+
+<div class="box derive" id="der-11-1"><p class="box-title">Derivation 11.1 · fill in the blanks <span class="tag">BCFW from Cauchy</span></p>
+<p>Consider \(\Amp(z)/z\) on a large circle \(C_R\) of radius \(R\) enclosing all poles. Inside \(C_R\) it has two kinds of pole:</p>
+<ul>
+<li>a pole at \(z=0\), whose residue is <span class="blank">\(\Amp(0)=\Amp_n\)</span>;</li>
+<li>a pole at each \(z_I\).</li>
+</ul>
+<p>Near \(z_I\), (11.4) gives \(\hat P_I(z)^2=\) <span class="blank">\(\asb{i}{P_I}{j}\,(z-z_I)\)</span>. So by (11.5)</p>
+\[\Res_{z=z_I}\frac{\Amp(z)}{z}=\frac{1}{z_I}\sum_h\Amp_L\,\frac{i}{\asb{i}{P_I}{j}}\,\Amp_R .\]
+<p>The definition of \(z_I\) gives \(z_I\asb{i}{P_I}{j}=\) <span class="blank">\(-P_I^2\)</span>. Hence the residue of \(\Amp(z)/z\) at \(z_I\) is <span class="blank">\(\displaystyle -\sum_h\Amp_L\,\frac{i}{P_I^2}\,\Amp_R\)</span>.</p>
+<p>Next, Cauchy's theorem: \(B\equiv\frac{1}{2\pi i}\oint_{C_R}\frac{\Amp(z)}{z}\,\dd z=\Amp(0)+\sum_I\Res_{z=z_I}\frac{\Amp(z)}{z}\).</p>
+<p>For a good shift \(\abs{\Amp(z)}\le c/R\) on the circle. The integrand is then \(\Ord(R^{-2})\) on a path of length \(2\pi R\), so \(B\to\) <span class="blank">\(0\)</span> as \(R\to\infty\). Therefore \(\Amp_n=\Amp(0)=-\sum_I\Res_{z_I}\Amp(z)/z=\) <span class="blank">\(\displaystyle\sum_I\sum_h \Amp_L\,\frac{i}{P_I^2}\,\Amp_R\)</span>.</p>
+</div>
+
+<div class="box theorem" id="thm-11-2"><p class="box-title">Theorem 11.2 <span class="tag">BCFW recursion, our normalization</span></p>
+<p>For a good \([i,j\rangle\) shift,</p>
+\[
+\Amp_n=\sum_{I}\ \sum_{h=\pm}\ \Amp_L\big(\hat I,\ (-\hat P)^{h}\big)\ \frac{i}{P_I^2}\ \Amp_R\big(\hat{\bar I},\ \hat P^{\,-h}\big)\bigg|_{z=z_I},\qquad \hat P=\hat P_I(z_I)=P_I+z_Iq .
+\tag{11.8}\]
+<p>Here \(I\) runs over the arcs that contain \(i\) but not \(j\), with at least two legs on each side. Every leg is incoming. In \(\Amp_R\) the internal leg uses the spinors of \(\hat P\). In \(\Amp_L\) it uses the spinors of \(-\hat P\), which by the principal-root convention of Unit 2 are</p>
+\[
+\aket{{-}\hat P}=i\,\aket{\hat P},\qquad \sket{{-}\hat P}=i\,\sket{\hat P}.
+\tag{11.9}\]
+<p>The propagator is \(i/P_I^2\), with the <em>unshifted</em> \(P_I^2\). The sum over \(h\) runs over the internal gluon's helicity.</p>
+</div>
+
+<p>Every factor in (11.8) was fixed numerically. For shifts at four to seven points, the sum reproduces the Berends–Giele amplitude. Each residue of \(\Amp(z)/z\), computed by a contour integral around \(z_I\), equals \(-\Amp_L\,(i/P_I^2)\,\Amp_R\). For a bad shift the sum misses a non-zero \(B\).</p>
+
+<p>Two remarks on (11.9). First, in \(\Amp_L\), each bracket containing \(-\hat P\) carries a factor \(i\). The net number \(N\) of such brackets (numerator minus denominator, angles plus squares) has the same parity as the helicity weight \(2h\), which is even. So the factors combine into \(i^N=\pm1\). The result does not depend on which square root we took, and the term is invariant under little-group rescalings of \(\hat P\), because \(\Amp_L\) and \(\Amp_R\) carry opposite helicities for the internal leg. Second, in practice the rule is simple: <b>write \(\Amp_L\) with \(\hat P\), then multiply by \(i^N\)</b>. For a three-point \(\Amp_L\) with two denominator brackets containing \(-\hat P\), that is a factor \(i^{-2}=-1\).</p>
+
+<div class="box note" id="note-11-2"><p class="box-title">Convention <span class="tag">comparing with other references</span></p>
+<p>Many references strip the \(i\) from amplitudes and write the recursion as \(\sum \bar A_L\,(1/P^2)\,\bar A_R\). Elvang and Huang also continue spinors as \(\aket{{-}p}=-\aket{p}\), \(\sket{{-}p}=+\sket{p}\), and use all-outgoing momenta. Schwartz §27.6 states the recursion in his own normalization. The physics is identical, but intermediate signs differ, so do not mix formulas from different sources. Our (11.8) belongs with our amplitudes, which include the \(i\) from Feynman rules (Unit 6), and with (11.9). In our conventions the residue relation is the clean statement \(\Res_{z_I}\Amp(z)/z=-\Amp_L\,(i/P_I^2)\,\Amp_R\).</p>
+</div>
+
+<p>One more fact saves a lot of work. When a channel has only two legs, one side is a three-point amplitude. Section 11.2 showed that the pole sits where a single shifted bracket vanishes. Which bracket it is decides which three-point amplitude survives.</p>
+
+<div class="box theorem" id="thm-11-3"><p class="box-title">Theorem 11.3 <span class="tag">which three-point amplitude survives</span></p>
+<p>Under a \([i,j\rangle\) shift:</p>
+<ul>
+<li>A three-point \(\Amp_L(a,\hat\imath,-\hat P)\) sits on a pole where \(\sq{\hat\imath}{a}=0\). Its square spinors are all parallel, so only the angle-bracket (MHV-type) three-point amplitude is non-zero, and it needs exactly two negative helicities.</li>
+<li>A three-point \(\Amp_R(\hat\jmath,b,\hat P)\) sits where \(\ang{\hat\jmath}{b}=0\). Only the square-bracket (anti-MHV-type) amplitude survives, and it needs exactly one negative helicity.</li>
+</ul>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>For \(I=\{a,i\}\), \(\hat P_I^2=\ang{a}{i}\sq{\hat\imath}{a}\). The angle bracket is unshifted and generically non-zero, so the pole is at \(\sq{\hat\imath}{a}=0\). For three massless momenta summing to zero, one vanishing square bracket forces all three to vanish (Unit 9). The argument for \(\Amp_R\) is the same with \(\hat\jmath\) and the angle brackets.</p>
+</div>
+
+<p>Here is the recipe for using (11.8):</p>
+<ol>
+<li>Choose a good shift. An adjacent \((-,+)\) pair is always available and is the safest choice.</li>
+<li>List the channels \(I\).</li>
+<li>For each \(I\) and \(h\), use helicity counting and Theorem 11.3 to discard vanishing terms. Remember that an amplitude with fewer than two minus or fewer than two plus helicities vanishes for \(n\ge4\).</li>
+<li>Find \(z_I\) and evaluate the survivors. Replace \(-\hat P\) by \(\hat P\) using (11.9), and combine every \(\aket{\hat P}\) with a \(\sket{\hat P}\) into a sandwich \(\asb{a}{\hat P}{b}\). Little-group invariance guarantees they pair up.</li>
+<li>Simplify the sandwiches with momentum conservation, \(\hat P=\sum_{k\in I}\hat p_k\). Simplify the shifted brackets with the value of \(z_I\) and Schouten.</li>
+</ol>
+
+<p>The tool below lets you watch the theorem work. For a chosen amplitude and shift, it paints \(\Amp(z)\) over the complex plane: hue is the phase, and the brightness bands step each time \(\abs{\Amp}\) doubles. Poles are the points where all hues meet and the bands crowd together. Each pole is circled and labelled by its channel. The table compares two quantities for each pole: the residue of \(\Amp(z)/z\), found by a small numerical contour integral, and the factorized product \(\Amp_L\,(i/P_I^2)\,\Amp_R\) built from Berends–Giele sub-amplitudes. They are equal and opposite. A dashed circle marks a channel whose product vanishes, so \(\Amp(z)\) has no pole there.</p>
+
+<div class="tool" id="tool-11-1"><div class="tool-head"><span>Tool 11.1 · The z-plane of a BCFW shift</span><span class="hint-text">pick an example, then compare the last two columns and the boundary term</span></div><div class="tool-body" data-tool="u11-zplane"></div></div>
+
+<div class="exercise" id="ex-11-7">
+<p class="box-title">Exercise 11.7 <span class="tag">each term is well defined</span></p>
+<p>(a) Show that a single BCFW term \(\Amp_L(\dots,(-\hat P)^h)\,(i/P_I^2)\,\Amp_R(\dots,\hat P^{-h})\) is unchanged when the spinors of \(\hat P\) are rescaled by the little group, \(\aket{\hat P}\to t\aket{\hat P}\), \(\sket{\hat P}\to t^{-1}\sket{\hat P}\).</p>
+<p>(b) Show that the term is unchanged if we take the other square root in (11.9), \(\aket{{-}\hat P}=-i\aket{\hat P}\), \(\sket{{-}\hat P}=-i\sket{\hat P}\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Under the rescaling, \(\aket{{-}\hat P}\) and \(\sket{{-}\hat P}\) scale the same way as \(\aket{\hat P}\) and \(\sket{\hat P}\), since they are proportional to them. By the little-group theorem of Unit 9, \(\Amp_L\) scales as \(t^{-2h}\), because its internal leg has helicity \(h\). \(\Amp_R\) scales as \(t^{+2h}\), because its internal leg has helicity \(-h\). The product is invariant, and \(P_I^2\) does not involve the spinors at all.</p>
+<p>(b) Write \(\Amp_L\) in terms of \(\hat P\)'s spinors and count powers of the constant \(c\), where \(\aket{{-}\hat P}=c\aket{\hat P}\) and \(\sket{{-}\hat P}=c\sket{\hat P}\). The factor is \(c^{n_a+n_s}\), with \(n_a\) and \(n_s\) the net (numerator minus denominator) numbers of angle and square spinors of the internal leg. Little-group weight \(-2h\) means \(n_a-n_s=-2h\), so \(n_a+n_s=-2h+2n_s\) is even. Then \(c^{n_a+n_s}=(c^2)^{(n_a+n_s)/2}=(-1)^{(n_a+n_s)/2}\) for both \(c=\pm i\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-8">
+<p class="box-title">Exercise 11.8 <span class="tag">a bad shift in the tool</span></p>
+<p>In Tool 11.1 choose the preset "a bad \((+,-)\) shift": \(\Amp(1^-2^-3^+4^+5^+)\) under \([3,2\rangle\).</p>
+<p>(a) Do the residues still equal minus the factorized products? Why?</p>
+<p>(b) Why is the boundary term \(B\) not zero, and what is the large-\(z\) slope?</p>
+<p>(c) Now choose \(i=2,\ j=3\). What changes?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Yes. Factorization (11.5) is a statement about the neighbourhood of each pole and knows nothing about infinity. The table still shows \(\Res=-\Amp_L(i/P^2)\Amp_R\), channel by channel.</p>
+<p>(b) By (11.7), \(\Amp(z)\sim z^3\), and the tool reports a slope close to 3. Then \(\Amp(z)/z\sim z^2\) on the big circle, and its integral does not vanish. In fact \(B\) equals the sum of the residues at \(z_I\) and at 0, which is why the sum of the last column misses \(\Amp(0)\).</p>
+<p>(c) The \([2,3\rangle\) shift is \((-,+)\). The slope becomes \(-1\), \(B\) drops to rounding error, and the last column adds up to \(\Amp(0)\). Only one channel is live: \(\{5,1,2\}\), with right side \(\{3,4\}\). The other, \(\{1,2\}\), is drawn dashed. We prove this for all \(n\) in §11.6.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-5" data-short="11.5 Four and five gluons">11.5 Four and five gluons from three</h2>
+
+<p>The simplest application builds the four-gluon amplitude out of three-gluon amplitudes. Schwartz §27.6 does this computation. We repeat it in our conventions with every sign tracked.</p>
+
+<div class="box example" id="eg-11-3"><p class="box-title">Example 11.3 <span class="tag">\(\Amp(1^-2^-3^+4^+)\) from three points: set-up</span></p>
+<p><b>Shift.</b> Use \([2,3\rangle\): \(\sbra{\hat 2}=\sbra{2}+z\sbra{3}\), \(\aket{\hat 3}=\aket{3}-z\aket{2}\). Here \((h_2,h_3)=(-,+)\), adjacent, so it is a good shift.</p>
+<p><b>Channels.</b> The arcs containing 2 but not 3, with two legs on each side, are just \(I=\{1,2\}\). So there is one channel, with \(P_I^2=s_{12}\).</p>
+<p><b>Pole.</b> \(\hat s_{12}=\ang{1}{2}\sq{\hat 2}{1}=\ang{1}{2}(\sq{2}{1}+z\sq{3}{1})\) vanishes at</p>
+\[z_*=-\frac{\sq{2}{1}}{\sq{3}{1}} .\]
+<p>It agrees with (11.4).</p>
+<p><b>Helicities.</b> By Theorem 11.3, \(\Amp_L(1^-,\hat 2^-,(-\hat P)^h)\) must be MHV-type with exactly two minus signs, so \(h=+\). The case \(h=-\) gives \((---)\), which vanishes. Then \(\Amp_R(\hat 3^+,4^+,\hat P^-)\) has one minus sign, which is exactly what an anti-MHV three-point amplitude needs. One term survives.</p>
+<p><b>Useful values at \(z_*\).</b></p>
+<ul>
+<li>\(\sq{\hat 2}{4}=\sq{2}{4}+z_*\sq{3}{4}=(\sq{2}{4}\sq{3}{1}-\sq{2}{1}\sq{3}{4})/\sq{3}{1}\). Schouten, \(\sq{1}{2}\sq{3}{4}+\sq{1}{3}\sq{4}{2}+\sq{1}{4}\sq{2}{3}=0\), turns the numerator into \(-\sq{2}{3}\sq{1}{4}\). So \(\sq{\hat 2}{4}=-\sq{2}{3}\sq{1}{4}/\sq{3}{1}\).</li>
+<li>With \(\hat P=p_1+\hat p_2\) we get \(\asb{2}{\hat P}{3}=\ang{2}{1}\sq{1}{3}\) and \(\asb{1}{\hat P}{4}=\ang{1}{2}\sq{\hat 2}{4}\). The terms \(\ang{2}{2}\) and \(\ang{1}{1}\) drop out.</li>
+</ul>
+</div>
+
+<div class="box derive" id="der-11-2"><p class="box-title">Derivation 11.2 · fill in the blanks <span class="tag">assembling the four-point term</span></p>
+<p>The left amplitude, written first with \(-\hat P\), is</p>
+\[\Amp_L=\Amp_3(1^-,\hat 2^-,(-\hat P)^+)=\frac{i\ang{1}{2}^3}{\ang{2}{{-}\hat P}\ang{{-}\hat P}{1}} .\]
+<p>(The angle spinor of 2 is unshifted, so \(\ang{1}{\hat 2}=\ang{1}{2}\).) Converting with (11.9) gives \(\Amp_L=\) <span class="blank">\(\displaystyle -\frac{i\ang{1}{2}^3}{\ang{2}{\hat P}\ang{\hat P}{1}}\)</span>.</p>
+<p>The right amplitude uses the anti-MHV form \(i(-1)^3\sq{\cdot}{\cdot}^4/(\dots)\): \(\Amp_R=\Amp_3(\hat 3^+,4^+,\hat P^-)=\) <span class="blank">\(\displaystyle -\frac{i\sq{3}{4}^3}{\sq{4}{\hat P}\sq{\hat P}{3}}\)</span>.</p>
+<p>Multiply with \(i/s_{12}\). The numerical prefactor is \((-i)(i)(-i)=\) <span class="blank">\(-i\)</span>. Pair the \(\hat P\) spinors:</p>
+<ul>
+<li>\(\ang{2}{\hat P}\sq{\hat P}{3}=\asb{2}{\hat P}{3}=\) <span class="blank">\(\ang{2}{1}\sq{1}{3}\)</span>;</li>
+<li>\(\ang{\hat P}{1}\sq{4}{\hat P}=\asb{1}{\hat P}{4}=\) <span class="blank">\(\ang{1}{2}\sq{\hat 2}{4}\)</span>.</li>
+</ul>
+<p>Hence</p>
+\[\Amp_4=\frac{-i\,\ang{1}{2}^3\sq{3}{4}^3}{\ang{1}{2}\sq{2}{1}\cdot\ang{2}{1}\sq{1}{3}\cdot\ang{1}{2}\sq{\hat 2}{4}} .\]
+<p>Insert \(\sq{\hat 2}{4}=-\sq{2}{3}\sq{1}{4}/\sq{3}{1}\). Track the signs: \(-\sq{1}{3}/\sq{3}{1}=+1\) and \(\ang{2}{1}=-\ang{1}{2}\). The denominator becomes <span class="blank">\(-\ang{1}{2}^3\sq{2}{1}\sq{2}{3}\sq{1}{4}\)</span>. Finally, \(\sq{2}{1}\sq{1}{4}=\sq{1}{2}\sq{4}{1}\), and the result is <span class="blank">\(\displaystyle\frac{i\sq{3}{4}^3}{\sq{1}{2}\sq{2}{3}\sq{4}{1}}\)</span>.</p>
+</div>
+
+<p>So BCFW gives</p>
+\[
+\Amp_4(1^-2^-3^+4^+)=\frac{i\sq{3}{4}^3}{\sq{1}{2}\sq{2}{3}\sq{4}{1}}=\frac{i\,(-1)^4\sq{3}{4}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}} .
+\tag{11.10}\]
+<p>This is the anti-MHV formula. At four points it equals Parke–Taylor (Exercise 11.9).</p>
+
+<p>Every intermediate result in Example 11.3 and Derivation 11.2 is checked numerically: \(z_*\), \(\sq{\hat 2}{4}\), both sandwiches, \(\Amp_L\) and \(\Amp_R\) from Berends–Giele at the shifted complex momenta, and the final product. Check the last step yourself with the calculator.</p>
+
+<div class="tool" id="tool-11-2"><div class="tool-head"><span>Tool 11.2 · Four gluons: BCFW result vs Feynman diagrams</span><span class="hint-text">try the Parke–Taylor form PT(1,2) times i on the right</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="complex" data-lhs="i[34]^3/([12][23][41])" data-rhs="A(--++)"></div></div>
+
+<div class="exercise" id="ex-11-9">
+<p class="box-title">Exercise 11.9 <span class="tag">two faces of one amplitude</span></p>
+<p>Show that \(i\sq{3}{4}^3/(\sq{1}{2}\sq{2}{3}\sq{4}{1})=i\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})\) at four points, using only momentum conservation.</p>
+<details class="hint"><summary>Hint</summary><p>Use \(\sum_k\sq{3}{k}\ang{k}{1}=0\) and \(\sum_k\sq{4}{k}\ang{k}{2}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Four-point momentum conservation gives two identities:</p>
+<ul>
+<li>\(\sq{3}{2}\ang{2}{1}+\sq{3}{4}\ang{4}{1}=0\), so \(\sq{3}{4}\ang{4}{1}=-\sq{2}{3}\ang{1}{2}\);</li>
+<li>\(\sq{4}{1}\ang{1}{2}+\sq{4}{3}\ang{3}{2}=0\), so \(\sq{3}{4}\ang{2}{3}=-\sq{4}{1}\ang{1}{2}\).</li>
+</ul>
+<p>Also \(s_{12}=s_{34}\) gives \(\ang{1}{2}\sq{1}{2}=\ang{3}{4}\sq{3}{4}\). Now take the ratio of the two sides:</p>
+\[R=\frac{\sq{3}{4}^3\,\ang{2}{3}\ang{3}{4}\ang{4}{1}}{\sq{1}{2}\sq{2}{3}\sq{4}{1}\,\ang{1}{2}^3}
+=\frac{\ang{3}{4}\sq{3}{4}}{\ang{1}{2}\sq{1}{2}}\cdot\frac{\sq{3}{4}\ang{4}{1}}{\sq{2}{3}\ang{1}{2}}\cdot\frac{\sq{3}{4}\ang{2}{3}}{\sq{4}{1}\ang{1}{2}}=1\cdot(-1)\cdot(-1)=1 .\]
+<p>Tool 11.2 confirms it with the right-hand side replaced by <code>i PT(1,2)</code>.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-10">
+<p class="box-title">Exercise 11.10 <span class="tag">alternating helicities at four points</span></p>
+<p>Compute \(\Amp(1^-2^+3^-4^+)\) with the \([1,2\rangle\) shift.</p>
+<p>(a) Show that the only channel is \(I=\{4,1\}\), with pole at \(z=-\sq{1}{4}/\sq{2}{4}\), and that only \(h=-\) survives.</p>
+<p>(b) Show that \(\sq{\hat 1}{3}=\sq{1}{2}\sq{3}{4}/\sq{2}{4}\).</p>
+<p>(c) Assemble the term and show that it equals \(i\sq{2}{4}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1})\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The arcs containing 1 but not 2 are \(\{4,1\}\) and \(\{3,4,1\}\). The second leaves only leg 2 on the other side, so it is not a channel. The pole is at \(\sq{\hat 1}{4}=\sq{1}{4}+z\sq{2}{4}=0\). By Theorem 11.3, \(\Amp_L(4^+,\hat 1^-,(-\hat P)^h)\) must be MHV-type with two minus signs, so \(h=-\). Then \(\Amp_R(\hat 2^+,3^-,\hat P^+)\) has one minus sign, as anti-MHV requires.</p>
+<p>(b) \(\sq{\hat 1}{3}=\sq{1}{3}-\sq{1}{4}\sq{2}{3}/\sq{2}{4}=(\sq{1}{3}\sq{2}{4}-\sq{1}{4}\sq{2}{3})/\sq{2}{4}\). Schouten gives \(\sq{1}{3}\sq{2}{4}-\sq{1}{4}\sq{2}{3}=\sq{1}{2}\sq{3}{4}\).</p>
+<p>(c) The two sub-amplitudes are</p>
+\[\Amp_L=\frac{i\ang{1}{{-}\hat P}^3}{\ang{4}{1}\ang{{-}\hat P}{4}}=-\frac{i\ang{1}{\hat P}^3}{\ang{4}{1}\ang{\hat P}{4}},\qquad
+\Amp_R=-\frac{i\sq{2}{\hat P}^4}{\sq{2}{3}\sq{3}{\hat P}\sq{\hat P}{2}}=\frac{i\sq{2}{\hat P}^3}{\sq{2}{3}\sq{3}{\hat P}} .\]
+<p>The prefactor is \((-i)(i/s_{14})(i)=i/s_{14}\). Pair up the \(\hat P\) spinors, with \(\hat P=p_4+\hat p_1\):</p>
+<ul>
+<li>\(\ang{1}{\hat P}^3\sq{2}{\hat P}^3=-\asb{1}{\hat P}{2}^3=-\ang{1}{4}^3\sq{4}{2}^3\);</li>
+<li>\(\ang{\hat P}{4}\sq{3}{\hat P}=\asb{4}{\hat P}{3}=\ang{4}{1}\sq{\hat 1}{3}=\ang{4}{1}\sq{1}{2}\sq{3}{4}/\sq{2}{4}\).</li>
+</ul>
+<p>So</p>
+\[\text{term}=\frac{i}{\ang{1}{4}\sq{4}{1}}\cdot\frac{-\ang{1}{4}^3\sq{4}{2}^3\,\sq{2}{4}}{\ang{4}{1}^2\sq{2}{3}\sq{1}{2}\sq{3}{4}}
+=\frac{i\sq{2}{4}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}} .\]
+<p>To get there, use \(\sq{4}{2}^3\sq{2}{4}=-\sq{2}{4}^4\) and \(\ang{1}{4}^3/\ang{4}{1}^2=\ang{1}{4}\). The result is the anti-MHV formula, equal to \(i\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\). Each step is in the verification script.</p>
+</details>
+</div>
+
+<p>At five points we can use a shift that the naive count does not guarantee: a \((-,-)\) shift. Theorem 11.1 says it is good anyway.</p>
+
+<div class="box example" id="eg-11-4"><p class="box-title">Example 11.4 <span class="tag">\(\Amp(1^-2^-3^+4^+5^+)\) with the \([1,2\rangle\) shift</span></p>
+<p><b>Shift and channels.</b> \(\sbra{\hat 1}=\sbra{1}+z\sbra{2}\) and \(\aket{\hat 2}=\aket{2}-z\aket{1}\). The arcs containing 1 but not 2 are \(\{5,1\}\) and \(\{4,5,1\}\).</p>
+<p><b>Channel \(\{5,1\}\).</b> On this pole \(\sq{\hat 1}{5}=0\), so the left amplitude \(\Amp_3(5^+,\hat 1^-,(-\hat P)^h)\) must be MHV-type, which needs \(h=-\). But then \(\Amp_R(\hat 2^-,3^+,4^+,\hat P^+)\) has a single minus sign and vanishes. With \(h=+\) the left side is not MHV-type. So this channel contributes nothing: \(\Amp(z)\) has no pole there.</p>
+<p><b>Channel \(\{4,5,1\}\).</b> The right side is \(\{2,3\}\), with \(\hat P_I^2=\ang{\hat 2}{3}\sq{3}{2}\). The pole is at \(\ang{\hat 2}{3}=\ang{2}{3}-z\ang{1}{3}=0\), that is, \(z=\ang{2}{3}/\ang{1}{3}\). Theorem 11.3 makes \(\Amp_R(\hat 2^-,3^+,\hat P^{-h})\) anti-MHV with one minus sign, so \(\hat P\) is \(+\) and \(h=-\). The left side \(\Amp_4(4^+,5^+,\hat 1^-,(-\hat P)^-)\) is MHV. The sub-amplitudes are</p>
+\[\Amp_R=-\frac{i\sq{3}{\hat P}^3}{\sq{2}{3}\sq{\hat P}{2}},\qquad
+\Amp_L=\frac{i\ang{1}{{-}\hat P}^4}{\ang{4}{5}\ang{5}{1}\ang{1}{{-}\hat P}\ang{{-}\hat P}{4}}=-\frac{i\ang{1}{\hat P}^3}{\ang{4}{5}\ang{5}{1}\ang{\hat P}{4}} .\]
+<p>Here \(\sket{\hat 2}=\sket{2}\) and \(\aket{\hat 1}=\aket{1}\) are unshifted. The prefactor is \((-i)(i/s_{23})(-i)=-i/s_{23}\). With \(\hat P=-(\hat p_2+p_3)\):</p>
+<ul>
+<li>\(\asb{1}{\hat P}{3}=-\ang{1}{2}\sq{2}{3}\);</li>
+<li>\(\asb{4}{\hat P}{2}=-\ang{4}{3}\sq{3}{2}\).</li>
+</ul>
+<p>So</p>
+\[
+\text{term}=\frac{-i}{s_{23}}\cdot\frac{\ang{1}{\hat P}^3\sq{3}{\hat P}^3}{\ang{4}{5}\ang{5}{1}\ang{\hat P}{4}\,\sq{2}{3}\sq{\hat P}{2}}
+=\frac{-i\,\asb{1}{\hat P}{3}^3}{s_{23}\ang{4}{5}\ang{5}{1}\sq{2}{3}\,\asb{4}{\hat P}{2}}
+=\frac{-i\,\ang{1}{2}^3\sq{2}{3}^3}{\ang{2}{3}\sq{3}{2}\ang{4}{5}\ang{5}{1}\sq{2}{3}\,\ang{4}{3}\sq{3}{2}} .
+\]
+<p>Two sign flips occur in the middle step: \(\ang{1}{\hat P}^3\sq{3}{\hat P}^3=-\asb{1}{\hat P}{3}^3\) and \(\ang{\hat P}{4}\sq{\hat P}{2}=-\asb{4}{\hat P}{2}\). In the last step, the \(\sq{\cdot}{\cdot}\) factors cancel because \(\sq{2}{3}^3/(\sq{3}{2}^2\sq{2}{3})=1\). We are left with</p>
+\[
+\Amp_5(1^-2^-3^+4^+5^+)=\frac{-i\ang{1}{2}^3}{\ang{2}{3}\ang{4}{5}\ang{5}{1}\ang{4}{3}}=\frac{i\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1}} .
+\tag{11.11}\]
+<p>This is Parke–Taylor, from a single term. Tool 11.1's third preset shows the two poles: the live one at \(\{4,5,1\}\) and the dashed one at \(\{5,1\}\).</p>
+</div>
+
+<div class="exercise" id="ex-11-11">
+<p class="box-title">Exercise 11.11 <span class="tag">the same pole twice</span></p>
+<p>In Example 11.3 we found \(z_*=-\sq{2}{1}/\sq{3}{1}\) from \(\sq{\hat 2}{1}=0\). But \(\hat s_{12}=\hat s_{34}=\ang{\hat 3}{4}\sq{4}{3}\), so \(\ang{\hat 3}{4}=0\) must hold at the same point. Check that \(\ang{3}{4}/\ang{2}{4}=-\sq{2}{1}/\sq{3}{1}\). What does this say about the right-hand three-point kinematics?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Momentum conservation \(\sum_k\ang{4}{k}\sq{k}{1}=0\) gives \(\ang{4}{2}\sq{2}{1}+\ang{4}{3}\sq{3}{1}=0\), that is, \(\ang{3}{4}\sq{3}{1}=-\ang{2}{4}\sq{2}{1}\). Dividing, \(\ang{3}{4}/\ang{2}{4}=-\sq{2}{1}/\sq{3}{1}\). So at \(z_*\), both \(\sq{\hat 2}{1}=0\) and \(\ang{\hat 3}{4}=0\) hold. The left three-point vertex has parallel square spinors and the right one has parallel angle spinors, exactly as Theorem 11.3 requires. At four points a single channel feeds both three-point amplitudes, so the two conditions must be compatible.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-6" data-short="11.6 Parke–Taylor for all n">11.6 Parke–Taylor for every \(n\), by induction</h2>
+
+<p>Unit 8 checked the Parke–Taylor formula against Feynman diagrams up to eight gluons, but numbers are not a proof. BCFW gives a proof in a few lines, and it is the classic application of the recursion (Schwartz Problem 27.7). The induction is remarkably economical: at each step exactly one term survives.</p>
+
+<div class="box theorem" id="thm-11-4"><p class="box-title">Theorem 11.4 <span class="tag">Parke–Taylor</span></p>
+<p>For every \(n\ge4\) and any two legs \(a\ne b\),</p>
+\[
+\Amp_n(1^+\cdots a^-\cdots b^-\cdots n^+)=\frac{i\ang{a}{b}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}} .
+\tag{11.12}\]
+</div>
+
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>Base case.</b> At \(n=4\) there are two cases. When the negative legs are adjacent, (11.10) and Exercise 11.9 cover it. When they are opposite, Exercise 11.10 covers it. Every four-point MHV amplitude is one of these up to a cyclic relabelling.</p>
+<p><b>Relabelling.</b> Let \(n\ge5\) and assume (11.12) at \(n-1\). Going around the cyclic order, some negative leg is immediately followed by a positive leg. Relabel cyclically so that this pair is \((2^-,3^+)\), and call the other negative leg \(k\). Then \(k=1\) or \(4\le k\le n\). Use the \([2,3\rangle\) shift. It is an adjacent \((-,+)\) shift, so it is good by (11.7).</p>
+<p><b>Which channels can contribute.</b> The channels are the arcs \(\{1,2\},\ \{n,1,2\},\ \dots,\ \{5,\dots,n,1,2\}\). The last one leaves \(\{3,4\}\) on the right.</p>
+<p>Count negative helicities in a term. There are two external ones, plus exactly one internal one, since the internal line has helicity \(h\) on one side and \(-h\) on the other. That makes three in total. A sub-amplitude with four or more legs needs at least two negative helicities. So if both sides had four or more legs, we would need at least four. Hence one side has exactly three legs: either \(I=\{1,2\}\), or the right side is \(\{3,4\}\).</p>
+<p>The \(\{1,2\}\) channel vanishes for \(n\ge5\) (Exercise 11.13). The \(\{3,4\}\) channel is computed in Derivation 11.3 and gives (11.12). This completes the induction. The case \(k=4\) needs a separate computation, done in Exercise 11.12.</p>
+</div>
+
+<div class="box derive" id="der-11-3"><p class="box-title">Derivation 11.3 · fill in the blanks <span class="tag">the induction step, \(k\ne4\)</span></p>
+<p><b>The pole.</b> The right side is \(\{\hat 3,4\}\), so \(\hat P_I^2=\ang{\hat 3}{4}\sq{4}{3}\). It vanishes where \(\ang{\hat 3}{4}=\ang{3}{4}-z\ang{2}{4}=0\), that is, at \(z=\) <span class="blank">\(\ang{3}{4}/\ang{2}{4}\)</span>.</p>
+<p><b>The right side.</b> On this pole the angle spinors of the right side are parallel. By Theorem 11.3, \(\Amp_R=\Amp_3(\hat 3^+,4^+,\hat P^{-h})\) must be anti-MHV-type with one negative helicity. So \(-h=-\), \(h=+\), and</p>
+<p>\(\Amp_R=\) <span class="blank">\(\displaystyle-\frac{i\sq{3}{4}^3}{\sq{4}{\hat P}\sq{\hat P}{3}}\)</span>.</p>
+<p>(The square spinor of 3 is not shifted.)</p>
+<p><b>The left side.</b> \(\Amp_L=\Amp_{n-1}(5^+,\dots,n,1,\hat 2^-,(-\hat P)^+)\) has negative legs \(2\) and \(k\), so the induction hypothesis applies. Two denominator brackets contain \(-\hat P\), giving a factor \(i^{-2}=-1\):</p>
+<p>\(\Amp_L=\) <span class="blank">\(\displaystyle-\frac{i\ang{2}{k}^4}{\ang{1}{2}\ang{2}{\hat P}\ang{\hat P}{5}\ang{5}{6}\cdots\ang{n}{1}}\)</span>.</p>
+<p><b>The term.</b> The prefactor of \(\Amp_L\,(i/s_{34})\,\Amp_R\) is \((-i)(i)(-i)=-i\). The \(\hat P\) spinors pair into sandwiches: \(\ang{2}{\hat P}\sq{\hat P}{3}=\asb{2}{\hat P}{3}\) and \(\ang{\hat P}{5}\sq{4}{\hat P}=\asb{5}{\hat P}{4}\). Since \(\hat P=-(\hat p_3+p_4)\):</p>
+<ul>
+<li>\(\asb{2}{\hat P}{3}=-\ang{2}{4}\sq{4}{3}=\) <span class="blank">\(\ang{2}{4}\sq{3}{4}\)</span>;</li>
+<li>\(\asb{5}{\hat P}{4}=-\ang{5}{\hat 3}\sq{3}{4}=\ang{\hat 3}{5}\sq{3}{4}\).</li>
+</ul>
+<p>Schouten for \(2,3,4,5\) gives \(\ang{\hat 3}{5}=\ang{3}{5}-\dfrac{\ang{3}{4}}{\ang{2}{4}}\ang{2}{5}=\) <span class="blank">\(\dfrac{\ang{2}{3}\ang{4}{5}}{\ang{2}{4}}\)</span>.</p>
+<p>With \(s_{34}=\ang{3}{4}\sq{4}{3}=-\ang{3}{4}\sq{3}{4}\), the term is</p>
+\[\frac{-i\,\ang{2}{k}^4\sq{3}{4}^3}{-\ang{3}{4}\sq{3}{4}\cdot\ang{1}{2}\ang{5}{6}\cdots\ang{n}{1}\cdot\ang{2}{4}\sq{3}{4}\cdot\dfrac{\ang{2}{3}\ang{4}{5}}{\ang{2}{4}}\sq{3}{4}} .\]
+<p>It simplifies to <span class="blank">\(\displaystyle\frac{i\ang{2}{k}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\cdots\ang{n}{1}}\)</span>.</p>
+</div>
+
+<p>Each step is verified numerically for \(n=5\) to \(8\), with \(k\) equal to \(1\), \(4\), \(5\) and \(n\). Every other BCFW term vanishes identically, and the surviving one equals \(i\ang{2}{k}^4\) over the Parke–Taylor denominator. The only non-trivial algebra is the Schouten step. Check it here.</p>
+
+<div class="tool" id="tool-11-3"><div class="tool-head"><span>Tool 11.3 · The Schouten step of the induction</span><span class="hint-text">left: ⟨3̂5⟩ at z = ⟨34⟩/⟨24⟩</span></div><div class="tool-body" data-tool="calc" data-n="5" data-lhs="&lt;35&gt; - (&lt;34&gt;/&lt;24&gt;)*&lt;25&gt;" data-rhs="&lt;23&gt;&lt;45&gt;/&lt;24&gt;"></div></div>
+
+<div class="box physics" id="phys-11-2"><p class="box-title">Physics <span class="tag">what the proof used</span></p>
+<p>The proof used three ingredients: the three-point amplitudes, which little-group scaling fixes (Unit 9); factorization; and the large-\(z\) fall-off. No Lagrangian, no gauge choice and no polarization vector entered after Unit 9. The number of Feynman diagrams explodes with \(n\) (Unit 1 counted 220 for six gluons), yet the recursion closes with one term per step. That is why the MHV amplitudes are simple. Each step reuses the previous amplitude and attaches one three-point vertex.</p>
+</div>
+
+<div class="exercise" id="ex-11-12">
+<p class="box-title">Exercise 11.12 <span class="tag">the case \(k=4\)</span></p>
+<p>Redo the induction step when the second negative leg is \(k=4\).</p>
+<p>(a) Show that now \(h=-\), with \(\Amp_R=\Amp_3(\hat 3^+,4^-,\hat P^+)=i\sq{3}{\hat P}^3/(\sq{3}{4}\sq{4}{\hat P})\) and \(\Amp_L=-i\ang{2}{\hat P}^3/(\ang{1}{2}\ang{\hat P}{5}\ang{5}{6}\cdots\ang{n}{1})\).</p>
+<p>(b) Show that the term equals \(i\ang{2}{4}^4/(\ang{1}{2}\cdots\ang{n}{1})\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(\Amp_R\) must be anti-MHV-type with one minus sign, and leg 4 already supplies it, so \(\hat P\) is \(+\) and \(h=-\). The anti-MHV formula gives \(\Amp_R=-i\sq{3}{\hat P}^4/(\sq{3}{4}\sq{4}{\hat P}\sq{\hat P}{3})\). Using \(\sq{\hat P}{3}=-\sq{3}{\hat P}\), this is \(+i\sq{3}{\hat P}^3/(\sq{3}{4}\sq{4}{\hat P})\).</p>
+<p>The left side is \(\Amp_{n-1}(5^+,\dots,1^+,\hat 2^-,(-\hat P)^-)\). By hypothesis it equals \(i\ang{2}{{-}\hat P}^4/(\cdots\ang{1}{2}\ang{2}{{-}\hat P}\ang{{-}\hat P}{5})\), which has three powers of \(-\hat P\) upstairs and one downstairs. The factor is \(i^{3-1}=-1\), which gives the stated form.</p>
+<p>(b) The prefactor is \((-i)(i/s_{34})(i)=i/s_{34}\). The \(\hat P\) spinors pair up:</p>
+<ul>
+<li>\(\ang{2}{\hat P}^3\sq{3}{\hat P}^3=-\asb{2}{\hat P}{3}^3=-\ang{2}{4}^3\sq{3}{4}^3\);</li>
+<li>\(\ang{\hat P}{5}\sq{4}{\hat P}=\asb{5}{\hat P}{4}=\ang{\hat 3}{5}\sq{3}{4}\).</li>
+</ul>
+<p>So</p>
+\[\text{term}=\frac{i}{-\ang{3}{4}\sq{3}{4}}\cdot\frac{-\ang{2}{4}^3\sq{3}{4}^3}{\ang{1}{2}\ang{5}{6}\cdots\ang{n}{1}\,\sq{3}{4}\cdot\dfrac{\ang{2}{3}\ang{4}{5}}{\ang{2}{4}}\,\sq{3}{4}}
+=\frac{i\ang{2}{4}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\cdots\ang{n}{1}} .\]
+</details>
+</div>
+
+<div class="exercise" id="ex-11-13">
+<p class="box-title">Exercise 11.13 <span class="tag">the dead channel</span></p>
+<p>(a) Show that the \(\{1,2\}\) channel of the \([2,3\rangle\) shift contributes nothing for \(n\ge5\), whatever the helicity of leg 1.</p>
+<p>(b) Why does the argument fail at \(n=4\), and why is that not a contradiction?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) On this pole \(\sq{\hat 2}{1}=0\), so by Theorem 11.3 the left side \(\Amp_3(1,\hat 2^-,(-\hat P)^h)\) must be MHV-type, with exactly two negative helicities.</p>
+<ul>
+<li>If \(1^+\), then \(h=-\). The right side \(\Amp_{n-1}(\hat 3^+,\dots,k^-,\dots,n^+,\hat P^+)\) then has one negative helicity and vanishes, since \(n-1\ge4\).</li>
+<li>If \(1^-\) (so \(k=1\)), then \(h=+\). The right side has the single negative helicity \(\hat P^-\) and vanishes again.</li>
+</ul>
+<p>(b) At \(n=4\) the right side has three legs, and three-point amplitudes with a single minus sign do not vanish. In fact, at \(n=4\) the channels \(\{1,2\}\) and \(\{3,4\}\) are the same channel. There is only one term, and Exercise 11.11 showed that both three-point conditions hold on it.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-14">
+<p class="box-title">Exercise 11.14 <span class="tag">a second proof, adjacent negative legs</span></p>
+<p>Generalize Example 11.4 to \(\Amp_n(1^-2^-3^+\cdots n^+)\) with the \([1,2\rangle\) shift.</p>
+<p>(a) Show that only the channel with right side \(\{2,3\}\) survives.</p>
+<p>(b) Show that it gives \(i\ang{1}{2}^4/(\ang{1}{2}\cdots\ang{n}{1})\). Assume the formula at \(n-1\) points.</p>
+<details class="hint"><summary>Hint</summary><p>Every formula in Example 11.4 carries over once you replace \(\ang{4}{5}\ang{5}{1}\) by \(\ang{4}{5}\cdots\ang{n}{1}\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The counting argument of the proof of Theorem 11.4 again forces one side to be three-point. The candidates are the channel \(\{n,1\}\), and the channel whose right side is \(\{2,3\}\).</p>
+<p>In \(\{n,1\}\), Theorem 11.3 makes \(\Amp_3(n^+,\hat 1^-,(-\hat P)^h)\) MHV-type, so \(h=-\). The right side \(\Amp_{n-1}(\hat 2^-,3^+,\dots,(n-1)^+,\hat P^+)\) then has one minus sign and vanishes.</p>
+<p>(b) In the surviving channel \(z=\ang{2}{3}/\ang{1}{3}\) and \(h=-\). The sub-amplitudes are</p>
+\[\Amp_R=-\frac{i\sq{3}{\hat P}^3}{\sq{2}{3}\sq{\hat P}{2}},\qquad \Amp_L=-\frac{i\ang{1}{\hat P}^3}{\ang{4}{5}\cdots\ang{n}{1}\,\ang{\hat P}{4}} .\]
+<p>The prefactor is \(-i/s_{23}\), and the sandwiches are \(\asb{1}{\hat P}{3}=-\ang{1}{2}\sq{2}{3}\) and \(\asb{4}{\hat P}{2}=-\ang{4}{3}\sq{3}{2}\), all exactly as in Example 11.4. So</p>
+\[\text{term}=\frac{-i\ang{1}{2}^3}{\ang{2}{3}\ang{4}{3}\,\ang{4}{5}\cdots\ang{n}{1}}=\frac{i\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}} .\]
+<p>This is verified for \(n=5\) to \(8\). Combined with cyclic symmetry, it proves Parke–Taylor for adjacent negative legs. The \([2,3\rangle\) proof is more general, because it handles any position of the second negative leg.</p>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-7" data-short="11.7 Beyond MHV">11.7 Beyond MHV: six gluons, three negative helicities</h2>
+
+<p>The first amplitude that Parke–Taylor does not cover is the six-point NMHV amplitude, with three negative and three positive helicities. Up to cyclic and reflection symmetry and parity, there are three helicity orderings: \((---+++)\), \((--+-++)\) and \((-+-+-+)\). Unit 1 noted that the full-colour six-gluon amplitude takes 220 Feynman diagrams. BCFW gives each colour-ordered NMHV amplitude in two or three compact terms.</p>
+
+<div class="box example" id="eg-11-5"><p class="box-title">Example 11.5 <span class="tag">the channels of \(\Amp(1^-2^-3^-4^+5^+6^+)\) under \([3,4\rangle\)</span></p>
+<p>The shift \(\sbra{\hat 3}=\sbra{3}+z\sbra{4}\), \(\aket{\hat 4}=\aket{4}-z\aket{3}\) is an adjacent \((-,+)\) shift. The arcs containing 3 but not 4 are \(\{2,3\}\), \(\{1,2,3\}\) and \(\{6,1,2,3\}\).</p>
+<ul>
+<li><b>\(I=\{2,3\}\).</b> The pole is at \(\sq{\hat 3}{2}=\sq{3}{2}+z\sq{4}{2}=0\), that is, \(z_1=\sq{2}{3}/\sq{4}{2}\). Theorem 11.3 makes \(\Amp_3(2^-,\hat 3^-,(-\hat P)^h)\) MHV-type, so \(h=+\). The right side is the MHV amplitude \(\Amp_5(\hat 4^+,5^+,6^+,1^-,\hat P^-)\). This term is \(iT_1\).</li>
+<li><b>\(I=\{1,2,3\}\).</b> \(\Amp_L=\Amp_4(1^-,2^-,\hat 3^-,(-\hat P)^{h})\) has at least three equal helicities and vanishes for both values of \(h\). So the term is zero. The amplitude has no pole at \(s_{123}=0\) at all.</li>
+<li><b>\(I=\{6,1,2,3\}\).</b> The right side is \(\{\hat 4,5\}\), with the pole at \(\ang{\hat 4}{5}=0\), that is, \(z_2=\ang{4}{5}/\ang{3}{5}\). Theorem 11.3 makes \(\Amp_3(\hat 4^+,5^+,\hat P^{-h})\) anti-MHV, so \(h=+\). The left side \(\Amp_5(6^+,1^-,2^-,\hat 3^-,(-\hat P)^+)\) has three minus and two plus helicities, so it is anti-MHV. This term is \(iT_2\).</li>
+</ul>
+<p>So BCFW needs two terms, each built from known MHV or anti-MHV pieces. Tool 11.1's first preset shows the two live poles and the dashed \(\{1,2,3\}\) circle.</p>
+</div>
+
+<div class="box derive" id="der-11-4"><p class="box-title">Derivation 11.4 · fill in the blanks <span class="tag">the first NMHV term</span></p>
+<p>In the \(\{2,3\}\) channel, \(\hat P=p_2+\hat p_3\). The sub-amplitudes are</p>
+\[\Amp_L=\Amp_3(2^-,\hat 3^-,(-\hat P)^+)=-\frac{i\ang{2}{3}^3}{\ang{3}{\hat P}\ang{\hat P}{2}},\]
+\[\Amp_R=\Amp_5(\hat 4^+,5^+,6^+,1^-,\hat P^-)=\frac{i\ang{1}{\hat P}^3}{\ang{\hat P}{\hat 4}\ang{\hat 4}{5}\ang{5}{6}\ang{6}{1}} .\]
+<p>The prefactor of \(\Amp_L\,(i/s_{23})\,\Amp_R\) is \((-i)(i)(i)=\) <span class="blank">\(i\)</span>.</p>
+<p>Count the spinors of \(\hat P\): three angles upstairs and three downstairs, and no squares. Multiply top and bottom by \(\sq{\hat P}{4}^3\) to make sandwiches:</p>
+<ul>
+<li>\(\ang{1}{\hat P}\sq{\hat P}{4}=\asb{1}{\hat P}{4}=\asb{1}{2}{4}+\asb{1}{\hat 3}{4}=\) <span class="blank">\(\asb{1}{2+3}{4}\)</span>, because \(\sq{\hat 3}{4}=\sq{3}{4}\);</li>
+<li>\(\ang{3}{\hat P}\sq{\hat P}{4}=\) <span class="blank">\(\ang{3}{2}\sq{2}{4}\)</span>;</li>
+<li>\(\ang{\hat P}{2}\sq{\hat P}{4}=-\asb{2}{\hat P}{4}=-\ang{2}{3}\sq{3}{4}\);</li>
+<li>\(\ang{\hat P}{\hat 4}\sq{\hat P}{4}=-\asb{\hat 4}{\hat P}{4}\), and \(\asb{\hat 4}{\hat P}{4}=2\hat p_4\cdot\hat P=(p_2+\hat p_3+\hat p_4)^2=\) <span class="blank">\(s_{234}\)</span>.</li>
+</ul>
+<p>Collecting, with \(s_{23}=\ang{2}{3}\sq{3}{2}\):</p>
+\[\text{term}=\frac{i\,\ang{2}{3}^3\asb{1}{2+3}{4}^3}{\ang{2}{3}\sq{3}{2}\cdot\ang{3}{2}\sq{2}{4}\cdot\ang{2}{3}\sq{3}{4}\cdot s_{234}\cdot\ang{\hat 4}{5}\ang{5}{6}\ang{6}{1}} .\]
+<p>The angle brackets give \(\ang{2}{3}^3/(\ang{2}{3}\ang{3}{2}\ang{2}{3})=-1\). Finally, at \(z_1\), \(\sq{2}{4}\ang{\hat 4}{5}=\sq{2}{4}\ang{4}{5}+\sq{2}{3}\ang{3}{5}=\) <span class="blank">\(\asb{5}{3+4}{2}\)</span>. With \(-1/\sq{3}{2}=1/\sq{2}{3}\), the term is \(iT_1\) with</p>
+<p>\(T_1=\) <span class="blank">\(\displaystyle\frac{\asb{1}{2+3}{4}^3}{\asb{5}{3+4}{2}\sq{2}{3}\sq{3}{4}\ang{5}{6}\ang{6}{1}s_{234}}\)</span>.</p>
+</div>
+
+<p>The second term is worked out in Exercise 11.15. Together they give the six-point NMHV amplitude:</p>
+\[
+\Amp(1^-2^-3^-4^+5^+6^+)=i\,\big[T_1+T_2\big],
+\tag{11.13}\]
+\[
+T_1=\frac{\asb{1}{2+3}{4}^3}{\asb{5}{3+4}{2}\sq{2}{3}\sq{3}{4}\ang{5}{6}\ang{6}{1}\,s_{234}},\qquad
+T_2=\frac{\asb{3}{4+5}{6}^3}{\asb{5}{3+4}{2}\sq{6}{1}\sq{1}{2}\ang{3}{4}\ang{4}{5}\,s_{345}} .
+\]
+<p>Compare it with the Berends–Giele sum over Feynman diagrams in the calculator. The match holds at every phase-space point, real or complex.</p>
+
+<div class="tool" id="tool-11-4"><div class="tool-head"><span>Tool 11.4 · Six-gluon NMHV: two BCFW terms vs Feynman diagrams</span><span class="hint-text">delete either term to see that both are needed</span></div><div class="tool-body" data-tool="calc" data-n="6" data-lhs="A(---+++)" data-rhs="i*(&lt;1|2+3|4]^3/(&lt;5|3+4|2][23][34]&lt;56&gt;&lt;61&gt;s234) + &lt;3|4+5|6]^3/(&lt;5|3+4|2][61][12]&lt;34&gt;&lt;45&gt;s345))"></div></div>
+
+<p><b>Physical and spurious poles.</b> (11.13) has three kinds of pole.</p>
+<ul>
+<li><b>Two-particle poles.</b> Every adjacent pair appears, as an angle or a square bracket: \(\sq{1}{2}\), \(\sq{2}{3}\), \(\sq{3}{4}\) and \(\ang{3}{4}\), \(\ang{4}{5}\), \(\ang{5}{6}\), and \(\ang{6}{1}\) and \(\sq{6}{1}\).</li>
+<li><b>Three-particle poles.</b> Only \(s_{234}\) and \(s_{345}\) appear. \(s_{123}\) does not, for the reason found in Example 11.5.</li>
+<li><b>The common factor \(\asb{5}{3+4}{2}\).</b> This is not of the form \(P^2\), so a tree amplitude cannot have a pole there, because propagators are the only source of poles. It is a <b>spurious pole</b>: \(T_1\) and \(T_2\) each blow up there, but their residues cancel. It appears because BCFW singles out legs 3 and 4. Exercise 11.18 explores it, and the verification script approaches the pole and watches \(T_1\) and \(T_2\) grow to more than \(10^{5}\) times the amplitude while \(T_1+T_2\) stays equal to \(\Amp/i\).</li>
+</ul>
+<p>Spurious poles are the price of a compact representation. They are also a clue: a more symmetric representation exists, in which they are absent term by term. Momentum twistors and the amplituhedron make this precise (Unit 12).</p>
+
+<p><b>The alternating amplitude.</b> For \(\Amp(1^+2^-3^+4^-5^+6^-)\), the \([6,1\rangle\) shift has three live channels: \(\{4,5,6\}\), \(\{3,4,5,6\}\) and \(\{5,6\}\). They give three terms that are cyclic images of one another:</p>
+\[
+\Amp(1^+2^-3^+4^-5^+6^-)=i\,\big[F(123456)+F(345612)+F(561234)\big],
+\tag{11.14}\]
+\[
+F(abcdef)=\frac{\sq{a}{c}^4\ang{d}{f}^4}{\sq{a}{b}\sq{b}{c}\ang{d}{e}\ang{e}{f}\,s_{abc}\,\asb{f}{a+b}{c}\asb{d}{b+c}{a}} .
+\]
+<p>The channels match the terms in order: \(\{4,5,6\}\) gives \(F(123456)\), \(\{3,4,5,6\}\) gives \(F(345612)\), and \(\{5,6\}\) gives \(F(561234)\). Each is verified numerically.</p>
+
+<div class="tool" id="tool-11-5"><div class="tool-head"><span>Tool 11.5 · The alternating six-gluon amplitude</span><span class="hint-text">three cyclic images of one term</span></div><div class="tool-body" data-tool="calc" data-n="6" data-lhs="A(+-+-+-)" data-rhs="i*([13]^4&lt;46&gt;^4/([12][23]&lt;45&gt;&lt;56&gt;s123&lt;6|1+2|3]&lt;4|2+3|1]) + [35]^4&lt;62&gt;^4/([34][45]&lt;61&gt;&lt;12&gt;s345&lt;2|3+4|5]&lt;6|4+5|3]) + [51]^4&lt;24&gt;^4/([56][61]&lt;23&gt;&lt;34&gt;s561&lt;4|5+6|1]&lt;2|6+1|5]))"></div></div>
+
+<div class="exercise" id="ex-11-15">
+<p class="box-title">Exercise 11.15 <span class="tag">the second NMHV term</span></p>
+<p>Derive \(T_2\) from the \(\{6,1,2,3\}\) channel. Call the momentum entering the left amplitude \(K\equiv-\hat P=\hat p_4+p_5\), and use \(K\)'s own spinors there. Then by (11.9) the right amplitude, which involves \(\hat P=-K\), picks up the factors of \(i\).</p>
+<details class="hint"><summary>Hint</summary><p>Multiply top and bottom by \(\ang{K}{3}^3\). You will need \(\asb{3}{K}{\hat 3}=(\hat p_3+\hat p_4+p_5)^2=s_{345}\) and \(\ang{3}{5}\sq{2}{\hat 3}=\asb{5}{3+4}{2}\) at \(z_2\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>The left side is anti-MHV:</p>
+\[\Amp_L=\Amp_5(6^+,1^-,2^-,\hat 3^-,K^+)=\frac{i(-1)^5\sq{6}{K}^4}{\sq{6}{1}\sq{1}{2}\sq{2}{\hat 3}\sq{\hat 3}{K}\sq{K}{6}}=\frac{i\sq{6}{K}^3}{\sq{6}{1}\sq{1}{2}\sq{2}{\hat 3}\sq{\hat 3}{K}} .\]
+<p>The right side is \(\Amp_R=\Amp_3(\hat 4^+,5^+,(-K)^-)=-i\sq{4}{5}^3/(\sq{5}{{-}K}\sq{{-}K}{4})\). The square spinor of 4 is unshifted, so \(\sq{\hat 4}{5}=\sq{4}{5}\). Converting \(-K\) with (11.9) gives \(i^{-2}=-1\), so \(\Amp_R=i\sq{4}{5}^3/(\sq{5}{K}\sq{K}{4})\).</p>
+<p>The propagator is \(i/s_{6123}=i/s_{45}\). The prefactor is \(i\cdot i\cdot i=-i\).</p>
+<p>Now multiply by \(\ang{3}{K}^3/\ang{3}{K}^3\):</p>
+<ul>
+<li>\(\sq{6}{K}^3\ang{K}{3}^3=\asb{3}{K}{6}^3=\asb{3}{4+5}{6}^3\);</li>
+<li>\(\sq{\hat 3}{K}\ang{K}{3}=\asb{3}{K}{\hat 3}=s_{345}\);</li>
+<li>\(\sq{5}{K}\ang{K}{3}=\asb{3}{K}{5}=\ang{3}{4}\sq{4}{5}\);</li>
+<li>\(\sq{K}{4}\ang{K}{3}=-\asb{3}{K}{4}=-\ang{3}{5}\sq{5}{4}=\ang{3}{5}\sq{4}{5}\).</li>
+</ul>
+<p>So, with \(s_{45}=-\ang{4}{5}\sq{4}{5}\),</p>
+\[\text{term}=\frac{-i}{-\ang{4}{5}\sq{4}{5}}\cdot\frac{\asb{3}{4+5}{6}^3\sq{4}{5}^3}{\sq{6}{1}\sq{1}{2}\sq{2}{\hat 3}\,s_{345}\,\ang{3}{4}\sq{4}{5}\,\ang{3}{5}\sq{4}{5}}=\frac{i\,\asb{3}{4+5}{6}^3}{\ang{3}{5}\sq{2}{\hat 3}\,\sq{6}{1}\sq{1}{2}\ang{3}{4}\ang{4}{5}\,s_{345}} .\]
+<p>Finally, \(\ang{3}{5}\sq{2}{\hat 3}=\ang{3}{5}\sq{2}{3}+\ang{4}{5}\sq{2}{4}=\asb{5}{3+4}{2}\) at \(z_2=\ang{4}{5}/\ang{3}{5}\). The term is \(iT_2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-16">
+<p class="box-title">Exercise 11.16 <span class="tag">checking \(T_1\) without a computer</span></p>
+<p>(a) Show that \(T_1\) has the little-group weight required of \(\Amp(1^-2^-3^-4^+5^+6^+)\) in each leg: \(t^{+2}\) for legs 1, 2, 3 and \(t^{-2}\) for legs 4, 5, 6, under \(\aket{k}\to t\aket{k}\), \(\sket{k}\to t^{-1}\sket{k}\).</p>
+<p>(b) Show that its mass dimension is \(-2=4-n\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) A sandwich \(\asb{a}{K}{b}\) scales like \(\aket{a}\sket{b}\), and \(K\) is invariant. Count, with factors downstairs counting inversely:</p>
+<ul>
+<li>leg 1: \(\asb{1}{\cdot}{\cdot}^3\) and \(\ang{6}{1}\) give \(t^{3-1}\);</li>
+<li>leg 2: \(\asb{5}{\cdot}{2}\) and \(\sq{2}{3}\) downstairs give \(t^{+1+1}\);</li>
+<li>leg 3: \(\sq{2}{3}\sq{3}{4}\) gives \(t^{+2}\);</li>
+<li>leg 4: \(\sket{4}^3\) and \(\sq{3}{4}\) give \(t^{-3+1}\);</li>
+<li>leg 5: \(\abra{5}\) and \(\ang{5}{6}\) give \(t^{-2}\);</li>
+<li>leg 6: \(\ang{5}{6}\ang{6}{1}\) gives \(t^{-2}\).</li>
+</ul>
+<p>These are the required \(t^{-2h_k}\). The verification script checks the same weights numerically for both \(T_1\) and \(T_2\).</p>
+<p>(b) Each bracket has dimension 1, and each sandwich and each \(s\) has dimension 2. The numerator has dimension \(3\times2=6\). The denominator has \(2+1+1+1+1+2=8\). The net dimension is \(-2\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-17">
+<p class="box-title">Exercise 11.17 <span class="tag">\(T_2\) is a mirror image of \(T_1\)</span></p>
+<p>Apply to \(T_1\) the parity operation \(\ang{a}{b}\leftrightarrow\sq{a}{b}\) (so that \(\asb{a}{K}{b}\to\asb{b}{K}{a}\)), followed by the relabelling \(k\to7-k\). Show that the result is exactly \(T_2\). Why should the amplitude be symmetric under this combined operation?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Apply the operation factor by factor:</p>
+<ul>
+<li>\(\asb{1}{2+3}{4}\) becomes \(\asb{3}{5+4}{6}=\asb{3}{4+5}{6}\);</li>
+<li>\(\asb{5}{3+4}{2}\) becomes \(\asb{5}{4+3}{2}\), unchanged;</li>
+<li>\(\sq{2}{3}\sq{3}{4}\) becomes \(\ang{5}{4}\ang{4}{3}=\ang{3}{4}\ang{4}{5}\);</li>
+<li>\(\ang{5}{6}\ang{6}{1}\) becomes \(\sq{2}{1}\sq{1}{6}=\sq{6}{1}\sq{1}{2}\);</li>
+<li>\(s_{234}\) becomes \(s_{543}=s_{345}\).</li>
+</ul>
+<p>That is \(T_2\), with no sign. Parity flips every helicity, \((---+++)\to(+++---)\). The relabelling \(k\to7-k\) reverses the cyclic order and moves the negative helicities back to legs 1, 2, 3. A reversal of the order costs \((-1)^n=+1\) (Unit 6). So the amplitude maps to itself, and the two BCFW terms are swapped. The verification script checks \(T_1\leftrightarrow T_2\) numerically by building the parity-flipped spinors \(\lambda\leftrightarrow\lamt\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-18">
+<p class="box-title">Exercise 11.18 <span class="tag">the spurious pole</span></p>
+<p>(a) Show that \(\asb{5}{3+4}{2}=-\asb{5}{1+6}{2}\). Then show that it is unchanged by the \([3,4\rangle\) shift, so it is not one of the \(z_I\).</p>
+<p>(b) In Tool 11.4, delete the second term. Does \(iT_1\) alone reproduce the amplitude? Restore it and delete the first term instead.</p>
+<p>(c) Show that \(T_1\) and \(T_2\) have equal and opposite residues on \(\asb{5}{3+4}{2}=0\). Use only the fact that the amplitude has no pole there.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) Momentum conservation gives \(\asb{5}{\textstyle\sum_k p_k}{2}=0\), and \(\asb{5}{5}{2}=\asb{5}{2}{2}=0\). So \(\asb{5}{3+4}{2}+\asb{5}{1+6}{2}=0\). Under the shift \(\hat p_3+\hat p_4=p_3+p_4\), so the bracket does not move.</p>
+<p>(b) No. Each term alone fails at generic points, and only the sum matches.</p>
+<p>(c) Near the surface \(\asb{5}{3+4}{2}=0\), write \(T_{1,2}=R_{1,2}/\asb{5}{3+4}{2}+\text{regular}\). The amplitude \(i(T_1+T_2)\) is a tree amplitude, so its only poles are at \(P^2=0\) for consecutive sums of momenta. Hence \(R_1+R_2=0\) on the surface. This is the cancellation the verification script sees numerically.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-11-19">
+<p class="box-title">Exercise 11.19 <span class="tag">the alternating amplitude</span></p>
+<p>(a) Show that (11.14) is invariant under the relabelling \(k\to k+2\) (mod 6), and explain why the amplitude must be.</p>
+<p>(b) For the \([6,1\rangle\) shift, find the internal helicity \(h\) in each of the three channels, and say which sub-amplitudes are MHV and which are anti-MHV.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The relabelling maps \(F(123456)\to F(345612)\to F(561234)\to F(123456)\), so it permutes the three terms. It also preserves the helicity pattern \(+-+-+-\) and the cyclic order, so the amplitude is invariant by cyclic symmetry.</p>
+<p>(b) There are three channels.</p>
+<ul>
+<li>\(\{5,6\}\). The pole is at \(\sq{\hat 6}{5}=0\), so \(\Amp_3(5^+,\hat 6^-,(-\hat P)^h)\) is MHV-type and \(h=-\). The right side \(\Amp_5(\hat 1^+,2^-,3^+,4^-,\hat P^+)\) is MHV.</li>
+<li>\(\{3,4,5,6\}\). The pole is at \(\ang{\hat 1}{2}=0\), so \(\Amp_3(\hat 1^+,2^-,\hat P^{-h})\) is anti-MHV and \(h=-\). The left side \(\Amp_5(3^+,4^-,5^+,\hat 6^-,(-\hat P)^-)\) is anti-MHV.</li>
+<li>\(\{4,5,6\}\). This is a \(4\times4\) channel. Here \(h=-\) would make \(\Amp_4(4^-,5^+,\hat 6^-,(-\hat P)^-)\) have a single plus, so \(h=+\). The two sides are \(\Amp_4(4^-5^+\hat 6^-(-\hat P)^+)\) and \(\Amp_4(\hat 1^+2^-3^+\hat P^-)\), both MHV.</li>
+</ul>
+</details>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s11-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>The \([i,j\rangle\) shift, \(\sket{\hat\imath}=\sket{i}+z\sket{j}\) and \(\aket{\hat\jmath}=\aket{j}-z\aket{i}\), keeps every momentum null and the total conserved. \(\Amp(z)\) is then rational in \(z\). Its poles are simple and sit at \(z_I=-P_I^2/\asb{i}{P_I}{j}\), one for each channel separating \(i\) from \(j\).</li>
+<li>At large \(z\), \((h_i,h_j)=(-,+)\), \((-,-)\) and \((+,+)\) are good shifts: \(z^{-1}\) for adjacent legs and \(z^{-2}\) otherwise. \((+,-)\) is bad, going as \(z^{3}\) for adjacent legs. A good shift means the boundary term vanishes.</li>
+<li>BCFW in our conventions is \(\Amp_n=\sum_{I,h}\Amp_L(\dots,(-\hat P)^h)\,(i/P_I^2)\,\Amp_R(\dots,\hat P^{-h})\), with the unshifted \(P_I^2\) and \(\aket{{-}\hat P}=i\aket{\hat P}\), \(\sket{{-}\hat P}=i\sket{\hat P}\). Equivalently, \(\Res_{z_I}\Amp(z)/z=-\Amp_L(i/P_I^2)\Amp_R\).</li>
+<li>Three-point sub-amplitudes are selected by the pole. A shifted square bracket vanishing on the \(i\) side forces the MHV-type vertex, and a shifted angle bracket on the \(j\) side forces the anti-MHV-type vertex. Helicity counting kills most other terms.</li>
+<li>Four gluons follow from three, and Parke–Taylor follows for all \(n\) by induction with a single non-zero term per step.</li>
+<li>The six-gluon NMHV amplitude is two terms (11.13), and the alternating one is three (11.14). Individual terms have spurious poles, such as \(\asb{5}{3+4}{2}\), that cancel in the sum.</li>
+</ul>
+
+<h2 id="s11-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="0">
+<p>Under the \([i,j\rangle\) shift, which brackets keep their unshifted values?</p>
+<ol class="opts"><li>\(\ang{i}{k}\) and \(\sq{j}{k}\)</li><li>\(\sq{i}{k}\) and \(\ang{j}{k}\)</li><li>all angle brackets</li><li>none: every bracket involving \(i\) or \(j\) moves</li></ol>
+<p class="why">Only \(\sket{i}\) and \(\aket{j}\) move. So \(\aket{i}\) and \(\sket{j}\), and every bracket built from them and unshifted legs, stay put.</p>
+</div>
+<div class="q" data-answer="2">
+<p>Which shift of \(\Amp(1^-2^-3^+4^+5^+)\) can <em>not</em> be used for BCFW?</p>
+<ol class="opts"><li>\([1,2\rangle\)</li><li>\([2,3\rangle\)</li><li>\([3,2\rangle\)</li><li>\([1,3\rangle\)</li></ol>
+<p class="why">\([3,2\rangle\) has \((h_i,h_j)=(+,-)\). Then \(\Amp(z)\sim z^3\) and the boundary term does not vanish. The other three are \((-,-)\), \((-,+)\) and \((-,+)\).</p>
+</div>
+<div class="q" data-answer="0">
+<p>Why does \(\Amp(z)\) have only simple poles in \(z\)?</p>
+<ol class="opts"><li>\(\hat P_I(z)^2\) is linear in \(z\) because \(q^2=0\), and each propagator appears to the first power</li><li>because the shift vector \(q\) is real</li><li>because colour-ordered amplitudes have no double poles in any variable</li><li>because the large-\(z\) fall-off removes higher poles</li></ol>
+<p class="why">\(\hat P_I^2=P_I^2+2z\,q\cdot P_I+z^2q^2\), and \(q^2=0\). A tree diagram never contains the same propagator twice.</p>
+</div>
+<div class="q" data-answer="1">
+<p>In the induction proof of Parke–Taylor with the \([2,3\rangle\) shift, how many BCFW terms are non-zero for \(n\ge5\)?</p>
+<ol class="opts"><li>none: the boundary term does all the work</li><li>one</li><li>two</li><li>\(n-3\), one per channel</li></ol>
+<p class="why">Helicity counting allows only three-point sides, and the \(\{1,2\}\) channel then vanishes. Only the channel with right side \(\{3,4\}\) survives.</p>
+</div>
+<div class="q" data-answer="1">
+<p>The two terms of (11.13) share the factor \(1/\asb{5}{3+4}{2}\). What happens at \(\asb{5}{3+4}{2}=0\)?</p>
+<ol class="opts"><li>the amplitude has a collinear singularity there</li><li>each term diverges, but the divergences cancel in the sum</li><li>the boundary term \(B\) cancels it</li><li>it can only vanish for complex momenta, so it does not matter</li></ol>
+<p class="why">It is a spurious pole. It is not of the form \(P^2=0\), so the full tree amplitude cannot be singular there.</p>
+</div>
+</section>
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/u11-zplane.js"></script>
+<script src="assets/book.js"></script>
+</body>
+</html>

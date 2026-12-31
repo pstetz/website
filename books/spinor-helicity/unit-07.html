@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 7 · Gluons by Feynman diagrams · Spinor Helicity, Worked Out</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+<p class="kicker">Unit 7 · Part II · Amplitudes from Feynman rules</p>
+<h1>Gluons by Feynman diagrams</h1>
+<p class="lede">This is the unit where the spinor machinery pays off. We compute four-gluon amplitudes from Feynman diagrams, as Schwartz does in §27.2–27.3. With good reference momenta, almost every diagram vanishes before we write it down. We then square the result into the gg → gg cross section and go on to five gluons. There, ten diagrams reduce to three, and three lines of spinor algebra turn them into the Parke–Taylor formula.</p>
+
+<details class="notation" id="notation-7"><summary>Notation introduced in this unit</summary>
+<table>
+<tr><td>\(r_i\)</td><td>reference momentum of gluon \(i\); \(\eps_i\) is short for \(\eps_{h_i}(p_i;r_i)\) (§7.1)</td></tr>
+<tr><td>\(v_3,\ v_4\)</td><td>numbers of three- and four-gluon vertices in a tree diagram (§7.1)</td></tr>
+<tr><td>\(J_{ij}^\mu\)</td><td>the colour-ordered three-vertex contracted with \(\eps_i\) and \(\eps_j\), with no propagator attached (§7.2)</td></tr>
+<tr><td>\(D_s,\ D_u,\ D_c\)</td><td>the \(s\)-channel, \(u\)-channel and contact diagrams of \(A_4(1234)\) (§7.2)</td></tr>
+<tr><td>\(c_s,\ c_t,\ c_u\)</td><td>colour factors \(f^{a_1a_2e}f^{ea_3a_4}\), \(f^{a_1a_3e}f^{ea_2a_4}\), \(f^{a_1a_4e}f^{ea_2a_3}\) (§7.3)</td></tr>
+<tr><td>\(K_s,\ K_t,\ K_u\)</td><td>kinematic parts (colour stripped, \(g=1\)) of the full-colour exchange diagrams (§7.3)</td></tr>
+<tr><td>\(C_{\sigma\tau}\)</td><td>colour matrix \(\sum_{\rm colours}\Tr(\sigma)\Tr(\tau)^*\) for orderings \(\sigma,\tau\) (§7.5)</td></tr>
+<tr><td>\(\langle\abs{\M}^2\rangle\)</td><td>\(\M\) squared, summed over final and averaged over initial helicities and colours (§7.5)</td></tr>
+<tr><td>\(e_2,\ e_3\)</td><td>\(st+tu+us\) and \(stu\) (§7.5)</td></tr>
+<tr><td>\(D(12|34)\)</td><td>the five-point cubic diagram with propagators \(1/s_{12}\) and \(1/s_{34}\); similarly \(D(12|45)\), \(D(23|45)\) (§7.6)</td></tr>
+</table>
+</details>
+
+<h2 id="s7-1" data-short="7.1 Selection rules">7.1 Helicity selection rules from reference choices</h2>
+<p>Everything in this unit uses the colour-ordered Feynman rules of <a href="unit-06.html">Unit 6</a>. All momenta are incoming and we work in Feynman gauge:</p>
+\[
+\begin{aligned}
+V_3^{\mu\nu\rho}&=\tfrac{i}{\sqrt2}\Big[g^{\nu\rho}(p_2-p_3)^\mu+g^{\rho\mu}(p_3-p_1)^\nu+g^{\mu\nu}(p_1-p_2)^\rho\Big],\\
+V_4^{\mu\nu\rho\sigma}&=\tfrac{i}{2}\Big[2g^{\mu\rho}g^{\nu\sigma}-g^{\mu\nu}g^{\rho\sigma}-g^{\mu\sigma}g^{\nu\rho}\Big],\qquad \text{propagator}\ \ \frac{-ig_{\mu\nu}}{p^2}.
+\end{aligned} \tag{7.1}
+\]
+<p>A colour-ordered diagram for \(A_n(1\,2\cdots n)\) is planar: it can be drawn with the legs on a circle in the order \(1,2,\dots,n\) and no lines crossing. Each external gluon brings a polarization vector, and we are free to pick its reference momentum \(r_i\) separately for every gluon. Changing \(r_i\) changes individual diagrams but not their sum (gauge invariance, <a href="unit-04.html">Unit 4</a>). So we choose the references to kill as many terms as possible. The tool is the table of products from Unit 4:</p>
+\[
+\begin{aligned}
+\eps_+(i;r)\cdot\eps_+(j;s)&=\frac{\ang{r}{s}\sq{j}{i}}{\ang{r}{i}\ang{s}{j}}, &
+\eps_-(i;r)\cdot\eps_-(j;s)&=\frac{\ang{i}{j}\sq{s}{r}}{\sq{i}{r}\sq{j}{s}},\\[2pt]
+\eps_+(i;r)\cdot\eps_-(j;s)&=\frac{\ang{r}{j}\sq{s}{i}}{\ang{r}{i}\sq{j}{s}}, && \\[2pt]
+\eps_+(i;r)\cdot p_j&=\frac{\ang{r}{j}\sq{j}{i}}{\sqrt2\,\ang{r}{i}}, &
+\eps_-(i;r)\cdot p_j&=\frac{\ang{i}{j}\sq{j}{r}}{\sqrt2\,\sq{i}{r}}.
+\end{aligned} \tag{7.2}
+\]
+<p>Three zeros follow at once, and they are all we need:</p>
+<ul>
+<li>two same-helicity gluons with the <em>same</em> reference have \(\eps\cdot\eps=0\) (the numerator has \(\ang{r}{r}\) or \(\sq{r}{r}\));</li>
+<li>\(\eps_+(i;r)\cdot\eps_-(j;s)=0\) if \(r=p_j\) or \(s=p_i\): use the momentum of one gluon as the reference of the other;</li>
+<li>\(\eps_i\cdot p_j=0\) if \(r_i=p_j\), and always \(\eps_i\cdot p_i=0\).</li>
+</ul>
+
+<div class="box theorem" id="thm-7-1"><p class="box-title">Theorem 7.1 <span class="tag">every term contains an \(\eps\cdot\eps\)</span></p>
+<p>Expand any tree-level colour-ordered diagram with \(n\ge3\) external gluons into products of Lorentz invariants. Every term contains at least one factor \(\eps_i\cdot\eps_j\).</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Let the diagram have \(v_3\) cubic vertices, \(v_4\) quartic vertices and \(I\) internal lines. For a tree, \(I=v_3+v_4-1\). Each internal line has two ends and each external line one, so \(3v_3+4v_4=n+2I\). Eliminating \(I\):</p>
+\[
+v_3+2v_4=n-2. \tag{7.3}
+\]
+<p>Momenta enter the numerator only through the cubic vertex, which is linear in momenta. The quartic vertex and the Feynman-gauge propagator contain only metric tensors. So every term has exactly \(v_3\le n-2\) momentum factors, and each sits in one dot product. Each of the \(n\) polarization vectors must be contracted with something, either another \(\eps\) or a momentum. If no \(\eps\cdot\eps\) appeared, we would need \(n\) distinct momentum factors, but there are at most \(n-2\). In fact a term has at least \((n-v_3)/2\ge1\) factors of \(\eps\cdot\eps\).</p>
+</div>
+
+<div class="box theorem" id="thm-7-2"><p class="box-title">Theorem 7.2 <span class="tag">all-plus and one-minus vanish</span></p>
+<p>At tree level, for \(n\ge4\),</p>
+\[
+A_n(1^+2^+\cdots n^+)=0,\qquad A_n(1^-2^+\cdots n^+)=0, \tag{7.4}
+\]
+<p>and by parity (§7.4) the same holds with all helicities flipped. Each diagram vanishes separately for a suitable choice of references.</p>
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p><b>All plus.</b> Give every gluon the same reference \(q\), any null vector with \(q\cdot p_i\neq0\). Then every \(\eps_+\cdot\eps_+\) has \(\ang{q}{q}=0\) in the numerator, and by Theorem 7.1 every term of every diagram vanishes.</p>
+<p><b>One minus.</b> Take \(r_j=p_1\) for every plus gluon \(j\ge2\), and \(r_1=p_2\). The plus–plus products vanish (common reference). The mixed products are \(\eps_+(j;p_1)\cdot\eps_-(1;p_2)\propto\ang{1}{1}=0\). So again every \(\eps\cdot\eps\) is zero.</p>
+</div>
+<p>Two remarks. First, the theorem holds diagram by diagram only for these references. With others, the individual diagrams are non-zero and cancel in the sum; Tool 7.1 shows this. Second, the argument is purely tree-level, because a loop adds momentum factors. At one loop \(A_4(1^+2^+3^+4^+)\neq0\); it is finite and has no cuts in four dimensions.</p>
+<p>With two negative helicities the trick fails: Exercise 7.3 shows that no choice of references makes every \(\eps\cdot\eps\) vanish. So the <b>maximally helicity violating</b> (MHV) amplitudes, with exactly two minus signs, are the first non-zero ones. The name comes from the physical process. Crossing two incoming plus gluons to the final state makes them outgoing minus gluons, so \(1^-2^-3^+4^+\) describes \(g^-g^-\to g^-g^-\). An amplitude with one minus, \(1^-2^+3^+4^+\), would describe \(g^-g^+\to g^-g^-\), which "violates helicity" even more; it vanishes.</p>
+
+<div class="box example" id="eg-7-1"><p class="box-title">Example 7.1 <span class="tag">the one-minus table, term by term</span></p>
+<p>Take \(n=5\), helicities \(1^-2^+3^+4^+5^+\), \(r_1=p_2\) and \(r_2=r_3=r_4=r_5=p_1\). The ten products \(\eps_i\cdot\eps_j\) fall into two groups:</p>
+<ul>
+<li>the six products among \(2,3,4,5\) have the form \(\ang{1}{1}\sq{j}{i}/(\ang{1}{i}\ang{1}{j})=0\);</li>
+<li>the four products with gluon 1 have the form \(\eps_+(j;p_1)\cdot\eps_-(1;p_2)=\ang{1}{1}\sq{2}{j}/(\ang{1}{j}\sq{1}{2})=0\).</li>
+</ul>
+<p>The \(\eps\cdot p\) products do not vanish. For example \(\eps_1\cdot p_3=\ang{1}{3}\sq{3}{2}/(\sqrt2\,\sq{1}{2})\). But a five-point diagram has at most three momentum factors for five polarizations, so each of its terms has at least one \(\eps\cdot\eps\) and dies. All 10 diagrams vanish separately. The tool below does exactly this count numerically: pick the "one minus" preset.</p>
+</div>
+
+<div class="tool" id="tool-7-1"><div class="tool-head"><span>Tool 7.1 · Diagram by diagram</span><span class="hint-text">pick a preset, then flip helicities or change one reference</span></div><div class="tool-body" data-tool="u07-diagrams" data-n="4"></div></div>
+<p>The tool evaluates every colour-ordered diagram from the rules (7.1) on real momenta. It also lists which products \(\eps_i\cdot\eps_j\) are non-zero. The last rows compare the sum with Berends–Giele recursion (default references) and with the Parke–Taylor formula of <a href="unit-08.html">Unit 8</a>. Try the "default" preset: all three four-point diagrams are non-zero, but their sum is unchanged.</p>
+
+<div class="exercise" id="ex-7-1"><p class="box-title">Exercise 7.1 <span class="tag">counting vertices and diagrams</span></p>
+<p>(a) Find all pairs \((v_3,v_4)\) allowed by (7.3) for \(n=5\). (b) List the colour-ordered diagrams of \(A_5(12345)\) and check that there are 10. (c) For each type, what is the minimum number of \(\eps\cdot\eps\) factors per term?</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(v_3+2v_4=3\): either \((3,0)\) or \((1,1)\).</p>
+<p>(b) A diagram with \((3,0)\) has two propagators, carrying two compatible planar channels. These are pairs of adjacent legs that do not overlap: \((12|34)\), \((12|45)\), \((23|45)\), \((23|51)\), \((34|51)\). That makes 5. A diagram with \((1,1)\) has one propagator, carrying one of the 5 two-particle channels \(s_{12},s_{23},s_{34},s_{45},s_{51}\), with the four-vertex on the other side. That makes another 5, so 10 in total. (Unit 1 tabulates 3, 10, 38, 154 for \(n=4,\dots,7\).)</p>
+<p>(c) At least \((n-v_3)/2\) factors of \(\eps\cdot\eps\): one for the cubic diagrams (\((5-3)/2=1\)) and two for the diagrams with a four-vertex (\((5-1)/2=2\)).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-2"><p class="box-title">Exercise 7.2 <span class="tag">the minus in another place</span></p>
+<p>For \(A_n(1^+2^-3^+\cdots n^+)\), show that \(r_2=p_1\) and \(r_j=p_2\) for all \(j\neq2\) make every \(\eps_i\cdot\eps_j\) vanish. Why can't we take \(r_2=p_2\)?</p>
+<details class="solution"><summary>Solution</summary>
+<p>Plus–plus products: \(\eps_+(i;p_2)\cdot\eps_+(j;p_2)=\ang{2}{2}\sq{j}{i}/(\ang{2}{i}\ang{2}{j})=0\). This includes \(i=1\), whose reference \(p_2\) is allowed because \(\ang{2}{1}\neq0\). Mixed products: \(\eps_+(j;p_2)\cdot\eps_-(2;p_1)=\ang{2}{2}\sq{1}{j}/(\ang{2}{j}\sq{2}{1})=0\). So every \(\eps\cdot\eps\) vanishes, and Theorem 7.1 kills every diagram. The verification script checks this for \(n=4,5\).</p>
+<p>A gluon cannot be its own reference: \(\eps_-(2;p_2)=\asb{2}{\gamma^\mu}{2}/(\sqrt2\sq{2}{2})\) is \(2p_2^\mu/0\), undefined. In general the reference must satisfy \(r\cdot p\neq0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-3"><p class="box-title">Exercise 7.3 <span class="tag">no reference kills the MHV amplitude</span></p>
+<p>For \(A_4(1^-2^-3^+4^+)\), with each \(r_i\) chosen among the other three external momenta, show that at least one \(\eps_i\cdot\eps_j\) is always non-zero.</p>
+<details class="hint"><summary>Hint</summary><p>Suppose all six vanish. What does \(\eps_1\cdot\eps_2=0\) force? Then look at the four mixed products.</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Suppose all six products vanish. \(\eps_1\cdot\eps_2\propto\ang{1}{2}\sq{r_2}{r_1}\) vanishes only if \(r_1=r_2\equiv a\). Likewise \(\eps_3\cdot\eps_4\propto\ang{r_3}{r_4}\sq{4}{3}\) forces \(r_3=r_4\equiv b\). Since \(r_1\neq p_1\) and \(r_2\neq p_2\), \(a\in\{p_3,p_4\}\); likewise \(b\in\{p_1,p_2\}\). A mixed product \(\eps_+(j;b)\cdot\eps_-(i;a)\propto\ang{b}{i}\sq{a}{j}\) vanishes iff \(b=p_i\) or \(a=p_j\). Now:</p>
+<ul>
+<li>if \(a=p_3\), the products with \(j=4\) need \(b=p_1\) (for \(i=1\)) and \(b=p_2\) (for \(i=2\)), which is impossible;</li>
+<li>if \(a=p_4\), the products with \(j=3\) give the same contradiction.</li>
+</ul>
+<p>So some \(\eps\cdot\eps\) survives. Schwartz's choice \(a=p_4\), \(b=p_1\) leaves exactly one, \(\eps_2\cdot\eps_3\) (§7.2). The verification script tries all \(3^4=81\) choices numerically.</p>
+</details>
+</div>
+
+<h2 id="s7-2" data-short="7.2 A(1⁻2⁻3⁺4⁺) by hand">7.2 \(A_4(1^-2^-3^+4^+)\) by hand</h2>
+<p>The ordering \((1234)\) has three planar diagrams (Figure 7.1). The \(s\)-channel diagram \(D_s\) joins \(1,2\) and \(3,4\). The \(u\)-channel diagram \(D_u\) joins the other two pairs of neighbours, \(2,3\) and \(4,1\); its propagator is \(1/s_{23}=1/s_{14}=1/u\). The contact diagram \(D_c\) uses the four-vertex. The \(t\)-channel, which joins \(1,3\), is not planar for this ordering.</p>
+
+<figure class="fig" id="fig-7-1">
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[20,22],"p2":[20,118],"a":[54,70],"b":[96,70],"p3":[130,118],"p4":[130,22]},"e":[["p1","a","g"],["p2","a","g"],["a","b","g"],["b","p3","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1^-",11,20],["2^-",11,130],["3^+",140,130],["4^+",140,20],["D_s",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[20,16],"p4":[130,16],"a":[75,44],"b":[75,94],"p2":[20,122],"p3":[130,122]},"e":[["p1","a","g"],["p4","a","g"],["a","b","g"],["p2","b","g"],["p3","b","g"]],"dot":["a","b"],"t":[["1^-",11,16],["4^+",140,16],["2^-",11,132],["3^+",140,132],["D_u",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[24,22],"p2":[24,118],"v":[75,70],"p3":[126,118],"p4":[126,22]},"e":[["p1","v","g"],["p2","v","g"],["p3","v","g"],["p4","v","g"]],"dot":["v"],"t":[["1^-",14,20],["2^-",14,130],["3^+",136,130],["4^+",136,20],["D_c",75,148]]}'></div>
+<figcaption><b>Figure 7.1</b> The three colour-ordered diagrams for \(A_4(1^-2^-3^+4^+)\). With Schwartz's references only \(D_s\) is non-zero.</figcaption>
+</figure>
+
+<div class="box note" id="note-7-1"><p class="box-title">Note <span class="tag">Mandelstam variables in this unit</span></p>
+<p>With all momenta incoming and \(p_1+p_2+p_3+p_4=0\): \(s=s_{12}\), \(t=s_{13}\), \(u=s_{14}\), and \(s+t+u=0\). Momentum conservation also gives \(s_{34}=s\), \(s_{24}=t\), \(s_{23}=u\). For the physical process \(1\,2\to3\,4\) in the centre-of-mass frame, let \(\theta\) be the angle between \(\vec p_1\) and the physical outgoing momentum of gluon 3, \(k_3=-p_3\). Then</p>
+\[
+t=-\tfrac{s}{2}(1-\cos\theta),\qquad u=-\tfrac{s}{2}(1+\cos\theta).
+\]
+<p>This matches Schwartz's \(t=(p_1-k_3)^2\).</p>
+</div>
+
+<p>Following Schwartz, choose</p>
+\[
+r_1=r_2=p_4,\qquad r_3=r_4=p_1 . \tag{7.5}
+\]
+
+<div class="box example" id="eg-7-2"><p class="box-title">Example 7.2 <span class="tag">which products survive</span></p>
+<p>Apply (7.2) to all six \(\eps\cdot\eps\):</p>
+<ul>
+<li>\(\eps_1\cdot\eps_2\propto\sq{4}{4}=0\) and \(\eps_3\cdot\eps_4\propto\ang{1}{1}=0\) (common references);</li>
+<li>\(\eps_3\cdot\eps_1\) and \(\eps_4\cdot\eps_1\) are \(\propto\ang{r_3}{1}=\ang{1}{1}=0\);</li>
+<li>\(\eps_4\cdot\eps_2=\eps_+(4;p_1)\cdot\eps_-(2;p_4)\propto\sq{r_2}{4}=\sq{4}{4}=0\);</li>
+<li>only one is left:</li>
+</ul>
+\[
+\eps_2\cdot\eps_3=\frac{\ang{1}{2}\sq{4}{3}}{\ang{1}{3}\sq{2}{4}} . \tag{7.6}
+\]
+<p>Two \(\eps\cdot p\) products vanish by the reference choice: \(\eps_1\cdot p_4=\eps_4\cdot p_1=0\) (and likewise \(\eps_2\cdot p_4=\eps_3\cdot p_1=0\)). The ones we will need are</p>
+\[
+\begin{aligned}
+\eps_1\cdot p_2&=\frac{\ang{1}{2}\sq{2}{4}}{\sqrt2\,\sq{1}{4}}, &\qquad
+\eps_2\cdot p_1&=\frac{\ang{2}{1}\sq{1}{4}}{\sqrt2\,\sq{2}{4}},\\
+\eps_3\cdot p_4&=\frac{\ang{1}{4}\sq{4}{3}}{\sqrt2\,\ang{1}{3}}, &\qquad
+\eps_4\cdot p_3&=\frac{\ang{1}{3}\sq{3}{4}}{\sqrt2\,\ang{1}{4}} .
+\end{aligned} \tag{7.7}
+\]
+<p>Each is a single entry of (7.2). For example \(\eps_4\cdot p_3=\eps_+(4;p_1)\cdot p_3=\ang{1}{3}\sq{3}{4}/(\sqrt2\ang{1}{4})\).</p>
+</div>
+
+<p><b>The contact diagram vanishes.</b> \(V_4\) contracts the four polarizations pairwise, so every term is \((\eps\cdot\eps)(\eps\cdot\eps)\). Only one product is non-zero, so every term vanishes.</p>
+<p><b>The \(u\)-channel diagram vanishes.</b> Contract the vertex for legs \(4,1\) (momenta \(p_4,p_1\), and \(-p_4-p_1\) on the internal line) with \(\eps_4\) and \(\eps_1\). Using \(\eps_i\cdot p_i=0\), the result is the vector</p>
+\[
+\tfrac{i}{\sqrt2}\Big[2\eps_1^\rho\,(p_1\cdot\eps_4)-2\eps_4^\rho\,(p_4\cdot\eps_1)+(\eps_4\cdot\eps_1)(p_4-p_1)^\rho\Big]=0,
+\]
+<p>because all three scalar coefficients vanish. The vertex is zero <em>as a vector</em>, so the diagram is zero whatever the other vertex does.</p>
+<p><b>The \(s\)-channel diagram survives.</b> Define the current \(J_{12}^\rho\) as the vertex contracted with \(\eps_1,\eps_2\), and \(J_{34}^\rho\) likewise; then \(D_s=J_{12}\cdot J_{34}\,(-i/s)\).</p>
+
+<div class="box derive" id="der-7-1"><p class="box-title">Derivation 7.1 · fill in the blanks <span class="tag">\(D_s\) and the Parke–Taylor form</span></p>
+<p>The same steps as for \(J_{41}\), now with \(\eps_1\cdot\eps_2=0\), give \(J_{12}^\rho=\) <span class="blank">\(i\sqrt2\,\big[\eps_2^\rho(\eps_1\cdot p_2)-\eps_1^\rho(\eps_2\cdot p_1)\big]\)</span>. Similarly \(J_{34}^\rho=i\sqrt2\,[\eps_4^\rho(\eps_3\cdot p_4)-\eps_3^\rho(\eps_4\cdot p_3)]\). Joining them with the propagator:</p>
+\[
+D_s=\frac{-i}{s}\,J_{12}\cdot J_{34}=\frac{2i}{s}\,\big[\eps_2(\eps_1\cdot p_2)-\eps_1(\eps_2\cdot p_1)\big]\cdot\big[\eps_4(\eps_3\cdot p_4)-\eps_3(\eps_4\cdot p_3)\big].
+\]
+<p>Of the four terms only the one containing \(\eps_2\cdot\eps_3\) survives, so \(D_s=\) <span class="blank">\(-\frac{2i}{s}(\eps_2\cdot\eps_3)(\eps_1\cdot p_2)(\eps_4\cdot p_3)\)</span>. Insert (7.6) and (7.7). The factors \(\ang{1}{3}\) and \(\sq{2}{4}\) cancel, leaving \((\eps_2\cdot\eps_3)(\eps_1\cdot p_2)(\eps_4\cdot p_3)=\ang{1}{2}^2\sq{4}{3}\sq{3}{4}/(2\sq{1}{4}\ang{1}{4})\). Since \(\ang{1}{4}\sq{4}{1}=u\), we have \(\ang{1}{4}\sq{1}{4}=\) <span class="blank">\(-u\)</span>, and the product is <span class="blank">\(\ang{1}{2}^2\sq{3}{4}^2/(2u)\)</span>. Therefore</p>
+\[
+A_4(1^-2^-3^+4^+)=D_s=-\,\frac{i\,\ang{1}{2}^2\sq{3}{4}^2}{s\,u}. \tag{7.8}
+\]
+<p>To reach the Parke–Taylor form, write \(s=\ang{1}{2}\sq{2}{1}\) and \(u=\ang{4}{1}\sq{1}{4}\). Then \(D_s=-i\ang{1}{2}\sq{3}{4}^2/(\sq{2}{1}\ang{4}{1}\sq{1}{4})\). Four-point momentum conservation gives \(s=\ang{3}{4}\sq{4}{3}\), i.e. \(\sq{3}{4}=\) <span class="blank">\(\ang{1}{2}\sq{1}{2}/\ang{3}{4}\)</span>. Use it on one factor of \(\sq{3}{4}\); then \(\sq{1}{2}/\sq{2}{1}=-1\) and \(D_s=i\ang{1}{2}^2\sq{3}{4}/(\ang{3}{4}\ang{4}{1}\sq{1}{4})\). Finally \(\sum_k\ang{2}{k}\sq{k}{4}=0\) reads \(\ang{2}{1}\sq{1}{4}+\ang{2}{3}\sq{3}{4}=0\), so \(\sq{3}{4}/\sq{1}{4}=\) <span class="blank">\(\ang{1}{2}/\ang{2}{3}\)</span>, and</p>
+\[
+A_4(1^-2^-3^+4^+)=\frac{i\,\ang{1}{2}^3}{\ang{2}{3}\ang{3}{4}\ang{4}{1}}=\frac{i\,\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}} . \tag{7.9}
+\]
+</div>
+
+<p>This is the Parke–Taylor formula at four points. Two features are worth noticing already. First, (7.8) depends only on \(s\), \(u\) and two brackets: the answer is far simpler than the Feynman rules suggest. Second, the denominator of (7.9) contains only <em>adjacent</em> brackets \(\ang{i}{i+1}\), matching the planar channels \(s_{12}\) and \(s_{23}\) of the ordering. Check (7.8) against Berends–Giele with the calculator. <code>A(--++)</code> is the Feynman-diagram amplitude computed with default references.</p>
+
+<div class="tool" id="tool-7-2"><div class="tool-head"><span>Tool 7.2 · Check (7.8)</span><span class="hint-text">also try the right-hand side of (7.9), or swap in a wrong sign</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="A(--++)" data-rhs="-i*&lt;12&gt;^2*[34]^2/(s12*s14)"></div></div>
+
+<div class="box note" id="note-7-2"><p class="box-title">Note <span class="tag">phases are conventions; Schwartz's normalization</span></p>
+<p>The overall phase of a helicity amplitude depends on the phase convention for spinors. A little-group rotation \(\aket{i}\to e^{i\phi}\aket{i}\), \(\sket{i}\to e^{-i\phi}\sket{i}\) changes (7.9) by \(e^{-2ih_i\phi}\). It also depends on the sign conventions in the Feynman rules. Only the magnitude, and phases relative to other orderings or diagrams with the same external states, are physical. Schwartz normalizes his generators as \(\Tr(T^aT^b)=\tfrac12\delta^{ab}\); our \(\Tt^a=\sqrt2T^a\) absorbs the \(\sqrt2\)'s, which is why (7.1) has \(1/\sqrt2\) and \(1/2\) where his full-colour vertices do not. Compare his intermediate expressions with ours up to these factors. The physical results (7.8)–(7.9), up to phase, and the cross section of §7.5 agree.</p>
+</div>
+
+<div class="exercise" id="ex-7-4"><p class="box-title">Exercise 7.4 <span class="tag">mirror references</span></p>
+<p>Redo the calculation with \(r_1=r_2=p_3\) and \(r_3=r_4=p_2\). Which \(\eps_i\cdot\eps_j\) survives? Which diagrams vanish? Show that you again get (7.8).</p>
+<details class="solution"><summary>Solution</summary>
+<p>Products: \(\eps_1\cdot\eps_2=0\) and \(\eps_3\cdot\eps_4=0\) (common references). \(\eps_+(3;p_2)\cdot\eps_-(1;p_3)\propto\ang{2}{1}\sq{3}{3}=0\). \(\eps_+(3;p_2)\cdot\eps_-(2;p_3)\propto\ang{2}{2}=0\). \(\eps_+(4;p_2)\cdot\eps_-(2;p_3)\propto\ang{2}{2}=0\). The survivor is</p>
+\[
+\eps_1\cdot\eps_4=\eps_+(4;p_2)\cdot\eps_-(1;p_3)=\frac{\ang{2}{1}\sq{3}{4}}{\ang{2}{4}\sq{1}{3}} .
+\]
+<p>The contact diagram vanishes as before. Now the <em>other</em> vertex of \(D_u\), the one for legs \(2,3\), vanishes as a vector, because \(\eps_2\cdot\eps_3=\eps_2\cdot p_3=\eps_3\cdot p_2=0\). So \(D_u=0\) again. In \(D_s\) only the \(\eps_1\cdot\eps_4\) term survives:</p>
+\[
+D_s=\frac{2i}{s}\big[-(\eps_1\cdot\eps_4)(\eps_2\cdot p_1)(\eps_3\cdot p_4)\big],\qquad
+\eps_2\cdot p_1=\frac{\ang{2}{1}\sq{1}{3}}{\sqrt2\,\sq{2}{3}},\quad \eps_3\cdot p_4=\frac{\ang{2}{4}\sq{4}{3}}{\sqrt2\,\ang{2}{3}} .
+\]
+<p>The product is \(\ang{2}{1}^2\sq{3}{4}\sq{4}{3}/(2\sq{2}{3}\ang{2}{3})=\ang{1}{2}^2\sq{3}{4}^2/(2u)\), using \(\ang{2}{3}\sq{2}{3}=-s_{23}=-u\). Hence \(D_s=-i\ang{1}{2}^2\sq{3}{4}^2/(su)\), which is (7.8). Both choices leave a single diagram, and it takes the same value, as it must, since it equals the whole amplitude.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-5"><p class="box-title">Exercise 7.5 <span class="tag">two sanity checks on (7.8)</span></p>
+<p>(a) Check that (7.8) scales as \(t^{-2h_i}\) under the little-group scaling \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\), for \(i=1\) and \(i=3\). (b) Check that it is dimensionless, as a four-point amplitude in four dimensions must be.</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(s\) and \(u\) are invariant. Scaling gluon 1 multiplies \(\ang{1}{2}^2\) by \(t^2=t^{-2(-1)}\), correct for \(h_1=-1\). Scaling gluon 3 multiplies \(\sq{3}{4}^2\) by \(t^{-2}=t^{-2(+1)}\), correct for \(h_3=+1\). Gluons 2 and 4 work the same way.</p>
+<p>(b) Each bracket has mass dimension 1, so the numerator has dimension 4, and so does \(su\). An \(n\)-point amplitude has dimension \(4-n\) (with the couplings stripped off), which is 0 for \(n=4\).</p>
+</details>
+</div>
+
+<h2 id="s7-3" data-short="7.3 Full colour">7.3 The same amplitude in full-colour language</h2>
+<p>Schwartz computes the four-gluon amplitude in §27.2–27.3 before he introduces colour ordering. He uses the ordinary Feynman rules with structure constants, so the colour-ordered amplitude has to be extracted afterwards. Redoing it that way shows where the colour-ordered amplitudes come from, and checks the rules (7.1) against the textbook ones. With all momenta incoming, Peskin and Schwartz use, for gluons \((a,\mu,k)\), \((b,\nu,p)\), \((c,\rho,q)\) and \((d,\sigma)\):</p>
+\[
+\begin{aligned}
+&\text{3-vertex:}\quad g f^{abc}\big[g^{\mu\nu}(k-p)^\rho+g^{\nu\rho}(p-q)^\mu+g^{\rho\mu}(q-k)^\nu\big],\\
+&\text{propagator:}\quad \frac{-i g^{\mu\nu}\delta^{ab}}{p^2},\\
+&\text{4-vertex:}\quad -ig^2\big[f^{abe}f^{cde}(g^{\mu\rho}g^{\nu\sigma}-g^{\mu\sigma}g^{\nu\rho})\\
+&\qquad\qquad\qquad+f^{ace}f^{bde}(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\sigma}g^{\nu\rho})\\
+&\qquad\qquad\qquad+f^{ade}f^{bce}(g^{\mu\nu}g^{\rho\sigma}-g^{\mu\rho}g^{\nu\sigma})\big].
+\end{aligned} \tag{7.10}
+\]
+
+<div class="box note" id="note-7-3"><p class="box-title">Note <span class="tag">the sign of \(g\)</span></p>
+<p>The rules (7.10) belong to \(D_\mu=\partial_\mu-igA^a_\mu T^a\). The colour-ordered rules (7.1) that this book and spinor.js use correspond to \(g\to-g\), as <a href="unit-06.html">Unit 6</a> explains. Every four-point diagram carries \(g^2\), so at four points the two sets of rules agree exactly. At five points they differ by an overall sign, which never shows up in \(\abs{\M}^2\). Our verification script builds \(i\M\) from (7.10) with explicit SU(3) structure constants. It confirms \(i\M=g^2\sum_\sigma\Tr(\Tt^{a_{\sigma_1}}\cdots\Tt^{a_{\sigma_4}})A_4(\sigma)\) for random helicities, references and colours.</p>
+</div>
+
+<p>Now there are four diagrams (Figure 7.2), one for each way of pairing the gluons, plus the contact diagram. Strip off \(g^2\) and the colour factors</p>
+\[
+c_s=f^{a_1a_2e}f^{ea_3a_4},\qquad c_t=f^{a_1a_3e}f^{ea_2a_4},\qquad c_u=f^{a_1a_4e}f^{ea_2a_3}, \tag{7.11}
+\]
+<p>and call the remaining kinematic parts \(K_s\), \(K_t\), \(K_u\). The bracket in the three-vertex of (7.10) is the bracket of (7.1) without the \(i/\sqrt2\). So the full-colour current is \(\hat J_{ij}=-i\sqrt2\,J_{ij}\), and with \(\eps_i\cdot\eps_j=0\), \(\hat J_{ij}=2[\eps_j(\eps_i\cdot p_j)-\eps_i(\eps_j\cdot p_i)]\). Exchange diagrams are \(K=(-i/P^2)\,\hat J\cdot\hat J\).</p>
+
+<figure class="fig" id="fig-7-2">
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[20,22],"p2":[20,118],"a":[54,70],"b":[96,70],"p3":[130,118],"p4":[130,22]},"e":[["p1","a","g"],["p2","a","g"],["a","b","g"],["b","p3","g"],["b","p4","g"]],"dot":["a","b"],"t":[["1^-",11,20],["2^-",11,130],["3^+",140,130],["4^+",140,20],["c_s K_s",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[20,16],"p3":[130,16],"a":[75,44],"b":[75,94],"p2":[20,122],"p4":[130,122]},"e":[["p1","a","g"],["p3","a","g"],["a","b","g"],["p2","b","g"],["p4","b","g"]],"dot":["a","b"],"t":[["1^-",11,16],["3^+",140,16],["2^-",11,132],["4^+",140,132],["c_t K_t",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[20,16],"p4":[130,16],"a":[75,44],"b":[75,94],"p2":[20,122],"p3":[130,122]},"e":[["p1","a","g"],["p4","a","g"],["a","b","g"],["p2","b","g"],["p3","b","g"]],"dot":["a","b"],"t":[["1^-",11,16],["4^+",140,16],["2^-",11,132],["3^+",140,132],["c_u K_u = 0",75,148]]}'></div>
+<div data-tool="feyn" data-spec='{"w":150,"h":160,"n":{"p1":[24,22],"p2":[24,118],"v":[75,70],"p3":[126,118],"p4":[126,22]},"e":[["p1","v","g"],["p2","v","g"],["p3","v","g"],["p4","v","g"]],"dot":["v"],"t":[["1^-",14,20],["2^-",14,130],["3^+",136,130],["4^+",136,20],["contact = 0",75,148]]}'></div>
+<figcaption><b>Figure 7.2</b> The four full-colour diagrams. With the references (7.5) the \(u\)-channel and contact diagrams vanish, for the same reasons as in §7.2. The \(t\)-channel diagram, which has no colour-ordered counterpart for \((1234)\), survives.</figcaption>
+</figure>
+
+<p>Keep the references (7.5). The contact diagram dies as before. In the \(u\)-channel the vertex for legs \(1,4\) vanishes as a vector, so \(K_u=0\). The \(s\)-channel is the colour-ordered calculation again, with \(\hat J\) instead of \(J\):</p>
+\[
+K_s=\frac{-i}{s}\hat J_{12}\cdot\hat J_{34}=\frac{4i}{s}(\eps_2\cdot\eps_3)(\eps_1\cdot p_2)(\eps_4\cdot p_3)=\frac{2i\,\ang{1}{2}^2\sq{3}{4}^2}{s\,u}.
+\]
+<p>The \(t\)-channel needs the vertex for legs \(1,3\). There \(\eps_1\cdot\eps_3=0\) and \(\eps_3\cdot p_1=0\), so \(\hat J_{13}=2\eps_3(\eps_1\cdot p_3)\). For legs \(2,4\), \(\eps_2\cdot\eps_4=0\) and \(\eps_2\cdot p_4=0\), so \(\hat J_{24}=-2\eps_2(\eps_4\cdot p_2)\). With \(\eps_1\cdot p_3=\ang{1}{3}\sq{3}{4}/(\sqrt2\sq{1}{4})\) and \(\eps_4\cdot p_2=\ang{1}{2}\sq{2}{4}/(\sqrt2\ang{1}{4})\),</p>
+\[
+K_t=\frac{-i}{t}\hat J_{13}\cdot\hat J_{24}=\frac{4i}{t}(\eps_2\cdot\eps_3)(\eps_1\cdot p_3)(\eps_4\cdot p_2)=\frac{2i\,\ang{1}{2}^2\sq{3}{4}^2}{t\,u}.
+\]
+<p>The product of three factors is \(\ang{1}{2}^2\sq{3}{4}^2/(2u)\) in both channels. So the whole amplitude is</p>
+\[
+i\M(1^-2^-3^+4^+)=g^2\big(c_sK_s+c_tK_t\big)=\frac{2i\,g^2\ang{1}{2}^2\sq{3}{4}^2}{s\,t\,u}\,\big(t\,c_s+s\,c_t\big). \tag{7.12}
+\]
+<p>This is a single kinematic factor times a colour structure. To compare with the trace decomposition, convert \(f\)'s to traces. With \(f^{abc}=-\tfrac{i}{\sqrt2}\Tr(\Tt^a[\Tt^b,\Tt^c])\) and the SU(N) Fierz identity (Exercise 7.6),</p>
+\[
+f^{a_1a_2e}f^{ea_3a_4}=-\tfrac12\Tr\big([\Tt^{a_1},\Tt^{a_2}][\Tt^{a_3},\Tt^{a_4}]\big). \tag{7.13}
+\]
+<p>Writing \(\Tr(1234)\) for \(\Tr(\Tt^{a_1}\Tt^{a_2}\Tt^{a_3}\Tt^{a_4})\) and using cyclicity, the two colour factors expand as</p>
+\[
+\begin{aligned}
+c_s&=-\tfrac12\big[\Tr(1234)-\Tr(1243)-\Tr(1342)+\Tr(1432)\big],\\
+c_t&=-\tfrac12\big[\Tr(1324)-\Tr(1342)-\Tr(1243)+\Tr(1423)\big].
+\end{aligned} \tag{7.14}
+\]
+
+<div class="box example" id="eg-7-3"><p class="box-title">Example 7.3 <span class="tag">reading off the colour-ordered amplitudes</span></p>
+<p>Insert (7.14) into \(i\M=g^2(c_sK_s+c_tK_t)\) and match the coefficients against \(i\M=g^2\sum_\sigma\Tr(\sigma)A_4(\sigma)\), summed over the six orderings with leg 1 first:</p>
+<ul>
+<li>\(\Tr(1234)\) and \(\Tr(1432)\) appear only in \(c_s\): \(A_4(1234)=A_4(1432)=-K_s/2\).</li>
+<li>\(\Tr(1324)\) and \(\Tr(1423)\) appear only in \(c_t\): \(A_4(1324)=A_4(1423)=-K_t/2\).</li>
+<li>\(\Tr(1243)\) and \(\Tr(1342)\) appear in both, each with \(+\tfrac12\): \(A_4(1243)=A_4(1342)=(K_s+K_t)/2\).</li>
+</ul>
+<p>The first line reproduces (7.8): \(-K_s/2=-i\ang{1}{2}^2\sq{3}{4}^2/(su)\). The colour-ordered calculation needed one diagram; the full-colour route needed two diagrams and a page of group theory to reach the same place. With \(s+t=-u\), the third line is \(i\ang{1}{2}^2\sq{3}{4}^2(t+s)/(stu)=-i\ang{1}{2}^2\sq{3}{4}^2/(st)\). All six amplitudes follow one pattern:</p>
+\[
+A_4(1\,\sigma_2\sigma_3\sigma_4)=\frac{-i\,\ang{1}{2}^2\sq{3}{4}^2}{(\text{product of its two planar channels})}, \tag{7.15}
+\]
+<p>with \(su\) for \((1234)\), \(st\) for \((1243)\) and \(tu\) for \((1324)\). Each ordering has exactly the poles of its own planar diagrams.</p>
+</div>
+
+<p>The full-colour form has a redundancy that the trace form avoids. The Jacobi identity \(c_s-c_t+c_u=0\) (Exercise 7.7) means that "the coefficient of \(c_s\)" is not well defined. We could trade \(c_t\) for \(c_s+\dots\) and shuffle kinematic terms between diagrams. In the trace basis, by contrast, each coefficient is a gauge-invariant colour-ordered amplitude. This is the bookkeeping advantage that Unit 6 promised.</p>
+
+<div class="exercise" id="ex-7-6"><p class="box-title">Exercise 7.6 <span class="tag">two structure constants make a trace</span></p>
+<p>Prove (7.13). Use \(f^{abc}=-\tfrac{i}{\sqrt2}\Tr(\Tt^a[\Tt^b,\Tt^c])\) and the SU(N) Fierz identity \((\Tt^e)_i{}^j(\Tt^e)_k{}^l=\delta_i^l\delta_k^j-\tfrac1N\delta_i^j\delta_k^l\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>By cyclicity, \(\Tr(A[B,C])=\Tr(ABC)-\Tr(ACB)=\Tr(ABC)-\Tr(BAC)=\Tr([A,B]C)\). So \(f^{a_1a_2e}=-\tfrac{i}{\sqrt2}\Tr([\Tt^{a_1},\Tt^{a_2}]\Tt^e)\) and \(f^{ea_3a_4}=-\tfrac{i}{\sqrt2}\Tr(\Tt^e[\Tt^{a_3},\Tt^{a_4}])\). The Fierz identity, contracted with any matrices \(X\) and \(Y\), gives \(\sum_e\Tr(X\Tt^e)\Tr(\Tt^eY)=\Tr(XY)-\tfrac1N\Tr X\,\Tr Y\). Here \(X\) and \(Y\) are commutators, which are traceless, so</p>
+\[
+f^{a_1a_2e}f^{ea_3a_4}=\Big(-\tfrac{i}{\sqrt2}\Big)^2\Tr\big([\Tt^{a_1},\Tt^{a_2}][\Tt^{a_3},\Tt^{a_4}]\big)=-\tfrac12\Tr\big([\Tt^{a_1},\Tt^{a_2}][\Tt^{a_3},\Tt^{a_4}]\big).
+\]
+<p>The verification script checks this for all \(8^4\) SU(3) label sets.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-7"><p class="box-title">Exercise 7.7 <span class="tag">Jacobi from traces</span></p>
+<p>Expand \(c_u=-\tfrac12\Tr([\Tt^{a_1},\Tt^{a_4}][\Tt^{a_2},\Tt^{a_3}])\) like (7.14), and show \(c_s-c_t+c_u=0\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(\Tr([1,4][2,3])=\Tr(1423)-\Tr(1432)-\Tr(4123)+\Tr(4132)\), and cyclicity turns the last two into \(\Tr(1234)\) and \(\Tr(1324)\). So \(c_u=-\tfrac12[\Tr(1423)-\Tr(1432)-\Tr(1234)+\Tr(1324)]\). Adding up \(-2(c_s-c_t+c_u)\), each of the six traces appears twice with opposite signs:</p>
+<ul>
+<li>\(\Tr(1234)\): \(+1\) from \(c_s\) and \(-1\) from \(c_u\);</li>
+<li>\(\Tr(1243)\): \(-1\) from \(c_s\) and \(+1\) from \(-c_t\);</li>
+<li>\(\Tr(1342)\): \(-1\) and \(+1\);</li>
+<li>\(\Tr(1432)\): \(+1\) and \(-1\);</li>
+<li>\(\Tr(1324)\): \(-1\) and \(+1\);</li>
+<li>\(\Tr(1423)\): \(-1\) and \(+1\).</li>
+</ul>
+<p>The sum is zero. This is the Jacobi identity \(f^{a_1a_2e}f^{ea_3a_4}-f^{a_1a_3e}f^{ea_2a_4}+f^{a_1a_4e}f^{ea_2a_3}=0\), here following from the associativity of matrix multiplication.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-8"><p class="box-title">Exercise 7.8 <span class="tag">reflection and photon decoupling from Example 7.3</span></p>
+<p>Using Example 7.3, check (a) the reflection relation \(A_4(1\,\sigma_2\sigma_3\sigma_4)=A_4(1\,\sigma_4\sigma_3\sigma_2)\) and (b) the U(1) decoupling identity \(A_4(1234)+A_4(1342)+A_4(1423)=0\), both in terms of \(K_s,K_t\) and with (7.15).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The reflected pairs are \((1234)\leftrightarrow(1432)\), \((1243)\leftrightarrow(1342)\) and \((1324)\leftrightarrow(1423)\). Each pair came out of Example 7.3 with the same value.</p>
+<p>(b) \(-\tfrac12K_s+\tfrac12(K_s+K_t)-\tfrac12K_t=0\). With (7.15), the sum is \(-i\ang{1}{2}^2\sq{3}{4}^2\big(\tfrac1{su}+\tfrac1{st}+\tfrac1{tu}\big)=-i\ang{1}{2}^2\sq{3}{4}^2\,\tfrac{t+u+s}{stu}=0\). This is the same \(s+t+u=0\) that made \(K_s+K_t\) collapse to a single channel product.</p>
+</details>
+</div>
+
+<h2 id="s7-4" data-short="7.4 All four-gluon amplitudes">7.4 All four-gluon helicity amplitudes</h2>
+<p>There are \(2^4=16\) helicity configurations. By (7.4) and the parity relation below, the ten with zero, one, three or four minus signs vanish. The six with exactly two minus signs, at positions \(i\) and \(j\), are all given by Parke–Taylor. At four points each also has an anti-MHV form, in terms of the two plus gluons \(k,l\):</p>
+\[
+A_4(1234)=\frac{i\,\ang{i}{j}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}=\frac{i\,\sq{k}{l}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}} . \tag{7.16}
+\]
+<p>The general anti-MHV formula carries a factor \((-1)^n\), which is \(+1\) here. Every four-gluon amplitude is both MHV and anti-MHV. For real momenta \(\abs{\ang{a}{b}}^2=\abs{s_{ab}}\). The denominator then has modulus \(\abs{s_{12}s_{34}}\,\abs{s_{23}s_{41}}=s^2u^2\), so</p>
+\[
+\abs{A_4(1234)}^2=\frac{s_{ij}^4}{s^2u^2},\qquad
+\abs{A_4(1342)}^2=\frac{s_{ij}^4}{s^2t^2},\qquad
+\abs{A_4(1423)}^2=\frac{s_{ij}^4}{t^2u^2}. \tag{7.17}
+\]
+
+<table class="center">
+<tr><th>all-incoming labels</th><th>physical process</th><th>\(\abs{A_4(1234)}^2\)</th></tr>
+<tr><td>\(1^-2^-3^+4^+\), \(1^+2^+3^-4^-\)</td><td>\(g^-g^-\to g^-g^-\), \(g^+g^+\to g^+g^+\)</td><td>\(s^2/u^2\)</td></tr>
+<tr><td>\(1^-2^+3^-4^+\), \(1^+2^-3^+4^-\)</td><td>\(g^-g^+\to g^+g^-\), \(g^+g^-\to g^-g^+\)</td><td>\(t^4/(s^2u^2)\)</td></tr>
+<tr><td>\(1^-2^+3^+4^-\), \(1^+2^-3^-4^+\)</td><td>\(g^-g^+\to g^-g^+\), \(g^+g^-\to g^+g^-\)</td><td>\(u^2/s^2\)</td></tr>
+</table>
+
+<div class="box note" id="note-7-4"><p class="box-title">Note <span class="tag">reading helicity labels</span></p>
+<p>Our labels are helicities of <em>incoming</em> particles. An outgoing gluon of physical helicity \(h\) is written as incoming with \(-h\). That is why \(1^-2^-3^+4^+\) is the helicity-conserving process \(g^-g^-\to g^-g^-\). In this language the four-gluon selection rule says that the outgoing helicities are a rearrangement of the incoming ones. Dixon and Elvang–Huang label all particles as outgoing. Their \(A(1^-2^-3^+4^+)\) is given by the same Parke–Taylor formula, but read physically it is the parity image of ours. Crossing 1 and 2 into the initial state flips their labels and gives \(g^+g^+\to g^+g^+\).</p>
+</div>
+
+<div class="box theorem" id="thm-7-3"><p class="box-title">Theorem 7.3 <span class="tag">parity and complex conjugation</span></p>
+<p>For real momenta and real reference momenta,</p>
+\[
+A_n(-h_1,\dots,-h_n)=-\,A_n(h_1,\dots,h_n)^* . \tag{7.18}
+\]
+</div>
+<div class="proof"><p class="box-title">Proof</p>
+<p>Count the factors of \(i\) in a tree diagram with \(V\) vertices and \(V-1\) propagators. Each vertex in (7.1) contributes \(i\) and each propagator \(-i\), so the diagram is \(i^V(-i)^{V-1}=i\) times a function \(F\) built with real coefficients from the momenta and polarization vectors. For real momenta and references, \(\eps_+^*=\eps_-\) (Unit 4). Hence \(A(-h)=iF(\eps_{-h})=iF(\eps_h)^*=-\big(iF(\eps_h)\big)^*=-A(h)^*\).</p>
+</div>
+<p>The script checks (7.18) for every helicity configuration with \(n=4,\dots,7\). In bracket language it is the statement that, for real momenta, \(\sq{a}{b}=-\ang{a}{b}^*\) when \(a,b\) have the same sign of energy and \(\sq{a}{b}=+\ang{a}{b}^*\) otherwise. Conjugation swaps angles and squares, and the signs keep track of which particles were crossed.</p>
+
+<div class="box example" id="eg-7-4"><p class="box-title">Example 7.4 <span class="tag">\(A_4(1^+2^+3^-4^-)\) from \(A_4(1^-2^-3^+4^+)\)</span></p>
+<p>Gluons 1 and 2 are the incoming beams (positive energy). Gluons 3 and 4 are outgoing, so as incoming momenta they have negative energy. Then \(\ang{1}{2}^*=-\sq{1}{2}\) and \(\ang{3}{4}^*=-\sq{3}{4}\) (same sign of energy), while \(\ang{2}{3}^*=\sq{2}{3}\) and \(\ang{4}{1}^*=\sq{4}{1}\) (opposite signs). Conjugate (7.9):</p>
+\[
+A_4(1^-2^-3^+4^+)^*=\frac{-i\,(\ang{1}{2}^*)^3}{\ang{2}{3}^*\ang{3}{4}^*\ang{4}{1}^*}=\frac{-i\,(-1)^3\sq{1}{2}^3}{\sq{2}{3}\,(-\sq{3}{4})\,\sq{4}{1}}=\frac{-i\,\sq{1}{2}^3}{\sq{2}{3}\sq{3}{4}\sq{4}{1}} .
+\]
+<p>So \(-A_4(1^-2^-3^+4^+)^*=i\sq{1}{2}^4/(\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1})\). By (7.16) this is exactly \(A_4(1^+2^+3^-4^-)\), whose plus gluons are 1 and 2. The two signs of (7.18), the \(-\) in front and the \(-1\) from conjugating \(i\), are both needed. Without them the answer would be off by a sign that matters when orderings are added inside the colour sum.</p>
+</div>
+
+<p><b>Orderings.</b> For each helicity configuration there are six orderings with leg 1 first. Reflection \(A_n(1\cdots n)=(-1)^nA_n(n\cdots1)\) pairs them up, and U(1) decoupling relates the three pairs: \(A_4(1234)+A_4(1342)+A_4(1423)=0\) (Unit 6). That leaves two independent orderings, the \((n-2)!\) of Kleiss and Kuijf. Equation (7.15) shows more: \(u\,A_4(1234)=t\,A_4(1342)\), a relation with kinematic coefficients that leaves a single independent amplitude. This is the simplest case of the BCJ relations of Unit 12.</p>
+
+<div class="exercise" id="ex-7-9"><p class="box-title">Exercise 7.9 <span class="tag">MHV equals anti-MHV at four points</span></p>
+<p>Prove the second equality in (7.16) for \(1^-2^-3^+4^+\): \(\ang{1}{2}^3/(\ang{2}{3}\ang{3}{4}\ang{4}{1})=\sq{3}{4}^3/(\sq{1}{2}\sq{2}{3}\sq{4}{1})\).</p>
+<details class="hint"><summary>Hint</summary><p>Cross-multiply, cancel one factor of \(s\) on each side, and use \(\sum_k\ang{1}{k}\sq{k}{3}=0\) and \(\sum_k\ang{2}{k}\sq{k}{4}=0\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>Cross-multiplying, we need \(\ang{1}{2}^3\sq{1}{2}\sq{2}{3}\sq{4}{1}=\sq{3}{4}^3\ang{2}{3}\ang{3}{4}\ang{4}{1}\). Now \(\ang{1}{2}\sq{1}{2}=-s\) and \(\sq{3}{4}\ang{3}{4}=-s\), so this reduces to</p>
+\[
+\ang{1}{2}^2\sq{2}{3}\sq{4}{1}=\big(\ang{4}{1}\sq{3}{4}\big)\big(\ang{2}{3}\sq{3}{4}\big).
+\]
+<p>Momentum conservation gives \(\ang{1}{2}\sq{2}{3}+\ang{1}{4}\sq{4}{3}=0\), i.e. \(\ang{4}{1}\sq{3}{4}=\ang{1}{4}\sq{4}{3}=-\ang{1}{2}\sq{2}{3}\). It also gives \(\ang{2}{1}\sq{1}{4}+\ang{2}{3}\sq{3}{4}=0\), i.e. \(\ang{2}{3}\sq{3}{4}=\ang{1}{2}\sq{1}{4}=-\ang{1}{2}\sq{4}{1}\). The right side is then \((-\ang{1}{2}\sq{2}{3})(-\ang{1}{2}\sq{4}{1})\), which equals the left side. Try it with Tool 7.2: put <code>i*[34]^4/([12][23][34][41])</code> on the right.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-10"><p class="box-title">Exercise 7.10 <span class="tag">U(1) decoupling from Schouten</span></p>
+<p>Show that \(A_4(1234)+A_4(1342)+A_4(1423)=0\) for any MHV configuration, directly from (7.16).</p>
+<details class="solution"><summary>Solution</summary>
+<p>The numerator \(i\ang{i}{j}^4\) is common, so we need the sum of the three denominators' inverses to vanish. Let \(P=\ang{1}{2}\ang{1}{3}\ang{1}{4}\ang{2}{3}\ang{2}{4}\ang{3}{4}\). Then</p>
+\[
+\begin{gathered}
+\frac{1}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1}}=-\frac{\ang{1}{3}\ang{2}{4}}{P},\qquad
+\frac{1}{\ang{1}{3}\ang{3}{4}\ang{4}{2}\ang{2}{1}}=\frac{\ang{1}{4}\ang{2}{3}}{P},\\[4pt]
+\frac{1}{\ang{1}{4}\ang{4}{2}\ang{2}{3}\ang{3}{1}}=\frac{\ang{1}{2}\ang{3}{4}}{P}.
+\end{gathered}
+\]
+<p>(Count the sign flips needed to bring each bracket into the order of \(P\): one, two and two.) The sum is \((\ang{1}{2}\ang{3}{4}-\ang{1}{3}\ang{2}{4}+\ang{1}{4}\ang{2}{3})/P\). Since \(-\ang{1}{3}\ang{2}{4}=\ang{1}{3}\ang{4}{2}\), the numerator is the Schouten combination \(\ang{1}{2}\ang{3}{4}+\ang{1}{3}\ang{4}{2}+\ang{1}{4}\ang{2}{3}=0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-11"><p class="box-title">Exercise 7.11 <span class="tag">numbers at 60°</span></p>
+<p>Take \(\sqrt s=2\) and \(\theta=60^\circ\). Find \(t\) and \(u\), then \(\abs{A_4(1^-2^-3^+4^+)}^2\), \(\abs{A_4(1^-2^+3^-4^+)}^2\) and \(\abs{A_4(1^-2^+3^+4^-)}^2\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(s=4\), \(t=-\tfrac42(1-\tfrac12)=-1\) and \(u=-\tfrac42(1+\tfrac12)=-3\), so \(s+t+u=0\). From the table: \(s^2/u^2=16/9\), \(t^4/(s^2u^2)=1/(16\cdot9)=1/144\) and \(u^2/s^2=9/16\). Each is dimensionless, so the choice \(\sqrt s=2\) drops out. The helicity-flip configuration \(1^-2^+3^-4^+\), in which the outgoing gluon 3 carries the helicity of the incoming gluon 2, is suppressed at small angles. Its \(\abs{A}^2\propto t^4\) vanishes in the forward direction \(t\to0\).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-12"><p class="box-title">Exercise 7.12 <span class="tag">parity, by brackets</span></p>
+<p>Use the conjugation rules of Example 7.4 to show \(A_4(1^+2^-3^+4^-)=-A_4(1^-2^+3^-4^+)^*\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(A_4(1^-2^+3^-4^+)=i\ang{1}{3}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{1})\). Gluons 1 and 3 have opposite signs of energy, so \(\ang{1}{3}^*=\sq{1}{3}\). Also \(\ang{1}{2}^*=-\sq{1}{2}\), \(\ang{3}{4}^*=-\sq{3}{4}\), \(\ang{2}{3}^*=\sq{2}{3}\) and \(\ang{4}{1}^*=\sq{4}{1}\). Then</p>
+\[
+-A^*=-\frac{-i\,\sq{1}{3}^4}{(-\sq{1}{2})\sq{2}{3}(-\sq{3}{4})\sq{4}{1}}=\frac{i\,\sq{1}{3}^4}{\sq{1}{2}\sq{2}{3}\sq{3}{4}\sq{4}{1}},
+\]
+<p>which is the anti-MHV form (7.16) for plus gluons \(1,3\), i.e. \(A_4(1^+2^-3^+4^-)\).</p>
+</details>
+</div>
+
+<h2 id="s7-5" data-short="7.5 gg → gg">7.5 The cross section for \(gg\to gg\)</h2>
+<p>An experiment does not measure helicities or colours of the incoming gluons, nor resolve those of the outgoing ones. The quantity that enters the cross section is</p>
+\[
+\langle\abs{\M}^2\rangle=\frac{1}{4}\cdot\frac{1}{64}\sum_{\text{helicities}}\ \sum_{\text{colours}}\abs{\M}^2,
+\]
+<p>where \(\tfrac14\) averages over the two helicities of each beam and \(\tfrac1{64}=1/(N^2-1)^2\) over their colours. Schwartz §27.3 obtains it from the full-colour amplitude (7.12). We do the same calculation in the colour-ordered language, in two independent steps.</p>
+
+<p><b>Step 1: helicities.</b> For each ordering, sum (7.17) over the six non-zero helicity configurations. The minus pairs \(\{1,2\}\) and \(\{3,4\}\) both give \(s_{ij}^4=s^4\), \(\{1,3\}\) and \(\{2,4\}\) give \(t^4\), and \(\{1,4\}\) and \(\{2,3\}\) give \(u^4\):</p>
+\[
+\begin{gathered}
+\sum_h\abs{A_4(1234)}^2=\frac{2(s^4+t^4+u^4)}{s^2u^2},\\
+\sum_h\abs{A_4(1342)}^2=\frac{2(s^4+t^4+u^4)}{s^2t^2},\\
+\sum_h\abs{A_4(1423)}^2=\frac{2(s^4+t^4+u^4)}{t^2u^2}.
+\end{gathered} \tag{7.19}
+\]
+
+<div class="tool" id="tool-7-3"><div class="tool-head"><span>Tool 7.3 · Helicity sum for \(A_4(1234)\)</span><span class="hint-text">the right side is (7.19); edit it to the \(A_4(1342)\) version by hand</span></div><div class="tool-body" data-tool="calc" data-n="4" data-kin="real" data-lhs="abs(A(--++))^2+abs(A(-+-+))^2+abs(A(-++-))^2+abs(A(+--+))^2+abs(A(+-+-))^2+abs(A(++--))^2" data-rhs="2*(s12^4+s13^4+s14^4)/(s12^2*s14^2)"></div></div>
+
+<p><b>Step 2: colours.</b> The colour sum of \(\abs{\M}^2\) needs the colour matrix of the six orderings,</p>
+\[
+C_{\sigma\tau}=\sum_{a_1,\dots,a_4}\Tr(\sigma)\,\Tr(\tau)^*,\qquad
+\sum_{\text{colours}}\abs{\M}^2=g^4\sum_{\sigma,\tau}C_{\sigma\tau}\,A_4(\sigma)A_4(\tau)^* .
+\]
+<p>For SU(N) with \(\Tr(\Tt^a\Tt^b)=\delta^{ab}\), the Fierz identity gives three distinct entries (computed in <a href="unit-06.html">Unit 6</a>):</p>
+\[
+\begin{gathered}
+C_{\sigma\sigma}=\frac{(N^2-1)(N^4-3N^2+3)}{N^2},\qquad
+C_{\sigma\sigma^R}=\frac{(N^2-1)(N^2+3)}{N^2},\\
+C_{\sigma\tau}=\frac{(N^2-1)(3-N^2)}{N^2}\ \ \text{otherwise},
+\end{gathered} \tag{7.20}
+\]
+<p>where \(\sigma^R\) is the reflection of \(\sigma\). For SU(3) these are \(152/3\), \(32/3\) and \(-16/3\).</p>
+
+<div class="box derive" id="der-7-2"><p class="box-title">Derivation 7.2 · fill in the blanks <span class="tag">the colour sum collapses</span></p>
+<p>Write \(a=A_4(1234)\), \(b=A_4(1342)\), \(c=A_4(1423)\). By reflection, the other three orderings have the same values, so \(\M/g^2=\sum_{X}P_X\,X\), where \(P_a=\Tr(1234)+\Tr(1432)\) and so on are paired traces. The colour sums of the paired traces are \(\sum_{\rm col}\abs{P_X}^2=2C_{\sigma\sigma}+2C_{\sigma\sigma^R}\equiv G_d\), which for SU(N) is <span class="blank">\(2(N^2-1)(N^4-2N^2+6)/N^2\)</span>, and \(\sum_{\rm col}P_XP_Y^*=4\,C_{\sigma\tau}\equiv G_o\) for \(X\neq Y\). For SU(3), \(G_d=\) <span class="blank">\(368/3\)</span> and \(G_o=\) <span class="blank">\(-64/3\)</span>. So</p>
+\[
+\frac{1}{g^4}\sum_{\rm col}\abs{\M}^2=G_d\big(\abs{a}^2+\abs{b}^2+\abs{c}^2\big)+G_o\sum_{X\neq Y}X\,Y^* .
+\]
+<p>The cross terms look unpleasant, but U(1) decoupling \(a+b+c=0\) gives \(0=\abs{a+b+c}^2=\sum\abs{X}^2+\sum_{X\neq Y}XY^*\), so \(\sum_{X\neq Y}XY^*=\) <span class="blank">\(-(\abs{a}^2+\abs{b}^2+\abs{c}^2)\)</span>. The colour sum becomes \((G_d-G_o)(\abs{a}^2+\abs{b}^2+\abs{c}^2)\), with \(G_d-G_o=\) <span class="blank">\(2N^2(N^2-1)\)</span>, which is \(144\) for SU(3):</p>
+\[
+\begin{aligned}
+\sum_{\text{colours}}\abs{\M_4}^2&=2g^4N^2(N^2-1)\\
+&\quad\times\Big(\abs{A_4(1234)}^2+\abs{A_4(1342)}^2+\abs{A_4(1423)}^2\Big).
+\end{aligned} \tag{7.21}
+\]
+<p>Equivalently, \(g^4N^2(N^2-1)\) times the sum over all six orderings. Now add the helicity sums (7.19). The three denominators combine as \(\tfrac{1}{s^2u^2}+\tfrac1{s^2t^2}+\tfrac1{t^2u^2}=\) <span class="blank">\(\tfrac{s^2+t^2+u^2}{s^2t^2u^2}\)</span>, so</p>
+\[
+\begin{aligned}
+\langle\abs{\M}^2\rangle&=\frac{144}{256}\cdot\frac{2(s^4+t^4+u^4)(s^2+t^2+u^2)}{s^2t^2u^2}\,g^4\\
+&=\frac92\,g^4\Big(3-\frac{tu}{s^2}-\frac{su}{t^2}-\frac{st}{u^2}\Big).
+\end{aligned} \tag{7.22}
+\]
+<p>The last step uses the identity of Exercise 7.14. Equation (7.22) is the classic result: Schwartz's §27.3 answer, and the \(gg\to gg\) entry of the standard QCD table (Ellis–Stirling–Webber, Table 7.1).</p>
+</div>
+
+<div class="box note" id="note-7-5"><p class="box-title">Note <span class="tag">where the factor 2 lives</span></p>
+<p>The colour sum (7.21) is often quoted as "\(g^4N^2(N^2-1)\sum\abs{A}^2\)". That is correct only if the sum runs over all \((n-1)!=6\) orderings with leg 1 fixed. Summed over the three reflection-inequivalent orderings, as in (7.21), it needs the explicit factor 2. Our verification script checks (7.21) and (7.22) against a brute-force sum over all \(8^4\) colour labels and all 16 helicities of the full-colour Feynman diagrams of §7.3.</p>
+</div>
+
+<p><b>Angular dependence.</b> In the centre-of-mass frame, \(t=-\tfrac s2(1-\cos\theta)\) and \(u=-\tfrac s2(1+\cos\theta)\). With \(e_2=st+tu+us\) and \(e_3=stu\), the bracket in (7.22) is \(-e_2^3/e_3^2\) (Exercise 7.14). Here \(e_2=-\tfrac{s^2}{4}(3+\cos^2\theta)\) and \(e_3=\tfrac{s^3}{4}\sin^2\theta\). So the whole angular dependence is a single closed form:</p>
+\[
+\langle\abs{\M}^2\rangle=\frac98\,g^4\,\frac{(3+\cos^2\theta)^3}{\sin^4\theta} . \tag{7.23}
+\]
+<table class="center">
+<tr><th>\(\theta\)</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+<tr><td>\(\langle\abs{\M}^2\rangle/g^4\)</td><td>949.2</td><td>192.9</td><td>68.66</td><td>30.375</td></tr>
+</table>
+<p>The distribution is symmetric under \(\theta\to\pi-\theta\), because the two final gluons are identical. It is smallest at \(90^\circ\) and blows up in the forward and backward directions, where the \(t\)- or \(u\)-channel gluon goes on shell (Exercise 7.15).</p>
+
+<div class="box example" id="eg-7-5"><p class="box-title">Example 7.5 <span class="tag">gluon scattering at 90°</span></p>
+<p>At \(\theta=90^\circ\), \(t=u=-s/2\), so \(s^4+t^4+u^4=\tfrac98s^4\). The three helicity sums (7.19) are \(2\cdot\tfrac98\cdot4=9\) for \((1234)\), \(9\) for \((1342)\) and \(2\cdot\tfrac98\cdot16=36\) for \((1423)\). The total is 54, and \(\langle\abs{\M}^2\rangle=144\cdot54/256\;g^4=\tfrac{243}{8}g^4=30.375\,g^4\), which agrees with (7.23): \(\tfrac98\cdot27=\tfrac{243}{8}\).</p>
+<p>For a number, take \(\alpha_s=0.118\) at \(\sqrt s=100\) GeV, so \(g^4=(4\pi\alpha_s)^2=2.199\) and \(\langle\abs{\M}^2\rangle=66.8\). For massless \(2\to2\) scattering in the centre-of-mass frame,</p>
+\[
+\frac{d\sigma}{d\Omega}=\frac{\langle\abs{\M}^2\rangle}{64\pi^2 s}=\frac{66.8}{64\pi^2\,(10^4\ {\rm GeV}^2)}=1.06\times10^{-5}\ {\rm GeV}^{-2}=4.12\ {\rm nb/sr},
+\]
+<p>using \(1\ {\rm GeV}^{-2}=0.3894\) mb. This is a large cross section by electroweak standards, which is why jets dominate hadron-collider events. When integrating to a total cross section, integrate over half the sphere only, because the final gluons are identical.</p>
+</div>
+
+<div class="exercise" id="ex-7-13"><p class="box-title">Exercise 7.13 <span class="tag">helicity sum for another ordering</span></p>
+<p>Derive the middle formula of (7.19) from the six non-zero configurations, and evaluate it at \(\theta=60^\circ\), \(s=4\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>For the ordering \((1342)\), the Parke–Taylor denominator is \(\ang{1}{3}\ang{3}{4}\ang{4}{2}\ang{2}{1}\), with modulus \(\abs{t}\abs{s}\abs{t}\abs{s}=s^2t^2\). The numerator \(\abs{\ang{i}{j}}^8=s_{ij}^4\) depends only on the minus pair, not on the ordering. The six two-minus configurations give \(s^4\) twice, \(t^4\) twice and \(u^4\) twice, so the sum is \(2(s^4+t^4+u^4)/(s^2t^2)\). At \(s=4\), \(t=-1\), \(u=-3\): \(2(256+1+81)/(16\cdot1)=676/16=42.25\). The calculator evaluates Feynman diagrams only for the ordering \((1234)\), but you can check one term with brackets: in Tool 7.3 put <code>abs(&lt;12&gt;^4/(&lt;13&gt;&lt;34&gt;&lt;42&gt;&lt;21&gt;))^2</code> on the left and <code>s12^2/s13^2</code> on the right.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-14"><p class="box-title">Exercise 7.14 <span class="tag">a symmetric-function identity</span></p>
+<p>Let \(s+t+u=0\), \(e_2=st+tu+us\), \(e_3=stu\). Show that \(s^2+t^2+u^2=-2e_2\), \(s^4+t^4+u^4=2e_2^2\) and \((tu)^3+(su)^3+(st)^3=e_2^3+3e_3^2\). Deduce</p>
+\[
+\frac{(s^4+t^4+u^4)(s^2+t^2+u^2)}{s^2t^2u^2}=4\Big(3-\frac{tu}{s^2}-\frac{su}{t^2}-\frac{st}{u^2}\Big)=-\frac{4e_2^3}{e_3^2},
+\]
+<p>and the closed form (7.23).</p>
+<details class="solution"><summary>Solution</summary>
+<p>\(s^2+t^2+u^2=(s+t+u)^2-2e_2=-2e_2\). Next, \(s^2t^2+t^2u^2+u^2s^2=e_2^2-2e_3(s+t+u)=e_2^2\), so \(s^4+t^4+u^4=(s^2+t^2+u^2)^2-2e_2^2=2e_2^2\). The left side is therefore \(2e_2^2(-2e_2)/e_3^2=-4e_2^3/e_3^2\).</p>
+<p>For the right side, put \(x=tu\), \(y=su\), \(z=st\). Then \(x+y+z=e_2\), \(xy+yz+zx=stu(s+t+u)=0\) and \(xyz=e_3^2\). So \(x^3+y^3+z^3=(x+y+z)^3-3(x+y+z)(xy+yz+zx)+3xyz=e_2^3+3e_3^2\). Since \(tu/s^2=x^3/e_3^2\), and similarly for the others, \(3-\sum tu/s^2=3-(e_2^3+3e_3^2)/e_3^2=-e_2^3/e_3^2\). Both sides equal \(-4e_2^3/e_3^2\).</p>
+<p>With \(t+u=-s\) and \(tu=\tfrac{s^2}{4}\sin^2\theta\): \(e_2=s(t+u)+tu=-s^2+\tfrac{s^2}4(1-\cos^2\theta)=-\tfrac{s^2}{4}(3+\cos^2\theta)\) and \(e_3=\tfrac{s^3}{4}\sin^2\theta\). So \(-e_2^3/e_3^2=(3+\cos^2\theta)^3/(4\sin^4\theta)\), and \(\tfrac92\) times this is (7.23).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-15"><p class="box-title">Exercise 7.15 <span class="tag">the forward peak</span></p>
+<p>(a) Show that \(\langle\abs{\M}^2\rangle\to72\,g^4/\theta^4\) as \(\theta\to0\), and that this is the \(-\tfrac92 g^4\,su/t^2\) term alone. (b) Compute \(\langle\abs{\M}^2\rangle(30^\circ)/\langle\abs{\M}^2\rangle(90^\circ)\).</p>
+<details class="solution"><summary>Solution</summary>
+<p>(a) From (7.23), \((3+1)^3/\theta^4\cdot\tfrac98=72/\theta^4\). As \(\theta\to0\), \(u\to-s\) and \(t=-\tfrac s2(1-\cos\theta)\approx-s\theta^2/4\). So \(-su/t^2\to s^2/t^2\to16/\theta^4\), and \(\tfrac92\cdot16=72\). The other terms stay finite. This is the \(1/t^2\) of a massless spin-1 exchange in the \(t\)-channel, just like Rutherford scattering, with colour factor \(\tfrac92\) in place of \(e^4\) charges.</p>
+<p>(b) \(\tfrac98(3.75)^3\cdot16\,\big/\,\tfrac98\cdot27=843.75/27=31.25\). The \(t\)-channel pole makes the cross section at \(30^\circ\) more than thirty times that at \(90^\circ\).</p>
+</details>
+</div>
+
+<h2 id="s7-6" data-short="7.6 Five gluons">7.6 Five gluons by hand</h2>
+<p>At five points there are ten colour-ordered diagrams for the ordering \((12345)\). Five are cubic: they have two propagators, in compatible channels \((s_{12},s_{34})\), \((s_{12},s_{45})\), \((s_{23},s_{45})\), \((s_{23},s_{51})\), \((s_{34},s_{51})\). The other five have one four-vertex and a single propagator, one for each two-particle channel. We write \(D(12|34)\) for the cubic diagram with propagators \(1/s_{12}\) and \(1/s_{34}\), where gluon 5 attaches to the middle vertex. For \(1^-2^-3^+4^+5^+\), choose</p>
+\[
+r_1=r_2=p_5,\qquad r_3=r_4=r_5=p_1 . \tag{7.24}
+\]
+<p>The minus references make \(\eps_1\cdot\eps_2=0\) and the plus references kill \(\eps_3\cdot\eps_4\), \(\eps_3\cdot\eps_5\), \(\eps_4\cdot\eps_5\). Mixed products are \(\eps_i^-\cdot\eps_j^+\propto\ang{i}{r_j}\sq{j}{r_i}\), so \(\eps_1\cdot\eps_j=0\) (because \(r_j=p_1\)) and \(\eps_2\cdot\eps_5=0\) (because \(r_2=p_5\)). Only two products survive:</p>
+\[
+\eps_2\cdot\eps_3=\frac{\ang{1}{2}\sq{5}{3}}{\ang{1}{3}\sq{2}{5}},\qquad
+\eps_2\cdot\eps_4=\frac{\ang{1}{2}\sq{5}{4}}{\ang{1}{4}\sq{2}{5}} . \tag{7.25}
+\]
+<p>Both contain \(\eps_2\). That kills two classes of diagrams at once.</p>
+<ul>
+<li><b>Every four-vertex diagram vanishes.</b> The four-vertex contracts its four lines pairwise with metrics, so every term of such a diagram contains two dot products \(\eps_a\cdot\eps_b\) and \(\eps_c\cdot\eps_d\) with no leg in common. (One of them may sit inside the current of the three-vertex.) Two disjoint non-zero products do not exist here.</li>
+<li><b>Every diagram with an \(s_{51}\) propagator vanishes.</b> The three-vertex joining legs 5 and 1 gives the current \(\eps_1(\eps_5\cdot p_1)-\eps_5(\eps_1\cdot p_5)\), up to a factor, plus a term \(\propto\eps_1\cdot\eps_5\). All three factors are zero, by \(r_5=p_1\), \(r_1=p_5\) and (7.25). The current vanishes as a vector.</li>
+</ul>
+<p>Three diagrams survive, shown in Figure 7.3.</p>
+
+<figure class="fig" id="fig-7-3">
+<div data-tool="feyn" data-spec='{"w":170,"h":168,"n":{"p1":[18,28],"p2":[18,122],"a":[52,75],"m":[85,75],"b":[118,75],"p3":[152,122],"p4":[152,28],"p5":[85,20]},"e":[["p1","a","g"],["p2","a","g"],["a","m","g"],["m","p5","g"],["m","b","g"],["b","p3","g"],["b","p4","g"]],"dot":["a","m","b"],"t":[["1^-",10,24],["2^-",10,136],["3^+",160,136],["4^+",160,24],["5^+",99,20],["D(12|34)",85,162]]}'></div>
+<div data-tool="feyn" data-spec='{"w":170,"h":168,"n":{"p1":[18,28],"p2":[18,122],"a":[52,75],"m":[85,75],"b":[118,75],"p4":[152,122],"p5":[152,28],"p3":[85,130]},"e":[["p1","a","g"],["p2","a","g"],["a","m","g"],["m","p3","g"],["m","b","g"],["b","p4","g"],["b","p5","g"]],"dot":["a","m","b"],"t":[["1^-",10,24],["2^-",10,136],["3^+",99,140],["4^+",160,136],["5^+",160,24],["D(12|45)",85,162]]}'></div>
+<div data-tool="feyn" data-spec='{"w":170,"h":168,"n":{"p2":[18,28],"p3":[18,122],"a":[52,75],"m":[85,75],"b":[118,75],"p4":[152,122],"p5":[152,28],"p1":[85,20]},"e":[["p2","a","g"],["p3","a","g"],["a","m","g"],["m","p1","g"],["m","b","g"],["b","p4","g"],["b","p5","g"]],"dot":["a","m","b"],"t":[["2^-",10,24],["3^+",10,136],["4^+",160,136],["5^+",160,24],["1^-",99,20],["D(23|45)",85,162]]}'></div>
+<figcaption><b>Figure 7.3</b> The three diagrams of \(A_5(1^-2^-3^+4^+5^+)\) that survive the references (7.24). In each, the legs run \(1,2,3,4,5\) counterclockwise. The other seven diagrams (the five with a four-vertex and the cubic diagrams \(D(23|51)\), \(D(34|51)\)) vanish.</figcaption>
+</figure>
+
+<p>A few dot products appear repeatedly. From \(\eps^-(p;r)\cdot k=\ang{p}{k}\sq{k}{r}/(\sqrt2\sq{p}{r})\) and \(\eps^+(p;r)\cdot k=\ang{r}{k}\sq{k}{p}/(\sqrt2\ang{r}{p})\),</p>
+\[
+\eps_1\cdot p_2=\frac{\ang{1}{2}\sq{2}{5}}{\sqrt2\,\sq{1}{5}},\qquad
+\eps_j\cdot p_k=\frac{\ang{1}{k}\sq{k}{j}}{\sqrt2\,\ang{1}{j}}\quad(j=3,4,5). \tag{7.26}
+\]
+<p>The currents of two external gluons are \(J_{ij}=i\sqrt2\,[\eps_j(\eps_i\cdot p_j)-\eps_i(\eps_j\cdot p_i)]+\tfrac{i}{\sqrt2}(\eps_i\cdot\eps_j)(p_i-p_j)\). They are conserved, \((p_i+p_j)\cdot J_{ij}=0\), when both gluons are on shell. We also need momentum conservation in the form \(\sum_k\ang{a}{k}\sq{k}{b}=0\).</p>
+
+<div class="box example" id="eg-7-6"><p class="box-title">Example 7.6 <span class="tag">the diagram \(D(12|34)\)</span></p>
+<p>The middle vertex joins the line of momentum \(P=p_1+p_2\), the line of momentum \(Q=p_3+p_4\) and gluon 5, in that cyclic order. Here \(\eps_5\cdot J_{12}=\eps_5\cdot J_{34}=0\), because \(\eps_5\) has a zero product with every other polarization. So only the term of the vertex that contracts \(J_{12}\) with \(J_{34}\) survives. Up to the vertex factor \(i/\sqrt2\), it gives \((J_{12}\cdot J_{34})\,\eps_5\cdot(P-Q)\), and \(\eps_5\cdot(P-Q)=2\,P\cdot\eps_5\) because \(Q=-P-p_5\) and \(\eps_5\cdot p_5=0\). With the two propagators,</p>
+\[
+D(12|34)=-\frac{\sqrt2\,i}{s_{12}s_{34}}\,(P\cdot\eps_5)\,(J_{12}\cdot J_{34}) .
+\]
+<p>Now evaluate the pieces. \(P\cdot\eps_5=p_2\cdot\eps_5=\ang{1}{2}\sq{2}{5}/(\sqrt2\ang{1}{5})\). In \(J_{12}\cdot J_{34}\), every term with \(\eps_1\) dotted into a plus polarization dies, which leaves</p>
+\[
+J_{12}\cdot J_{34}=-2(\eps_1\cdot p_2)\Big[(\eps_3\cdot p_4)(\eps_2\cdot\eps_4)-(\eps_4\cdot p_3)(\eps_2\cdot\eps_3)\Big].
+\]
+<p>Insert (7.25) and (7.26). The bracket becomes \(\frac{\ang{1}{2}\sq{4}{3}}{\sqrt2\sq{2}{5}\ang{1}{3}\ang{1}{4}}\big(\ang{1}{4}\sq{5}{4}+\ang{1}{3}\sq{5}{3}\big)\). Momentum conservation \(\sum_k\ang{1}{k}\sq{k}{5}=0\) turns the last factor into \(\ang{1}{2}\sq{2}{5}\), so the bracket is \(\ang{1}{2}^2\sq{4}{3}/(\sqrt2\ang{1}{3}\ang{1}{4})\) and</p>
+\[
+J_{12}\cdot J_{34}=-\frac{\ang{1}{2}^3\sq{2}{5}\sq{4}{3}}{\sq{1}{5}\ang{1}{3}\ang{1}{4}} .
+\]
+<p>Putting it together with \(s_{12}=\ang{1}{2}\sq{2}{1}\) and \(s_{34}=\ang{3}{4}\sq{4}{3}\),</p>
+\[
+D(12|34)=\frac{i\,\ang{1}{2}^3\sq{2}{5}^2}{\ang{1}{3}\ang{1}{4}\ang{1}{5}\sq{1}{5}\sq{2}{1}\ang{3}{4}} . \tag{7.27}
+\]
+<p>It has poles at \(\ang{1}{3}\), \(\ang{1}{4}\) and \(\sq{1}{5}\), which depend on the references, and none of them is a physical singularity of the amplitude.</p>
+</div>
+
+<p>The other two diagrams are Exercises 7.16 and 7.17:</p>
+\[
+\begin{aligned}
+D(12|45)&=-\frac{i\,\ang{1}{2}^3\sq{2}{3}\sq{2}{5}}{\ang{1}{3}\ang{1}{4}\ang{1}{5}\sq{1}{5}\sq{2}{1}\ang{4}{5}},\\
+D(23|45)&=-\frac{i\,\ang{1}{2}^3\sq{4}{5}}{\ang{1}{3}\ang{1}{5}\sq{1}{5}\ang{2}{3}\ang{4}{5}} .
+\end{aligned} \tag{7.28}
+\]
+
+<div class="box derive" id="der-7-3"><p class="box-title">Derivation 7.3 · fill in the blanks <span class="tag">three diagrams make Parke–Taylor</span></p>
+<p>First add \(D(12|34)\) and \(D(12|45)\). They share the prefactor \(i\ang{1}{2}^3\sq{2}{5}/(\ang{1}{3}\ang{1}{4}\ang{1}{5}\sq{1}{5}\sq{2}{1})\), times \(\sq{2}{5}/\ang{3}{4}-\sq{2}{3}/\ang{4}{5}\). Over a common denominator the numerator is \(\ang{4}{5}\sq{2}{5}-\ang{3}{4}\sq{2}{3}\), and momentum conservation \(\sum_k\ang{4}{k}\sq{k}{2}=0\) turns it into <span class="blank">\(\ang{4}{1}\sq{1}{2}\)</span>. The factors \(\ang{4}{1}/\ang{1}{4}\) and \(\sq{1}{2}/\sq{2}{1}\) are each \(-1\), so the spurious pole <span class="blank">\(\ang{1}{4}\)</span> cancels, along with the \(s_{12}\) pole factor \(\sq{2}{1}\):</p>
+\[
+D(12|34)+D(12|45)=\frac{i\,\ang{1}{2}^3\sq{2}{5}}{\ang{1}{3}\ang{1}{5}\sq{1}{5}\ang{3}{4}\ang{4}{5}} .
+\]
+<p>Now add \(D(23|45)\). The common factor is \(i\ang{1}{2}^3/(\ang{1}{3}\ang{1}{5}\sq{1}{5}\ang{4}{5})\), times \(\sq{2}{5}/\ang{3}{4}-\sq{4}{5}/\ang{2}{3}\), whose numerator \(\ang{2}{3}\sq{2}{5}-\ang{3}{4}\sq{4}{5}\) equals <span class="blank">\(\ang{3}{1}\sq{1}{5}\)</span> by \(\sum_k\ang{3}{k}\sq{k}{5}=0\). This cancels both remaining spurious poles \(\ang{1}{3}\) and \(\sq{1}{5}\):</p>
+\[
+\begin{aligned}
+A_5(1^-2^-3^+4^+5^+)&=\frac{i\,\ang{1}{2}^3\ang{3}{1}}{\ang{1}{3}\ang{1}{5}\ang{2}{3}\ang{3}{4}\ang{4}{5}}\\
+&=\frac{i\,\ang{1}{2}^4}{\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1}} .
+\end{aligned} \tag{7.29}
+\]
+<p>This is the Parke–Taylor formula for \(n=5\). All three diagrams depend on the references, but their sum does not.</p>
+</div>
+
+<div class="tool" id="tool-7-4"><div class="tool-head"><span>Tool 7.4 · Five-gluon diagrams</span><span class="hint-text">compare the "§7.6" preset with "default": the diagrams change, the sum does not</span></div><div class="tool-body" data-tool="u07-diagrams" data-n="5"></div></div>
+
+<div class="exercise" id="ex-7-16"><p class="box-title">Exercise 7.16 <span class="tag">the diagram \(D(12|45)\)</span></p>
+<p>Gluon 3 attaches to the middle vertex, between \(P=p_1+p_2\) and \(Q=p_4+p_5\). (a) Show \(\eps_3\cdot J_{45}=0\) and</p>
+\[
+D(12|45)=-\frac{\sqrt2\,i}{s_{12}s_{45}}\Big[(J_{12}\cdot J_{45})(Q\cdot\eps_3)-(J_{12}\cdot\eps_3)(p_3\cdot J_{45})\Big].
+\]
+<p>(b) Evaluate it and confirm (7.28).</p>
+<details class="hint"><summary>Hint</summary><p>Write the bracket as \((\eps_1\cdot p_2)(T_1+T_2)\), with \(T_1=2(\eps_2\cdot\eps_4)(\eps_5\cdot p_4)(Q\cdot\eps_3)\) and \(T_2=2(\eps_2\cdot\eps_3)[(\eps_5\cdot p_3)(\eps_4\cdot p_5)-(\eps_4\cdot p_3)(\eps_5\cdot p_4)]\).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) \(J_{45}=i\sqrt2[\eps_5(\eps_4\cdot p_5)-\eps_4(\eps_5\cdot p_4)]\) is a combination of \(\eps_4\) and \(\eps_5\), both of which have zero product with \(\eps_3\). The vertex, in cyclic order \((P,3,Q)\), gives \(\tfrac{i}{\sqrt2}\) times \((\eps_3\cdot J_{45})(\dots)+(J_{12}\cdot J_{45})\,\eps_3\cdot(Q-P)+(J_{12}\cdot\eps_3)\,J_{45}\cdot(P-p_3)\). Using \(P=-Q-p_3\), \(\eps_3\cdot p_3=0\) and \(Q\cdot J_{45}=0\), we get \(\eps_3\cdot(Q-P)=2Q\cdot\eps_3\) and \(J_{45}\cdot(P-p_3)=-2p_3\cdot J_{45}\). The two propagators give \(-1/(s_{12}s_{45})\), so the vertex factor \(\tfrac{i}{\sqrt2}\cdot2\) becomes the stated prefactor.</p>
+<p>(b) \(J_{12}\cdot J_{45}=2(\eps_1\cdot p_2)(\eps_2\cdot\eps_4)(\eps_5\cdot p_4)\) and \(J_{12}\cdot\eps_3=i\sqrt2(\eps_1\cdot p_2)(\eps_2\cdot\eps_3)\), so the bracket is \((\eps_1\cdot p_2)(T_1+T_2)\). With \(Q\cdot\eps_3=-p_2\cdot\eps_3=-\ang{1}{2}\sq{2}{3}/(\sqrt2\ang{1}{3})\):</p>
+\[
+T_1=\frac{\ang{1}{2}^2\sq{4}{5}^2\sq{2}{3}}{\sq{2}{5}\ang{1}{5}\ang{1}{3}},\qquad
+T_2=\frac{\ang{1}{2}^2\sq{5}{3}\sq{5}{4}\sq{2}{3}}{\sq{2}{5}\ang{1}{4}\ang{1}{5}},
+\]
+<p>where \(T_2\) used \(\ang{1}{4}\sq{4}{3}+\ang{1}{5}\sq{5}{3}=-\ang{1}{2}\sq{2}{3}\). Adding, \(T_1+T_2\propto\sq{4}{5}(\ang{1}{4}\sq{4}{5}+\ang{1}{3}\sq{3}{5})=-\sq{4}{5}\ang{1}{2}\sq{2}{5}\), so</p>
+\[
+T_1+T_2=-\frac{\ang{1}{2}^3\sq{2}{3}\sq{4}{5}}{\ang{1}{3}\ang{1}{4}\ang{1}{5}} .
+\]
+<p>Multiply by \(\eps_1\cdot p_2=\ang{1}{2}\sq{2}{5}/(\sqrt2\sq{1}{5})\) and the prefactor, and use \(s_{12}=\ang{1}{2}\sq{2}{1}\), \(s_{45}=\ang{4}{5}\sq{5}{4}\) and \(\sq{4}{5}/\sq{5}{4}=-1\). The result is (7.28).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-17"><p class="box-title">Exercise 7.17 <span class="tag">the diagram \(D(23|45)\)</span></p>
+<p>Gluon 1 attaches to the middle vertex. Show that \(D(23|45)=\dfrac{i\ang{1}{4}\sq{4}{5}}{\sq{1}{5}s_{23}s_{45}}\,(J_{23}\cdot J_{45})\), evaluate \(J_{23}\cdot J_{45}\), and confirm (7.28). Note that \(\eps_2\cdot\eps_3\neq0\), so \(J_{23}\) keeps its \((\eps_2\cdot\eps_3)(p_2-p_3)\) term.</p>
+<details class="solution"><summary>Solution</summary>
+<p>The vertex in cyclic order \((1,P,Q)\), with \(P=p_2+p_3\) and \(Q=p_4+p_5\), gives \(\tfrac{i}{\sqrt2}\) times \((J_{23}\cdot J_{45})\,\eps_1\cdot(P-Q)+(\eps_1\cdot J_{45})(\dots)+(\eps_1\cdot J_{23})\,J_{45}\cdot(p_1-P)\). Here \(\eps_1\cdot J_{45}=0\), and \(J_{45}\cdot(p_1-P)=J_{45}\cdot(2p_1+Q)=0\) because \(p_1\cdot J_{45}=0\): \(J_{45}\) is built from \(\eps_4,\eps_5\), whose references are \(p_1\). Next, \(\eps_1\cdot(P-Q)=-2\eps_1\cdot Q\), using \(\eps_1\cdot P=-\eps_1\cdot Q\) since \(\eps_1\cdot p_1=0\). Then \(\eps_1\cdot Q=\eps_1\cdot p_4\), since \(\eps_1\cdot p_5=0\), and \(\eps_1\cdot p_4=\ang{1}{4}\sq{4}{5}/(\sqrt2\sq{1}{5})\). So \((P-Q)\cdot\eps_1=-\sqrt2\ang{1}{4}\sq{4}{5}/\sq{1}{5}\), and with the propagators \(-1/(s_{23}s_{45})\) we get the stated form.</p>
+<p>For the currents, \(J_{23}\cdot J_{45}=-[X_1+(\eps_2\cdot\eps_3)Y]\), where \(X_1=2(\eps_3\cdot p_2)(\eps_2\cdot\eps_4)(\eps_5\cdot p_4)\) and \(Y=(\eps_5\cdot(p_2-p_3))(\eps_4\cdot p_5)-(\eps_4\cdot(p_2-p_3))(\eps_5\cdot p_4)\). Momentum conservation and \(r_4=r_5=p_1\) give \(\eps_5\cdot(p_2-p_3)=2\eps_5\cdot p_2+\eps_5\cdot p_4\) and \(\eps_4\cdot(p_2-p_3)=2\eps_4\cdot p_2+\eps_4\cdot p_5\). The extra pieces cancel, leaving \(Y=2[(\eps_5\cdot p_2)(\eps_4\cdot p_5)-(\eps_4\cdot p_2)(\eps_5\cdot p_4)]\). Then</p>
+\[
+X_1=-\frac{\ang{1}{2}^2\sq{2}{3}\sq{4}{5}^2}{\ang{1}{3}\ang{1}{5}\sq{2}{5}},\qquad
+Y=\frac{\ang{1}{2}\ang{1}{3}\sq{2}{3}\sq{4}{5}}{\ang{1}{4}\ang{1}{5}},
+\]
+<p>where \(Y\) used \(\ang{1}{4}\sq{4}{2}+\ang{1}{5}\sq{5}{2}=-\ang{1}{3}\sq{3}{2}\). With (7.25), \(X_1+(\eps_2\cdot\eps_3)Y=\frac{\ang{1}{2}^2\sq{2}{3}\sq{4}{5}}{\ang{1}{3}\ang{1}{4}\ang{1}{5}\sq{2}{5}}\big(-\ang{1}{4}\sq{4}{5}-\ang{1}{3}\sq{3}{5}\big)=\frac{\ang{1}{2}^3\sq{2}{3}\sq{4}{5}}{\ang{1}{3}\ang{1}{4}\ang{1}{5}}\). So</p>
+\[
+D(23|45)=-\frac{i\ang{1}{2}^3\sq{2}{3}\sq{4}{5}^2}{\sq{1}{5}s_{23}s_{45}\ang{1}{3}\ang{1}{5}},
+\]
+<p>and \(s_{23}s_{45}=\ang{2}{3}\sq{3}{2}\ang{4}{5}\sq{5}{4}\) with \(\sq{2}{3}\sq{4}{5}/(\sq{3}{2}\sq{5}{4})=1\) gives (7.28).</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-18"><p class="box-title">Exercise 7.18 <span class="tag">a worse choice of references</span></p>
+<p>Keep \(r_3=r_4=r_5=p_1\) but take \(r_1=r_2=p_3\). Which products \(\eps_i\cdot\eps_j\) are non-zero? Which diagrams survive? Check your answer with Tool 7.4 (preset "r₁=r₂=p₃").</p>
+<details class="solution"><summary>Solution</summary>
+<p>As before \(\eps_1\cdot\eps_2=0\), all plus–plus products vanish and \(\eps_1\cdot\eps_j^+=0\). Now \(\eps_2\cdot\eps_j\propto\ang{2}{1}\sq{j}{3}\) kills \(\eps_2\cdot\eps_3\), but \(\eps_2\cdot\eps_4=\ang{1}{2}\sq{3}{4}/(\ang{1}{4}\sq{2}{3})\) and \(\eps_2\cdot\eps_5=\ang{1}{2}\sq{3}{5}/(\ang{1}{5}\sq{2}{3})\) are non-zero. They share \(\eps_2\), so all five four-vertex diagrams still vanish. But the \((5,1)\) current no longer vanishes, because \(\eps_1\cdot p_5\neq0\). All five cubic diagrams survive, and the hand calculation is longer, although the sum is the same.</p>
+</details>
+</div>
+
+<div class="exercise" id="ex-7-19"><p class="box-title">Exercise 7.19 <span class="tag">how many diagrams survive at \(n\) points</span></p>
+<p>For \(A_n(1^-2^-3^+\cdots n^+)\) take \(r_1=r_2=p_n\) and \(r_3=\dots=r_n=p_1\). (a) Show that every diagram with a four-vertex vanishes. (b) Show that the surviving diagrams are the cubic diagrams in which legs \(n\) and 1 do not meet at a vertex, and that there are \(C_{n-2}-C_{n-3}\) of them, where \(C_m\) are the Catalan numbers \(1,1,2,5,14,42,\dots\).</p>
+<details class="hint"><summary>Hint</summary><p>Each term of a diagram has as many momenta in the numerator as there are three-vertices, \(v_3\). Use (7.3).</p></details>
+<details class="solution"><summary>Solution</summary>
+<p>(a) The only non-zero products are \(\eps_2\cdot\eps_j\) for \(3\le j\le n-1\), and any two of them share \(\eps_2\), so a non-vanishing term contains at most one \(\eps\cdot\eps\). Each term has \(n\) polarizations; at most \(v_3\) of them can be dotted into momenta, so at least \((n-v_3)/2\) factors are \(\eps\cdot\eps\). By (7.3), \(n-v_3=2v_4+2\), so a term needs at least \(v_4+1\) of them. Hence \(v_4=0\).</p>
+<p>(b) The \((n,1)\) current vanishes as a vector, exactly as at five points, so every diagram where legs \(n\) and 1 meet is zero. The cubic planar trees with \(n\) legs number \(C_{n-2}\). Those where legs \(n,1\) share a vertex are in one-to-one correspondence with cubic trees with \(n-1\) legs, obtained by merging the pair into one leg: there are \(C_{n-3}\) of them. That every remaining diagram is non-zero for generic momenta is checked numerically by the script for \(n\le7\). The counts are \(1,3,9,28\) for \(n=4,5,6,7\).</p>
+</details>
+</div>
+
+<h2 id="s7-7" data-short="7.7 Lessons">7.7 What the calculation teaches</h2>
+<p>Good references reduce the work enormously, but the work still grows quickly:</p>
+<table class="center">
+<tr><th>\(n\)</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><td>colour-ordered diagrams</td><td>3</td><td>10</td><td>38</td><td>154</td></tr>
+<tr><td>non-zero with the references of Exercise 7.19</td><td>1</td><td>3</td><td>9</td><td>28</td></tr>
+</table>
+<p>Even the survivors are messy. In §7.6 the diagrams had poles at \(\ang{1}{3}\), \(\ang{1}{4}\), \(\sq{1}{5}\), and the \(s_{12}\) propagator contributed a factor \(1/\sq{2}{1}\). None of these is a singularity of the final answer. They are artefacts of the gauge choice, and they cancel only in the sum. The final answer (7.29) is one line, and its only poles are the physical ones, \(\ang{i}{i+1}\to0\), where two adjacent gluons become collinear. The amplitude is much simpler than any of the diagrams that make it up.</p>
+<p>This suggests two things.</p>
+<ul>
+<li>The answer should be guessable for all \(n\), and checkable without diagrams. <a href="unit-08.html">Unit 8</a> states the Parke–Taylor formula for all \(n\), checks its soft and collinear limits, and puts it to work in cross sections.</li>
+<li>Diagrams are the wrong building blocks. Their gauge dependence and spurious poles suggest building amplitudes only from other gauge-invariant amplitudes. That is BCFW recursion, in <a href="unit-11.html">Unit 11</a>.</li>
+</ul>
+
+<h2 id="s7-sum" data-short="Summary">Summary</h2>
+<ul>
+<li>Colour-ordered Feynman rules, with references chosen so that most products \(\eps_i\cdot\eps_j\) vanish, reduce each four-point amplitude to a single diagram. \(A_4(1^-2^-3^+4^+)=-i\ang{1}{2}^2\sq{3}{4}^2/(su)\), the Parke–Taylor formula.</li>
+<li>Amplitudes with zero or one minus-helicity gluon vanish at tree level. One choice of references makes every term zero.</li>
+<li>The full-colour calculation of Schwartz §27.2–27.3 gives \(i\M=g^2(c_sK_s+c_tK_t)\). Converting \(f\)'s to traces recovers all six colour-ordered amplitudes, \(A_4=-i\ang{1}{2}^2\sq{3}{4}^2/(\text{its two planar channels})\).</li>
+<li>Of the 16 four-gluon helicity amplitudes, the 6 with two minus signs are non-zero. Each is both MHV and anti-MHV. For real momenta, \(A(-h)=-A(h)^*\).</li>
+<li>With U(1) decoupling, \(\sum_{\rm col}\abs{\M_4}^2=2g^4N^2(N^2-1)(\abs{A_{1234}}^2+\abs{A_{1342}}^2+\abs{A_{1423}}^2)\). This gives \(\langle\abs{\M}^2\rangle=\tfrac92g^4(3-\tfrac{tu}{s^2}-\tfrac{su}{t^2}-\tfrac{st}{u^2})=\tfrac98g^4(3+\cos^2\theta)^3/\sin^4\theta\).</li>
+<li>At five points, three diagrams survive good references. Each is gauge dependent with spurious poles, but they add up to \(i\ang{1}{2}^4/(\ang{1}{2}\ang{2}{3}\ang{3}{4}\ang{4}{5}\ang{5}{1})\).</li>
+</ul>
+
+<h2 id="s7-quiz" data-short="Check yourself">Check yourself</h2>
+<section class="quiz">
+<div class="q" data-answer="2"><p>Why does \(A_n(1^+2^+\cdots n^+)\) vanish at tree level?</p>
+<ol class="opts"><li>Because of colour ordering</li><li>With a common reference for all gluons, every \(\eps_i\cdot\eps_j\) vanishes, and every diagram needs at least one</li><li>Because of angular momentum conservation</li><li>It does not vanish; it is a pure phase</li></ol>
+<p class="why">\(\eps_i^+\cdot\eps_j^+\propto\ang{r_i}{r_j}\), which is zero when \(r_i=r_j\). A tree diagram has at most \(n-2\) momenta in its numerator, so at least one \(\eps\cdot\eps\) in each term.</p></div>
+<div class="q" data-answer="1"><p>With Schwartz's references \(r_1=r_2=p_4\), \(r_3=r_4=p_1\), which colour-ordered diagrams of \(A_4(1^-2^-3^+4^+)\) survive?</p>
+<ol class="opts"><li>Only the \(s\)-channel diagram</li><li>Only the contact diagram</li><li>The \(s\)- and \(u\)-channel diagrams</li><li>All three</li></ol>
+<p class="why">The contact diagram needs two disjoint non-zero \(\eps\cdot\eps\), and the \((4,1)\) current in the \(u\)-channel vanishes as a vector.</p></div>
+<div class="q" data-answer="2"><p>How many of the 16 four-gluon helicity amplitudes are non-zero at tree level?</p>
+<ol class="opts"><li>2</li><li>6</li><li>8</li><li>16</li></ol>
+<p class="why">Exactly the configurations with two minus and two plus gluons: \(\binom42=6\).</p></div>
+<div class="q" data-answer="2"><p>What is \(\langle\abs{\M}^2\rangle\) for \(gg\to gg\) at \(\theta=90^\circ\)?</p>
+<ol class="opts"><li>\(\tfrac92g^4\)</li><li>\(\tfrac{243}{8}g^4\)</li><li>\(54g^4\)</li><li>\(72g^4\)</li></ol>
+<p class="why">\(\tfrac98\cdot(3+0)^3/1=\tfrac{243}{8}\). Equivalently \(144\cdot54/256\).</p></div>
+<div class="q" data-answer="2"><p>In §7.6, what changes if you change the reference vectors?</p>
+<ol class="opts"><li>The amplitude changes by a phase</li><li>The individual diagrams change, but their sum does not</li><li>Nothing changes</li><li>The number of colour-ordered diagrams changes</li></ol>
+<p class="why">Each diagram is gauge dependent and carries spurious poles. Only the sum is gauge invariant (Tool 7.4).</p></div>
+<div class="q" data-answer="1"><p>Which formula gives the colour-summed \(\abs{\M_4}^2\) for gluons?</p>
+<ol class="opts"><li>\(2g^4N^2(N^2-1)\big(\abs{A_{1234}}^2+\abs{A_{1342}}^2+\abs{A_{1423}}^2\big)\)</li><li>\(g^4N^2(N^2-1)\big(\abs{A_{1234}}^2+\abs{A_{1342}}^2+\abs{A_{1423}}^2\big)\)</li><li>\(g^4(N^2-1)^2\abs{A_{1234}}^2\)</li><li>\(g^4N^2\sum_{\rm 6\ orderings}\abs{A}^2\)</li></ol>
+<p class="why">Derivation 7.2: the paired colour matrix gives \(G_d-G_o=2N^2(N^2-1)\). The version without the 2 needs the sum over all six orderings.</p></div>
+</section>
+
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script src="assets/tools/feyn.js"></script>
+<script src="assets/tools/u07-diagrams.js"></script>
+<script src="assets/book.js"></script>
+</body></html>

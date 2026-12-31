@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spinor Helicity, Worked Out · Start here</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("shf:theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/book.css">
+</head>
+<body>
+<main id="content">
+
+<p class="kicker">A companion to Schwartz, <em>Quantum Field Theory and the Standard Model</em>, chapter 27</p>
+<h1>Spinor Helicity, Worked Out</h1>
+<p class="lede">How a page of Feynman diagrams collapses to one line. This book covers the spinor-helicity formalism from the ground up: two-component spinors, the brackets \(\ang{p}{q}\) and \(\sq{p}{q}\), polarization vectors, colour ordering, the Parke–Taylor formula, and on-shell recursion. Every step is derived, and you get plenty of calculations to do yourself.</p>
+
+<h2 id="s0-1" data-short="Why spinor helicity">Why spinor helicity</h2>
+
+<p>Compute the tree-level scattering of four gluons with Feynman rules and you need four diagrams. Each one is a product of three-gluon vertices with six terms apiece, contracted with polarization vectors, and the sum fills a page. Five gluons take 25 diagrams. Six take 220, and the textbook expression for the full result runs to many pages. Yet for the helicity configurations that are nonzero at tree level, the colour-stripped answer is</p>
+\[ \Amp_n(1^+\cdots i^-\cdots j^-\cdots n^+) \;=\; i\,\frac{\ang{i}{j}^4}{\ang{1}{2}\ang{2}{3}\cdots\ang{n}{1}}, \]
+<p>a formula that Parke and Taylor guessed in 1986 and that you will prove in Unit 11. The quantities \(\ang{i}{j}\) are <em>spinor products</em>: complex square roots of \(2p_i\cdot p_j\) that carry the phase information a helicity amplitude needs.</p>
+
+<p>The simplification is not luck. It comes from three ideas, which are the spine of this book:</p>
+<ol>
+<li><b>Massless momenta factorize.</b> A null four-vector is a product of two two-component spinors, \(p_{\alpha\dot\alpha} = \lambda_\alpha\lamt_{\dot\alpha}\). External states (fermion wavefunctions and polarization vectors) are built from the same spinors. As a result, every amplitude becomes a function of Lorentz-invariant brackets that are much simpler than dot products (Units 2–4).</li>
+<li><b>Colour and kinematics separate.</b> Stripping off the colour factors leaves <em>colour-ordered</em> amplitudes with simple poles only between neighbouring legs (Units 6–8).</li>
+<li><b>Amplitudes are determined by their singularities.</b> Little-group scaling fixes three-particle amplitudes completely. Complex momenta and Cauchy's theorem then build every tree amplitude from them, without a single Feynman diagram (Units 9–11).</li>
+</ol>
+<p>Try it now. The panel below computes the colour-ordered five-gluon amplitude \(\Amp_5(1^-2^-3^+4^+5^+)\) by brute force, with Berends–Giele recursion (equivalent to summing all ten colour-ordered Feynman diagrams), at a random phase-space point. It compares the result with \(i\) times the one-line formula. Press "New random point" a few times, then change the helicities in the left box (for example <code>A(-+-++)</code> with <code>i*PT(1,3)</code>).</p>
+
+<div class="tool" id="tool-0-1">
+<div class="tool-head"><span>Tool 0.1 · Feynman diagrams versus one line</span><span class="hint-text">A(…) sums the diagrams; PT(i,j) is the Parke–Taylor formula</span></div>
+<div class="tool-body" data-tool="calc" data-n="5" data-lhs="A(--+++)" data-rhs="i*PT(1,2)"></div>
+</div>
+
+<h2 id="s0-2" data-short="What you need">What you need</h2>
+
+<p>This is a companion to Schwartz's chapter 27, and it assumes you have read Schwartz up to Yang–Mills theory. Specifically, it uses:</p>
+<ul>
+<li><b>Spin 1 and gauge invariance</b> (Schwartz ch. 8): polarization vectors, the Ward identity and why amplitudes do not depend on gauge choices.</li>
+<li><b>Spinors</b> (Schwartz ch. 10–11): the representations \((\tfrac12,0)\) and \((0,\tfrac12)\) of the Lorentz group, Weyl spinors, \(\sigma^\mu\) and \(\bar\sigma^\mu\), the Weyl representation of the \(\gamma\) matrices, and the solutions \(u\) and \(v\) of the Dirac equation. Unit 1 reviews what we need, in Schwartz's notation.</li>
+<li><b>QED at tree level</b> (Schwartz ch. 13): \(e^+e^-\to\mu^+\mu^-\) and Compton scattering by traces. Unit 5 redoes them with helicity amplitudes.</li>
+<li><b>Yang–Mills theory</b> (Schwartz ch. 25–26): the Lie algebra \([T^a,T^b] = if^{abc}T^c\) and the Feynman rules for gluons. Unit 6 rederives what we need.</li>
+<li><b>Complex analysis</b>: residues and Cauchy's theorem, reviewed in Unit 10.</li>
+</ul>
+<p>Nothing in chapter 27 itself is assumed. If you have read it, the book fills in the steps Schwartz leaves out, and adds the many small calculations that make the formalism feel natural.</p>
+
+<h2 id="s0-3" data-short="How to use this book">How to use this book</h2>
+
+<p>Read in order: each unit depends on the ones before it. Keep paper beside you. Spinor helicity is a calculational skill, and you learn it by manipulating brackets yourself, so the book is built around that.</p>
+
+<div class="blocks">
+<div class="box definition" style="margin:0"><p class="box-title">Definitions and theorems</p><p>Coloured boxes state precisely what each symbol means and what is claimed.</p></div>
+<div class="proof" style="margin:0"><p class="box-title">Proofs and derivations</p><p>Every important formula is derived, not just stated. The steps are short; check each one.</p></div>
+<div class="box example" style="margin:0"><p class="box-title">Worked examples</p><p>Complete calculations, often with explicit numbers, done step by step.</p></div>
+<div class="box derive" style="margin:0"><p class="box-title">Fill in the blanks</p><p>Key derivations with steps for you to supply. Each blank reveals its answer when clicked, like this: <span class="blank">\(\ang{p}{q}\sq{q}{p} = 2p\cdot q\)</span>.</p></div>
+<div class="exercise" style="margin:0"><p class="box-title">Exercises</p><p>Placed where they belong in the text, from one-line checks to full amplitude calculations. Each has a folded solution, and many have a hint.</p></div>
+<div class="tool" style="margin:0;padding:0.6rem 0.8rem"><p class="box-title" style="margin:0 0 0.3rem">The bracket calculator</p><p style="margin:0">Type any expression in brackets and evaluate it at random kinematics. Use it to check your answers and to test conjectures.</p></div>
+</div>
+
+<p>When you have done an exercise, tick its box; the sidebar keeps count. Ticks are stored only in this browser. The button at the top of the sidebar switches between light and dark themes.</p>
+
+<div class="box note" id="habit">
+<p class="box-title">Two habits worth forming</p>
+<p><b>1. Count little-group weights.</b> Under \(\aket{i}\to t\aket{i}\), \(\sket{i}\to t^{-1}\sket{i}\), an amplitude must scale as \(t^{-2h_i}\). In the formula above, \(\ang{i}{j}^4\) gives \(t^4\) and the two denominator brackets containing \(i\) give \(t^{-2}\), for a total of \(t^{2} = t^{-2(-1)}\), as required for a helicity \(-1\) gluon. This one-line check catches most sign-of-helicity mistakes.</p>
+<p><b>2. Check numerically.</b> Two expressions that agree at three random phase-space points are almost certainly equal. The calculator makes this a ten-second habit.</p>
+</div>
+
+<div class="box physics" id="verified">
+<p class="box-title">Every formula is checked</p>
+<p>Every identity, amplitude and cross section in this book was verified numerically, at random real and complex kinematic points, against an independent calculation such as Feynman diagrams via Berends–Giele recursion, explicit Dirac spinors, or explicit \(\SU(3)\) colour sums. Signs and factors of \(i\) are therefore consistent throughout, which is rarely true when formulas are collected from several references. The checks live in <code>scripts/verify/</code>; run them with <code>npm run verify</code>.</p>
+</div>
+
+<h2 id="s0-4" data-short="Conventions">Conventions at a glance</h2>
+<p>These follow Schwartz wherever he fixes a convention. The <a href="reference.html">reference page</a> has the full list and compares other textbooks and reviews.</p>
+<ul>
+<li><b>Metric</b> \((+,-,-,-)\). Weyl representation \(\gamma^\mu = \begin{pmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{pmatrix}\), with \(\sigma^\mu = (1,\vec\sigma)\), \(\bar\sigma^\mu = (1,-\vec\sigma)\) and \(\gamma_5 = \mathrm{diag}(-1,1)\).</li>
+<li><b>All momenta incoming</b>, \(\sum_i p_i = 0\), as in Schwartz chapter 27. Helicity labels are the helicities of incoming particles. An outgoing particle with momentum \(k\) and helicity \(h\) is treated as an incoming one with momentum \(-k\) and helicity \(-h\). (Dixon and Elvang–Huang use all-outgoing, so the same formula describes opposite physical helicities.)</li>
+<li><b>Spinors.</b> \(\aket{p} = u_-(p)\) is left-handed and \(\sket{p} = u_+(p)\) is right-handed. \(\ang{p}{q}\sq{q}{p} = 2p\cdot q\), and \(\sq{p}{q} = -\ang{p}{q}^*\) for real momenta of the same sign of energy.</li>
+<li><b>Polarizations</b> \(\eps_-^\mu(p;r) = \dfrac{\asb{p}{\gamma^\mu}{r}}{\sqrt2\,\sq{p}{r}}\) and \(\eps_+^\mu(p;r) = \dfrac{\asb{r}{\gamma^\mu}{p}}{\sqrt2\,\ang{r}{p}}\), with \(r\) a null reference momentum.</li>
+<li><b>Colour</b>: \(\Tt^a = \sqrt2\,T^a\), so \(\Tr(\Tt^a\Tt^b) = \delta^{ab}\), and \(i\M_n = g^{n-2}\sum\Tr(\Tt^{a_1}\cdots\Tt^{a_n})\,\Amp_n(1,\dots,n)\) at tree level.</li>
+<li><b>Mandelstams</b> for \(2\to2\): \(s = (p_1+p_2)^2\), \(t = (p_1+p_3)^2\), \(u = (p_1+p_4)^2\). This matches Schwartz's \(t = (p_1-p_3)^2\) once the outgoing \(p_3\) is flipped to incoming.</li>
+<li><b>Numbering.</b> Equations, figures and exercises are numbered by unit: Exercise 3.7 is the seventh exercise of Unit 3.</li>
+</ul>
+
+<h2 id="s0-5" data-short="Map to Schwartz">Where each part of Schwartz chapter 27 is covered</h2>
+<p>Section topics are paraphrased. Problems are matched by topic rather than number, since numbering differs between printings.</p>
+<table class="ref">
+<tr><th>Schwartz</th><th>Topic</th><th>Here</th></tr>
+<tr><td>§27.1</td><td>Spinor-helicity formalism: spinors, brackets, identities, polarization vectors and reference momenta</td><td><a href="unit-02.html">Unit 2</a>, <a href="unit-03.html">Unit 3</a>, <a href="unit-04.html">Unit 4</a></td></tr>
+<tr><td>§27.2</td><td>Gluon amplitudes; which helicity amplitudes vanish</td><td><a href="unit-07.html">Unit 7</a>, <a href="unit-08.html">Unit 8</a></td></tr>
+<tr><td>§27.3</td><td>\(gg\to gg\) by Feynman diagrams, and the cross section</td><td><a href="unit-07.html">Unit 7</a></td></tr>
+<tr><td>§27.4</td><td>Colour ordering</td><td><a href="unit-06.html">Unit 6</a></td></tr>
+<tr><td>§27.5</td><td>Complex momenta and three-point amplitudes</td><td><a href="unit-09.html">Unit 9</a>, <a href="unit-10.html">Unit 10</a></td></tr>
+<tr><td>§27.6</td><td>On-shell (BCFW) recursion</td><td><a href="unit-11.html">Unit 11</a></td></tr>
+<tr><td>§27.7</td><td>Outlook</td><td><a href="unit-12.html">Unit 12</a></td></tr>
+<tr><td>Problems</td><td>Reference choices, \(gg\to gg\) from Parke–Taylor, colour sums, Compton scattering, the other QCD \(2\to2\) processes, \(gg\to ggg\), the BCFW proof of Parke–Taylor, complex factorization</td><td>Exercises in Units 4–11</td></tr>
+<tr><td>ch. 13</td><td>QED processes by traces</td><td>redone with helicity amplitudes in <a href="unit-05.html">Unit 5</a></td></tr>
+</table>
+
+<h2 id="s0-6" data-short="Contents">Contents</h2>
+
+<ol class="contents" id="contents"></ol>
+
+<h2 id="s0-7" data-short="What is not here">What this book does not do</h2>
+<p>It treats tree amplitudes of massless particles. Loop amplitudes, where spinor helicity combined with unitarity drove a revolution in collider calculations, appear only as an outline in Unit 12. So do massive spinor helicity, twistors and the geometric approaches of the last decade. Unit 12 ends with a reading list for each.</p>
+
+</main>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/contrib/auto-render.min.js"></script>
+<script src="assets/macros.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/lib/spinor.js"></script>
+<script src="assets/tools/calc.js"></script>
+<script>
+// Fill the contents list from the shared table of contents.
+(() => {
+  const blurbs = {
+    1: "The diagram explosion, why helicity is the right basis for massless particles, Weyl spinors in Schwartz's notation, and the conventions of the book.",
+    2: "A null momentum is a rank-one 2×2 matrix, so p = λλ̃. Explicit spinors, the brackets ⟨pq⟩ and [pq], their size and phase on the celestial sphere, and the little group.",
+    3: "Fierz, Schouten, momentum conservation, traces, and a strategy for simplifying any expression in brackets, with many drills.",
+    4: "Polarization vectors from spinors, the reference momentum as a gauge choice, clever references, and polarization sums.",
+    5: "Massless QED with helicity amplitudes: e⁺e⁻ → μ⁺μ⁻, e⁺e⁻ → γγ, and Compton scattering, each checked against the trace calculation.",
+    6: "Colour decomposition, SU(N) Fierz, colour-ordered Feynman rules, cyclicity, reflection, U(1) decoupling, Kleiss–Kuijf, and colour sums.",
+    7: "Helicity selection rules, A(1⁻2⁻3⁺4⁺) by hand (Schwartz §27.3), all four-gluon amplitudes, the gg → gg cross section, and five gluons by diagrams.",
+    8: "The Parke–Taylor formula and every check it passes: soft and collinear limits, gg → ggg, quark amplitudes and the QCD 2 → 2 table.",
+    9: "Amplitudes scale as t^(−2h). Three-point kinematics needs complex momenta, and there the three-point amplitude is fixed by helicities alone.",
+    10: "Complex momenta, factorization on poles, two-particle versus multiparticle poles, and the complex analysis behind recursion.",
+    11: "BCFW: the shift, large-z behaviour, 4 and 5 points from 3, all-n Parke–Taylor by induction, and the six-gluon NMHV amplitude.",
+    12: "Gravitons as the square of gluons (KLT), supersymmetric Ward identities and the N = 4 superamplitude, loops, and where to go next.",
+  };
+  const ol = document.getElementById("contents");
+  for (const part of window.BOOK_TOC.parts) {
+    const h = document.createElement("li");
+    h.innerHTML = `<span></span><span class="muted" style="font-family:var(--sans);font-size:0.85rem">${part.title}</span>`;
+    ol.appendChild(h);
+    for (const u of part.units) {
+      const li = document.createElement("li");
+      const title = u.ready ? `<a class="t" href="${u.href}">${u.title}</a>` : `<span class="t">${u.title}</span> <span class="muted">· in preparation</span>`;
+      li.innerHTML = `<span class="n">${u.n}</span><div>${title}<div class="d">${blurbs[u.n] || ""}</div></div>`;
+      ol.appendChild(li);
+    }
+  }
+  const back = document.createElement("li");
+  back.innerHTML = `<span class="n"></span><div><a class="t" href="${window.BOOK_TOC.back.href}">${window.BOOK_TOC.back.title}</a><div class="d">Notation table, conventions compared across references, an identity cheat-sheet, and a glossary.</div></div>`;
+  ol.appendChild(back);
+})();
+</script>
+<script src="assets/book.js"></script>
+</body>
+</html>
